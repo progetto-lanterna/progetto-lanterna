@@ -158,6 +158,12 @@
  sono puntatori al dizionario e la riga di stato la disegna il gioco.
  In v3 queste macro producono esattamente il codice originale."
 
+;"Progetto Lanterna: parole italiane negli oggetti, solo in v5 (in v3 le
+  proprietà hanno al massimo 4 parole). Si usa dentro le clausole:
+  (SYNONYM MAILBOX BOX %<ITA CASSETTA BUCA>), oppure per una clausola
+  intera: %<ITA (ADJECTIVE PICCOLA)>."
+<DEFINE ITA ("ARGS" A) <VERSION? (ZIP #SPLICE ()) (T <CHTYPE .A SPLICE>)>>
+
 <VERSION?
  (ZIP
   <DEFMAC GET/B ('TBL 'OFF) <FORM GETB .TBL .OFF>>

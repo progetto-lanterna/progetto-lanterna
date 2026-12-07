@@ -21,12 +21,12 @@
 | n s e w | n s e o | o = ovest |
 | ne nw se sw | ne no se so | |
 | u / d | su / giù (anche "giu") | |
-| l / look | g / guarda | |
+| l / look | l / guarda | |
 | i / inventory | i / inventario | |
 | x / examine | x / esamina | |
 | z / wait | z / aspetta | |
-| again / g | ancora / r (ripeti) | g è già "guarda" |
-| save / restore / restart / quit | salva / carica / ricomincia / esci | |
+| again / g | ancora, g | g resta "ripeti" come in inglese |
+| save / restore / restart / quit | salva / carica, ripristina / ricomincia / fine, basta | esci = EXIT (esci dalla barca) |
 | undo | annulla | |
 
 ## Termini ricorrenti
@@ -41,6 +41,8 @@
 | leaflet | volantino | |
 | trophy case | teca dei trofei | |
 | elvish sword | spada elfica | |
+| skeleton key | chiave scheletro (Skeleton Key) | oggetto leggendario: si cita il nome originale |
+| Ulysses / Odysseus | Ulisse / Odisseo / Nessuno | per il ciclope; "Nessuno" è il nome che Ulisse dà a Polifemo |
 | rug / trap door | tappeto / botola | |
 | troll | troll | |
 | thief | ladro | |
@@ -55,9 +57,157 @@
 | You can't go that way. | Di lì non si passa. | |
 | Taken. / Dropped. | Preso. / Lasciato. | concordare il genere se possibile |
 
+## Imprecazioni
+
+Letterali, come l'originale (shit, fuck, damn): merda, cazzo, fanculo,
+vaffanculo, dannazione, maledizione, accidenti. La risposta del gioco si
+traduce fedelmente anche lei.
+
 ## Messaggi del parser (da riscrivere, non tradurre)
 
 L'originale risponde spesso in modo criptico ("I don't know the word..."). In
 italiano i messaggi devono spiegare cosa non va e suggerire come scriverlo,
 ad esempio: "Non conosco la parola «xyz». Prova con un verbo semplice, come
 PRENDI, APRI o GUARDA."
+
+## Oggetti di Zork I: parole per il parser
+
+Nomi e aggettivi italiani che il parser riconosce (in `1dungeon.zil` e
+`gglobals.zil`, dentro `%<ITA ...>`). Senza accenti: la normalizzazione li
+toglie dall'input. Gli aggettivi si possono scrivere prima o dopo il nome, e
+con "di" (`cassetta delle lettere`, `pentola d'oro`). Il testo che il gioco
+stampa (DESC) si decide con la traduzione dei testi, passo 6.
+
+| Oggetto (DESC originale) | Nomi | Aggettivi |
+|--------------------------|------|-----------|
+| board | asse, assi, tavola, tavole |  |
+| set of teeth | denti, dentiera |  |
+| surrounding wall | muro, muri, mura, parete, pareti | circostante, circostanti |
+| granite wall | muro, parete | granito |
+| songbird | uccello, uccellino | canterino, canoro |
+| white house | casa | bianca, bella, coloniale |
+| forest | foresta, bosco, alberi, pini, abeti |  |
+| tree | albero, ramo, rami | grande |
+| mountain range | montagne, montagna, monti, catena | invalicabile, invalicabili |
+| water | acqua |  |
+| quantity of water | acqua, liquido |  |
+| kitchen window | finestra, finestrella | cucina, piccola |
+| chimney | camino, canna | buio, stretto |
+| number of ghosts | fantasmi, spiriti, demoni | invisibili, malvagi |
+| crystal skull | teschio, cranio, tesoro | cristallo |
+| basket | cesto, cestello, montavivande, gabbia | calato |
+| basket | cesto, cestello, montavivande, gabbia |  |
+| lunch | pranzo, cibo, panino, cena | piccante, peperoncino |
+| bat | pipistrello, vampiro | vampiro, squilibrato |
+| brass bell | campana, campanella | piccola, ottone |
+| red hot brass bell | campana, campanella | ottone, rovente, rossa, piccola |
+| bloody axe | ascia, scure | insanguinata |
+| bolt | bullone, dado | metallo, grande |
+| green bubble | bolla | piccola, verde, plastica |
+| altar | altare |  |
+| black book | libro, preghiera, pagina, libri | grande, nero |
+| broken lantern | lampada, lanterna | rotta |
+| sceptre | scettro, tesoro | appuntito, egizio, antico, smaltato |
+| broken timber | travi, trave, mucchio, legname | legno, rotte, rotta |
+| chute | scivolo, rampa | ripido, metallo, tortuoso |
+| kitchen table | tavolo, tavola | cucina |
+| table | tavolo, tavola |  |
+| brown sack | sacco, sacchetto | marrone, allungato, puzzolente |
+| group of tool chests | cassetta, cassette, casse, gruppo | attrezzi |
+| yellow button | pulsante, bottone, interruttore | giallo |
+| brown button | pulsante, bottone, interruttore | marrone |
+| red button | pulsante, bottone, interruttore | rosso |
+| blue button | pulsante, bottone, interruttore | blu |
+| trophy case | teca, vetrina | trofei |
+| carpet | tappeto | grande, orientale |
+| chalice | calice, coppa, argento, tesoro | argento, inciso |
+| clove of garlic | aglio, spicchio |  |
+| crystal trident | tridente, forcone, tesoro | poseidone, cristallo |
+| cyclops | ciclope, mostro, occhio | affamato, gigante |
+| dam | diga, chiusa, chiuse, paratoia, paratoie |  |
+| trap door | botola, porta, coperchio | polverosa |
+| boarded window | finestra | sbarrata, inchiodata |
+| door | porta | principale, ingresso, sbarrata, inchiodata |
+| stone door | porta | enorme, pietra |
+| stone barrow | tumulo, tomba | massiccio, pietra |
+| glass bottle | bottiglia, contenitore | trasparente, vetro |
+| crack | crepa, fessura | stretta |
+| gold coffin | bara, sarcofago, tesoro | oro, massiccia |
+| grating | grata, griglia |  |
+| hand-held air pump | pompa | piccola, mano, aria |
+| huge diamond | diamante, tesoro | enorme |
+| jade figurine | statuetta, figurina, tesoro | squisita, giada |
+| nasty knife | coltello, coltelli, lama | cattivo, affilato |
+| skeleton | ossa, scheletro, corpo |  |
+| burned-out lantern | lanterna, lampada | arrugginita, bruciata, esaurita, inutile |
+| leather bag of coins | borsa, sacchetto, monete, tesoro | vecchia, cuoio |
+| brass lantern | lanterna, lampada, luce | ottone |
+| large emerald | smeraldo, tesoro | grande |
+| leaflet | volantino, opuscolo, pubblicita, posta | piccolo |
+| leak | perdita, falla, tubo, gocciolio |  |
+| machine | macchina, coperchio, asciugatrice |  |
+| magic boat | barca, gommone, canotto, zattera | gonfiata, gonfiato, magica, magico, plastica |
+| small mailbox | cassetta, buca | piccola, lettere, posta |
+| matchbook | fiammiferi, fiammifero, bustina | fiammiferi |
+| mirror | specchio, riflesso | enorme |
+| mirror | specchio, riflesso | enorme |
+| painting | quadro, dipinto, tela, tesoro | bello, bellissimo |
+| pair of candles | candele, paio, coppia | accese |
+| small piece of vitreous slag | scoria, pezzo, pezzetto | piccolo, vetrosa, vetroso |
+| pile of bodies | corpi, corpo, resti, cadaveri, mucchio | straziati |
+| pile of leaves | foglie, foglia, mucchio |  |
+| punctured boat | barca, gommone, canotto, mucchio, plastica | plastica, forata, forato, bucata, bucato, grande |
+| pile of plastic | barca, gommone, canotto, mucchio, plastica, valvola | plastica, gonfiabile |
+| platinum bar | lingotto, barra, platino, tesoro | platino, grande |
+| pot of gold | pentola, oro, tesoro | oro |
+| prayer | preghiera, iscrizione | antica, vecchia |
+| wooden railing | ringhiera, parapetto | legno |
+| rainbow | arcobaleno |  |
+| river | fiume | gelido |
+| red buoy | boa | rossa |
+| rope | corda, fune, rotolo | grande, canapa |
+| rusty knife | coltello, coltelli | arrugginito |
+| sand | sabbia |  |
+| sapphire-encrusted bracelet | bracciale, braccialetto, gioiello, zaffiro, zaffiri, tesoro | zaffiri |
+| screwdriver | cacciavite, attrezzo, attrezzi |  |
+| skeleton key | chiave | scheletro |
+| shovel | pala, attrezzo, attrezzi |  |
+| small pile of coal | carbone, mucchio, mucchietto | piccolo |
+| wooden ladder | scala | legno, traballante, stretta |
+| beautiful jeweled scarab | scarabeo, insetto, tesoro | bello, bellissimo, scolpito, ingioiellato |
+| large bag | sacco, borsa | grande, ladro |
+| stiletto | stiletto, pugnale | crudele, malvagio |
+| switch | interruttore |  |
+| wooden door | porta, scritta, iscrizione | legno, gotica, strana, ovest |
+| sword | spada, lama | elfica, vecchia, antica |
+| ancient map | pergamena, mappa, carta | antica, vecchia |
+| tan label | etichetta, scritte, clausole | marroncina, beige, piccole |
+| thief | ladro, brigante, uomo, persona | losco, sospetto |
+| pedestal | piedistallo | bianco, marmo |
+| torch | torcia, fiaccola, avorio, tesoro | accesa, fiammeggiante, avorio |
+| tour guidebook | guida, libro, libretto, libri | turistica |
+| troll | troll | cattivo |
+| trunk of jewels | baule, forziere, gioielli, tesoro | vecchio |
+| tube | tubetto, dentifricio, pasta |  |
+| viscous material | materiale, sostanza, poltiglia | viscoso, viscosa |
+| wall with engravings | parete, muro, incisioni, iscrizione | vecchie, antiche |
+| ZORK owner's manual | manuale, foglio, carta | zork, proprietario, piccolo |
+| cliff | parete, pareti, scogliera, sporgenza, cornicione | rocciosa, scoscesa |
+| white cliffs | scogliera, scogliere | bianca, bianche |
+| wrench | chiave, attrezzo, attrezzi | inglese |
+| control panel | pannello | controllo, comandi |
+| bird's nest | nido | uccello |
+| jewel-encrusted egg | uovo, tesoro | uccello, ingioiellato, tempestato |
+| broken jewel-encrusted egg | uovo, tesoro | rotto, uccello, ingioiellato, tempestato |
+| beautiful brass bauble | ninnolo, gingillo, tesoro | ottone, bello |
+| golden clockwork canary | canarino, tesoro | meccanico, oro, dorato, carillon |
+| broken clockwork canary | canarino, tesoro | rotto, meccanico, oro, dorato, carillon |
+| blessings | benedizioni, grazie |  |
+| stairs | scale, scala, scalinata, gradini, scalini | pietra, buie, marmo, minacciose, ripide |
+| sailor | marinaio |  |
+| ground | terra, terreno, suolo, pavimento |  |
+| lurking grue | grue | sinistro, affamato, silenzioso |
+| blast of air | polmoni, aria, bocca, fiato |  |
+| you | stesso |  |
+| cretin | avventuriero |  |
+| passage | sentiero, passaggio, pista | foresta, stretto, lungo, tortuoso |

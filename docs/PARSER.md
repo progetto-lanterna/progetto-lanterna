@@ -284,8 +284,11 @@ per le differenze. Il piano è:
    a. [fatto] Preposizioni, articoli, direzioni, verbi
       (`giochi/comune/vocabolario.zil`). Verifica: soluzione inglese ok in
       v5 e v3, `python test/parser.py` 116/116.
-   b. Nomi e aggettivi italiani degli oggetti di Zork I (`1dungeon.zil`).
-      Verifica: nasce `test/zork1-soluzione-it.txt`.
+   b. [fatto] Nomi e aggettivi italiani degli oggetti di Zork I, con la
+      macro `ITA` (`gmacros.zil`): in v3 non aggiunge nulla, così la v3
+      resta l'originale. Aggettivi anche dopo il nome (`pulsante giallo`).
+      Verifica: `test/zork1-soluzione-it.txt` fa la stessa partita della
+      soluzione inglese, con le stesse risposte (`test/verifica.sh`).
 4. Genere e articoli: `FEMBIT`/`PLURALBIT`, routine e macro `TELL`.
 5. Messaggi del parser e dei verbi (`gverbs.zil`).
 6. Testi di stanze e oggetti (`1dungeon.zil`), poi azioni (`1actions.zil`),

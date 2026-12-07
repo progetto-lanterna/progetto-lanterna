@@ -1,0 +1,404 @@
+# Soluzione completa di Zork I (350 punti) con i comandi in italiano.
+# Stessa partita di zork1-soluzione.txt; va eseguita con il seme 1.
+
+# --- La casa e l'uovo
+nord
+nord
+su
+prendi l'uovo
+giù
+sud
+e
+apri la finestra
+o
+o
+prendo la lanterna
+raccogli la spada
+e
+accendi la lanterna
+su
+prendere la corda
+giù
+o
+apri la teca
+sposta il tappeto
+apri la botola
+giù
+# --- Il troll
+nord
+ammazza il troll con la spada
+ammazza il troll con la spada
+# --- Il labirinto: monete e chiave
+o
+sud
+e
+su
+prendi le monete
+prendo la chiave scheletro
+so
+e
+sud
+sudest
+# --- Il ciclope
+nessuno
+e
+e
+metti le monete nella teca
+apri la botola
+# --- Il quadro (su per il camino: solo lampada + un oggetto)
+lascia l'uovo
+posa la chiave
+lascio la spada
+mollare la corda
+giù
+sud
+e
+raccogli il quadro
+nord
+su
+o
+infila il quadro nella teca
+# --- Diga: fiammiferi, attrezzi, svuotare il bacino
+prendere la corda
+apri la botola
+giù
+nord
+e
+e
+e
+echo
+su
+e
+nord
+prendi i fiammiferi
+nord
+prendo la chiave inglese
+raccogli il cacciavite
+premi il pulsante giallo
+sud
+sud
+gira il bullone con la chiave inglese
+lascia la chiave inglese
+# --- Torcia, campana, libro, candele, esorcismo, teschio
+sud
+so
+sud
+sudest
+e
+lega la corda alla ringhiera
+giù
+prendere la torcia
+spegni la lanterna
+sud
+prendi la campanella
+sud
+prendo il libro
+raccogli le candele
+giù
+giù
+suona la campanella
+prendere le candele
+accendi un fiammifero
+accendi le candele con il fiammifero
+leggi il libro nero
+dentro
+prendi il teschio
+# --- Ritorno a casa
+nord
+su
+nord
+nord
+nord
+o
+o
+sud
+su
+metto il teschio nella teca
+posa il libro
+lascio le candele
+mollare i fiammiferi
+lascia il cacciavite
+posa la lanterna
+# --- La bara: si porta fuori pregando all'altare
+giù
+nord
+e
+e
+sudest
+e
+giù
+sud
+e
+prendo la bara
+o
+sud
+prega
+e
+sud
+e
+o
+o
+apri la bara
+raccogli lo scettro
+mettere la bara nella teca
+lascio lo scettro
+# --- Bacino svuotato: baule, pompa, tridente
+giù
+nord
+e
+e
+e
+su
+no
+nord
+prendere il baule
+nord
+prendi la pompa
+nord
+prendo il tridente
+sud
+sud
+sud
+e
+giù
+mollare la pompa
+nord
+sud
+giù
+o
+o
+o
+sud
+su
+metti il baule nella teca
+infila il tridente nella teca
+# --- L'arcobaleno, da terra: pentola d'oro
+raccogli lo scettro
+e
+e
+e
+e
+giù
+giù
+nord
+agita lo scettro
+prendere la pentola d'oro
+so
+su
+su
+no
+o
+o
+o
+metto la pentola d'oro nella teca
+mettere lo scettro nella teca
+# --- Il fiume: boa (smeraldo), pala, scarabeo
+giù
+nord
+e
+e
+e
+su
+e
+giù
+gonfia la plastica con la pompa
+sali sulla barca
+vara
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+prendi la boa
+e
+scendi dalla barca
+prendo la pala
+nordest
+scava nella sabbia con la pala
+scava nella sabbia con la pala
+scava nella sabbia con la pala
+scava nella sabbia con la pala
+raccogli lo scarabeo
+so
+sud
+sud
+o
+o
+so
+su
+su
+no
+o
+o
+o
+apri la boa
+prendere lo smeraldo
+metti lo smeraldo nella teca
+infila lo scarabeo nella teca
+lascia la pala
+posa la boa
+# --- La miniera: giada, bracciale, carbone -> diamante
+prendi la lanterna
+prendo il cacciavite
+e
+apri il sacco
+raccogli l'aglio
+o
+giù
+nord
+e
+e
+sud
+sud
+strofina lo specchio
+nord
+o
+nord
+o
+nord
+prendere la statuetta di giada
+e
+metti la torcia nel cesto
+metti il cacciavite nel cesto
+accendi la lanterna
+nord
+giù
+prendi il braccialetto
+e
+nordest
+sudest
+so
+giù
+giù
+sud
+prendo il carbone
+nord
+su
+su
+nord
+e
+sud
+nord
+su
+sud
+metti il carbone nel cesto
+abbassa il cesto
+nord
+giù
+e
+nordest
+sudest
+so
+giù
+giù
+o
+lascia tutto
+o
+raccogli il carbone
+prendere il cacciavite
+prendi la torcia
+sud
+apri il coperchio
+metti il carbone nella macchina
+chiudi il coperchio
+gira l'interruttore con il cacciavite
+apri il coperchio
+prendo il diamante
+nord
+metti il diamante nel cesto
+metti la torcia nel cesto
+metti il cacciavite nel cesto
+e
+raccogli la lanterna
+prendere l'aglio
+prendi la statuetta di giada
+prendo il braccialetto
+e
+su
+su
+nord
+e
+sud
+nord
+su
+sud
+alza il cesto
+raccogli il diamante
+prendere la torcia
+o
+sud
+e
+sud
+giù
+su
+metto la statuetta di giada nella teca
+mettere il braccialetto nella teca
+metti il diamante nella teca
+infila la torcia nella teca
+lascio la lanterna
+mollare l'aglio
+diagnosi
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+# --- Il ladro: gli si regala l'uovo, poi lo si uccide nella sua tana (e apre l'uovo)
+prendi la torcia
+prendo la spada
+raccogli l'uovo
+o
+o
+su
+dai l'uovo al ladro
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+uccidi il ladro con la spada
+guarda
+lascia la spada
+prendere l'uovo
+prendi il lingotto di platino
+prendo il calice
+giù
+e
+e
+metto il calice nella teca
+mettere il lingotto di platino nella teca
+metti la torcia nella teca
+raccogli il canarino
+infila l'uovo nella teca
+# --- Il canarino nel bosco: la pallina d'ottone
+e
+e
+nord
+nord
+carica il canarino
+prendere il ninnolo
+sud
+e
+o
+o
+metto il ninnolo nella teca
+mettere il canarino nella teca
+# --- Fine: il tumulo
+e
+e
+nord
+o
+so
+dentro

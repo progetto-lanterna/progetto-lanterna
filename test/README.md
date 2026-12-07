@@ -5,6 +5,11 @@ mosse, fino all'ingresso nel tumulo. Va giocata con `--seed 1`, perché i duelli
 (troll e ladro) dipendono dal caso. Le dieci `wait` prima della tana del ladro
 servono proprio a far vincere il duello con questo seme.
 
+`zork1-soluzione-it.txt` è la stessa partita con i comandi in italiano (verbi
+e frasi variati apposta: prendi/prendo/raccogli, nel/nella, pulsante giallo...).
+In v5 `verifica.sh` la gioca e controlla che le risposte siano identiche a
+quelle della soluzione inglese.
+
 ```sh
 test/verifica.sh zork1              # v5: ricompila, gioca, confronta
 test/verifica.sh zork1 v3           # lo stesso, compilando in v3 (ZIP)

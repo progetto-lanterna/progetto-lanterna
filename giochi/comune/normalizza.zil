@@ -146,7 +146,12 @@
                 l'articolo: take a lamp)
    su           ON se segue qualcosa (metti X su Y), se no UP (vai su)
    di del...    X di Y -> Y X: in italiano il nome è il primo, in ZIL
-                l'ultimo (cassetta delle lettere -> lettere cassetta)"
+                l'ultimo (cassetta delle lettere -> lettere cassetta)
+   aggettivi    dopo il nome passano prima (pulsante giallo -> giallo
+                pulsante); se sono anche nomi, solo quando il primo non può
+                essere un aggettivo (chiave scheletro -> scheletro chiave)
+ E le parole di servizio: tutto -> ALL, tranne -> EXCEPT, poi -> THEN,
+ ancora -> AGAIN, ops -> OOPS."
 
 <ROUTINE PRONOMI (LEX "AUX" (K 0) N W NW PW)
 	<REPEAT ()
@@ -157,7 +162,22 @@
 		      (T <SET NW 0>)>
 		<COND (<G? .K 0> <SET PW <GET .LEX <- <* .K 2> 1>>>)
 		      (T <SET PW 0>)>
-		<COND (<ZERO? .K>)
+		<COND (<EQUAL? .W ,W?TUTTO ,W?TUTTI ,W?TUTTE>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?ALL>)
+		      (<EQUAL? .W ,W?TRANNE ,W?ECCETTO>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?EXCEPT>)
+		      (<EQUAL? .W ,W?POI>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?THEN>)
+		      (<EQUAL? .W ,W?ANCORA>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?AGAIN>)
+		      (<EQUAL? .W ,W?OPS>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?OOPS>)
+		      (<ZERO? .K>)
+		      (<AND <TIPO? .W ,PS?OBJECT>
+			    <TIPO? .NW ,PS?ADJECTIVE>
+			    <OR <NOT <TIPO? .NW ,PS?OBJECT>>
+				<NOT <TIPO? .W ,PS?ADJECTIVE>>>>
+		       <SCAMBIA-VOCI .LEX .K <+ .K 1>>)
 		      (<AND <EQUAL? .W ,W?LO ,W?LA ,W?LI ,W?LE>
 			    <OR <ZERO? .NW>
 				<EQUAL? .NW ,W?AND ,W?COMMA ,W?PERIOD ,W?THEN>
@@ -213,9 +233,14 @@
 
 ;"X DI Y (voci K-1, K, K+1) diventa Y X: si scambiano le voci K-1 e K+1 e
   si toglie il DI."
-<ROUTINE SCAMBIA-DI (LEX K "AUX" X Y W L P)
-	<SET X <REST .LEX <+ 2 <* <- .K 1> 4>>>>
-	<SET Y <REST .LEX <+ 2 <* <+ .K 1> 4>>>>
+<ROUTINE SCAMBIA-DI (LEX K)
+	<SCAMBIA-VOCI .LEX <- .K 1> <+ .K 1>>
+	<TOGLI-VOCE .LEX .K>>
+
+;"Scambia le voci A e B della lexv (parola, lunghezza e posizione)."
+<ROUTINE SCAMBIA-VOCI (LEX A B "AUX" X Y W L P)
+	<SET X <REST .LEX <+ 2 <* .A 4>>>>
+	<SET Y <REST .LEX <+ 2 <* .B 4>>>>
 	<SET W <GET .X 0>>
 	<SET L <GETB .X 2>>
 	<SET P <GETB .X 3>>
@@ -224,8 +249,7 @@
 	<PUTB .X 3 <GETB .Y 3>>
 	<PUT .Y 0 .W>
 	<PUTB .Y 2 .L>
-	<PUTB .Y 3 .P>
-	<TOGLI-VOCE .LEX .K>>
+	<PUTB .Y 3 .P>>
 
 "Modalità di analisi, per i test del parser (test/parser-it.txt): con
  $ANALISI attiva il gioco non esegue i comandi, stampa solo come li ha

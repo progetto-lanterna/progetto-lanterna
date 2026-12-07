@@ -49,3 +49,16 @@ grep -q 'Your score is 350 (total of 350 points)' "$DIR/uscita.txt" \
 diff -u "test/attesi/$GIOCO.txt" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
 echo "ok: $GIOCO $VER ($STORY) arriva a 350 punti e l'output è quello atteso"
+
+# In v5 c'è anche la soluzione con i comandi in italiano: è la stessa partita,
+# quindi le risposte devono essere identiche a quelle in inglese.
+IT="test/$GIOCO-soluzione-it.txt"
+if [ "$VER" = v5 ] && [ -f "$IT" ]; then
+  "$LANTERNA" "$STORY" --script "$IT" --seed $SEME --save-dir "$DIR" \
+    > "$DIR/uscita-it.txt"
+  sed 's/^>.*/>/' "$DIR/uscita-completa.txt" > "$DIR/risposte-en.txt"
+  sed 's/^>.*/>/' "$DIR/uscita-it.txt" > "$DIR/risposte-it.txt"
+  diff -u "$DIR/risposte-en.txt" "$DIR/risposte-it.txt" > "$DIR/differenze-it.txt" \
+    || { echo "ERRORE: la soluzione italiana va diversamente, vedi $DIR/differenze-it.txt"; exit 1; }
+  echo "ok: $GIOCO $VER, la soluzione in italiano dà le stesse risposte"
+fi

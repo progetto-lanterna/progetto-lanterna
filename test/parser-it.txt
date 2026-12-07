@@ -76,6 +76,10 @@ salta = jump
 nuota = swim
 urla = yell
 ciao = hello
+ulisse = ulysses
+nessuno = ulysses
+merda = curse
+dannazione = damn
 
 # Verbi con un oggetto
 chiudi la mailbox = close mailbox
@@ -150,3 +154,24 @@ prendi il leaflet dalla mailbox = take leaflet from mailbox
 # 'e' come congiunzione
 prendi il leaflet e la mailbox = take leaflet and mailbox
 prendi leaflet e mailbox = take leaflet and mailbox
+
+# Nomi italiani (volantino in mano, cassetta aperta)
+leggi il volantino = read leaflet
+esamina la cassetta = examine mailbox
+esamina la cassetta delle lettere = examine mailbox
+esamina la piccola cassetta = examine mailbox
+esamina la cassetta piccola = examine mailbox
+esamina la buca delle lettere = examine mailbox
+guarda la casa = examine house
+guarda la casa bianca = examine white house
+guarda la bella casa bianca = examine white house
+esamina la porta = examine door
+esamina la porta principale = examine front door
+metti il volantino nella cassetta delle lettere = put leaflet in mailbox
+metti il volantino nella cassetta piccola = put leaflet in mailbox
+mettilo nella cassetta = put it in mailbox
+
+# Tutto, tranne, poi
+lascia tutto = drop all
+prendi tutto = take all
+prendi tutto tranne la cassetta = take all except mailbox
