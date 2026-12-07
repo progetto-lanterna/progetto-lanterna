@@ -86,6 +86,11 @@
 
 <SYNTAX \$OGGETTI = V-OGGETTI>
 
+"Aiuto per i nuovi giocatori (V-AIUTO in italiano.zil): come si scrivono i
+ comandi, senza indizi sulla soluzione."
+<SYNTAX AIUTO = V-AIUTO>
+<SYNONYM AIUTO HELP ISTRUZIONI COMANDI>
+
 <ROUTINE V-SALI () <DO-WALK ,P?UP>>
 <ROUTINE V-SCENDI () <DO-WALK ,P?DOWN>>
 

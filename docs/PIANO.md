@@ -23,7 +23,13 @@
    - desktop: app Tauri per Windows (exe), salvataggi su disco.
 5. **Extra dell'interfaccia** (senza toccare la logica dei giochi): illustrazioni
    originali dei luoghi, mappa automatica, cronologia dei comandi, temi
-   (fosforo verde, ambra, carta), aiuto per i nuovi giocatori.
+   (fosforo verde, ambra, carta), aiuto per i nuovi giocatori (fatto: comando
+   AIUTO/HELP, solo come si scrivono i comandi).
+   - Indizi graduali stile InvisiClues: comando INDIZIO che dà un aiuto vago
+     sulla stanza o sull'enigma in corso, sempre più esplicito se ripetuto.
+   - Colori e stili: l'interprete deve passare ai frontend anche lo stile del
+     testo (grassetto, fisso, corsivo), poi ogni frontend lo colora (nomi delle
+     stanze, comandi del giocatore, indizi). Da fare insieme alla grafica.
 
 ## Fasi
 
