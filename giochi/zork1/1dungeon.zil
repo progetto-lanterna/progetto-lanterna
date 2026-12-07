@@ -2851,6 +2851,7 @@ a small opening.">)
 	<SETG HERE ,WEST-OF-HOUSE>
 	<THIS-IS-IT ,MAILBOX>
 	<COND (<NOT <FSET? ,HERE ,TOUCHBIT>>
+	       %<ITA <TITOLO-ZORK>>
 	       <V-VERSION>
 	       <CRLF>)>
 	<SETG LIT T>

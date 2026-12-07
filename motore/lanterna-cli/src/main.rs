@@ -7,6 +7,20 @@ use std::path::PathBuf;
 
 use zmachine::{Machine, RunState};
 
+const LOGO: &str = r"
+  ____                       _   _
+ |  _ \ _ __ ___   __ _  ___| |_| |_ ___
+ | |_) | '__/ _ \ / _` |/ _ \ __| __/ _ \
+ |  __/| | | (_) | (_| |  __/ |_| || (_) |
+ |_|   |_|  \___/ \__, |\___|\__|\__\___/
+                  |___/
+   _       _    _   _ _____ _____ ____  _   _    _
+  | |     / \  | \ | |_   _| ____|  _ \| \ | |  / \
+  | |    / _ \ |  \| | | | |  _| | |_) |  \| | / _ \
+  | |___/ ___ \| |\  | | | | |___|  _ <| |\  |/ ___ \
+  |_____/_/   \_\_| \_| |_| |_____|_| \_\_| \_/_/   \_\
+";
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut story = None;
@@ -36,6 +50,11 @@ fn main() {
     let data = std::fs::read(&story).expect("impossibile leggere la story");
     let stem = story.file_stem().unwrap().to_string_lossy().to_string();
     let mut m = Machine::new(data, seed).unwrap_or_else(|e| panic!("{e}"));
+    // Il logo del progetto solo quando si gioca davvero: con --script l'output
+    // deve restare quello del gioco (lo confrontano i test).
+    if script.is_none() {
+        println!("{LOGO}");
+    }
 
     let mut scripted: Option<std::vec::IntoIter<String>> = script.map(|p| {
         std::fs::read_to_string(p)

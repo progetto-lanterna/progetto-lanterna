@@ -1,3 +1,10 @@
+
+ #######   ######   ######   ##   ##      ####
+     ##   ##    ##  ##   ##  ##  ##        ##
+   ##     ##    ##  ######   #####         ##
+ ##       ##    ##  ##  ##   ##  ##        ##
+ #######   ######   ##   ##  ##   ##      ####
+
 ZORK I: Il Grande Impero Sotterraneo
 Un'avventura fantasy interattiva di Infocom
 Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. Tutti i diritti riservati.

@@ -4393,3 +4393,17 @@ here is too friendly anyhow. Gulp!"> CR>)>>
 	 <COND (<AND <EQUAL? .RARG ,M-ENTER>
 		     <IN? ,TROLL ,HERE>>
 		<THIS-IS-IT ,TROLL>)>>
+
+;"Lanterna, solo v5: il titolo in caratteri grandi all'avvio (scritta nuova,
+  niente grafica originale). HLIGHT 8 = carattere a spaziatura fissa."
+<VERSION? (ZIP)
+ (T
+  <ROUTINE TITOLO-ZORK ()
+	<HLIGHT 8>
+	<TELL CR
+" #######   ######   ######   ##   ##      ####" CR
+"     ##   ##    ##  ##   ##  ##  ##        ##" CR
+"   ##     ##    ##  ######   #####         ##" CR
+" ##       ##    ##  ##  ##   ##  ##        ##" CR
+" #######   ######   ##   ##  ##   ##      ####" CR CR>
+	<HLIGHT 0>>)>
