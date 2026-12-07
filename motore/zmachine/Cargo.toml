@@ -1,0 +1,9 @@
+[package]
+name = "zmachine"
+description = "Interprete Z-machine (versioni 3, 4, 5 e 8) del Progetto Lanterna"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]

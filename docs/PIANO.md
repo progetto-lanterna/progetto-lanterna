@@ -1,0 +1,60 @@
+# Piano di lavoro
+
+## Scelte tecniche
+
+1. **Traduzione alla fonte.** I giochi si traducono direttamente nei sorgenti ZIL
+   originali (`giochi/`), non nello story file compilato. La logica resta quella
+   originale e le stringhe diventano italiane.
+2. **Parser italiano.** Il parser originale (`gparser.zil`, `gsyntax.zil`,
+   `gverbs.zil`) è pensato per l'inglese. Va riscritto per gestire articoli
+   (il, lo, la, l', un, uno, una...), preposizioni articolate (nel, sul, dal,
+   col...), verbi all'imperativo e all'infinito (apri/aprire), elisioni
+   (l'ascia), accenti facoltativi (giù/giu) e messaggi d'errore chiari.
+   L'obiettivo è una libreria comune (`giochi/comune/`) riusabile per altri
+   giochi della linea.
+3. **Compilazione con ZILF** verso **Z-machine versione 5** (non 3): i testi
+   italiani sono più lunghi dell'inglese, la v3 ha un limite di 128 KB contro i
+   256 KB della v5, e la v5 supporta bene le lettere accentate e l'annulla.
+4. **Interprete proprio in Rust** (`motore/zmachine`), senza dipendenze, con
+   salvataggi Quetzal standard. Frontend previsti:
+   - terminale (`lanterna-cli`), per sviluppo e test automatici;
+   - web: compilazione in WebAssembly, interfaccia HTML/JS, salvataggi nel
+     browser (localStorage) più esportazione/importazione su file;
+   - desktop: app Tauri per Windows (exe), salvataggi su disco.
+5. **Extra dell'interfaccia** (senza toccare la logica dei giochi): illustrazioni
+   originali dei luoghi, mappa automatica, cronologia dei comandi, temi
+   (fosforo verde, ambra, carta), aiuto per i nuovi giocatori.
+
+## Fasi
+
+1. [fatto] Interprete Rust v3/v5 con salvataggi; gira sugli originali.
+2. Toolchain: installare ZILF sul PC, ricompilare gli originali senza modifiche
+   (prima in v3, poi in v5) e verificare che si giochino uguali.
+3. Test di non regressione: script di soluzione completa per ciascun gioco
+   (`test/`), eseguiti sull'originale e sulle nostre build.
+4. Parser italiano + traduzione di Zork I (prima i testi del motore e dei verbi,
+   poi luoghi e oggetti, poi le azioni).
+5. Frontend web (WASM) e pubblicazione del sito.
+6. App desktop (Tauri).
+7. Zork II e Zork III.
+8. Altri giochi con licenza libera (vedi `docs/CANDIDATI.md`):
+   - Colossal Cave Adventure (BSD, Open Adventure): secondo titolo;
+   - Mystery House (Sierra, pubblico dominio): prima avventura grafica, da reimplementare;
+   - Beyond the Titanic e Supernova (Apogee, GPL);
+   - Dungeon, lo Zork mainframe del 1977 (pubblico dominio / MIT).
+9. 2027: un'avventura originale del Progetto Lanterna, ad ambientazione spaziale.
+
+## Decisioni prese
+
+- Per ora si lavora solo in locale. Poi: org GitHub dedicata (da configurare,
+  con icone originali), repository `progetto-lanterna` **pubblico**, sito su
+  GitHub Pages.
+- Titoli: "Zork I: Il Grande Impero Sotterraneo", "Zork II: Lo Stregone di
+  Frobozz", "Zork III: Il Signore del Sotterraneo". Il progetto resta
+  "Progetto Lanterna".
+- Donazioni: link "Buy Me a Coffee" da valutare al momento della pubblicazione.
+
+## Domande aperte
+
+- Nome dell'org GitHub.
+- Identità dei commit (consigliata l'email noreply di GitHub).

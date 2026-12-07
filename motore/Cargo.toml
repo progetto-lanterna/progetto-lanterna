@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["zmachine", "lanterna-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Cristian Castellari"]
+
+[profile.release]
+opt-level = 3
+lto = true

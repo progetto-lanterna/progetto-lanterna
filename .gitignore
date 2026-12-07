@@ -1,0 +1,20 @@
+# Istruzioni e impostazioni di Claude: restano locali (per ora)
+.claude/
+CLAUDE.md
+
+# Build
+motore/target/
+build/
+dist/
+*.zap
+!giochi/**/*.zap
+*.xzap
+!giochi/**/*.xzap
+
+# Salvataggi e file temporanei
+*.qzl
+*.sav
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
