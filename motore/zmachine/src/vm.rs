@@ -66,8 +66,14 @@ pub struct Machine {
     alphabets: Alphabets,
     unicode: Vec<char>,
     output: String,
+    /// Cambi di stile nel testo di `output`: (posizione in byte, stile).
+    output_styles: Vec<(usize, u8)>,
+    /// Stile corrente (bit di `set_text_style`: 1 inverso, 2 grassetto,
+    /// 4 corsivo, 8 spaziatura fissa).
+    style: u8,
     cleared: bool,
     upper: Vec<Vec<char>>,
+    upper_style: Vec<Vec<u8>>,
     upper_height: usize,
     cur_window: u8,
     upper_cursor: (usize, usize),
@@ -111,8 +117,11 @@ impl Machine {
             alphabets: Alphabets::default_v2plus(),
             unicode: DEFAULT_UNICODE.to_vec(),
             output: String::new(),
+            output_styles: Vec::new(),
+            style: 0,
             cleared: false,
             upper: Vec::new(),
+            upper_style: Vec::new(),
             upper_height: 0,
             cur_window: 0,
             upper_cursor: (0, 0),
@@ -212,7 +221,44 @@ impl Machine {
     }
 
     pub fn take_output(&mut self) -> String {
+        self.output_styles.clear();
         std::mem::take(&mut self.output)
+    }
+
+    /// Come `take_output`, ma diviso in pezzi con il loro stile (bit: 1 inverso,
+    /// 2 grassetto, 4 corsivo, 8 spaziatura fissa). Per i frontend grafici.
+    pub fn take_output_styled(&mut self) -> Vec<(u8, String)> {
+        let runs = std::mem::take(&mut self.output_styles);
+        let out = std::mem::take(&mut self.output);
+        let mut pezzi = Vec::new();
+        let mut inizio = 0;
+        let mut stile = 0;
+        for (pos, s) in runs.into_iter().chain(std::iter::once((out.len(), 0))) {
+            if pos > inizio {
+                pezzi.push((stile, out[inizio..pos].to_string()));
+            }
+            inizio = pos;
+            stile = s;
+        }
+        pezzi
+    }
+
+    /// La finestra superiore riga per riga, divisa in pezzi con il loro stile.
+    pub fn upper_window_styled(&self) -> Vec<Vec<(u8, String)>> {
+        self.upper
+            .iter()
+            .zip(&self.upper_style)
+            .map(|(riga, stili)| {
+                let mut pezzi: Vec<(u8, String)> = Vec::new();
+                for (ch, &s) in riga.iter().zip(stili) {
+                    match pezzi.last_mut() {
+                        Some((u, testo)) if *u == s => testo.push(*ch),
+                        _ => pezzi.push((s, ch.to_string())),
+                    }
+                }
+                pezzi
+            })
+            .collect()
     }
 
     /// Vero se il gioco ha cancellato la finestra principale dall'ultima chiamata.
@@ -232,8 +278,8 @@ impl Machine {
         let Some(Pending::Line { text, parse, store }) = self.pending.clone() else { return };
         self.pending = None;
         if self.echo_input {
-            self.output.push_str(line);
-            self.output.push('\n');
+            self.output_push(line);
+            self.output_push("\n");
         }
         let lower = line.trim_end_matches(['\n', '\r']).to_lowercase();
         // Gli apostrofi tipografici (’ ‘), frequenti con tastiere e correttori,
@@ -668,6 +714,13 @@ impl Machine {
         };
         Ok(if self.mem[a] == 0 { 0 } else { self.prop_at(a).0 })
     }
+    /// Valore della variabile globale `n` (0 = la prima). Serve ai frontend per
+    /// leggere lo stato del gioco, es. il luogo del giocatore per la mappa.
+    pub fn global(&self, n: usize) -> u16 {
+        let g = self.word(0x0C) as usize + 2 * n;
+        if g + 1 < self.mem.len() { self.word(g) } else { 0 }
+    }
+
     pub fn object_name(&self, o: u16) -> Result<String, String> {
         let t = self.prop_table(o)?;
         if self.mem[t] == 0 {
@@ -759,12 +812,26 @@ impl Machine {
                 }
                 if r < self.upper.len() && c < self.screen_width {
                     self.upper[r][c] = ch;
+                    self.upper_style[r][c] = self.style;
                 }
                 self.upper_cursor = (r, c + 1);
             }
         } else {
-            self.output.push_str(s);
+            self.output_push(s);
         }
+    }
+
+    /// Aggiunge testo alla finestra principale, annotando i cambi di stile.
+    fn output_push(&mut self, s: &str) {
+        let pos = self.output.len();
+        let ultimo = self.output_styles.last().map_or(0, |&(_, st)| st);
+        if ultimo != self.style {
+            match self.output_styles.last_mut() {
+                Some(r) if r.0 == pos => r.1 = self.style,
+                _ => self.output_styles.push((pos, self.style)),
+            }
+        }
+        self.output.push_str(s);
     }
 
     fn print_zscii(&mut self, z: u16) {
@@ -1209,9 +1276,13 @@ impl Machine {
                 let n = a as usize;
                 self.upper_height = n;
                 self.upper.resize(n, vec![' '; self.screen_width]);
+                self.upper_style.resize(n, vec![0; self.screen_width]);
                 if self.version == 3 {
                     for r in &mut self.upper {
                         r.iter_mut().for_each(|x| *x = ' ');
+                    }
+                    for r in &mut self.upper_style {
+                        r.iter_mut().for_each(|x| *x = 0);
                     }
                 }
                 if self.upper_cursor.0 >= n {
@@ -1227,10 +1298,12 @@ impl Machine {
             13 => match a as i16 {
                 -1 => {
                     self.upper.clear();
+                    self.upper_style.clear();
                     self.upper_height = 0;
                     self.cur_window = 0;
                     self.cleared = true;
                     self.output.clear();
+                    self.output_styles.clear();
                 }
                 -2 => {
                     for r in &mut self.upper {
@@ -1238,10 +1311,12 @@ impl Machine {
                     }
                     self.cleared = true;
                     self.output.clear();
+                    self.output_styles.clear();
                 }
                 0 => {
                     self.cleared = true;
                     self.output.clear();
+                    self.output_styles.clear();
                 }
                 1 => {
                     for r in &mut self.upper {
@@ -1257,6 +1332,9 @@ impl Machine {
                         for x in self.upper[r][c.min(self.screen_width)..].iter_mut() {
                             *x = ' ';
                         }
+                        for x in self.upper_style[r][c.min(self.screen_width)..].iter_mut() {
+                            *x = self.style;
+                        }
                     }
                 }
             }
@@ -1270,7 +1348,11 @@ impl Machine {
                 self.write_word(a as usize, r as u16 + 1)?;
                 self.write_word(a as usize + 2, c as u16 + 1)?;
             }
-            17 | 18 | 21 => {} // stile del testo, buffering, suoni: ignorati
+            17 => {
+                // Stile 0 = normale; gli altri si combinano.
+                self.style = if a == 0 { 0 } else { self.style | (a as u8 & 0x0F) };
+            }
+            18 | 21 => {} // buffering, suoni: ignorati
             19 => match a as i16 {
                 1 => self.screen_on = true,
                 -1 => self.screen_on = false,

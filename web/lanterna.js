@@ -28,6 +28,17 @@ const utf8in = new TextEncoder(), utf8out = new TextDecoder();
 const storia = JSON.parse(localStorage.getItem(CHIAVE_STORIA) || "[]");
 let posStoria = storia.length;
 
+// Mappa: serve il numero della variabile globale HERE (da giochi/<gioco>.json).
+let mappa = null, globaleQui = -1, ultimoComando = null, partenza = 0;
+const qui = () => (globaleQui >= 0 ? w.lt_global(globaleQui) : 0);
+const nomeOggetto = (o) => leggiTesto(w.lt_object_name(o));
+function aggiornaMappa() {
+  if (!mappa) return;
+  const a = qui();
+  mappa.mossa(ultimoComando, partenza, a, nomeOggetto(a));
+  ultimoComando = null;
+}
+
 // ---- scambio di dati con il modulo -----------------------------------------
 
 function leggiBuf(len) {
@@ -56,9 +67,23 @@ function stampa(s, classe) {
   }
 }
 
+// Stili della Z-machine (bit) → classi CSS.
+const STILI = [[1, "s-inv"], [2, "s-gr"], [4, "s-cor"], [8, "s-fisso"]];
+
+// Testo con stili: pezzi [stile u8][lunghezza u32 LE][UTF-8] (vedi lt_output_styled).
+function stampaConStili(b) {
+  const dv = new DataView(b.buffer);
+  for (let i = 0; i < b.length;) {
+    const st = b[i], n = dv.getUint32(i + 1, true);
+    const s = utf8out.decode(b.subarray(i + 5, i + 5 + n));
+    i += 5 + n;
+    stampa(s, STILI.filter(([bit]) => st & bit).map(([, c]) => c).join(" "));
+  }
+}
+
 function aggiornaSchermo() {
   if (w.lt_cleared()) testo.textContent = "";
-  stampa(leggiTesto(w.lt_output()));
+  stampaConStili(leggiBuf(w.lt_output_styled()));
   const su = leggiTesto(w.lt_upper());
   if (w.lt_version() <= 3) {
     const [luogo, destra] = su.split("\t");
@@ -128,6 +153,7 @@ function gira() {
         setTimeout(gira, 0);
         return;
       case STATO.NEED_LINE:
+        aggiornaMappa();
         attesa = "riga";
         comando.disabled = false;
         comando.focus();
@@ -158,6 +184,8 @@ $("riga").addEventListener("submit", (e) => {
   comando.value = "";
   attesa = null;
   stampa(riga + "\n", "cmd");
+  ultimoComando = riga;
+  partenza = qui();
   if (riga.trim() && storia[storia.length - 1] !== riga) {
     storia.push(riga);
     if (storia.length > 200) storia.shift();
@@ -202,6 +230,22 @@ $("file-carica").addEventListener("change", (e) => {
   e.target.value = "";
 });
 
+const CHIAVE_MAPPA_APERTA = "lanterna:mappa-aperta";
+function mostraMappa(si) {
+  $("pannello-mappa").hidden = !si;
+  localStorage.setItem(CHIAVE_MAPPA_APERTA, si ? "1" : "0");
+  if (si && mappa) mappa.disegna();
+  comando.focus();
+}
+$("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
+$("b-chiudi").addEventListener("click", () => mostraMappa(false));
+$("b-azzera").addEventListener("click", () => {
+  if (!mappa || !confirm("Cancellare la mappa disegnata finora?")) return;
+  mappa.azzera();
+  const a = qui();
+  mappa.mossa(null, 0, a, nomeOggetto(a));
+});
+
 const tema = $("tema");
 function applicaTema(t) {
   // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
@@ -229,6 +273,15 @@ async function avvia() {
       }),
     ]);
     w = modulo.instance.exports;
+    try {
+      const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
+      if (Number.isInteger(info.here)) {
+        globaleQui = info.here;
+        mappa = creaMappa($("mappa"), `lanterna:${GIOCO}:mappa`);
+        $("b-mappa").hidden = false;
+        if (localStorage.getItem(CHIAVE_MAPPA_APERTA) === "1") mostraMappa(true);
+      }
+    } catch { /* senza dati, niente mappa */ }
     const seme = crypto.getRandomValues(new Uint32Array(1))[0];
     const err = w.lt_new(...scrivi(new Uint8Array(story)), seme);
     if (err) throw new Error(leggiTesto(err));

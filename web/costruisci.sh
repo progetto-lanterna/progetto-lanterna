@@ -12,8 +12,8 @@ GIOCHI="zork1"
 
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
-rm -rf dist && mkdir -p dist/giochi
-cp web/index.html web/stile.css web/lanterna.js dist/
+mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
+cp web/index.html web/stile.css web/lanterna.js web/mappa.js dist/
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do
@@ -22,5 +22,10 @@ for G in $GIOCHI; do
   sed -i 's/^<VERSION ZIP>/<VERSION XZIP>/' "$DIR/$G.zil"
   ( cd "$DIR" && "$ZILF_BIN/zilf" "$G.zil" > zilf.log 2>&1 ) || { cat "$DIR/zilf.log"; exit 1; }
   cp "$DIR/$G.z5" "dist/giochi/$G.z5"
+  # Dati per la mappa: il numero della variabile globale HERE (il luogo del
+  # giocatore), contando le .GVAR nell'ordine in cui ZILF le dichiara.
+  N=$(grep -E '^\s*\.GVAR ' "$DIR/${G}_data.zap" | grep -n -E '\.GVAR HERE=' | cut -d: -f1)
+  [ -n "$N" ] || { echo "HERE non trovata in ${G}_data.zap"; exit 1; }
+  echo "{ \"here\": $((N - 1)) }" > "dist/giochi/$G.json"
 done
 ls -l dist dist/giochi

@@ -146,6 +146,66 @@ pub extern "C" fn lt_output() -> usize {
     })
 }
 
+/// Aggiunge a `v` un pezzo di testo con stile: [stile u8][lunghezza u32 LE][UTF-8].
+fn pezzo(v: &mut Vec<u8>, stile: u8, testo: &str) {
+    v.push(stile);
+    v.extend_from_slice(&(testo.len() as u32).to_le_bytes());
+    v.extend_from_slice(testo.as_bytes());
+}
+
+/// Come `lt_output`, ma con gli stili: una sequenza di pezzi
+/// [stile u8][lunghezza u32 LE][UTF-8]. Stile: 1 inverso, 2 grassetto,
+/// 4 corsivo, 8 spaziatura fissa.
+#[no_mangle]
+pub extern "C" fn lt_output_styled() -> usize {
+    S.with(|s| {
+        let mut s = s.borrow_mut();
+        let pezzi = s.m.as_mut().map(|m| m.take_output_styled()).unwrap_or_default();
+        let mut v = Vec::new();
+        for (st, t) in &pezzi {
+            pezzo(&mut v, *st, t);
+        }
+        esporta(&mut s, v)
+    })
+}
+
+/// Finestra superiore (v4+) con gli stili: per ogni riga [numero di pezzi u32
+/// LE] seguito dai pezzi, come in `lt_output_styled`.
+#[no_mangle]
+pub extern "C" fn lt_upper_styled() -> usize {
+    S.with(|s| {
+        let mut s = s.borrow_mut();
+        let righe = s.m.as_ref().map(|m| m.upper_window_styled()).unwrap_or_default();
+        let mut v = Vec::new();
+        for riga in &righe {
+            v.extend_from_slice(&(riga.len() as u32).to_le_bytes());
+            for (st, t) in riga {
+                pezzo(&mut v, *st, t);
+            }
+        }
+        esporta(&mut s, v)
+    })
+}
+
+/// Valore della variabile globale `n` (0 = la prima), per la mappa.
+#[no_mangle]
+pub extern "C" fn lt_global(n: u32) -> u32 {
+    S.with(|s| s.borrow().m.as_ref().map_or(0, |m| u32::from(m.global(n as usize))))
+}
+
+/// Nome breve dell'oggetto `o` (es. il nome di un luogo).
+#[no_mangle]
+pub extern "C" fn lt_object_name(o: u32) -> usize {
+    S.with(|s| {
+        let mut s = s.borrow_mut();
+        let nome = match s.m.as_ref() {
+            Some(m) if o > 0 && o <= 0xFFFF => m.object_name(o as u16).unwrap_or_default(),
+            _ => String::new(),
+        };
+        esporta(&mut s, nome.into_bytes())
+    })
+}
+
 /// 1 se il gioco ha cancellato lo schermo dall'ultima chiamata.
 #[no_mangle]
 pub extern "C" fn lt_cleared() -> i32 {

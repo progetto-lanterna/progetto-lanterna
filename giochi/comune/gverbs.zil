@@ -1700,9 +1700,12 @@ detect a dim light from the east."> CR>)>)
 		 '<NULL-F>)>
 	 <COND (<IN? ,HERE ,ROOMS>
 		;"Was <TELL D ,HERE CR>"
+		;"In v5 il nome del luogo è in grassetto."
+		%<ITA <HLIGHT 2>>
 		<TELL D ,HERE>
 		<COND (<FSET? <SET AV <LOC ,WINNER>> ,VEHBIT>
 		       %<TRAD '<TELL ", " NEL .AV> '<TELL ", in the " D .AV>>)>
+		%<ITA <HLIGHT 0>>
 		<CRLF>)>
 	 <COND (%<COND (<==? ,ZORK-NUMBER 2>
 			'<OR .LOOK? <NOT ,SUPER-BRIEF> <EQUAL? ,HERE ,ZORK3>>)

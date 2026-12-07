@@ -73,8 +73,18 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   (riga di stato, cronologia comandi con le frecce, temi fosforo/ambra/carta).
   SALVA/CARICA usano il localStorage; i pulsanti esportano e importano il file
   .qzl. `web/costruisci.sh` prepara `dist/` (wasm 124 KB + zork1.z5); si prova con
-  `cd dist && python -m http.server 8000`. Da fare: stili del testo (grassetto,
-  inverso), pubblicazione su GitHub Pages.
+  `cd dist && python -m http.server 8000`. Temi: Fosforo, Ambra, Carta, Amiga,
+  Commodore 64, MS-DOS, ZX Spectrum (con tocchi disegnati da noi, niente loghi).
+- **Stili del testo**: l'interprete ora tiene conto di `set_text_style`
+  (`take_output_styled`, `upper_window_styled`; `take_output` invariato, quindi
+  CLI e test non cambiano). In v5 i nomi dei luoghi sono in grassetto
+  (`HLIGHT 2` in `DESCRIBE-ROOM`); la pagina web mostra grassetto, corsivo, inverso.
+- **Mappa automatica** (`web/mappa.js`): legge il luogo dalla globale HERE
+  (`Machine::global`; il numero lo ricava `costruisci.sh` da `zork1_data.zap` e
+  lo scrive in `giochi/zork1.json`). Collega i luoghi con le direzioni digitate
+  (italiano e inglese), tratteggia su/giù/dentro/fuori e gli altri passaggi,
+  mostra solo ciò che si è visto. Si salva nel localStorage; pulsante Azzera.
+  Da fare: pubblicazione su GitHub Pages, logo 8 bit, illustrazioni.
 
 ## 7/12/2026: avvio (sessione nel cloud)
 

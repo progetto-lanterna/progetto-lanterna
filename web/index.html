@@ -11,6 +11,7 @@
 <header id="testata">
   <span class="marchio">Progetto Lanterna</span>
   <nav>
+    <button id="b-mappa" title="Mostra o nascondi la mappa (si disegna mentre esplori)" hidden>Mappa</button>
     <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta salvataggio</button>
     <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa salvataggio</button>
     <select id="tema" title="Colori">
@@ -27,6 +28,7 @@
   </nav>
 </header>
 <div id="stato" aria-live="off"></div>
+<div id="centro">
 <main id="schermo" aria-live="polite">
   <div id="testo"></div>
   <form id="riga" autocomplete="off">
@@ -34,11 +36,23 @@
            autocorrect="off" enterkeyhint="send" aria-label="Comando">
   </form>
 </main>
+<aside id="pannello-mappa" hidden>
+  <div class="m-testata">
+    <span>Mappa</span>
+    <span>
+      <button id="b-azzera" title="Cancella la mappa e ricomincia a disegnarla da qui">Azzera</button>
+      <button id="b-chiudi" title="Chiudi la mappa">&times;</button>
+    </span>
+  </div>
+  <div id="area-mappa"><svg id="mappa" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</aside>
+</div>
 <footer id="piede">
   Traduzione amatoriale non ufficiale. Sorgenti originali di Infocom (1980),
   pubblicati da Microsoft con licenza MIT. Scrivi <b>aiuto</b> per i comandi.
   Si salva con <b>salva</b> e si riprende con <b>carica</b> (nel browser).
 </footer>
+<script src="mappa.js"></script>
 <script src="lanterna.js"></script>
 </body>
 </html>
