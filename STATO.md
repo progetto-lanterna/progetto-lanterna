@@ -29,6 +29,9 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
     riga di stato, che in v5 deve disegnare il gioco.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
+- **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
+  (seme 1) sia sull'originale sia sulla build ZILF. `test/verifica.sh` ricompila,
+  gioca e confronta con `test/attesi/zork1.txt`.
 
 ## 7/12/2026: avvio (sessione nel cloud)
 
@@ -50,7 +53,7 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Primo commit in locale (solo a nome di Cristian). GitHub (org dedicata, repo pubblico) più avanti.
-2. Portare Zork I in v5 (vedi sopra), dopo aver scritto lo script di soluzione per v3.
-3. Scrivere gli script di soluzione completa per i test.
-4. Progettare il parser italiano.
+1. Portare Zork I in v5 (vedi sopra), usando `test/verifica.sh` come controllo.
+2. Soluzioni complete di Zork II e III.
+3. Progettare il parser italiano.
+4. GitHub (org dedicata, repo pubblico) quando Cristian decide.

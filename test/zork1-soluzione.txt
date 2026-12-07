@@ -1,0 +1,404 @@
+# Soluzione completa di Zork I (350 punti), per i test di non regressione.
+# Va eseguita con un seme fisso: vedi test/README.md.
+
+# --- La casa e l'uovo
+n
+n
+u
+take egg
+d
+s
+e
+open window
+w
+w
+take lamp
+take sword
+e
+turn on lamp
+u
+take rope
+d
+w
+open case
+move rug
+open trap door
+d
+# --- Il troll
+n
+kill troll with sword
+kill troll with sword
+# --- Il labirinto: monete e chiave
+w
+s
+e
+u
+take coins
+take key
+sw
+e
+s
+se
+# --- Il ciclope
+ulysses
+e
+e
+put coins in case
+open trap door
+# --- Il quadro (su per il camino: solo lampada + un oggetto)
+drop egg
+drop key
+drop sword
+drop rope
+d
+s
+e
+take painting
+n
+u
+w
+put painting in case
+# --- Diga: fiammiferi, attrezzi, svuotare il bacino
+take rope
+open trap door
+d
+n
+e
+e
+e
+echo
+u
+e
+n
+take matches
+n
+take wrench
+take screwdriver
+push yellow button
+s
+s
+turn bolt with wrench
+drop wrench
+# --- Torcia, campana, libro, candele, esorcismo, teschio
+s
+sw
+s
+se
+e
+tie rope to railing
+d
+take torch
+turn off lamp
+s
+take bell
+s
+take book
+take candles
+d
+d
+ring bell
+take candles
+light match
+light candles with match
+read book
+in
+take skull
+# --- Ritorno a casa
+n
+u
+n
+n
+n
+w
+w
+s
+u
+put skull in case
+drop book
+drop candles
+drop matches
+drop screwdriver
+drop lamp
+# --- La bara: si porta fuori pregando all'altare
+d
+n
+e
+e
+se
+e
+d
+s
+e
+take coffin
+w
+s
+pray
+e
+s
+e
+w
+w
+open coffin
+take sceptre
+put coffin in case
+drop sceptre
+# --- Bacino svuotato: baule, pompa, tridente
+d
+n
+e
+e
+e
+u
+nw
+n
+take trunk
+n
+take pump
+n
+take trident
+s
+s
+s
+e
+d
+drop pump
+n
+s
+d
+w
+w
+w
+s
+u
+put trunk in case
+put trident in case
+# --- L'arcobaleno, da terra: pentola d'oro
+take sceptre
+e
+e
+e
+e
+d
+d
+n
+wave sceptre
+take gold
+sw
+u
+u
+nw
+w
+w
+w
+put gold in case
+put sceptre in case
+# --- Il fiume: boa (smeraldo), pala, scarabeo
+d
+n
+e
+e
+e
+u
+e
+d
+inflate plastic with pump
+get in boat
+launch
+look
+look
+look
+look
+look
+look
+look
+look
+look
+look
+take buoy
+e
+get out of boat
+take shovel
+ne
+dig in sand with shovel
+dig in sand with shovel
+dig in sand with shovel
+dig in sand with shovel
+take scarab
+sw
+s
+s
+w
+w
+sw
+u
+u
+nw
+w
+w
+w
+open buoy
+take emerald
+put emerald in case
+put scarab in case
+drop shovel
+drop buoy
+# --- La miniera: giada, bracciale, carbone -> diamante
+take lamp
+take screwdriver
+e
+open sack
+take garlic
+w
+d
+n
+e
+e
+s
+s
+rub mirror
+n
+w
+n
+w
+n
+take jade
+e
+put torch in basket
+put screwdriver in basket
+turn on lamp
+n
+d
+take bracelet
+e
+ne
+se
+sw
+d
+d
+s
+take coal
+n
+u
+u
+n
+e
+s
+n
+u
+s
+put coal in basket
+lower basket
+n
+d
+e
+ne
+se
+sw
+d
+d
+w
+drop all
+w
+take coal
+take screwdriver
+take torch
+s
+open lid
+put coal in machine
+close lid
+turn switch with screwdriver
+open lid
+take diamond
+n
+put diamond in basket
+put torch in basket
+put screwdriver in basket
+e
+take lamp
+take garlic
+take jade
+take bracelet
+e
+u
+u
+n
+e
+s
+n
+u
+s
+raise basket
+take diamond
+take torch
+w
+s
+e
+s
+d
+u
+put jade in case
+put bracelet in case
+put diamond in case
+put torch in case
+drop lamp
+drop garlic
+diagnose
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+# --- Il ladro: gli si regala l'uovo, poi lo si uccide nella sua tana (e apre l'uovo)
+take torch
+take sword
+take egg
+w
+w
+u
+give egg to thief
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+kill thief with sword
+look
+drop sword
+take egg
+take bar
+take chalice
+d
+e
+e
+put chalice in case
+put bar in case
+put torch in case
+take canary
+put egg in case
+# --- Il canarino nel bosco: la pallina d'ottone
+e
+e
+n
+n
+wind canary
+take bauble
+s
+e
+w
+w
+put bauble in case
+put canary in case
+# --- Fine: il tumulo
+e
+e
+n
+w
+sw
+in
