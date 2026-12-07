@@ -53,6 +53,18 @@
   Frobozz", "Zork III: Il Signore del Sotterraneo". Il progetto resta
   "Progetto Lanterna".
 - Donazioni: link "Buy Me a Coffee" da valutare al momento della pubblicazione.
+- Interfaccia: un'unica UI web (HTML/CSS/JS) sopra l'interprete in WASM; l'app
+  Tauri riusa la stessa UI e cambia solo dove salva. Layout: riga di stato in
+  alto, testo al centro, riga di comando con cronologia in basso, pannello
+  laterale chiudibile con illustrazione della stanza e mappa automatica.
+  Temi: fosforo verde, ambra, carta.
+- Ogni extra si può spegnere dalle opzioni: mappa automatica, illustrazioni,
+  cronologia dei comandi, aiuto per i nuovi giocatori. Una scelta rapida
+  "Come nel 1980" li spegne tutti, per chi vuole giocare come allora e
+  disegnarsi la mappa a mano.
+- Illustrazioni: stile ancora da scegliere fra incisione al tratto in due colori
+  e pixel art anni '80. Quando sarà il momento se ne preparano due per tipo e
+  si decide.
 
 ## Domande aperte
 
