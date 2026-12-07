@@ -2,13 +2,13 @@
 # Ricompila un gioco con ZILF, gioca la soluzione completa e confronta l'output
 # con quello atteso.
 #
-#   test/verifica.sh [gioco] [v3|v5] [--aggiorna]     (predefiniti: zork1 v3)
+#   test/verifica.sh [gioco] [v3|v5] [--aggiorna]     (predefiniti: zork1 v5)
 #
 # ZILF va indicato con la variabile ZILF (cartella bin), se non è nella
 # posizione predefinita.
 set -e
 cd "$(dirname "$0")/.."
-GIOCO=zork1; VER=v3; AGGIORNA=
+GIOCO=zork1; VER=v5; AGGIORNA=
 for a in "$@"; do
   case "$a" in
     v3|v5) VER=$a ;;
@@ -22,8 +22,11 @@ LANTERNA=motore/target/release/lanterna
 DIR="build/$GIOCO-$VER"
 
 rm -rf "$DIR" && mkdir -p build && cp -r "giochi/$GIOCO" "$DIR"
+# Il sorgente può dichiarare l'una o l'altra versione: si forza quella richiesta.
 if [ "$VER" = v5 ]; then
   sed -i 's/^<VERSION ZIP>/<VERSION XZIP>/' "$DIR/$GIOCO.zil"
+else
+  sed -i 's/^<VERSION XZIP>/<VERSION ZIP>/' "$DIR/$GIOCO.zil"
 fi
 ( cd "$DIR" && "$ZILF_BIN/zilf" "$GIOCO.zil" > zilf.log 2>&1 ) \
   || { cat "$DIR/zilf.log"; exit 1; }

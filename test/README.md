@@ -6,8 +6,8 @@ mosse, fino all'ingresso nel tumulo. Va giocata con `--seed 1`, perché i duelli
 servono proprio a far vincere il duello con questo seme.
 
 ```sh
-test/verifica.sh zork1              # v3: ricompila, gioca, confronta
-test/verifica.sh zork1 v5           # lo stesso, compilando in v5 (XZIP)
+test/verifica.sh zork1              # v5: ricompila, gioca, confronta
+test/verifica.sh zork1 v3           # lo stesso, compilando in v3 (ZIP)
 test/verifica.sh zork1 --aggiorna   # accetta l'output attuale come nuovo riferimento
 ```
 

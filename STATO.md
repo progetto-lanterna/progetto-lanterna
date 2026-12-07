@@ -26,6 +26,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   disegna `STATUS-LINE`. Parole troncate a 6 lettere scritte per intero (NORTHEAST,
   SOUTHEAST, INFLATE, BEAUTIFUL, COLONIAL, INFLATED/INFLATABLE). La soluzione dà lo
   stesso output, riga per riga, in v3 e in v5 (tolta la riga di stato).
+  Da ora `zork1.zil` dichiara `<VERSION XZIP>`: la v5 è quella predefinita.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -52,7 +53,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Passare definitivamente Zork I alla v5 (`<VERSION XZIP>` in `zork1.zil`).
-2. Progettare il parser italiano e cominciare la traduzione di Zork I.
-3. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
-4. GitHub (org dedicata, repo pubblico) quando Cristian decide.
+1. Progettare il parser italiano e cominciare la traduzione di Zork I.
+2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
+3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

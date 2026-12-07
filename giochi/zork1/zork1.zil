@@ -2,7 +2,7 @@
 	        Zork I: The Great Underground Empire
 	(c) Copyright 1983 Infocom, Inc.  All Rights Reserved."
 
-<VERSION ZIP>
+<VERSION XZIP>
 
 <SETG ZORK-NUMBER 1>
 
