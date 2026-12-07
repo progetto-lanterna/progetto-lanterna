@@ -136,25 +136,96 @@
 	<PUTB .DST 3 <+ .POS <- .LEN 2>>>
 	<PUTB .LEX 1 <+ .N 1>>>
 
-"Parole note con due ruoli: lo/la/li/le articoli o pronomi, 'i' articolo o
- INVENTORY."
+"Parole note con più ruoli. Si guarda la parola precedente (PW) e la
+ successiva (NW):
+   lo la li le  pronome (IT) in fondo o prima di una preposizione
+   i            articolo (IL) dopo la prima parola, non INVENTORY
+   e            EST all'inizio, dopo 'vai' o dopo una virgola; se no AND
+   a verso      spariscono prima di una direzione (vai a nord); 'a' è TO
+                se non segue un verbo o una preposizione (in inglese è
+                l'articolo: take a lamp)
+   su           ON se segue qualcosa (metti X su Y), se no UP (vai su)
+   di del...    X di Y -> Y X: in italiano il nome è il primo, in ZIL
+                l'ultimo (cassetta delle lettere -> lettere cassetta)"
 
-<ROUTINE PRONOMI (LEX "AUX" (K 0) (N <GETB .LEX 1>) W NW)
+<ROUTINE PRONOMI (LEX "AUX" (K 0) N W NW PW)
 	<REPEAT ()
+		<SET N <GETB .LEX 1>>
 		<COND (<NOT <L? .K .N>> <RETURN>)>
 		<SET W <GET .LEX <+ 1 <* .K 2>>>>
-		<COND (<L? <+ .K 1> .N>
-		       <SET NW <GET .LEX <+ 1 <* <+ .K 1> 2>>>>)
+		<COND (<L? <+ .K 1> .N> <SET NW <GET .LEX <+ 3 <* .K 2>>>>)
 		      (T <SET NW 0>)>
-		<COND (<AND <G? .K 0>
-			    <EQUAL? .W ,W?LO ,W?LA ,W?LI ,W?LE>
+		<COND (<G? .K 0> <SET PW <GET .LEX <- <* .K 2> 1>>>)
+		      (T <SET PW 0>)>
+		<COND (<ZERO? .K>)
+		      (<AND <EQUAL? .W ,W?LO ,W?LA ,W?LI ,W?LE>
 			    <OR <ZERO? .NW>
 				<EQUAL? .NW ,W?AND ,W?COMMA ,W?PERIOD ,W?THEN>
-				<WT? .NW ,PS?PREPOSITION>>>
+				<TIPO? .NW ,PS?PREPOSITION>>>
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?IT>)
-		      (<AND <G? .K 0> <EQUAL? .W ,W?I>>
-		       <PUT .LEX <+ 1 <* .K 2>> ,W?IL>)>
+		      (<EQUAL? .W ,W?I>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?IL>)
+		      (<EQUAL? .W ,W?E>
+		       <COND (<OR <EQUAL? .PW ,W?COMMA ,W?PERIOD ,W?THEN>
+				  <AND <TIPO? .PW ,PS?VERB>
+				       <EQUAL? <WT? .PW ,PS?VERB ,P1?VERB>
+					       ,ACT?WALK>>>)
+			     (T <PUT .LEX <+ 1 <* .K 2>> ,W?AND>)>)
+		      (<AND <EQUAL? .W ,W?A ,W?VERSO>
+			    <TIPO? .NW ,PS?DIRECTION>>
+		       <TOGLI-VOCE .LEX .K>
+		       <SET K <- .K 1>>)
+		      (<AND <EQUAL? .W ,W?A>
+			    <NOT <TIPO? .PW ,PS?VERB>>
+			    <NOT <TIPO? .PW ,PS?PREPOSITION>>
+			    <NOT <EQUAL? .PW ,W?AND ,W?COMMA>>>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?TO>)
+		      (<AND <EQUAL? .W ,W?SU>
+			    <NOT <ZERO? .NW>>
+			    <NOT <EQUAL? .NW ,W?AND ,W?COMMA ,W?PERIOD ,W?THEN>>>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?ON>)
+		      (<AND <DI? .W>
+			    <NOT <ZERO? .NW>>
+			    <TIPO? .PW ,PS?OBJECT>>
+		       <SCAMBIA-DI .LEX .K>)>
 		<SET K <+ .K 1>>>>
+
+<ROUTINE TIPO? (W PS)
+	<COND (<ZERO? .W> <RFALSE>)
+	      (<WT? .W .PS> <RTRUE>)>>
+
+<ROUTINE DI? (W)
+	<OR <EQUAL? .W ,W?DI ,W?DEL ,W?DELLO ,W?DELLA>
+	    <EQUAL? .W ,W?DEI ,W?DEGLI ,W?DELLE>
+	    <EQUAL? .W ,W?D\' ,W?DELL\'>>>
+
+;"Voce K della lexv: toglie la voce e sposta indietro le successive."
+<ROUTINE TOGLI-VOCE (LEX K "AUX" (N <GETB .LEX 1>) SRC DST)
+	<REPEAT ()
+		<COND (<NOT <L? <+ .K 1> .N>> <RETURN>)>
+		<SET DST <REST .LEX <+ 2 <* .K 4>>>>
+		<SET SRC <REST .DST 4>>
+		<PUT .DST 0 <GET .SRC 0>>
+		<PUTB .DST 2 <GETB .SRC 2>>
+		<PUTB .DST 3 <GETB .SRC 3>>
+		<SET K <+ .K 1>>>
+	<PUTB .LEX 1 <- .N 1>>>
+
+;"X DI Y (voci K-1, K, K+1) diventa Y X: si scambiano le voci K-1 e K+1 e
+  si toglie il DI."
+<ROUTINE SCAMBIA-DI (LEX K "AUX" X Y W L P)
+	<SET X <REST .LEX <+ 2 <* <- .K 1> 4>>>>
+	<SET Y <REST .LEX <+ 2 <* <+ .K 1> 4>>>>
+	<SET W <GET .X 0>>
+	<SET L <GETB .X 2>>
+	<SET P <GETB .X 3>>
+	<PUT .X 0 <GET .Y 0>>
+	<PUTB .X 2 <GETB .Y 2>>
+	<PUTB .X 3 <GETB .Y 3>>
+	<PUT .Y 0 .W>
+	<PUTB .Y 2 .L>
+	<PUTB .Y 3 .P>
+	<TOGLI-VOCE .LEX .K>>
 
 "Modalità di analisi, per i test del parser (test/parser-it.txt): con
  $ANALISI attiva il gioco non esegue i comandi, stampa solo come li ha
@@ -171,7 +242,8 @@
 <ROUTINE ANALISI ()
 	<COND (<OR <NOT ,ANALISI-ATTIVA> <VERB? ANALISI>> <RFALSE>)>
 	<TELL "[" N ,PRSA ":">
-	<ANALISI-LISTA ,P-PRSO>
+	<COND (<VERB? WALK> <TELL " dir " N ,PRSO>)
+	      (T <ANALISI-LISTA ,P-PRSO>)>
 	<TELL " /">
 	<ANALISI-LISTA ,P-PRSI>
 	<TELL "]" CR>

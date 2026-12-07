@@ -100,8 +100,12 @@ resta un verbo noto, si riscrive il buffer come "verbo + esso" e si rifà
 L'apostrofo resta nella parola (`l'`, `un'`, `dell'`...): la normalizzazione
 aggiunge solo uno spazio dopo, così `l'` non si confonde con la `l` inglese
 (LOOK) e `all'` con ALL. E anche
-`di` con le sue forme articolate (del dello della dell dei degli delle),
+`di` con le sue forme articolate (del dello della dell' d' dei degli delle),
 dentro le frasi nominali: `lanterna di ottone`, `cassetta delle lettere`.
+In ZIL il nome è l'ultima parola e quelle prima sono aggettivi, in italiano
+il nome viene prima: la normalizzazione scambia le parole intorno a `di`
+(`cassetta delle lettere` -> `lettere cassetta`), quindi `lettere` va
+dichiarato come aggettivo della cassetta.
 
 **Preposizioni** (ognuna è sinonimo della preposizione inglese che i
 `SYNTAX` già usano):
@@ -111,11 +115,14 @@ dentro le frasi nominali: `lanterna di ottone`, `cassetta delle lettere`.
 | IN | in, nel, nello, nella, nell, nei, negli, nelle, dentro |
 | ON | su, sul, sullo, sulla, sull, sui, sugli, sulle, sopra |
 | TO | a, al, allo, alla, all, ai, agli, alle, verso |
-| FROM | da, dal, dallo, dalla, dall, dai, dagli, dalle, fuori |
+| FROM | da, dal, dallo, dalla, dall, dai, dagli, dalle |
 | WITH | con, col, coi, usando |
 | UNDER | sotto |
 | BEHIND | dietro |
-| ... | (si completa traducendo `gsyntax.zil`) |
+| ACROSS | attraverso |
+| AROUND | intorno, attorno |
+| FOR | per |
+| OUT | fuori |
 
 **Direzioni:**
 
@@ -124,21 +131,29 @@ dentro le frasi nominali: `lanterna di ottone`, `cassetta delle lettere`.
 | north, n | nord, n |
 | northeast, ne | nordest, ne |
 | east, e | est, e |
+| northwest, nw | nordovest, no |
 | west, w | ovest, o |
 | up, u | su, alto, sali |
 | down, d | giu, basso, scendi |
 | in / out | dentro, entra / fuori, esci |
 
 **Parole con due ruoli** (vanno gestite apposta nel parser):
-- `e`: è "est" quando è il primo e unico comando, "e" congiunzione dentro
-  la frase (`prendi la spada e la lanterna`). Il parser di Zork controlla
-  le direzioni solo in posizione di verbo, quindi basta dare a `e` anche il
-  ruolo di `AND`.
-- `o`: "ovest" all'inizio, altrove ignorata.
-- `su`: direzione all'inizio (`su`, `vai su`), preposizione ON dopo un
-  oggetto (`metti la lampada su il tavolo`). In inglese `in` funziona già
-  così, quindi il parser lo gestisce.
+Le sistema `PRONOMI` in `normalizza.zil`, guardando la parola prima e
+quella dopo:
+- `e`: "est" all'inizio, dopo `vai` o dopo una virgola; altrove `AND`
+  (`prendi la spada e la lanterna`, `nord e sud`).
+- `o`: sempre "ovest" (la congiunzione "o" in un comando non serve).
+- `a`, `verso`: spariscono prima di una direzione (`vai a nord`). Altrove
+  `a` diventa TO, tranne dopo un verbo o una preposizione, dove resta
+  l'articolo inglese (`take a lamp`).
+- `su`: preposizione ON se dopo c'è un'altra parola (`metti la lampada su
+  il tavolo`), altrimenti la direzione UP (`su`, `vai su`).
 - `la/lo/le/li`: articolo o pronome (vedi ENCLITICHE).
+- `i`: articolo dopo la prima parola, INVENTORY da sola.
+- `no`: "nordovest" (la risposta alle domande sì/no si sistema con i
+  messaggi, passo 5).
+- `carica`: da sola ripristina una partita, con un oggetto è WIND (`carica
+  il canarino`).
 
 **Comandi di servizio:** salva, carica, ricomincia, fine/esci, punti,
 annulla, ancora/r, ops, verboso, breve, superbreve, diagnosi, aspetta/z,
@@ -239,8 +254,11 @@ per le differenze. Il piano è:
    lo stesso output.
 2. **Parser italiano** in `giochi/comune/`:
    - `normalizza.zil`: normalizzazione ed enclitiche;
-   - `italiano.zil`: articoli, desinenze, macro `TELL`;
-   - in `gsyntax.zil`: vocabolario e sintassi.
+   - `vocabolario.zil`: articoli, preposizioni, direzioni, verbi (sinonimi
+     dei verbi inglesi, più qualche `SYNTAX` nuova: `guarda X`, `sali`,
+     `scendi`, `entra in X`...);
+   - `italiano.zil`: articoli, desinenze, macro `TELL`.
+   `gsyntax.zil` resta quello originale.
    La libreria resta riusabile per altri giochi della linea.
 
 ## 9. Domande aperte
@@ -256,15 +274,18 @@ per le differenze. Il piano è:
 
 ## 10. Passi e verifiche
 
-1. Unificazione dei file G in `giochi/comune/`.
+1. [fatto] Unificazione dei file G in `giochi/comune/`.
    Verifica: `test/verifica.sh zork1` (v5 e v3) uguale a prima; Zork II e
    III compilano ancora in v3.
 2. [fatto] Normalizzazione + enclitiche (`giochi/comune/normalizza.zil`),
    con il comando `$analisi` che stampa come è stata capita la frase.
    Verifica: `python test/parser.py` con le frasi di `test/parser-it.txt`.
-3. Vocabolario bilingue: preposizioni, articoli, direzioni, verbi.
-   Verifica: la soluzione inglese passa ancora, e nasce
-   `test/zork1-soluzione-it.txt`.
+3. Vocabolario bilingue.
+   a. [fatto] Preposizioni, articoli, direzioni, verbi
+      (`giochi/comune/vocabolario.zil`). Verifica: soluzione inglese ok in
+      v5 e v3, `python test/parser.py` 116/116.
+   b. Nomi e aggettivi italiani degli oggetti di Zork I (`1dungeon.zil`).
+      Verifica: nasce `test/zork1-soluzione-it.txt`.
 4. Genere e articoli: `FEMBIT`/`PLURALBIT`, routine e macro `TELL`.
 5. Messaggi del parser e dei verbi (`gverbs.zil`).
 6. Testi di stanze e oggetti (`1dungeon.zil`), poi azioni (`1actions.zil`),

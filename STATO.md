@@ -37,6 +37,13 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   (`prendilo`, `accenderla`) e staccati (`prendi la`), `i` articolo. Comando di
   debug `$analisi`; test `python test/parser.py` (28/28). Primi verbi italiani:
   prendi/prendere/prendo, apri/aprire/apro. L'interprete converte `’` in `'`.
+- **Vocabolario italiano** (passo 3a): `giochi/comune/vocabolario.zil`, solo v5,
+  incluso subito dopo `GSYNTAX` (che torna identico all'originale). Articoli,
+  preposizioni (nel, sul, dal, col...), direzioni (nord, no, so, su, giù...),
+  ~100 verbi con imperativo/infinito/prima persona, e frasi nuove: `guarda X`,
+  `sali`/`scendi`, `entra in X`, `parla con X`, `bussa alla porta`.
+  `normalizza.zil` sistema le parole con più ruoli (e, a, verso, su, di).
+  Test del parser: 116/116.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -63,6 +70,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Parser italiano, passo 3 di `docs/PARSER.md`: vocabolario bilingue.
+1. Parser italiano, passo 3b di `docs/PARSER.md`: nomi italiani degli oggetti.
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

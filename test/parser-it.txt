@@ -2,8 +2,9 @@
 #   > comando          viene eseguito davvero
 #   frase = riferimento    devono essere capite allo stesso modo
 #
-# Finché il vocabolario italiano non è completo, molte frasi usano ancora i
-# nomi inglesi: qui si provano normalizzazione, articoli, pronomi e verbi.
+# Finché gli oggetti non hanno i nomi italiani, le frasi usano ancora i nomi
+# inglesi: qui si provano normalizzazione, articoli, pronomi, preposizioni,
+# direzioni e verbi.
 
 # --- Davanti alla casa, cassetta chiusa
 prendi la mailbox = take mailbox
@@ -23,6 +24,83 @@ aprì la mailbox = open mailbox
 # Trattini
 north-east = northeast
 south-west = southwest
+
+# Direzioni
+nord = north
+vai a nord = north
+vai verso nord = north
+andare a nord = north
+vado a nord = north
+vai nord = north
+sud = south
+est = east
+e = east
+vai e = east
+vai a est = east
+ovest = west
+o = west
+vai a ovest = west
+nordest = northeast
+ne = northeast
+nord-ovest = northwest
+no = northwest
+sudest = southeast
+se = southeast
+sudovest = southwest
+so = southwest
+su = up
+vai su = up
+alto = up
+giù = down
+vai giu = down
+basso = down
+dentro = in
+fuori = out
+entra = enter
+esci = exit
+
+# Verbi senza oggetto
+guarda = look
+inventario = inventory
+inv = inventory
+aspetta = wait
+aspettare = wait
+punteggio = score
+salva = save
+ripristina = restore
+carica = restore
+ricomincia = restart
+fine = quit
+prega = pray
+salta = jump
+nuota = swim
+urla = yell
+ciao = hello
+
+# Verbi con un oggetto
+chiudi la mailbox = close mailbox
+chiudere la mailbox = close mailbox
+guarda la mailbox = examine mailbox
+esamina la mailbox = examine mailbox
+esaminare la mailbox = examine mailbox
+osserva la mailbox = examine mailbox
+x mailbox = examine mailbox
+guarda dentro la mailbox = look in mailbox
+guarda nella mailbox = look in mailbox
+guarda sotto la mailbox = look under mailbox
+guarda dietro la mailbox = look behind mailbox
+sposta la mailbox = move mailbox
+spingi la mailbox = push mailbox
+premi la mailbox = push mailbox
+tira la mailbox = pull mailbox
+calcia la mailbox = kick mailbox
+tocca la mailbox = rub mailbox
+annusa la mailbox = smell mailbox
+ascolta la mailbox = listen to mailbox
+cerca nella mailbox = search mailbox
+fruga la mailbox = search mailbox
+bussa alla door = knock on door
+apri la door = open door
 
 # 'i' da sola è ancora l'inventario
 i = inventory
@@ -51,3 +129,24 @@ prendi la = take it
 aprilo = open it
 aprirla = open it
 apri la = open it
+
+# Preposizioni (nel, sul, su, dentro...)
+leggi il leaflet = read leaflet
+leggere il leaflet = read leaflet
+lascia il leaflet = drop leaflet
+posa il leaflet = drop leaflet
+metti il leaflet nella mailbox = put leaflet in mailbox
+metti il leaflet nella mailbox. = put leaflet in mailbox
+infila il leaflet dentro la mailbox = put leaflet in mailbox
+metti il leaflet sulla mailbox = put leaflet on mailbox
+metti il leaflet su la mailbox = put leaflet on mailbox
+metti il leaflet sopra la mailbox = put leaflet on mailbox
+metti il leaflet sotto la mailbox = put leaflet under mailbox
+metti il leaflet dietro la mailbox = put leaflet behind mailbox
+mettilo nella mailbox = put it in mailbox
+mettilo nell'mailbox = put it in mailbox
+prendi il leaflet dalla mailbox = take leaflet from mailbox
+
+# 'e' come congiunzione
+prendi il leaflet e la mailbox = take leaflet and mailbox
+prendi leaflet e mailbox = take leaflet and mailbox
