@@ -1,0 +1,13 @@
+[package]
+name = "lanterna-web"
+description = "Interfaccia WebAssembly dell'interprete del Progetto Lanterna (per il browser)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+zmachine = { path = "../zmachine" }

@@ -10,5 +10,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "lanterna-web"
+version = "0.1.0"
+dependencies = [
+ "zmachine",
+]
+
+[[package]]
 name = "zmachine"
 version = "0.1.0"

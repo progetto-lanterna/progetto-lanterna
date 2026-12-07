@@ -1,0 +1,240 @@
+// Progetto Lanterna: frontend web.
+//
+// Carica l'interprete (lanterna.wasm) e la story, poi fa girare il ciclo:
+// lt_run() esegue finché il gioco non chiede qualcosa (una riga, un tasto, un
+// salvataggio) e il frontend risponde. Le funzioni lt_* sono descritte in
+// motore/lanterna-web/src/lib.rs.
+//
+// Salvataggi: il comando SALVA del gioco scrive nel localStorage del browser
+// (un salvataggio per gioco); CARICA lo riprende. I pulsanti in alto esportano
+// e importano lo stesso salvataggio come file .qzl (Quetzal, compatibile con
+// Frotz e gli altri interpreti).
+
+"use strict";
+
+const STATO = { RUNNING: 0, NEED_LINE: 1, NEED_CHAR: 2, NEED_SAVE: 3, NEED_RESTORE: 4, QUIT: 5, ERROR: 6 };
+const params = new URLSearchParams(location.search);
+const GIOCO = (params.get("gioco") || "zork1").replace(/[^a-z0-9]/g, "");
+const CHIAVE_SALVA = `lanterna:${GIOCO}:salvataggio`;
+const CHIAVE_STORIA = `lanterna:${GIOCO}:storia`;
+const CHIAVE_TEMA = "lanterna:tema";
+
+const $ = (id) => document.getElementById(id);
+const testo = $("testo"), comando = $("comando"), schermo = $("schermo"), barra = $("stato");
+
+let w = null;               // export del modulo wasm
+let attesa = null;          // cosa aspetta il gioco: "riga", "tasto" o null
+const utf8in = new TextEncoder(), utf8out = new TextDecoder();
+const storia = JSON.parse(localStorage.getItem(CHIAVE_STORIA) || "[]");
+let posStoria = storia.length;
+
+// ---- scambio di dati con il modulo -----------------------------------------
+
+function leggiBuf(len) {
+  return new Uint8Array(w.memory.buffer, w.lt_buf(), len).slice();
+}
+const leggiTesto = (len) => utf8out.decode(leggiBuf(len));
+
+// Copia dei byte nella memoria del modulo; il modulo se ne riprende la proprietà.
+function scrivi(bytes) {
+  const p = w.lt_alloc(bytes.length);
+  new Uint8Array(w.memory.buffer, p, bytes.length).set(bytes);
+  return [p, bytes.length];
+}
+
+// ---- schermo ----------------------------------------------------------------
+
+function stampa(s, classe) {
+  if (!s) return;
+  if (classe) {
+    const el = document.createElement("span");
+    el.className = classe;
+    el.textContent = s;
+    testo.appendChild(el);
+  } else {
+    testo.appendChild(document.createTextNode(s));
+  }
+}
+
+function aggiornaSchermo() {
+  if (w.lt_cleared()) testo.textContent = "";
+  stampa(leggiTesto(w.lt_output()));
+  const su = leggiTesto(w.lt_upper());
+  if (w.lt_version() <= 3) {
+    const [luogo, destra] = su.split("\t");
+    barra.textContent = su ? `${luogo}   ${destra || ""}` : "";
+  } else {
+    barra.textContent = su.replace(/\n+$/, "");
+  }
+  schermo.scrollTop = schermo.scrollHeight;
+}
+
+// ---- salvataggi ---------------------------------------------------------------
+
+const aBase64 = (b) => btoa(Array.from(b, (c) => String.fromCharCode(c)).join(""));
+const daBase64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+function salvataggio() {
+  const s = localStorage.getItem(CHIAVE_SALVA);
+  return s ? daBase64(s) : null;
+}
+
+function esporta() {
+  const dati = salvataggio();
+  if (!dati) { avviso("Non c'è ancora nessun salvataggio: scrivi SALVA nel gioco."); return; }
+  const url = URL.createObjectURL(new Blob([dati], { type: "application/octet-stream" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: `${GIOCO}.qzl` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+async function importa(file) {
+  const dati = new Uint8Array(await file.arrayBuffer());
+  if (utf8out.decode(dati.slice(0, 4)) !== "FORM" || utf8out.decode(dati.slice(8, 12)) !== "IFZS") {
+    avviso("Questo file non sembra un salvataggio Quetzal (.qzl).");
+    return;
+  }
+  localStorage.setItem(CHIAVE_SALVA, aBase64(dati));
+  avviso("Salvataggio importato: scrivi CARICA per riprendere la partita.");
+}
+
+function avviso(msg) {
+  stampa(`\n[${msg}]\n`, "cmd");
+  schermo.scrollTop = schermo.scrollHeight;
+  comando.focus();
+}
+
+// ---- ciclo del gioco --------------------------------------------------------
+
+function gira() {
+  for (;;) {
+    const st = w.lt_run(5_000_000);
+    if (st === STATO.NEED_SAVE) {
+      const dati = leggiBuf(w.lt_save_len());
+      let ok = true;
+      try { localStorage.setItem(CHIAVE_SALVA, aBase64(dati)); } catch { ok = false; }
+      w.lt_complete_save(ok ? 1 : 0);
+      continue;
+    }
+    if (st === STATO.NEED_RESTORE) {
+      const dati = salvataggio();
+      if (dati) w.lt_complete_restore(...scrivi(dati));
+      else w.lt_complete_restore(0, 0);
+      continue;
+    }
+    aggiornaSchermo();
+    switch (st) {
+      case STATO.RUNNING:   // troppe istruzioni di fila: si lascia respirare la pagina
+        setTimeout(gira, 0);
+        return;
+      case STATO.NEED_LINE:
+        attesa = "riga";
+        comando.disabled = false;
+        comando.focus();
+        return;
+      case STATO.NEED_CHAR:
+        attesa = "tasto";
+        comando.disabled = false;
+        comando.focus();
+        return;
+      case STATO.QUIT:
+        attesa = null;
+        comando.disabled = true;
+        stampa("\n[Partita terminata. Ricarica la pagina per ricominciare.]\n", "cmd");
+        return;
+      default:
+        attesa = null;
+        comando.disabled = true;
+        stampa(`\n[Errore dell'interprete: ${leggiTesto(w.lt_error())}]\n`, "cmd");
+        return;
+    }
+  }
+}
+
+$("riga").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (attesa !== "riga") return;
+  const riga = comando.value;
+  comando.value = "";
+  attesa = null;
+  stampa(riga + "\n", "cmd");
+  if (riga.trim() && storia[storia.length - 1] !== riga) {
+    storia.push(riga);
+    if (storia.length > 200) storia.shift();
+    localStorage.setItem(CHIAVE_STORIA, JSON.stringify(storia));
+  }
+  posStoria = storia.length;
+  w.lt_provide_line(...scrivi(utf8in.encode(riga)));
+  gira();
+});
+
+comando.addEventListener("keydown", (e) => {
+  if (attesa === "tasto") {
+    e.preventDefault();
+    const c = e.key === "Enter" ? "\n" : e.key === "Escape" ? "\x1b" : e.key.length === 1 ? e.key : null;
+    if (c === null) return;
+    attesa = null;
+    w.lt_provide_char(c.codePointAt(0));
+    gira();
+    return;
+  }
+  // Cronologia dei comandi con le frecce.
+  if (e.key === "ArrowUp" && posStoria > 0) {
+    e.preventDefault();
+    comando.value = storia[--posStoria];
+  } else if (e.key === "ArrowDown" && posStoria < storia.length) {
+    e.preventDefault();
+    posStoria++;
+    comando.value = storia[posStoria] ?? "";
+  }
+});
+
+// Un clic in qualunque punto del testo riporta il cursore sulla riga di comando
+// (ma non se si sta selezionando del testo da copiare).
+schermo.addEventListener("click", () => {
+  if (!getSelection().toString()) comando.focus();
+});
+
+$("b-salva").addEventListener("click", esporta);
+$("b-carica").addEventListener("click", () => $("file-carica").click());
+$("file-carica").addEventListener("change", (e) => {
+  if (e.target.files[0]) importa(e.target.files[0]);
+  e.target.value = "";
+});
+
+const tema = $("tema");
+function applicaTema(t) {
+  // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
+  if (![...tema.options].some((o) => o.value === t)) t = "tema-fosforo";
+  document.body.className = t;
+  tema.value = t;
+  localStorage.setItem(CHIAVE_TEMA, t);
+}
+tema.addEventListener("change", () => applicaTema(tema.value));
+applicaTema(localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
+
+// ---- avvio --------------------------------------------------------------------
+
+async function avvia() {
+  comando.disabled = true;
+  try {
+    const [modulo, story] = await Promise.all([
+      WebAssembly.instantiateStreaming
+        ? WebAssembly.instantiateStreaming(fetch("lanterna.wasm"), {})
+            .catch(async () => WebAssembly.instantiate(await (await fetch("lanterna.wasm")).arrayBuffer(), {}))
+        : fetch("lanterna.wasm").then((r) => r.arrayBuffer()).then((b) => WebAssembly.instantiate(b, {})),
+      fetch(`giochi/${GIOCO}.z5`).then((r) => {
+        if (!r.ok) throw new Error(`gioco «${GIOCO}» non trovato`);
+        return r.arrayBuffer();
+      }),
+    ]);
+    w = modulo.instance.exports;
+    const seme = crypto.getRandomValues(new Uint32Array(1))[0];
+    const err = w.lt_new(...scrivi(new Uint8Array(story)), seme);
+    if (err) throw new Error(leggiTesto(err));
+    gira();
+  } catch (e) {
+    stampa(`[Impossibile avviare il gioco: ${e.message}]\n`, "cmd");
+  }
+}
+avvia();

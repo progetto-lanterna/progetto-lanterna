@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progetto Lanterna: Zork I in italiano</title>
+<meta name="description" content="Zork I: Il Grande Impero Sotterraneo, traduzione amatoriale in italiano giocabile nel browser.">
+<link rel="stylesheet" href="stile.css">
+</head>
+<body class="tema-fosforo">
+<header id="testata">
+  <span class="marchio">Progetto Lanterna</span>
+  <nav>
+    <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta salvataggio</button>
+    <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa salvataggio</button>
+    <select id="tema" title="Colori">
+      <option value="tema-fosforo">Fosforo</option>
+      <option value="tema-ambra">Ambra</option>
+      <option value="tema-carta">Carta</option>
+      <option disabled>──────────</option>
+      <option value="tema-amiga">Amiga</option>
+      <option value="tema-c64">Commodore 64</option>
+      <option value="tema-msdos">MS-DOS</option>
+      <option value="tema-spectrum">ZX Spectrum</option>
+    </select>
+    <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
+  </nav>
+</header>
+<div id="stato" aria-live="off"></div>
+<main id="schermo" aria-live="polite">
+  <div id="testo"></div>
+  <form id="riga" autocomplete="off">
+    <input id="comando" type="text" spellcheck="false" autocapitalize="off"
+           autocorrect="off" enterkeyhint="send" aria-label="Comando">
+  </form>
+</main>
+<footer id="piede">
+  Traduzione amatoriale non ufficiale. Sorgenti originali di Infocom (1980),
+  pubblicati da Microsoft con licenza MIT. Scrivi <b>aiuto</b> per i comandi.
+  Si salva con <b>salva</b> e si riprende con <b>carica</b> (nel browser).
+</footer>
+<script src="lanterna.js"></script>
+</body>
+</html>

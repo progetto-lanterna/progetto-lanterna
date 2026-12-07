@@ -68,6 +68,13 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
   (seme 1) sia sull'originale sia sulla build ZILF. `test/verifica.sh` ricompila,
   gioca e confronta con `test/attesi/zork1.txt`.
+- **Versione web** (fase 5, primo passo): crate `motore/lanterna-web` (cdylib
+  wasm32, funzioni `lt_*` in C, niente wasm-bindgen) e pagina statica in `web/`
+  (riga di stato, cronologia comandi con le frecce, temi fosforo/ambra/carta).
+  SALVA/CARICA usano il localStorage; i pulsanti esportano e importano il file
+  .qzl. `web/costruisci.sh` prepara `dist/` (wasm 124 KB + zork1.z5); si prova con
+  `cd dist && python -m http.server 8000`. Da fare: stili del testo (grassetto,
+  inverso), pubblicazione su GitHub Pages.
 
 ## 7/12/2026: avvio (sessione nel cloud)
 

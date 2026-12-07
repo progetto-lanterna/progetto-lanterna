@@ -39,6 +39,13 @@ Comandi utili del frontend da terminale: `--script file.txt` (esegue i comandi
 di un file, una riga per comando), `--seed N` (casualità ripetibile),
 `--save-dir DIR` (cartella dei salvataggi).
 
+Versione web (serve il target `wasm32-unknown-unknown` di Rust e ZILF):
+
+```sh
+sh web/costruisci.sh
+cd dist && python -m http.server 8000     # poi http://localhost:8000
+```
+
 ## Licenze
 
 Codice del progetto: MIT. Sorgenti dei giochi: MIT, Copyright (c) 2025 Microsoft.
