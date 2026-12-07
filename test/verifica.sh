@@ -21,7 +21,8 @@ ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
 LANTERNA=motore/target/release/lanterna
 DIR="build/$GIOCO-$VER"
 
-rm -rf "$DIR" && mkdir -p build && cp -r "giochi/$GIOCO" "$DIR"
+# Prima i file comuni, poi quelli del gioco (che possono sostituirli).
+rm -rf "$DIR" && mkdir -p "$DIR" && cp -r giochi/comune/. "$DIR" && cp -r "giochi/$GIOCO/." "$DIR"
 # Il sorgente può dichiarare l'una o l'altra versione: si forza quella richiesta.
 if [ "$VER" = v5 ]; then
   sed -i 's/^<VERSION ZIP>/<VERSION XZIP>/' "$DIR/$GIOCO.zil"

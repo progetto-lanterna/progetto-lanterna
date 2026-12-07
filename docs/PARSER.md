@@ -142,8 +142,8 @@ inventario/i, guarda/g, esamina/x. Riprendono la tabella del glossario.
 
 **Durante la traduzione il vocabolario è bilingue.** Le parole inglesi
 restano accanto a quelle italiane, così `test/zork1-soluzione.txt` continua a
-funzionare e a verificare la logica mentre i testi cambiano. Prima del
-rilascio decidiamo se toglierle o tenerle nascoste (§ 9).
+funzionare e a verificare la logica mentre i testi cambiano. Restano anche
+nella versione finale (§ 9).
 
 ## 5. Verbi e sintassi
 
@@ -229,7 +229,7 @@ I file G (`gparser`, `gsyntax`, `gverbs`, `gmain`, `gclock`, `gmacros`,
 `gglobals`) sono già condivisi fra i tre Zork: Infocom usava `ZORK-NUMBER`
 per le differenze. Il piano è:
 
-1. **Unificare i file G** in `giochi/comune/`, portando nella versione
+1. [fatto] **Unificare i file G** in `giochi/comune/`, portando nella versione
    comune le modifiche v5 fatte su Zork I. Poi `zork1.zil`, `zork2.zil` e
    `zork3.zil` li includono da lì, e la soluzione di Zork I deve dare ancora
    lo stesso output.
@@ -243,8 +243,9 @@ per le differenze. Il piano è:
 
 1. ~~Prima persona~~ **Decisa: sì.** `prendo la lanterna` vale come
    `prendi la lanterna`; ogni verbo ha imperativo, infinito e prima persona.
-2. **Comandi inglesi nella versione finale.** Proposta: restano sempre
-   accettati, in silenzio, senza un'opzione apposita. Da confermare con Cristian.
+2. ~~Comandi inglesi nella versione finale~~ **Decisa: restano sempre
+   accettati**, in silenzio e senza un'opzione apposita. La modalità "Come
+   nel 1980" riguarda gli aiuti dell'interfaccia, non la lingua.
 3. **Pronomi doppi** (`daglielo`, `mettiglielo`): li gestiamo da subito o
    solo se servono?
 4. **Cortesia e plurale** (`prendete`, `prenda`): probabilmente no.

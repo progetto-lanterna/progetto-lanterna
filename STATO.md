@@ -27,6 +27,11 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   SOUTHEAST, INFLATE, BEAUTIFUL, COLONIAL, INFLATED/INFLATABLE). La soluzione dà lo
   stesso output, riga per riga, in v3 e in v5 (tolta la riga di stato).
   Da ora `zork1.zil` dichiara `<VERSION XZIP>`: la v5 è quella predefinita.
+- Progetto del parser italiano in `docs/PARSER.md` (decisi: prima persona sì,
+  comandi inglesi sempre accettati).
+- **File G riuniti in `giochi/comune/`** (passo 1 di PARSER.md): Zork II e III
+  ricompilati con la copia comune danno story file identici byte per byte agli
+  originali ricompilati; Zork I passa i test in v5 e v3.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -53,6 +58,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Progettare il parser italiano e cominciare la traduzione di Zork I.
+1. Parser italiano, passo 2 di `docs/PARSER.md`: normalizzazione ed enclitiche.
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

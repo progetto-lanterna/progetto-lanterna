@@ -10,7 +10,9 @@ ZIL originali di Infocom pubblicati da Microsoft il 20 novembre 2025 con licenza
 - https://github.com/historicalsource/zork3
 
 Copyright (c) 2025 Microsoft. Il testo della licenza originale è nel file `LICENSE`
-di ciascuna cartella e va conservato. I commit di partenza sono elencati in
+di ciascuna cartella e va conservato. I file generici condivisi dai tre giochi (parser,
+verbi, macro) sono stati riuniti in `giochi/comune`, partendo dalla copia di
+Zork I: vedi `giochi/comune/README.md`. I commit di partenza sono elencati in
 `riferimento/COMMIT-ORIGINALI.txt`; gli story file originali (`riferimento/*.z3`)
 servono solo come riferimento per i test.
 
