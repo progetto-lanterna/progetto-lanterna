@@ -153,3 +153,47 @@
 <DEFMAC ABS ('NUM)
 	<FORM COND (<FORM L? .NUM 0> <FORM - 0 .NUM>)
 	           (T .NUM)>>
+"Progetto Lanterna: compatibilita' fra v3 (ZIP) e v5 (XZIP).
+ In v5 i numeri degli oggetti sono word, gli aggettivi nelle proprieta'
+ sono puntatori al dizionario e la riga di stato la disegna il gioco.
+ In v3 queste macro producono esattamente il codice originale."
+
+<VERSION?
+ (ZIP
+  <DEFMAC GET/B ('TBL 'OFF) <FORM GETB .TBL .OFF>>
+  <DEFMAC OBJLIST-LAST ('PT) <FORM - <FORM PTSIZE .PT> 1>>
+  <DEFMAC OBJLIST-MEMQ ('ITM 'PT)
+	  <FORM ZMEMQB .ITM .PT <FORM - <FORM PTSIZE .PT> 1>>>
+  <DEFMAC ADJ-VALUE ('WRD) <FORM WT? .WRD ',PS?ADJECTIVE ',P1?ADJECTIVE>>
+  <DEFMAC READ-INPUT ('BUF 'LEX) <FORM READ .BUF .LEX>>
+  ;"Bit 3 dei flag dell'header: in v3 indica l'edizione Tandy."
+  <DEFMAC TANDY? () <FORM NOT <FORM EQUAL? <FORM BAND <FORM GETB 0 1> 8> 0>>>)
+ (T
+  <DEFMAC GET/B ('TBL 'OFF) <FORM GET .TBL .OFF>>
+  <DEFMAC OBJLIST-LAST ('PT) <FORM - <FORM / <FORM PTSIZE .PT> 2> 1>>
+  <DEFMAC OBJLIST-MEMQ ('ITM 'PT)
+	  <FORM ZMEMQ .ITM .PT <FORM - <FORM / <FORM PTSIZE .PT> 2> 1>>>
+  <DEFMAC ADJ-VALUE ('WRD)
+	  <FORM AND <FORM WT? .WRD ',PS?ADJECTIVE> .WRD>>
+  <DEFMAC READ-INPUT ('BUF 'LEX)
+	  <FORM PROG () <FORM STATUS-LINE> <FORM READ .BUF .LEX>>>
+  ;"In v5 lo stesso bit vuol dire 'grassetto disponibile': niente Tandy."
+  <DEFMAC TANDY? () <>>
+  <ROUTINE STATUS-LINE ("AUX" (W <GETB 0 33>) (C 0))
+	<SPLIT 1>
+	<SCREEN 1>
+	<CURSET 1 1>
+	<HLIGHT 1>
+	<REPEAT ()
+		<COND (<IGRTR? C .W> <RETURN>)>
+		<PRINTC 32>>
+	<CURSET 1 2>
+	<PRINTD ,HERE>
+	<CURSET 1 <- .W 21>>
+	<PRINTI "Score: ">
+	<PRINTN ,SCORE>
+	<CURSET 1 <- .W 9>>
+	<PRINTI "Moves: ">
+	<PRINTN ,MOVES>
+	<HLIGHT 0>
+	<SCREEN 0>>)>

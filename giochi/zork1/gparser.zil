@@ -75,8 +75,14 @@
 <CONSTANT P-LEXELEN 2>
 <CONSTANT P-WORDLEN 4> ;"Offset to parts of speech byte"
 
-<CONSTANT P-PSOFF 4> ;"Offset to first part of speech"
-<CONSTANT P-P1OFF 5> ;"First part of speech bit mask in PSOFF byte"
+;"Lanterna: in v5 le parole del dizionario occupano 6 byte invece di 4."
+<VERSION?
+ (ZIP
+  <CONSTANT P-PSOFF 4> ;"Offset to first part of speech"
+  <CONSTANT P-P1OFF 5> ;"First part of speech bit mask in PSOFF byte")
+ (T
+  <CONSTANT P-PSOFF 6>
+  <CONSTANT P-P1OFF 7>)>
 <CONSTANT P-P1BITS 3>
 
 <CONSTANT P-ITBLLEN 9>
@@ -150,7 +156,7 @@
 	       <SETG LIT <LIT? ,HERE>>
 	       <COND (<NOT ,SUPER-BRIEF> <CRLF>)>
 	       <TELL ">">
-	       <READ ,P-INBUF ,P-LEXV>)>
+	       <READ-INPUT ,P-INBUF ,P-LEXV>)>
 	<SETG P-LEN <GETB ,P-LEXV ,P-LEXWORDS>>
 	<COND (<ZERO? ,P-LEN> <TELL "I beg your pardon?" CR> <RFALSE>)>
 	<COND (<EQUAL? <SET WRD <GET ,P-LEXV .PTR>> ,W?OOPS>
@@ -476,9 +482,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 					  <EQUAL? .NW ,W?OF>
 					  <NOT <EQUAL? .WRD ,W?ALL ,W?ONE>>>
 				     T)
-				    (<AND <WT? .WRD
-					       ,PS?ADJECTIVE
-					       ,P1?ADJECTIVE>
+				    (<AND <ADJ-VALUE .WRD>
 					  <NOT <EQUAL? .NW 0>>
 					  <WT? .NW ,PS?OBJECT>>)
 				    (<AND <NOT .ANDFLG>
@@ -1018,7 +1022,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 			(<EQUAL? .WRD ,W?OF>
 			 <COND (<ZERO? ,P-GETFLAGS>
 				<SETG P-GETFLAGS ,P-INHIBIT>)>)
-			(<AND <SET WV <WT? .WRD ,PS?ADJECTIVE ,P1?ADJECTIVE>>
+			(<AND <SET WV <ADJ-VALUE .WRD>>
 			      <NOT ,P-ADJ>>
 			 <SETG P-ADJ .WV>
 			 <SETG P-ADJN .WRD>)
@@ -1170,9 +1174,9 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 	<SET LEN <GET .TBL ,P-MATCHLEN>>
 	<SET OBITS ,P-SLOCBITS>
 	<COND (<SET RMG <GETPT ,HERE ,P?GLOBAL>>
-	       <SET RMGL <- <PTSIZE .RMG> 1>>
+	       <SET RMGL <OBJLIST-LAST .RMG>>
 	       <REPEAT ()
-		       <COND (<THIS-IT? <SET OBJ <GETB .RMG .CNT>> .TBL>
+		       <COND (<THIS-IT? <SET OBJ <GET/B .RMG .CNT>> .TBL>
 			      <OBJ-FOUND .OBJ .TBL>)>
 		       <COND (<IGRTR? CNT .RMGL> <RETURN>)>>)>
 	<COND (<SET RMG <GETPT ,HERE ,P?PSEUDO>>
@@ -1363,7 +1367,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 	<RFALSE>)
        (<AND ,P-ADJ
 	     <OR <NOT <SET SYNS <GETPT .OBJ ,P?ADJECTIVE>>>
-		 <NOT <ZMEMQB ,P-ADJ .SYNS <- <PTSIZE .SYNS> 1>>>>>
+		 <NOT <OBJLIST-MEMQ ,P-ADJ .SYNS>>>>
 	<RFALSE>)
        (<AND <NOT <ZERO? ,P-GWIMBIT>> <NOT <FSET? .OBJ ,P-GWIMBIT>>>
 	<RFALSE>)>

@@ -1,4 +1,3 @@
-[West of House — Punti: 0  Mosse: 0]
 ZORK I: The Great Underground Empire
 Infocom interactive fiction - a fantasy story
 Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. All rights reserved.
@@ -12,17 +11,14 @@ There is a small mailbox here.
 I beg your pardon?
 
 >n
-[North of House — Punti: 0  Mosse: 1]
 North of House
 You are facing the north side of a white house. There is no door here, and all the windows are boarded up. To the north a narrow path winds through the trees.
 
 >n
-[Forest Path — Punti: 0  Mosse: 2]
 Forest Path
 This is a path winding through a dimly lit forest. The path heads north-south here. One particularly large tree with some low branches stands at the edge of the path.
 
 >u
-[Up a Tree — Punti: 0  Mosse: 3]
 Up a Tree
 You are about 10 feet above the ground nestled among some large branches. The nearest branch above you is above your reach.
 Beside you on the branch is a small bird's nest.
@@ -30,28 +26,22 @@ In the bird's nest is a large egg encrusted with precious jewels, apparently sca
 You hear in the distance the chirping of a song bird.
 
 >take egg
-[Up a Tree — Punti: 5  Mosse: 4]
 Taken.
 
 >d
-[Forest Path — Punti: 5  Mosse: 5]
 Forest Path
 
 >s
-[North of House — Punti: 5  Mosse: 6]
 North of House
 
 >e
-[Behind House — Punti: 5  Mosse: 7]
 Behind House
 You are behind the white house. A path leads into the forest to the east. In one corner of the house there is a small window which is slightly ajar.
 
 >open window
-[Behind House — Punti: 5  Mosse: 8]
 With great effort, you open the window far enough to allow entry.
 
 >w
-[Kitchen — Punti: 15  Mosse: 9]
 Kitchen
 You are in the kitchen of the white house. A table seems to have been used recently for the preparation of food. A passage leads to the west and a dark staircase can be seen leading upward. A dark chimney leads down and to the east is a small window which is open.
 On the table is an elongated brown sack, smelling of hot peppers.
@@ -60,22 +50,18 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 15  Mosse: 10]
 Living Room
 You are in the living room. There is a doorway to the east, a wooden door with strange gothic lettering to the west, which appears to be nailed shut, a trophy case, and a large oriental rug in the center of the room.
 Above the trophy case hangs an elvish sword of great antiquity.
 A battery-powered brass lantern is on the trophy case.
 
 >take lamp
-[Living Room — Punti: 15  Mosse: 11]
 Taken.
 
 >take sword
-[Living Room — Punti: 15  Mosse: 12]
 Taken.
 
 >e
-[Kitchen — Punti: 15  Mosse: 13]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -83,22 +69,18 @@ The glass bottle contains:
   A quantity of water
 
 >turn on lamp
-[Kitchen — Punti: 15  Mosse: 14]
 The brass lantern is now on.
 
 >u
-[Attic — Punti: 15  Mosse: 15]
 Attic
 This is the attic. The only exit is a stairway leading down.
 A large coil of rope is lying in the corner.
 On a table is a nasty-looking knife.
 
 >take rope
-[Attic — Punti: 15  Mosse: 16]
 Taken.
 
 >d
-[Kitchen — Punti: 15  Mosse: 17]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -106,23 +88,18 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 15  Mosse: 18]
 Living Room
 
 >open case
-[Living Room — Punti: 15  Mosse: 19]
 Opened.
 
 >move rug
-[Living Room — Punti: 15  Mosse: 20]
 With a great effort, the rug is moved to one side of the room, revealing the dusty cover of a closed trap door.
 
 >open trap door
-[Living Room — Punti: 15  Mosse: 21]
 The door reluctantly opens to reveal a rickety staircase descending into darkness.
 
 >d
-[Cellar — Punti: 40  Mosse: 22]
 The trap door crashes shut, and you hear someone barring it.
 
 Cellar
@@ -130,40 +107,33 @@ You are in a dark and damp cellar with a narrow passageway leading north, and a 
 Your sword is glowing with a faint blue glow.
 
 >n
-[The Troll Room — Punti: 40  Mosse: 23]
 The Troll Room
 This is a small room with passages to the east and south and a forbidding hole leading west. Bloodstains and deep scratches (perhaps made by an axe) mar the walls.
 A nasty-looking troll, brandishing a bloody axe, blocks all passages out of the room.
 Your sword has begun to glow very brightly.
 
 >kill troll with sword
-[The Troll Room — Punti: 40  Mosse: 24]
 Clang! Crash! The troll parries.
 The axe crashes against the rock, throwing sparks!
 
 >kill troll with sword
-[The Troll Room — Punti: 40  Mosse: 25]
 The fatal blow strikes the troll square in the heart: He dies.
 Almost as soon as the troll breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.
 Your sword is no longer glowing.
 
 >w
-[Maze — Punti: 40  Mosse: 26]
 Maze
 This is part of a maze of twisty little passages, all alike.
 
 >s
-[Maze — Punti: 40  Mosse: 27]
 Maze
 This is part of a maze of twisty little passages, all alike.
 
 >e
-[Maze — Punti: 40  Mosse: 28]
 Maze
 This is part of a maze of twisty little passages, all alike.
 
 >u
-[Maze — Punti: 40  Mosse: 29]
 Maze
 This is part of a maze of twisty little passages, all alike. A skeleton, probably the remains of a luckless adventurer, lies here.
 Beside the skeleton is a rusty knife.
@@ -172,101 +142,80 @@ There is a skeleton key here.
 An old leather bag, bulging with coins, is here.
 
 >take coins
-[Maze — Punti: 50  Mosse: 30]
 Taken.
 
 >take key
-[Maze — Punti: 50  Mosse: 31]
 Taken.
 
 >sw
-[Maze — Punti: 50  Mosse: 32]
 Maze
 This is part of a maze of twisty little passages, all alike.
 
 >e
-[Maze — Punti: 50  Mosse: 33]
 Maze
 This is part of a maze of twisty little passages, all alike.
 
 >s
-[Maze — Punti: 50  Mosse: 34]
 Maze
 This is part of a maze of twisty little passages, all alike.
 Your sword is glowing with a faint blue glow.
 
 >se
-[Cyclops Room — Punti: 50  Mosse: 35]
 Cyclops Room
 This room has an exit on the northwest, and a staircase leading up.
 A cyclops, who looks prepared to eat horses (much less mere adventurers), blocks the staircase. From his state of health, and the bloodstains on the walls, you gather that he is not very friendly, though he likes people.
 Your sword has begun to glow very brightly.
 
 >ulysses
-[Cyclops Room — Punti: 50  Mosse: 36]
 The cyclops, hearing the name of his father's deadly nemesis, flees the room by knocking down the wall on the east of the room.
 Your sword is no longer glowing.
 
 >e
-[Strange Passage — Punti: 50  Mosse: 37]
 Strange Passage
 This is a long passage. To the west is one entrance. On the east there is an old wooden door, with a large opening in it (about cyclops sized).
 
 >e
-[Living Room — Punti: 50  Mosse: 38]
 Living Room
 
 >put coins in case
-[Living Room — Punti: 55  Mosse: 39]
 Done.
 
 >open trap door
-[Living Room — Punti: 55  Mosse: 40]
 The door reluctantly opens to reveal a rickety staircase descending into darkness.
 
 >drop egg
-[Living Room — Punti: 55  Mosse: 41]
 Dropped.
 
 >drop key
-[Living Room — Punti: 55  Mosse: 42]
 Dropped.
 
 >drop sword
-[Living Room — Punti: 55  Mosse: 43]
 Dropped.
 
 >drop rope
-[Living Room — Punti: 55  Mosse: 44]
 Dropped.
 
 >d
-[Cellar — Punti: 55  Mosse: 45]
 Cellar
 
 >s
-[East of Chasm — Punti: 55  Mosse: 46]
 East of Chasm
 You are on the east edge of a chasm, the bottom of which cannot be seen. A narrow passage goes north, and the path you are on continues to the east.
 
 >e
-[Gallery — Punti: 55  Mosse: 47]
 Gallery
 This is an art gallery. Most of the paintings have been stolen by vandals with exceptional taste. The vandals left through either the north or west exits.
 Fortunately, there is still one chance for you to be a vandal, for on the far wall is a painting of unparalleled beauty.
 
 >take painting
-[Gallery — Punti: 59  Mosse: 48]
 Taken.
 
 >n
-[Studio — Punti: 59  Mosse: 49]
 Studio
 This appears to have been an artist's studio. The walls and floors are splattered with paints of 69 different colors. Strangely enough, nothing of value is hanging here. At the south end of the room is an open door (also covered with paint). A dark and narrow chimney leads up from a fireplace; although you might be able to get up it, it seems unlikely you could get back down.
 Loosely attached to a wall is a small piece of paper.
 
 >u
-[Kitchen — Punti: 59  Mosse: 50]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -274,7 +223,6 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 59  Mosse: 51]
 Living Room
 There is a rope here.
 There is a sword here.
@@ -284,74 +232,60 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put painting in case
-[Living Room — Punti: 65  Mosse: 52]
 Done.
 
 >take rope
-[Living Room — Punti: 65  Mosse: 53]
 Taken.
 
 >open trap door
-[Living Room — Punti: 65  Mosse: 54]
 Look around.
 
 >d
-[Cellar — Punti: 65  Mosse: 55]
 Cellar
 
 >n
-[The Troll Room — Punti: 65  Mosse: 56]
 The Troll Room
 There is a bloody axe here.
 
 >e
-[East-West Passage — Punti: 70  Mosse: 57]
 East-West Passage
 This is a narrow east-west passageway. There is a narrow stairway leading down at the north end of the room.
 
 >e
-[Round Room — Punti: 70  Mosse: 58]
 Round Room
 This is a circular stone room with passages in all directions. Several of them have unfortunately been blocked by cave-ins.
 
 >e
-[Loud Room — Punti: 70  Mosse: 58]
 Loud Room
 This is a large room with a ceiling which cannot be detected from the ground. There is a narrow passage from east to west and a stone stairway leading upward. The room is deafeningly loud with an undetermined rushing sound. The sound seems to reverberate from all of the walls, making it difficult even to think.
 On the ground is a large platinum bar.
 
 >echo
-[Loud Room — Punti: 70  Mosse: 59]
 The acoustics of the room change subtly.
 
 Loud Room
 On the ground is a large platinum bar.
 
 >u
-[Deep Canyon — Punti: 70  Mosse: 60]
 Deep Canyon
 You are on the south edge of a deep canyon. Passages lead off to the east, northwest and southwest. A stairway leads down. You can hear the sound of flowing water from below.
 
 >e
-[Dam — Punti: 70  Mosse: 61]
 Dam
 You are standing on the top of the Flood Control Dam #3, which was quite a tourist attraction in times far distant. There are paths to the north, south, and west, and a scramble down.
 The sluice gates on the dam are closed. Behind the dam, there can be seen a wide reservoir. Water is pouring over the top of the now abandoned dam.
 There is a control panel here, on which a large metal bolt is mounted. Directly above the bolt is a small green plastic bubble.
 
 >n
-[Dam Lobby — Punti: 70  Mosse: 62]
 Dam Lobby
 This room appears to have been the waiting room for groups touring the dam. There are open doorways here to the north and east marked "Private", and there is a path leading south over the top of the dam.
 Some guidebooks entitled "Flood Control Dam #3" are on the reception desk.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
 
 >take matches
-[Dam Lobby — Punti: 70  Mosse: 63]
 Taken.
 
 >n
-[Maintenance Room — Punti: 70  Mosse: 64]
 Maintenance Room
 This is what appears to have been the maintenance room for Flood Control Dam #3. Apparently, this room has been ransacked recently, for most of the valuable equipment is gone. On the wall in front of you is a group of buttons colored blue, yellow, brown, and red. There are doorways to the west and south.
 There is a group of tool chests here.
@@ -360,113 +294,90 @@ There is an object which looks like a tube of toothpaste here.
 There is a screwdriver here.
 
 >take wrench
-[Maintenance Room — Punti: 70  Mosse: 65]
 Taken.
 
 >take screwdriver
-[Maintenance Room — Punti: 70  Mosse: 66]
 Taken.
 
 >push yellow button
-[Maintenance Room — Punti: 70  Mosse: 67]
 Click.
 
 >s
-[Dam Lobby — Punti: 70  Mosse: 68]
 Dam Lobby
 Some guidebooks entitled "Flood Control Dam #3" are on the reception desk.
 
 >s
-[Dam — Punti: 70  Mosse: 69]
 Dam
 You are standing on the top of the Flood Control Dam #3, which was quite a tourist attraction in times far distant. There are paths to the north, south, and west, and a scramble down.
 The sluice gates on the dam are closed. Behind the dam, there can be seen a wide reservoir. Water is pouring over the top of the now abandoned dam.
 There is a control panel here, on which a large metal bolt is mounted. Directly above the bolt is a small green plastic bubble which is glowing serenely.
 
 >turn bolt with wrench
-[Dam — Punti: 70  Mosse: 70]
 The sluice gates open and water pours through the dam.
 
 >drop wrench
-[Dam — Punti: 70  Mosse: 71]
 Dropped.
 
 >s
-[Deep Canyon — Punti: 70  Mosse: 72]
 Deep Canyon
 
 >sw
-[North-South Passage — Punti: 70  Mosse: 73]
 North-South Passage
 This is a high north-south passage, which forks to the northeast.
 
 >s
-[Round Room — Punti: 70  Mosse: 74]
 Round Room
 
 >se
-[Engravings Cave — Punti: 70  Mosse: 75]
 Engravings Cave
 You have entered a low cave with passages leading northwest and east.
 There are old engravings on the walls here.
 
 >e
-[Dome Room — Punti: 70  Mosse: 76]
 Dome Room
 You are at the periphery of a large dome, which forms the ceiling of another room below. Protecting you from a precipitous drop is a wooden railing which circles the dome.
 
 >tie rope to railing
-[Dome Room — Punti: 70  Mosse: 77]
 The rope drops over the side and comes within ten feet of the floor.
 
 >d
-[Torch Room — Punti: 70  Mosse: 78]
 Torch Room
 This is a large room with a prominent doorway leading to a down staircase. Above you is a large dome. Up around the edge of the dome (20 feet up) is a wooden railing. In the center of the room sits a white marble pedestal.
 A piece of rope descends from the railing above, ending some five feet above your head.
 Sitting on the pedestal is a flaming torch, made of ivory.
 
 >take torch
-[Torch Room — Punti: 84  Mosse: 79]
 Taken.
 
 >turn off lamp
-[Torch Room — Punti: 84  Mosse: 80]
 The brass lantern is now off.
 
 >s
-[Temple — Punti: 84  Mosse: 81]
 Temple
 This is the north end of a large temple. On the east wall is an ancient inscription, probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The west wall is solid granite. The exit to the north end of the room is through huge marble pillars.
 There is a brass bell here.
 
 >take bell
-[Temple — Punti: 84  Mosse: 82]
 Taken.
 
 >s
-[Altar — Punti: 84  Mosse: 83]
 Altar
 This is the south end of a large temple. In front of you is what appears to be an altar. In one corner is a small hole in the floor which leads into darkness. You probably could not get back up it.
 On the two ends of the altar are burning candles.
 On the altar is a large black book, open to page 569.
 
 >take book
-[Altar — Punti: 84  Mosse: 84]
 Taken.
 
 >take candles
-[Altar — Punti: 84  Mosse: 85]
 Taken.
 
 >d
-[Cave — Punti: 84  Mosse: 86]
 Cave
 This is a tiny cave with entrances west and north, and a dark, forbidding staircase leading down.
 A gust of wind blows out your candles!
 
 >d
-[Entrance to Hades — Punti: 84  Mosse: 87]
 Entrance to Hades
 You are outside a large gateway, on which is inscribed
 
@@ -476,76 +387,60 @@ The gate is open; through it you can see a desolation, with a pile of mangled bo
 The way through the gate is barred by evil spirits, who jeer at your attempts to pass.
 
 >ring bell
-[Entrance to Hades — Punti: 84  Mosse: 88]
 The bell suddenly becomes red hot and falls to the ground. The wraiths, as if paralyzed, stop their jeering and slowly turn to face you. On their ashen faces, the expression of a long-forgotten terror takes shape.
 In your confusion, the candles drop to the ground (and they are out).
 
 >take candles
-[Entrance to Hades — Punti: 84  Mosse: 89]
 Taken.
 
 >light match
-[Entrance to Hades — Punti: 84  Mosse: 90]
 One of the matches starts to burn.
 
 >light candles with match
-[Entrance to Hades — Punti: 84  Mosse: 91]
 The candles are lit.
 The flames flicker wildly and appear to dance. The earth beneath your feet trembles, and your legs nearly buckle beneath you. The spirits cower at your unearthly power.
 The match has gone out.
 
 >read book
-[Entrance to Hades — Punti: 84  Mosse: 92]
 Each word of the prayer reverberates through the hall in a deafening confusion. As the last word fades, a voice, loud and commanding, speaks: "Begone, fiends!" A heart-stopping scream fills the cavern, and the spirits, sensing a greater power, flee through the walls.
 
 >in
-[Land of the Dead — Punti: 84  Mosse: 93]
 Land of the Dead
 You have entered the Land of the Living Dead. Thousands of lost souls can be heard weeping and moaning. In the corner are stacked the remains of dozens of previous adventurers less fortunate than yourself. A passage exits to the north.
 Lying in one corner of the room is a beautifully carved crystal skull. It appears to be grinning at you rather nastily.
 
 >take skull
-[Land of the Dead — Punti: 94  Mosse: 94]
 Taken.
 
 >n
-[Entrance to Hades — Punti: 94  Mosse: 95]
 Entrance to Hades
 On the ground is a red hot bell.
 
 >u
-[Cave — Punti: 94  Mosse: 96]
 Cave
 
 >n
-[Mirror Room — Punti: 94  Mosse: 97]
 Mirror Room
 You are in a large square room with tall ceilings. On the south wall is an enormous mirror which fills the entire wall. There are exits on the other three sides of the room.
 
 >n
-[Narrow Passage — Punti: 94  Mosse: 98]
 Narrow Passage
 This is a long and narrow corridor where a long north-south passageway briefly narrows even further.
 
 >n
-[Round Room — Punti: 94  Mosse: 99]
 Round Room
 
 >w
-[East-West Passage — Punti: 94  Mosse: 100]
 East-West Passage
 
 >w
-[The Troll Room — Punti: 94  Mosse: 101]
 The Troll Room
 There is a bloody axe here.
 
 >s
-[Cellar — Punti: 94  Mosse: 102]
 Cellar
 
 >u
-[Living Room — Punti: 94  Mosse: 103]
 Living Room
 There is a sword here.
 There is a skeleton key here.
@@ -555,102 +450,79 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put skull in case
-[Living Room — Punti: 104  Mosse: 104]
 Done.
 
 >drop book
-[Living Room — Punti: 104  Mosse: 105]
 Dropped.
 
 >drop candles
-[Living Room — Punti: 104  Mosse: 106]
 Dropped.
 
 >drop matches
-[Living Room — Punti: 104  Mosse: 107]
 Dropped.
 
 >drop screwdriver
-[Living Room — Punti: 104  Mosse: 108]
 Dropped.
 
 >drop lamp
-[Living Room — Punti: 104  Mosse: 109]
 Dropped.
 
 >d
-[Cellar — Punti: 104  Mosse: 110]
 Cellar
 
 >n
-[The Troll Room — Punti: 104  Mosse: 111]
 The Troll Room
 There is a bloody axe here.
 
 >e
-[East-West Passage — Punti: 104  Mosse: 112]
 East-West Passage
 
 >e
-[Round Room — Punti: 104  Mosse: 113]
 Round Room
 
 >se
-[Engravings Cave — Punti: 104  Mosse: 114]
 Engravings Cave
 There are old engravings on the walls here.
 
 >e
-[Dome Room — Punti: 104  Mosse: 115]
 Dome Room
 
 >d
-[Torch Room — Punti: 104  Mosse: 116]
 Torch Room
 
 >s
-[Temple — Punti: 104  Mosse: 117]
 Temple
 
 >e
-[Egyptian Room — Punti: 104  Mosse: 118]
 Egyptian Room
 This is a room which looks like an Egyptian tomb. There is an ascending staircase to the west.
 The solid-gold coffin used for the burial of Ramses II is here.
 
 >take coffin
-[Egyptian Room — Punti: 114  Mosse: 119]
 Taken.
 
 >w
-[Temple — Punti: 114  Mosse: 120]
 Temple
 
 >s
-[Altar — Punti: 114  Mosse: 121]
 Altar
 
 >pray
-[Forest — Punti: 114  Mosse: 122]
 Forest
 This is a forest, with trees in all directions. To the east, there appears to be sunlight.
 You hear in the distance the chirping of a song bird.
 
 >e
-[Forest Path — Punti: 114  Mosse: 123]
 Forest Path
 You hear in the distance the chirping of a song bird.
 
 >s
-[North of House — Punti: 114  Mosse: 124]
 North of House
 
 >e
-[Behind House — Punti: 114  Mosse: 125]
 Behind House
 
 >w
-[Kitchen — Punti: 114  Mosse: 126]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -658,7 +530,6 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 114  Mosse: 127]
 Living Room
 There is a brass lantern (battery-powered) here.
 There is a screwdriver here.
@@ -674,146 +545,115 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >open coffin
-[Living Room — Punti: 114  Mosse: 128]
 The gold coffin opens.
 A sceptre, possibly that of ancient Egypt itself, is in the coffin. The sceptre is ornamented with colored enamel, and tapers to a sharp point.
 
 >take sceptre
-[Living Room — Punti: 118  Mosse: 129]
 Taken.
 The candles grow shorter.
 
 >put coffin in case
-[Living Room — Punti: 133  Mosse: 130]
 Done.
 
 >drop sceptre
-[Living Room — Punti: 133  Mosse: 131]
 Dropped.
 
 >d
-[Cellar — Punti: 133  Mosse: 132]
 Cellar
 
 >n
-[The Troll Room — Punti: 133  Mosse: 133]
 The Troll Room
 There is a bloody axe here.
 
 >e
-[East-West Passage — Punti: 133  Mosse: 134]
 East-West Passage
 
 >e
-[Round Room — Punti: 133  Mosse: 135]
 Round Room
 
 >e
-[Loud Room — Punti: 133  Mosse: 136]
 Loud Room
 This is a large room with a ceiling which cannot be detected from the ground. There is a narrow passage from east to west and a stone stairway leading upward. The room is eerie in its quietness.
 
 >u
-[Deep Canyon — Punti: 133  Mosse: 137]
 Deep Canyon
 You are on the south edge of a deep canyon. Passages lead off to the east, northwest and southwest. A stairway leads down. You can hear the sound of flowing water from below.
 
 >nw
-[Reservoir South — Punti: 133  Mosse: 138]
 Reservoir South
 You are in a long room, to the north of which was formerly a lake. However, with the water level lowered, there is merely a wide stream running through the center of the room.
 There is a path along the stream to the east or west, a steep pathway climbing southwest along the edge of a chasm, and a path leading into a canyon to the southeast.
 
 >n
-[Reservoir — Punti: 133  Mosse: 139]
 Reservoir
 You are on what used to be a large lake, but which is now a large mud pile. There are "shores" to the north and south.
 Lying half buried in the mud is an old trunk, bulging with jewels.
 
 >take trunk
-[Reservoir — Punti: 148  Mosse: 140]
 Taken.
 
 >n
-[Reservoir North — Punti: 148  Mosse: 141]
 Reservoir North
 You are in a large cavernous room, the south of which was formerly a lake. However, with the water level lowered, there is merely a wide stream running through there.
 There is a slimy stairway leaving the room to the north.
 There is a hand-held air pump here.
 
 >take pump
-[Reservoir North — Punti: 148  Mosse: 142]
 Taken.
 
 >n
-[Atlantis Room — Punti: 148  Mosse: 143]
 Atlantis Room
 This is an ancient room, long under water. There is an exit to the south and a staircase leading up.
 On the shore lies Poseidon's own crystal trident.
 
 >take trident
-[Atlantis Room — Punti: 152  Mosse: 144]
 Taken.
 
 >s
-[Reservoir North — Punti: 152  Mosse: 145]
 Reservoir North
 
 >s
-[Reservoir — Punti: 152  Mosse: 146]
 Reservoir
 
 >s
-[Reservoir South — Punti: 152  Mosse: 147]
 Reservoir South
 
 >e
-[Dam — Punti: 152  Mosse: 148]
 Dam
 There is a wrench here.
 
 >d
-[Dam Base — Punti: 152  Mosse: 149]
 Dam Base
 You are at the base of Flood Control Dam #3, which looms above you and to the north. The river Frigid is flowing by here. Along the river are the White Cliffs which seem to form giant walls stretching from north to south along the shores of the river as it winds its way downstream.
 There is a folded pile of plastic here which has a small valve attached.
 
 >drop pump
-[Dam Base — Punti: 152  Mosse: 150]
 Dropped.
 
 >n
-[Dam — Punti: 152  Mosse: 151]
 Dam
 There is a wrench here.
 
 >s
-[Deep Canyon — Punti: 152  Mosse: 152]
 Deep Canyon
 
 >d
-[Loud Room — Punti: 152  Mosse: 153]
 Loud Room
 
 >w
-[Round Room — Punti: 152  Mosse: 154]
 Round Room
 
 >w
-[East-West Passage — Punti: 152  Mosse: 155]
 East-West Passage
 
 >w
-[The Troll Room — Punti: 152  Mosse: 156]
 The Troll Room
 There is a bloody axe here.
 
 >s
-[Cellar — Punti: 152  Mosse: 157]
 Cellar
 
 >u
-[Living Room — Punti: 152  Mosse: 158]
 Living Room
 An ornamented sceptre, tapering to a sharp point, is here.
 There is a brass lantern (battery-powered) here.
@@ -831,20 +671,16 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put trunk in case
-[Living Room — Punti: 157  Mosse: 159]
 Done.
 The candles won't last long now.
 
 >put trident in case
-[Living Room — Punti: 168  Mosse: 160]
 Done.
 
 >take sceptre
-[Living Room — Punti: 168  Mosse: 161]
 Taken.
 
 >e
-[Kitchen — Punti: 168  Mosse: 162]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -852,65 +688,51 @@ The glass bottle contains:
   A quantity of water
 
 >e
-[Behind House — Punti: 168  Mosse: 163]
 Behind House
 
 >e
-[Clearing — Punti: 168  Mosse: 164]
 Clearing
 You are in a small clearing in a well marked forest path that extends to the east and west.
 
 >e
-[Canyon View — Punti: 168  Mosse: 165]
 Canyon View
 You are at the top of the Great Canyon on its west wall. From here there is a marvelous view of the canyon and parts of the Frigid River upstream. Across the canyon, the walls of the White Cliffs join the mighty ramparts of the Flathead Mountains to the east. Following the Canyon upstream to the north, Aragain Falls may be seen, complete with rainbow. The mighty Frigid River flows out from a great dark cavern. To the west and south can be seen an immense forest, stretching for miles around. A path leads northwest. It is possible to climb down into the canyon from here.
 
 >d
-[Rocky Ledge — Punti: 168  Mosse: 166]
 Rocky Ledge
 You are on a ledge about halfway up the wall of the river canyon. You can see from here that the main flow from Aragain Falls twists along a passage which it is impossible for you to enter. Below you is the canyon bottom. Above you is more cliff, which appears climbable.
 
 >d
-[Canyon Bottom — Punti: 168  Mosse: 167]
 Canyon Bottom
 You are beneath the walls of the river canyon which may be climbable here. The lesser part of the runoff of Aragain Falls flows by below. To the north is a narrow path.
 
 >n
-[End of Rainbow — Punti: 168  Mosse: 168]
 End of Rainbow
 You are on a small, rocky beach on the continuation of the Frigid River past the Falls. The beach is narrow due to the presence of the White Cliffs. The river canyon opens here and sunlight shines in from above. A rainbow crosses over the falls to the east and a narrow path continues to the southwest.
 
 >wave sceptre
-[End of Rainbow — Punti: 168  Mosse: 169]
 Suddenly, the rainbow appears to become solid and, I venture, walkable (I think the giveaway was the stairs and bannister).
 A shimmering pot of gold appears at the end of the rainbow.
 
 >take gold
-[End of Rainbow — Punti: 178  Mosse: 170]
 Taken.
 
 >sw
-[Canyon Bottom — Punti: 178  Mosse: 171]
 Canyon Bottom
 
 >u
-[Rocky Ledge — Punti: 178  Mosse: 172]
 Rocky Ledge
 
 >u
-[Canyon View — Punti: 178  Mosse: 173]
 Canyon View
 
 >nw
-[Clearing — Punti: 178  Mosse: 174]
 Clearing
 
 >w
-[Behind House — Punti: 178  Mosse: 175]
 Behind House
 
 >w
-[Kitchen — Punti: 178  Mosse: 176]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -918,7 +740,6 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 178  Mosse: 177]
 Living Room
 There is a brass lantern (battery-powered) here.
 There is a screwdriver here.
@@ -937,60 +758,47 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put gold in case
-[Living Room — Punti: 188  Mosse: 178]
 Done.
 
 >put sceptre in case
-[Living Room — Punti: 194  Mosse: 179]
 Done.
 
 >d
-[Cellar — Punti: 194  Mosse: 180]
 Cellar
 
 >n
-[The Troll Room — Punti: 194  Mosse: 181]
 The Troll Room
 There is a bloody axe here.
 
 >e
-[East-West Passage — Punti: 194  Mosse: 182]
 East-West Passage
 
 >e
-[Round Room — Punti: 194  Mosse: 183]
 Round Room
 
 >e
-[Loud Room — Punti: 194  Mosse: 184]
 Loud Room
 
 >u
-[Deep Canyon — Punti: 194  Mosse: 185]
 Deep Canyon
 
 >e
-[Dam — Punti: 194  Mosse: 186]
 Dam
 There is a wrench here.
 
 >d
-[Dam Base — Punti: 194  Mosse: 187]
 Dam Base
 There is a hand-held air pump here.
 There is a folded pile of plastic here which has a small valve attached.
 
 >inflate plastic with pump
-[Dam Base — Punti: 194  Mosse: 188]
 The boat inflates and appears seaworthy.
 A tan label is lying inside the boat.
 
 >get in boat
-[Dam Base — Punti: 194  Mosse: 189]
 You are now in the magic boat.
 
 >launch
-[Frigid River — Punti: 194  Mosse: 190]
 (magic boat)
 Frigid River, in the magic boat
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
@@ -998,21 +806,18 @@ The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 191]
 Frigid River, in the magic boat
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 192]
 Frigid River, in the magic boat
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 193]
 Frigid River, in the magic boat
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
 The magic boat contains:
@@ -1025,28 +830,24 @@ The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 194]
 Frigid River, in the magic boat
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 195]
 Frigid River, in the magic boat
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 196]
 Frigid River, in the magic boat
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 197]
 Frigid River, in the magic boat
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
 The magic boat contains:
@@ -1059,21 +860,18 @@ The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 198]
 Frigid River, in the magic boat
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 199]
 Frigid River, in the magic boat
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
 The magic boat contains:
   A tan label
 
 >look
-[Frigid River — Punti: 194  Mosse: 200]
 Frigid River, in the magic boat
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
 The magic boat contains:
@@ -1087,11 +885,9 @@ The magic boat contains:
   A tan label
 
 >take buoy
-[Frigid River — Punti: 194  Mosse: 201]
 Taken.
 
 >e
-[Sandy Beach — Punti: 194  Mosse: 202]
 The magic boat comes to a rest on the shore.
 
 Sandy Beach, in the magic boat
@@ -1101,87 +897,68 @@ There is a shovel here. (outside the magic boat)
     A tan label
 
 >get out of boat
-[Sandy Beach — Punti: 194  Mosse: 203]
 You are on your own feet again.
 
 >take shovel
-[Sandy Beach — Punti: 194  Mosse: 204]
 Taken.
 
 >ne
-[Sandy Cave — Punti: 194  Mosse: 205]
 Sandy Cave
 This is a sand-filled cave whose exit is to the southwest.
 
 >dig in sand with shovel
-[Sandy Cave — Punti: 194  Mosse: 206]
 You seem to be digging a hole here.
 
 >dig in sand with shovel
-[Sandy Cave — Punti: 194  Mosse: 207]
 The hole is getting deeper, but that's about it.
 
 >dig in sand with shovel
-[Sandy Cave — Punti: 194  Mosse: 208]
 You are surrounded by a wall of sand on all sides.
 
 >dig in sand with shovel
-[Sandy Cave — Punti: 194  Mosse: 209]
 You can see a scarab here in the sand.
 
 >take scarab
-[Sandy Cave — Punti: 199  Mosse: 210]
 Taken.
 
 >sw
-[Sandy Beach — Punti: 199  Mosse: 211]
 Sandy Beach
 There is a magic boat here.
 The magic boat contains:
   A tan label
 
 >s
-[Shore — Punti: 199  Mosse: 212]
 Shore
 You are on the east shore of the river. The water here seems somewhat treacherous. A path travels from north to south here, the south end quickly turning around a sharp corner.
 
 >s
-[Aragain Falls — Punti: 199  Mosse: 213]
 Aragain Falls
 You are at the top of Aragain Falls, an enormous waterfall with a drop of about 450 feet. The only path here is on the north end.
 A solid rainbow spans the falls.
 
 >w
-[On the Rainbow — Punti: 199  Mosse: 214]
 On the Rainbow
 You are on top of a rainbow (I bet you never thought you would walk on a rainbow), with a magnificent view of the Falls. The rainbow travels east-west here.
 
 >w
-[End of Rainbow — Punti: 199  Mosse: 215]
 End of Rainbow
 
 >sw
-[Canyon Bottom — Punti: 199  Mosse: 216]
 Canyon Bottom
 
 >u
-[Rocky Ledge — Punti: 199  Mosse: 217]
 Rocky Ledge
 
 >u
-[Canyon View — Punti: 199  Mosse: 218]
 Canyon View
 
 >nw
-[Clearing — Punti: 199  Mosse: 219]
 Clearing
 
 >w
-[Behind House — Punti: 199  Mosse: 220]
 Behind House
 
 >w
-[Kitchen — Punti: 199  Mosse: 221]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -1189,7 +966,6 @@ The glass bottle contains:
   A quantity of water
 
 >w
-[Living Room — Punti: 199  Mosse: 222]
 Living Room
 There is a brass lantern (battery-powered) here.
 There is a screwdriver here.
@@ -1210,39 +986,30 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >open buoy
-[Living Room — Punti: 204  Mosse: 223]
 Opening the red buoy reveals a large emerald.
 
 >take emerald
-[Living Room — Punti: 204  Mosse: 224]
 Taken.
 
 >put emerald in case
-[Living Room — Punti: 214  Mosse: 225]
 Done.
 
 >put scarab in case
-[Living Room — Punti: 219  Mosse: 226]
 Done.
 
 >drop shovel
-[Living Room — Punti: 219  Mosse: 227]
 Dropped.
 
 >drop buoy
-[Living Room — Punti: 219  Mosse: 228]
 Dropped.
 
 >take lamp
-[Living Room — Punti: 219  Mosse: 229]
 Taken.
 
 >take screwdriver
-[Living Room — Punti: 219  Mosse: 230]
 Taken.
 
 >e
-[Kitchen — Punti: 219  Mosse: 231]
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
@@ -1250,15 +1017,12 @@ The glass bottle contains:
   A quantity of water
 
 >open sack
-[Kitchen — Punti: 219  Mosse: 232]
 Opening the brown sack reveals a lunch, and a clove of garlic.
 
 >take garlic
-[Kitchen — Punti: 219  Mosse: 233]
 Taken.
 
 >w
-[Living Room — Punti: 219  Mosse: 234]
 Living Room
 There is a red buoy here.
 There is a shovel here.
@@ -1281,174 +1045,137 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >d
-[Cellar — Punti: 219  Mosse: 235]
 Cellar
 There is a bloody axe here.
 
 >n
-[The Troll Room — Punti: 219  Mosse: 236]
 The Troll Room
 
 >e
-[East-West Passage — Punti: 219  Mosse: 237]
 East-West Passage
 
 >e
-[Round Room — Punti: 219  Mosse: 238]
 Round Room
 
 >s
-[Narrow Passage — Punti: 219  Mosse: 239]
 Narrow Passage
 
 >s
-[Mirror Room — Punti: 219  Mosse: 240]
 Mirror Room
 
 >rub mirror
-[Mirror Room — Punti: 219  Mosse: 241]
 There is a rumble from deep within the earth and the room shakes.
 
 >n
-[Cold Passage — Punti: 219  Mosse: 242]
 Cold Passage
 This is a cold and damp corridor where a long east-west passageway turns into a southward path.
 
 >w
-[Slide Room — Punti: 219  Mosse: 243]
 Slide Room
 This is a small chamber, which appears to have been part of a coal mine. On the south wall of the chamber the letters "Granite Wall" are etched in the rock. To the east is a long passage, and there is a steep metal slide twisting downward. To the north is a small opening.
 
 >n
-[Mine Entrance — Punti: 219  Mosse: 244]
 Mine Entrance
 You are standing at the entrance of what might have been a coal mine. The shaft enters the west wall, and there is another exit on the south end of the room.
 
 >w
-[Squeaky Room — Punti: 219  Mosse: 245]
 Squeaky Room
 You are in a small room. Strange squeaky sounds may be heard coming from the passage at the north end. You may also escape to the east.
 
 >n
-[Bat Room — Punti: 219  Mosse: 246]
 Bat Room
 You are in a small room which has doors only to the east and south.
 In the corner of the room on the ceiling is a large vampire bat who is obviously deranged and holding his nose.
 There is an exquisite jade figurine here.
 
 >take jade
-[Bat Room — Punti: 224  Mosse: 247]
 Taken.
 
 >e
-[Shaft Room — Punti: 224  Mosse: 248]
 Shaft Room
 This is a large room, in the middle of which is a small shaft descending through the floor into darkness below. To the west and the north are exits from this room. Constructed over the top of the shaft is a metal framework to which a heavy iron chain is attached.
 At the end of the chain is a basket.
 
 >put torch in basket
-[Shaft Room — Punti: 224  Mosse: 249]
 Done.
 
 >put screwdriver in basket
-[Shaft Room — Punti: 224  Mosse: 250]
 Done.
 
 >turn on lamp
-[Shaft Room — Punti: 224  Mosse: 251]
 The brass lantern is now on.
 
 >n
-[Smelly Room — Punti: 224  Mosse: 252]
 Smelly Room
 This is a small nondescript room. However, from the direction of a small descending staircase a foul odor can be detected. To the south is a narrow tunnel.
 
 >d
-[Gas Room — Punti: 224  Mosse: 253]
 Gas Room
 This is a small room which smells strongly of coal gas. There is a short climb up some stairs and a narrow tunnel leading east.
 There is a sapphire-encrusted bracelet here.
 
 >take bracelet
-[Gas Room — Punti: 229  Mosse: 254]
 Taken.
 
 >e
-[Coal Mine — Punti: 229  Mosse: 255]
 Coal Mine
 This is a nondescript part of a coal mine.
 
 >ne
-[Coal Mine — Punti: 229  Mosse: 256]
 Coal Mine
 This is a nondescript part of a coal mine.
 
 >se
-[Coal Mine — Punti: 229  Mosse: 257]
 Coal Mine
 This is a nondescript part of a coal mine.
 
 >sw
-[Coal Mine — Punti: 229  Mosse: 258]
 Coal Mine
 This is a nondescript part of a coal mine.
 There is a ZORK owner's manual here.
 
 >d
-[Ladder Top — Punti: 229  Mosse: 259]
 Ladder Top
 This is a very small room. In the corner is a rickety wooden ladder, leading downward. It might be safe to descend. There is also a staircase leading upward.
 
 >d
-[Ladder Bottom — Punti: 229  Mosse: 260]
 Ladder Bottom
 This is a rather wide room. On one side is the bottom of a narrow wooden ladder. To the west and the south are passages leaving the room.
 
 >s
-[Dead End — Punti: 229  Mosse: 261]
 Dead End
 You have come to a dead end in the mine.
 There is a small pile of coal here.
 
 >take coal
-[Dead End — Punti: 229  Mosse: 262]
 Taken.
 
 >n
-[Ladder Bottom — Punti: 229  Mosse: 263]
 Ladder Bottom
 
 >u
-[Ladder Top — Punti: 229  Mosse: 264]
 Ladder Top
 
 >u
-[Coal Mine — Punti: 229  Mosse: 265]
 Coal Mine
 There is a ZORK owner's manual here.
 
 >n
-[Coal Mine — Punti: 229  Mosse: 266]
 Coal Mine
 
 >e
-[Coal Mine — Punti: 229  Mosse: 267]
 Coal Mine
 
 >s
-[Coal Mine — Punti: 229  Mosse: 268]
 Coal Mine
 
 >n
-[Gas Room — Punti: 229  Mosse: 269]
 Gas Room
 
 >u
-[Smelly Room — Punti: 229  Mosse: 270]
 Smelly Room
 
 >s
-[Shaft Room — Punti: 229  Mosse: 271]
 Shaft Room
 At the end of the chain is a basket.
 The basket contains:
@@ -1456,61 +1183,48 @@ The basket contains:
   A torch (providing light)
 
 >put coal in basket
-[Shaft Room — Punti: 229  Mosse: 272]
 Done.
 
 >lower basket
-[Shaft Room — Punti: 229  Mosse: 273]
 The basket is lowered to the bottom of the shaft.
 
 >n
-[Smelly Room — Punti: 229  Mosse: 274]
 Smelly Room
 
 >d
-[Gas Room — Punti: 229  Mosse: 275]
 Gas Room
 
 >e
-[Coal Mine — Punti: 229  Mosse: 276]
 Coal Mine
 
 >ne
-[Coal Mine — Punti: 229  Mosse: 277]
 Coal Mine
 
 >se
-[Coal Mine — Punti: 229  Mosse: 278]
 Coal Mine
 
 >sw
-[Coal Mine — Punti: 229  Mosse: 279]
 Coal Mine
 There is a ZORK owner's manual here.
 
 >d
-[Ladder Top — Punti: 229  Mosse: 280]
 Ladder Top
 
 >d
-[Ladder Bottom — Punti: 229  Mosse: 281]
 Ladder Bottom
 
 >w
-[Timber Room — Punti: 229  Mosse: 282]
 Timber Room
 This is a long and narrow passage, which is cluttered with broken timbers. A wide passage comes from the east and turns at the west end of the room into a very narrow passageway. From the west comes a strong draft.
 There is a broken timber here.
 
 >drop all
-[Timber Room — Punti: 229  Mosse: 283]
 sapphire-encrusted bracelet: Dropped.
 jade figurine: Dropped.
 clove of garlic: Dropped.
 brass lantern: Dropped.
 
 >w
-[Drafty Room — Punti: 229  Mosse: 284]
 Drafty Room
 This is a small drafty room in which is the bottom of a long shaft. To the south is a passageway and to the east a very narrow passage. In the shaft can be seen a heavy iron chain.
 At the end of the chain is a basket.
@@ -1520,65 +1234,50 @@ The basket contains:
   A torch (providing light)
 
 >take coal
-[Drafty Room — Punti: 242  Mosse: 285]
 Taken.
 
 >take screwdriver
-[Drafty Room — Punti: 242  Mosse: 286]
 Taken.
 
 >take torch
-[Drafty Room — Punti: 242  Mosse: 287]
 Taken.
 
 >s
-[Machine Room — Punti: 242  Mosse: 288]
 Machine Room
 This is a large, cold room whose sole exit is to the north. In one corner there is a machine which is reminiscent of a clothes dryer. On its face is a switch which is labelled "START". The switch does not appear to be manipulable by any human hand (unless the fingers are about 1/16 by 1/4 inch). On the front of the machine is a large lid, which is closed.
 
 >open lid
-[Machine Room — Punti: 242  Mosse: 289]
 The lid opens.
 
 >put coal in machine
-[Machine Room — Punti: 242  Mosse: 290]
 Done.
 
 >close lid
-[Machine Room — Punti: 242  Mosse: 291]
 The lid closes.
 
 >turn switch with screwdriver
-[Machine Room — Punti: 242  Mosse: 292]
 The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre noises. After a few moments, the excitement abates.
 
 >open lid
-[Machine Room — Punti: 242  Mosse: 293]
 The lid opens, revealing a huge diamond.
 
 >take diamond
-[Machine Room — Punti: 252  Mosse: 294]
 Taken.
 
 >n
-[Drafty Room — Punti: 252  Mosse: 295]
 Drafty Room
 At the end of the chain is a basket.
 
 >put diamond in basket
-[Drafty Room — Punti: 252  Mosse: 296]
 Done.
 
 >put torch in basket
-[Drafty Room — Punti: 252  Mosse: 297]
 Done.
 
 >put screwdriver in basket
-[Drafty Room — Punti: 252  Mosse: 298]
 Done.
 
 >e
-[Timber Room — Punti: 252  Mosse: 299]
 Timber Room
 There is a brass lantern (battery-powered) here.
 There is a clove of garlic here.
@@ -1587,95 +1286,73 @@ There is a sapphire-encrusted bracelet here.
 There is a broken timber here.
 
 >take lamp
-[Timber Room — Punti: 252  Mosse: 300]
 Taken.
 
 >take garlic
-[Timber Room — Punti: 252  Mosse: 301]
 Taken.
 
 >take jade
-[Timber Room — Punti: 252  Mosse: 302]
 Taken.
 
 >take bracelet
-[Timber Room — Punti: 252  Mosse: 303]
 Taken.
 
 >e
-[Ladder Bottom — Punti: 252  Mosse: 304]
 Ladder Bottom
 
 >u
-[Ladder Top — Punti: 252  Mosse: 305]
 Ladder Top
 
 >u
-[Coal Mine — Punti: 252  Mosse: 306]
 Coal Mine
 There is a ZORK owner's manual here.
 
 >n
-[Coal Mine — Punti: 252  Mosse: 307]
 Coal Mine
 
 >e
-[Coal Mine — Punti: 252  Mosse: 308]
 Coal Mine
 
 >s
-[Coal Mine — Punti: 252  Mosse: 309]
 Coal Mine
 
 >n
-[Gas Room — Punti: 252  Mosse: 310]
 Gas Room
 
 >u
-[Smelly Room — Punti: 252  Mosse: 311]
 Smelly Room
 
 >s
-[Shaft Room — Punti: 252  Mosse: 312]
 Shaft Room
 From the chain is suspended a basket.
 
 >raise basket
-[Shaft Room — Punti: 252  Mosse: 313]
 The basket is raised to the top of the shaft.
 
 >take diamond
-[Shaft Room — Punti: 252  Mosse: 314]
 Taken.
 
 >take torch
-[Shaft Room — Punti: 252  Mosse: 315]
 Taken.
 
 >w
-[Bat Room — Punti: 252  Mosse: 316]
 Bat Room
 In the corner of the room on the ceiling is a large vampire bat who is obviously deranged and holding his nose.
 
 >s
-[Squeaky Room — Punti: 252  Mosse: 317]
 Squeaky Room
 
 >e
-[Mine Entrance — Punti: 252  Mosse: 318]
 Mine Entrance
 
 >s
-[Slide Room — Punti: 252  Mosse: 319]
 Slide Room
 
 >d
-[Cellar — Punti: 252  Mosse: 320]
 Cellar
 There is a bloody axe here.
 
 >u
-[Living Room — Punti: 252  Mosse: 321]
 Living Room
 There is a red buoy here.
 There is a shovel here.
@@ -1698,96 +1375,73 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put jade in case
-[Living Room — Punti: 257  Mosse: 322]
 Done.
 
 >put bracelet in case
-[Living Room — Punti: 262  Mosse: 323]
 Done.
 
 >put diamond in case
-[Living Room — Punti: 272  Mosse: 324]
 Done.
 
 >put torch in case
-[Living Room — Punti: 278  Mosse: 325]
 Done.
 
 >drop lamp
-[Living Room — Punti: 278  Mosse: 326]
 Dropped.
 
 >drop garlic
-[Living Room — Punti: 278  Mosse: 327]
 Dropped.
 
 >diagnose
-[Living Room — Punti: 278  Mosse: 328]
 You are in perfect health.
 You can survive several wounds.
 
 >wait
-[Living Room — Punti: 278  Mosse: 331]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 334]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 337]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 340]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 343]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 346]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 349]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 352]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 355]
 Time passes...
 
 >wait
-[Living Room — Punti: 278  Mosse: 358]
 Time passes...
 
 >take torch
-[Living Room — Punti: 272  Mosse: 359]
 Taken.
 
 >take sword
-[Living Room — Punti: 272  Mosse: 360]
 Taken.
 
 >take egg
-[Living Room — Punti: 272  Mosse: 361]
 Taken.
 
 >w
-[Strange Passage — Punti: 272  Mosse: 362]
 Strange Passage
 
 >w
-[Cyclops Room — Punti: 272  Mosse: 363]
 Cyclops Room
 
 >u
-[Treasure Room — Punti: 297  Mosse: 364]
 You hear a scream of anguish as you violate the robber's hideaway. Using passages unknown to you, he rushes to its defense.
 The thief gestures mysteriously, and the treasures in the room suddenly vanish.
 
@@ -1799,45 +1453,36 @@ Your sword has begun to glow very brightly.
 You dodge as the thief comes in low.
 
 >give egg to thief
-[Treasure Room — Punti: 297  Mosse: 365]
 The thief is taken aback by your unexpected generosity, but accepts the jewel-encrusted egg and stops to admire its beauty.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 366]
 Your sword pinks the thief on the wrist, but it's not serious.
 The thief stabs nonchalantly with his stiletto and misses.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 367]
 The thief is struck on the arm; blood begins to trickle down.
 The thief rams the haft of his blade into your stomach, leaving you out of breath.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 368]
 You are still recovering from that last blow, so your attack is ineffective.
 The thief slowly approaches, strikes like a snake, and leaves you wounded.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 369]
 Slash! Your blow lands! That one hit an artery, it could be serious!
 The thief rams the haft of his blade into your stomach, leaving you out of breath.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 370]
 You are still recovering from that last blow, so your attack is ineffective.
 The thief tries to sneak past your guard, but you twist away.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 371]
 The thief is confused and can't fight back.
 The thief slowly regains his feet.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 372]
 The haft of your sword knocks out the thief.
 
 >kill thief with sword
-[Treasure Room — Punti: 297  Mosse: 373]
 The unconscious thief cannot defend himself: He dies.
 Almost as soon as the thief breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.
 As the thief dies, the power of his magic decreases, and his treasures reappear:
@@ -1848,7 +1493,6 @@ The chalice is now safe to take.
 Your sword is no longer glowing.
 
 >look
-[Treasure Room — Punti: 297  Mosse: 374]
 Treasure Room
 This is a large room, whose east wall is solid granite. A number of discarded bags, which crumble at your touch, are scattered about on the floor. There is an exit down a staircase.
 There is a jewel-encrusted egg here.
@@ -1858,31 +1502,24 @@ On the ground is a large platinum bar.
 There is a silver chalice, intricately engraved, here.
 
 >drop sword
-[Treasure Room — Punti: 297  Mosse: 375]
 Dropped.
 
 >take egg
-[Treasure Room — Punti: 297  Mosse: 376]
 Taken.
 
 >take bar
-[Treasure Room — Punti: 307  Mosse: 377]
 Taken.
 
 >take chalice
-[Treasure Room — Punti: 317  Mosse: 378]
 Taken.
 
 >d
-[Cyclops Room — Punti: 317  Mosse: 379]
 Cyclops Room
 
 >e
-[Strange Passage — Punti: 317  Mosse: 380]
 Strange Passage
 
 >e
-[Living Room — Punti: 317  Mosse: 381]
 Living Room
 There is a clove of garlic here.
 There is a brass lantern (battery-powered) here.
@@ -1908,28 +1545,22 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put chalice in case
-[Living Room — Punti: 322  Mosse: 382]
 Done.
 
 >put bar in case
-[Living Room — Punti: 327  Mosse: 383]
 Done.
 
 >put torch in case
-[Living Room — Punti: 333  Mosse: 384]
 Done.
 The lamp appears a bit dimmer.
 
 >take canary
-[Living Room — Punti: 339  Mosse: 385]
 Taken.
 
 >put egg in case
-[Living Room — Punti: 344  Mosse: 386]
 Done.
 
 >e
-[Kitchen — Punti: 344  Mosse: 387]
 Kitchen
 A bottle is sitting on the table.
 The glass bottle contains:
@@ -1939,36 +1570,28 @@ The brown sack contains:
   A lunch
 
 >e
-[Behind House — Punti: 344  Mosse: 388]
 Behind House
 
 >n
-[North of House — Punti: 344  Mosse: 389]
 North of House
 
 >n
-[Forest Path — Punti: 344  Mosse: 390]
 Forest Path
 You hear in the distance the chirping of a song bird.
 
 >wind canary
-[Forest Path — Punti: 344  Mosse: 391]
 The canary chirps, slightly off-key, an aria from a forgotten opera. From out of the greenery flies a lovely songbird. It perches on a limb just over your head and opens its beak to sing. As it does so a beautiful brass bauble drops from its mouth, bounces off the top of your head, and lands glimmering in the grass. As the canary winds down, the songbird flies away.
 
 >take bauble
-[Forest Path — Punti: 345  Mosse: 392]
 Taken.
 
 >s
-[North of House — Punti: 345  Mosse: 393]
 North of House
 
 >e
-[Behind House — Punti: 345  Mosse: 394]
 Behind House
 
 >w
-[Kitchen — Punti: 345  Mosse: 395]
 Kitchen
 A bottle is sitting on the table.
 The glass bottle contains:
@@ -1978,7 +1601,6 @@ The brown sack contains:
   A lunch
 
 >w
-[Living Room — Punti: 345  Mosse: 396]
 Living Room
 There is a clove of garlic here.
 There is a brass lantern (battery-powered) here.
@@ -2008,16 +1630,13 @@ Your collection of treasures consists of:
     A leather bag of coins
 
 >put bauble in case
-[Living Room — Punti: 346  Mosse: 397]
 Done.
 
 >put canary in case
-[Living Room — Punti: 350  Mosse: 398]
 Done.
 An almost inaudible voice whispers in your ear, "Look to your treasures for the final secret."
 
 >e
-[Kitchen — Punti: 350  Mosse: 399]
 Kitchen
 A bottle is sitting on the table.
 The glass bottle contains:
@@ -2027,21 +1646,17 @@ The brown sack contains:
   A lunch
 
 >e
-[Behind House — Punti: 350  Mosse: 400]
 Behind House
 
 >n
-[North of House — Punti: 350  Mosse: 401]
 North of House
 
 >w
-[West of House — Punti: 350  Mosse: 402]
 West of House
 You are standing in an open field west of a white house, with a boarded front door. A secret path leads southwest into the forest.
 There is a small mailbox here.
 
 >sw
-[Stone Barrow — Punti: 350  Mosse: 403]
 Stone Barrow
 You are standing in front of a massive barrow of stone. In the east face is a huge stone door which is open. You cannot see into the dark of the tomb.
 

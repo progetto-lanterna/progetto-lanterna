@@ -416,7 +416,7 @@ footbridge, and beyond a path leads into a dark tunnel. Above the
 bridge, floating in the air, is a large sign. It reads:  All ye who
 stand before this bridge have completed a great and perilous adventure
 which has tested your wit and courage. You have mastered">
-		<COND (<EQUAL? <BAND <GETB 0 1> 8> 0>
+		<COND (<NOT <TANDY?>>
 		       <TELL "
 the first part of the ZORK trilogy. Those who pass over this bridge must be
 prepared to undertake an even greater adventure that will severely test your
@@ -3861,7 +3861,7 @@ livelihood.">>>>
 				      <SET T <GETPT ,HERE .P>>
 				      <SET L <PTSIZE .T>>
 				      <COND (<EQUAL? .L ,UEXIT ,CEXIT ,DEXIT>
-					     <COND (<INFESTED? <GETB .T 0>>
+					     <COND (<INFESTED? <GET/B .T ,REXIT>>
 						    <SET NG 1>
 						    <RETURN>)>)>)>>)>
 		<COND (<EQUAL? .NG .G> <RFALSE>)

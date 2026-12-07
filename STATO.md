@@ -18,15 +18,14 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - Zork II: corretto un errore del sorgente originale in `DREARY-ROOM-FCN`
   (`2actions.zil`, clausola `(T <PCHECK> <RFALSE>)` fuori dal COND). Il vecchio
   compilatore la eseguiva comunque: ora è dentro il COND e il comportamento non cambia.
-- **Fase 2, v5: compila ma non si gioca ancora.** In ZILF la v5 è `<VERSION XZIP>`
-  (`ZIP` = v3). Il codice di Zork dà per scontato il formato v3:
-  - `gparser.zil`: `P-PSOFF`/`P-P1OFF` vanno da 4/5 a 6/7 (parole del dizionario
-    di 6 byte). Provato: con questa modifica il parser funziona;
-  - `gverbs.zil`: uscite delle stanze. In v5 gli oggetti sono a 16 bit, quindi
-    UEXIT..DEXIT hanno altre dimensioni e servono GET al posto di GETB (vedi
-    `zillib/verbs.zil` di ZILF). Da fare;
-  - da controllare gli altri `GETB` su oggetti (GLOBAL, PSEUDO...) e scrivere la
-    riga di stato, che in v5 deve disegnare il gioco.
+- **Zork I in v5: fatto.** Lo stesso sorgente compila in v3 (`<VERSION ZIP>`) e in v5
+  (`<VERSION XZIP>`; `test/verifica.sh zork1 v5` lo fa da solo). Le differenze
+  sono raccolte in macro in fondo a `gmacros.zil` (`GET/B`, `OBJLIST-MEMQ`,
+  `ADJ-VALUE`, `READ-INPUT`, `TANDY?`) e in costanti condizionate (uscite in
+  `gverbs.zil`, offset del dizionario in `gparser.zil`). In v5 la riga di stato la
+  disegna `STATUS-LINE`. Parole troncate a 6 lettere scritte per intero (NORTHEAST,
+  SOUTHEAST, INFLATE, BEAUTIFUL, COLONIAL, INFLATED/INFLATABLE). La soluzione dà lo
+  stesso output, riga per riga, in v3 e in v5 (tolta la riga di stato).
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -53,7 +52,7 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Portare Zork I in v5 (vedi sopra), usando `test/verifica.sh` come controllo.
-2. Soluzioni complete di Zork II e III.
-3. Progettare il parser italiano.
+1. Passare definitivamente Zork I alla v5 (`<VERSION XZIP>` in `zork1.zil`).
+2. Progettare il parser italiano e cominciare la traduzione di Zork I.
+3. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 4. GitHub (org dedicata, repo pubblico) quando Cristian decide.

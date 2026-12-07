@@ -6,13 +6,16 @@ mosse, fino all'ingresso nel tumulo. Va giocata con `--seed 1`, perché i duelli
 servono proprio a far vincere il duello con questo seme.
 
 ```sh
-test/verifica.sh zork1              # ricompila, gioca, confronta
+test/verifica.sh zork1              # v3: ricompila, gioca, confronta
+test/verifica.sh zork1 v5           # lo stesso, compilando in v5 (XZIP)
 test/verifica.sh zork1 --aggiorna   # accetta l'output attuale come nuovo riferimento
 ```
 
 Lo script copia il gioco in `build/`, lo compila con ZILF, gioca la soluzione e
 controlla due cose: che si arrivi a 350 punti e che l'output sia identico a
-`attesi/zork1.txt`, tolta la riga con release e numero di serie.
+`attesi/zork1.txt`. Dal confronto restano fuori la riga con release e numero di
+serie e la riga di stato (in v3 la scrive l'interprete, in v5 il gioco), così lo
+stesso file vale per entrambe le versioni.
 ZILF si cerca in `%LOCALAPPDATA%\Programs\zilf-1.10.0\bin` oppure nella
 variabile `ZILF`.
 

@@ -1,29 +1,47 @@
 #!/bin/sh
 # Ricompila un gioco con ZILF, gioca la soluzione completa e confronta l'output
-# con quello atteso. Uso: test/verifica.sh [zork1] [--aggiorna]
-# ZILF va indicato con la variabile ZILF (cartella bin), se non è nel PATH.
+# con quello atteso.
+#
+#   test/verifica.sh [gioco] [v3|v5] [--aggiorna]     (predefiniti: zork1 v3)
+#
+# ZILF va indicato con la variabile ZILF (cartella bin), se non è nella
+# posizione predefinita.
 set -e
 cd "$(dirname "$0")/.."
-GIOCO=${1:-zork1}
+GIOCO=zork1; VER=v3; AGGIORNA=
+for a in "$@"; do
+  case "$a" in
+    v3|v5) VER=$a ;;
+    --aggiorna) AGGIORNA=1 ;;
+    *) GIOCO=$a ;;
+  esac
+done
 SEME=1
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
 LANTERNA=motore/target/release/lanterna
+DIR="build/$GIOCO-$VER"
 
-rm -rf "build/$GIOCO" && mkdir -p build && cp -r "giochi/$GIOCO" "build/$GIOCO"
-( cd "build/$GIOCO" && "$ZILF_BIN/zilf" "$GIOCO.zil" > zilf.log 2>&1 ) \
-  || { cat "build/$GIOCO/zilf.log"; exit 1; }
-STORY=$(ls "build/$GIOCO/$GIOCO".z[0-9])
+rm -rf "$DIR" && mkdir -p build && cp -r "giochi/$GIOCO" "$DIR"
+if [ "$VER" = v5 ]; then
+  sed -i 's/^<VERSION ZIP>/<VERSION XZIP>/' "$DIR/$GIOCO.zil"
+fi
+( cd "$DIR" && "$ZILF_BIN/zilf" "$GIOCO.zil" > zilf.log 2>&1 ) \
+  || { cat "$DIR/zilf.log"; exit 1; }
+STORY=$(ls "$DIR/$GIOCO".z[0-9])
 
-# La riga con release e numero di serie cambia a ogni build: la si toglie.
+# Si tolgono la riga con release e numero di serie (cambia a ogni build) e la
+# riga di stato, che in v3 la scrive l'interprete e in v5 il gioco.
 "$LANTERNA" "$STORY" --script "test/$GIOCO-soluzione.txt" --seed $SEME \
-  --save-dir "build/$GIOCO" | grep -v '^Release ' > "build/$GIOCO/uscita.txt"
+  --save-dir "$DIR" > "$DIR/uscita-completa.txt"
+grep -v -e '^Release ' -e '^\[.*\(Punti\|Score\):' "$DIR/uscita-completa.txt" \
+  > "$DIR/uscita.txt" || true
 
-if [ "$2" = "--aggiorna" ]; then
-  cp "build/$GIOCO/uscita.txt" "test/attesi/$GIOCO.txt"
+if [ -n "$AGGIORNA" ]; then
+  cp "$DIR/uscita.txt" "test/attesi/$GIOCO.txt"
   echo "aggiornato test/attesi/$GIOCO.txt"
 fi
-grep -q 'Your score is 350 (total of 350 points)' "build/$GIOCO/uscita.txt" \
+grep -q 'Your score is 350 (total of 350 points)' "$DIR/uscita.txt" \
   || { echo "ERRORE: la soluzione non arriva a 350 punti"; exit 1; }
-diff -u "test/attesi/$GIOCO.txt" "build/$GIOCO/uscita.txt" > "build/$GIOCO/differenze.txt" \
-  || { echo "ERRORE: l'output è cambiato, vedi build/$GIOCO/differenze.txt"; exit 1; }
-echo "ok: $GIOCO ($STORY) arriva a 350 punti e l'output è quello atteso"
+diff -u "test/attesi/$GIOCO.txt" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
+  || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
+echo "ok: $GIOCO $VER ($STORY) arriva a 350 punti e l'output è quello atteso"
