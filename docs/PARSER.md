@@ -68,8 +68,9 @@ READ  ->  NORMALIZZA  ->  LEX  ->  ENCLITICHE  ->  parser di Zork  ->  azione
 
 **NORMALIZZA** lavora sul buffer di testo, carattere per carattere:
 - lettere accentate -> lettera semplice (`à`->`a`, `è`/`é`->`e`, ...);
-- apostrofo (`'` e `’`) -> spazio: `l'ascia` -> `l ascia`,
-  `d'ottone` -> `d ottone`;
+- dopo un apostrofo si aggiunge uno spazio: `l'ascia` -> `l' ascia`,
+  `d'ottone` -> `d' ottone` (l'apostrofo tipografico `’` lo converte già
+  l'interprete);
 - trattino -> niente: `nord-est` -> `nordest`.
 
 Tutte le parole del dizionario sono quindi **senza accenti**. Gli accenti
@@ -95,7 +96,10 @@ resta un verbo noto, si riscrive il buffer come "verbo + esso" e si rifà
 
 ## 4. Vocabolario
 
-**Parole da ignorare (BUZZ):** il lo la i gli le l un uno una un'. E anche
+**Parole da ignorare (BUZZ):** il lo la i gli le l' un uno una un'.
+L'apostrofo resta nella parola (`l'`, `un'`, `dell'`...): la normalizzazione
+aggiunge solo uno spazio dopo, così `l'` non si confonde con la `l` inglese
+(LOOK) e `all'` con ALL. E anche
 `di` con le sue forme articolate (del dello della dell dei degli delle),
 dentro le frasi nominali: `lanterna di ottone`, `cassetta delle lettere`.
 
@@ -255,9 +259,9 @@ per le differenze. Il piano è:
 1. Unificazione dei file G in `giochi/comune/`.
    Verifica: `test/verifica.sh zork1` (v5 e v3) uguale a prima; Zork II e
    III compilano ancora in v3.
-2. Normalizzazione + enclitiche, con un comando di debug (solo nelle build
-   di test) che stampa come è stata capita la frase. Verifica: un file
-   `test/parser-it.txt` di frasi con il risultato atteso.
+2. [fatto] Normalizzazione + enclitiche (`giochi/comune/normalizza.zil`),
+   con il comando `$analisi` che stampa come è stata capita la frase.
+   Verifica: `python test/parser.py` con le frasi di `test/parser-it.txt`.
 3. Vocabolario bilingue: preposizioni, articoli, direzioni, verbi.
    Verifica: la soluzione inglese passa ancora, e nasce
    `test/zork1-soluzione-it.txt`.

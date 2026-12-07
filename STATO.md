@@ -32,6 +32,11 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - **File G riuniti in `giochi/comune/`** (passo 1 di PARSER.md): Zork II e III
   ricompilati con la copia comune danno story file identici byte per byte agli
   originali ricompilati; Zork I passa i test in v5 e v3.
+- **Normalizzazione dell'input** (passo 2): `giochi/comune/normalizza.zil`, solo
+  v5. Accenti, elisioni (`l'` resta una parola), trattini, pronomi attaccati
+  (`prendilo`, `accenderla`) e staccati (`prendi la`), `i` articolo. Comando di
+  debug `$analisi`; test `python test/parser.py` (28/28). Primi verbi italiani:
+  prendi/prendere/prendo, apri/aprire/apro. L'interprete converte `’` in `'`.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -58,6 +63,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Parser italiano, passo 2 di `docs/PARSER.md`: normalizzazione ed enclitiche.
+1. Parser italiano, passo 3 di `docs/PARSER.md`: vocabolario bilingue.
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

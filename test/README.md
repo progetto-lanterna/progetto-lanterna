@@ -25,3 +25,16 @@ Note:
   oggetti nella stessa stanza.
 - Quando il testo diventerà italiano, l'output atteso andrà rigenerato e i
   comandi della soluzione tradotti. Conviene tenere entrambe le versioni.
+
+## Parser italiano
+
+```sh
+python test/parser.py               # compila Zork I in v5 e prova test/parser-it.txt
+```
+
+`parser-it.txt` contiene coppie `frase = riferimento`: il gioco deve capirle
+allo stesso modo (stessa azione, stessi oggetti). Le coppie si provano con la
+modalità di analisi (comando `$analisi`, solo v5), in cui il gioco stampa
+come ha capito la frase, per esempio `[96: small mailbox /]`, senza eseguirla
+e senza far passare il tempo. Le righe `> comando` invece vengono eseguite
+davvero, per portare il gioco nella situazione giusta.

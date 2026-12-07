@@ -236,8 +236,11 @@ impl Machine {
             self.output.push('\n');
         }
         let lower = line.trim_end_matches(['\n', '\r']).to_lowercase();
+        // Gli apostrofi tipografici (’ ‘), frequenti con tastiere e correttori,
+        // non esistono in ZSCII: diventano l'apostrofo semplice.
         let zs: Vec<u8> = lower
             .chars()
+            .map(|c| if matches!(c, '\u{2019}' | '\u{2018}') { '\'' } else { c })
             .filter_map(|c| text::char_to_zscii(c, &self.unicode))
             .filter(|&z| z != 13 && z < 256)
             .map(|z| z as u8)

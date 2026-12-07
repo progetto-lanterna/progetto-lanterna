@@ -166,6 +166,7 @@
 	  <FORM ZMEMQB .ITM .PT <FORM - <FORM PTSIZE .PT> 1>>>
   <DEFMAC ADJ-VALUE ('WRD) <FORM WT? .WRD ',PS?ADJECTIVE ',P1?ADJECTIVE>>
   <DEFMAC READ-INPUT ('BUF 'LEX) <FORM READ .BUF .LEX>>
+  <DEFMAC PARSER-OK? () <FORM SETG P-WON <FORM PARSER>>>
   ;"Bit 3 dei flag dell'header: in v3 indica l'edizione Tandy."
   <DEFMAC TANDY? () <FORM NOT <FORM EQUAL? <FORM BAND <FORM GETB 0 1> 8> 0>>>)
  (T
@@ -176,7 +177,11 @@
   <DEFMAC ADJ-VALUE ('WRD)
 	  <FORM AND <FORM WT? .WRD ',PS?ADJECTIVE> .WRD>>
   <DEFMAC READ-INPUT ('BUF 'LEX)
-	  <FORM PROG () <FORM STATUS-LINE> <FORM READ .BUF .LEX>>>
+	  <FORM PROG () <FORM STATUS-LINE> <FORM READ .BUF .LEX>
+		<FORM NORMALIZZA .BUF .LEX>>>
+  ;"Dopo il parser: con l'analisi attiva (normalizza.zil) non si esegue."
+  <DEFMAC PARSER-OK? ()
+	  <FORM AND <FORM SETG P-WON <FORM PARSER>> <FORM NOT <FORM ANALISI>>>>
   ;"In v5 lo stesso bit vuol dire 'grassetto disponibile': niente Tandy."
   <DEFMAC TANDY? () <>>
   <ROUTINE STATUS-LINE ("AUX" (W <GETB 0 33>) (C 0))

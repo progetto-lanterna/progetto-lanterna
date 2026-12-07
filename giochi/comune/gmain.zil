@@ -39,7 +39,7 @@
      <SET CNT 0>
      <SET OBJ <>>
      <SET PTBL T>
-     <COND (<SETG P-WON <PARSER>>
+     <COND (<PARSER-OK?>
 	    <SET ICNT <GET ,P-PRSI ,P-MATCHLEN>>
 	    <SET OCNT <GET ,P-PRSO ,P-MATCHLEN>>
 	    <COND (<AND ,P-IT-OBJECT <ACCESSIBLE? ,P-IT-OBJECT>>

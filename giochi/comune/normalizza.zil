@@ -1,0 +1,187 @@
+"NORMALIZZA - Progetto Lanterna (MIT, (c) 2026 Cristian Castellari)
+
+ Prepara l'input italiano prima che lo analizzi il parser di Zork.
+ Funziona solo in v5, dove il gioco può ridividere la riga in parole (LEX).
+ Vedi docs/PARSER.md, paragrafo 3.
+
+ 1. Sul testo: lettere accentate -> lettera semplice; dopo un apostrofo si
+    aggiunge uno spazio (l'ascia -> l' ascia); i trattini spariscono
+    (nord-est -> nordest). Poi si rifà la divisione in parole.
+ 2. Sulle parole sconosciute: un pronome attaccato al verbo diventa una
+    parola a parte (prendilo -> prendi it, accenderla -> accendere it).
+ 3. Sulle parole note: lo/la/li/le in fondo alla frase, o prima di una
+    preposizione, sono pronomi (prendi la -> prendi it); 'i' dopo la prima
+    parola è un articolo, non INVENTORY."
+
+<VERSION? (ZIP) (T
+
+<CONSTANT NORM-MAX 120>
+
+;"Testo di lavoro (formato v5: byte 0 = massimo, byte 1 = lunghezza, poi i
+  caratteri) e una lexv piccola per cercare una parola nel dizionario."
+<GLOBAL NORM-BUF <ITABLE 122 (BYTE) 0>>
+<GLOBAL NORM-LEX <ITABLE 2 (LEXV) 0 #BYTE 0 #BYTE 0>>
+
+;"Lettera semplice per i caratteri ZSCII 155-223 della tabella Unicode
+  predefinita; 0 = carattere lasciato com'è."
+<CONSTANT NORM-ACCENTI
+	<TABLE (BYTE)
+	       97 111 117  97 111 117   0   0   0 101 105 121 101 105  ;"155-168"
+	       97 101 105 111 117 121  97 101 105 111 117 121           ;"169-180"
+	       97 101 105 111 117  97 101 105 111 117                   ;"181-190 à..Ù"
+	       97 101 105 111 117  97 101 105 111 117                   ;"191-200"
+	       97  97 111 111  97 110 111  97 110 111                   ;"201-210"
+	        0   0  99  99   0   0   0   0   0   0   0   0   0>>     ;"211-223"
+
+<ROUTINE NORMALIZZA (BUF LEX "AUX" (LEN <GETB .BUF 1>) (I 0) (J 0) C
+				   (CAMBIATO <>))
+	<REPEAT ()
+		<COND (<NOT <L? .I .LEN>> <RETURN>)>
+		<SET C <GETB .BUF <+ .I 2>>>
+		<SET I <+ .I 1>>
+		<COND (<AND <G? .C 154> <L? .C 224>
+			    <NOT <ZERO? <GETB ,NORM-ACCENTI <- .C 155>>>>>
+		       <SET C <GETB ,NORM-ACCENTI <- .C 155>>>
+		       <SET CAMBIATO T>)>
+		<COND (<EQUAL? .C 45>			;"trattino: via"
+		       <SET CAMBIATO T>)
+		      (<L? .J ,NORM-MAX>
+		       <PUTB ,NORM-BUF <+ .J 2> .C>
+		       <SET J <+ .J 1>>
+		       <COND (<AND <EQUAL? .C 39>	;"apostrofo"
+				   <L? .I .LEN>
+				   <NOT <EQUAL? <GETB .BUF <+ .I 2>> 32>>
+				   <L? .J ,NORM-MAX>>
+			      <PUTB ,NORM-BUF <+ .J 2> 32>
+			      <SET J <+ .J 1>>
+			      <SET CAMBIATO T>)>)>>
+	<COND (.CAMBIATO
+	       <SET I 0>
+	       <REPEAT ()
+		       <COND (<NOT <L? .I .J>> <RETURN>)>
+		       <PUTB .BUF <+ .I 2> <GETB ,NORM-BUF <+ .I 2>>>
+		       <SET I <+ .I 1>>>
+	       <PUTB .BUF 1 .J>
+	       <LEX .BUF .LEX>)>
+	<ENCLITICHE .BUF .LEX>
+	<PRONOMI .LEX>>
+
+"Pronomi attaccati: per ogni parola sconosciuta che finisce in -lo -la -li
+ -le -ne, se il resto è un verbo (o un infinito senza la 'e' finale) si
+ divide in verbo + IT."
+
+<GLOBAL NORM-VERBO <>>
+
+<ROUTINE ENCLITICHE (BUF LEX "AUX" (K 0) N PTR)
+	<REPEAT ()
+		<SET N <GETB .LEX 1>>
+		<COND (<NOT <L? .K .N>> <RETURN>)>
+		<SET PTR <REST .LEX <+ 2 <* .K 4>>>>
+		<COND (<AND <ZERO? <GET .PTR 0>>
+			    <L? .N <GETB .LEX 0>>
+			    <STACCA-PRONOME .BUF <GETB .PTR 2> <GETB .PTR 3>>>
+		       <INSERISCI-IT .LEX .K>
+		       <SET K <+ .K 1>>)>
+		<SET K <+ .K 1>>>>
+
+;"LEN e POS sono lunghezza e posizione della parola nel buffer. Se la
+  parola è verbo + pronome, mette il verbo in NORM-VERBO e torna vero."
+<ROUTINE STACCA-PRONOME (BUF LEN POS "AUX" C1 C2 (SLEN <- .LEN 2>) (I 0))
+	<COND (<L? .SLEN 2> <RFALSE>)>
+	<SET C1 <GETB .BUF <+ .POS .SLEN>>>
+	<SET C2 <GETB .BUF <+ .POS .SLEN 1>>>
+	<COND (<NOT <OR <AND <EQUAL? .C1 108>			;"l"
+			     <EQUAL? .C2 111 97 105 101>>	;"o a i e"
+			<AND <EQUAL? .C1 110> <EQUAL? .C2 101>>>>	;"ne"
+	       <RFALSE>)>
+	<REPEAT ()
+		<COND (<NOT <L? .I .SLEN>> <RETURN>)>
+		<PUTB ,NORM-BUF <+ .I 2> <GETB .BUF <+ .POS .I>>>
+		<SET I <+ .I 1>>>
+	<COND (<CERCA-VERBO .SLEN> <RTRUE>)
+	      (<EQUAL? <GETB ,NORM-BUF <+ .SLEN 1>> 114>	;"...r: infinito"
+	       <PUTB ,NORM-BUF <+ .SLEN 2> 101>		;"+ e"
+	       <CERCA-VERBO <+ .SLEN 1>>)>>
+
+<ROUTINE CERCA-VERBO (LEN "AUX" W)
+	<PUTB ,NORM-BUF 0 ,NORM-MAX>
+	<PUTB ,NORM-BUF 1 .LEN>
+	<LEX ,NORM-BUF ,NORM-LEX>
+	<COND (<AND <G? <GETB ,NORM-LEX 1> 0>
+		    <SET W <GET ,NORM-LEX 1>>
+		    <WT? .W ,PS?VERB>>
+	       <SETG NORM-VERBO .W>
+	       <RTRUE>)>>
+
+;"Divide la voce K della lexv in verbo (NORM-VERBO) + IT: sposta avanti di
+  una posizione le voci successive. Il pronome occupa gli ultimi 2
+  caratteri della parola, così i messaggi d'errore restano giusti."
+<ROUTINE INSERISCI-IT (LEX K "AUX" (N <GETB .LEX 1>) (I .N) SRC DST LEN POS)
+	<REPEAT ()
+		<COND (<NOT <G? .I <+ .K 1>>> <RETURN>)>
+		<SET SRC <REST .LEX <+ 2 <* <- .I 1> 4>>>>
+		<SET DST <REST .LEX <+ 2 <* .I 4>>>>
+		<PUT .DST 0 <GET .SRC 0>>
+		<PUTB .DST 2 <GETB .SRC 2>>
+		<PUTB .DST 3 <GETB .SRC 3>>
+		<SET I <- .I 1>>>
+	<SET SRC <REST .LEX <+ 2 <* .K 4>>>>
+	<SET DST <REST .SRC 4>>
+	<SET LEN <GETB .SRC 2>>
+	<SET POS <GETB .SRC 3>>
+	<PUT .SRC 0 ,NORM-VERBO>
+	<PUTB .SRC 2 <- .LEN 2>>
+	<PUT .DST 0 ,W?IT>
+	<PUTB .DST 2 2>
+	<PUTB .DST 3 <+ .POS <- .LEN 2>>>
+	<PUTB .LEX 1 <+ .N 1>>>
+
+"Parole note con due ruoli: lo/la/li/le articoli o pronomi, 'i' articolo o
+ INVENTORY."
+
+<ROUTINE PRONOMI (LEX "AUX" (K 0) (N <GETB .LEX 1>) W NW)
+	<REPEAT ()
+		<COND (<NOT <L? .K .N>> <RETURN>)>
+		<SET W <GET .LEX <+ 1 <* .K 2>>>>
+		<COND (<L? <+ .K 1> .N>
+		       <SET NW <GET .LEX <+ 1 <* <+ .K 1> 2>>>>)
+		      (T <SET NW 0>)>
+		<COND (<AND <G? .K 0>
+			    <EQUAL? .W ,W?LO ,W?LA ,W?LI ,W?LE>
+			    <OR <ZERO? .NW>
+				<EQUAL? .NW ,W?AND ,W?COMMA ,W?PERIOD ,W?THEN>
+				<WT? .NW ,PS?PREPOSITION>>>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?IT>)
+		      (<AND <G? .K 0> <EQUAL? .W ,W?I>>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?IL>)>
+		<SET K <+ .K 1>>>>
+
+"Modalità di analisi, per i test del parser (test/parser-it.txt): con
+ $ANALISI attiva il gioco non esegue i comandi, stampa solo come li ha
+ capiti: [azione: oggetti diretti / oggetti indiretti]."
+
+<GLOBAL ANALISI-ATTIVA <>>
+
+<ROUTINE V-ANALISI ()
+	<SETG ANALISI-ATTIVA <NOT ,ANALISI-ATTIVA>>
+	<COND (,ANALISI-ATTIVA <TELL "[analisi attiva]" CR>)
+	      (T <TELL "[analisi spenta]" CR>)>>
+
+;"Chiamata dal ciclo principale dopo il parser: vero = non eseguire."
+<ROUTINE ANALISI ()
+	<COND (<OR <NOT ,ANALISI-ATTIVA> <VERB? ANALISI>> <RFALSE>)>
+	<TELL "[" N ,PRSA ":">
+	<ANALISI-LISTA ,P-PRSO>
+	<TELL " /">
+	<ANALISI-LISTA ,P-PRSI>
+	<TELL "]" CR>
+	<SETG P-WON <>>				;"niente turno: il tempo non passa"
+	<RTRUE>>
+
+<ROUTINE ANALISI-LISTA (TBL "AUX" (I 1) (N <GET .TBL ,P-MATCHLEN>))
+	<REPEAT ()
+		<COND (<G? .I .N> <RETURN>)>
+		<TELL " " D <GET .TBL .I>>
+		<SET I <+ .I 1>>>>
+
+)>

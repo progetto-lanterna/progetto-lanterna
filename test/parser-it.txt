@@ -1,0 +1,53 @@
+# Frasi di prova per il parser italiano (test/parser.py).
+#   > comando          viene eseguito davvero
+#   frase = riferimento    devono essere capite allo stesso modo
+#
+# Finché il vocabolario italiano non è completo, molte frasi usano ancora i
+# nomi inglesi: qui si provano normalizzazione, articoli, pronomi e verbi.
+
+# --- Davanti alla casa, cassetta chiusa
+prendi la mailbox = take mailbox
+prendere la mailbox = take mailbox
+prendo la mailbox = take mailbox
+PRENDI LA MAILBOX = take mailbox
+prendi mailbox = take mailbox
+apri la mailbox = open mailbox
+aprire mailbox = open mailbox
+apro la mailbox = open mailbox
+
+# Accenti facoltativi
+prèndi la mailbox = take mailbox
+àpri la mailbox = open mailbox
+aprì la mailbox = open mailbox
+
+# Trattini
+north-east = northeast
+south-west = southwest
+
+# 'i' da sola è ancora l'inventario
+i = inventory
+
+> open mailbox
+
+# --- Cassetta aperta, volantino visibile
+# Elisioni, anche con l'apostrofo tipografico e con lo spazio
+prendi l'leaflet = take leaflet
+prendi l’leaflet = take leaflet
+prendi l' leaflet = take leaflet
+prendi un leaflet = take leaflet
+prendi il leaflet = take leaflet
+
+# 'i' come articolo dopo il verbo
+prendi i leaflet = take leaflet
+
+> take leaflet
+
+# --- Pronomi: "it" è il volantino appena preso
+prendilo = take it
+prendila = take it
+prenderlo = take it
+prendi lo = take it
+prendi la = take it
+aprilo = open it
+aprirla = open it
+apri la = open it
