@@ -77,6 +77,11 @@
 <SYNTAX SCENDI FROM OBJECT (FIND RMUNGBIT) (ON-GROUND IN-ROOM) = V-SCENDI-DA>
 <SYNONYM SCENDI SCENDERE SCENDO>
 
+"Comando di prova: elenca gli oggetti con articoli e desinenze
+ (italiano.zil)."
+
+<SYNTAX \$OGGETTI = V-OGGETTI>
+
 <ROUTINE V-SALI () <DO-WALK ,P?UP>>
 <ROUTINE V-SCENDI () <DO-WALK ,P?DOWN>>
 

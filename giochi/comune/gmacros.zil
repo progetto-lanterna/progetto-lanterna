@@ -31,7 +31,27 @@
 					       <MAPRET <FORM PRINTD .O>>)
 					      (<OR <=? .P "A">
 						   <=? .P "AN">>
-					       <MAPRET <FORM PRINTA .O>>)
+					       <MAPRET <VERSION? (ZIP <FORM PRINTA .O>)
+								 (T <FORM A-NOME .O>)>>)
+;"Progetto Lanterna: articoli italiani, solo v5 (italiano.zil)."
+					      (<=? .P "THE">
+					       <MAPRET <FORM THE-NOME .O>>)
+					      (<=? .P "CTHE">
+					       <MAPRET <FORM CTHE-NOME .O>>)
+					      (<=? .P "CA">
+					       <MAPRET <FORM A-NOME .O T>>)
+					      (<=? .P "DEL">
+					       <MAPRET <FORM PREP-NOME ,PREP-DI .O>>)
+					      (<=? .P "AL">
+					       <MAPRET <FORM PREP-NOME ,PREP-A .O>>)
+					      (<=? .P "DAL">
+					       <MAPRET <FORM PREP-NOME ,PREP-DA .O>>)
+					      (<=? .P "NEL">
+					       <MAPRET <FORM PREP-NOME ,PREP-IN .O>>)
+					      (<=? .P "SUL">
+					       <MAPRET <FORM PREP-NOME ,PREP-SU .O>>)
+					      (<=? .P "FIN">
+					       <MAPRET <FORM FIN .O>>)
 					      (<OR <=? .P "NUM">
 						   <=? .P "N">>
 					       <MAPRET <FORM PRINTN .O>>)
@@ -163,6 +183,9 @@
   (SYNONYM MAILBOX BOX %<ITA CASSETTA BUCA>), oppure per una clausola
   intera: %<ITA (ADJECTIVE PICCOLA)>."
 <DEFINE ITA ("ARGS" A) <VERSION? (ZIP #SPLICE ()) (T <CHTYPE .A SPLICE>)>>
+;"Testo italiano in v5, originale in v3: (DESC %<TRAD "lanterna" "lamp">).
+  Serve finché la v3 resta il riferimento per i test."
+<DEFINE TRAD (IT EN) <VERSION? (ZIP .EN) (T .IT)>>
 
 <VERSION?
  (ZIP

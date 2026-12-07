@@ -45,6 +45,7 @@
 | Ulysses / Odysseus | Ulisse / Odisseo / Nessuno | per il ciclope; "Nessuno" è il nome che Ulisse dà a Polifemo |
 | rug / trap door | tappeto / botola | |
 | troll | troll | |
+| songbird | pettirosso | l'uccello vero della foresta; non "canarino", che è quello meccanico (canary): come nell'originale, due nomi distinti |
 | thief | ladro | |
 | cyclops | ciclope | |
 | treasure | tesoro | |
@@ -84,7 +85,7 @@ stampa (DESC) si decide con la traduzione dei testi, passo 6.
 | set of teeth | denti, dentiera |  |
 | surrounding wall | muro, muri, mura, parete, pareti | circostante, circostanti |
 | granite wall | muro, parete | granito |
-| songbird | uccello, uccellino | canterino, canoro |
+| songbird | pettirosso, uccello, uccellino |  |
 | white house | casa | bianca, bella, coloniale |
 | forest | foresta, bosco, alberi, pini, abeti |  |
 | tree | albero, ramo, rami | grande |

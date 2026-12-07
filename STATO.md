@@ -49,6 +49,12 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   "tranne", "poi". `test/zork1-soluzione-it.txt`: la soluzione con i comandi
   in italiano, stesse risposte di quella inglese (controllata da `verifica.sh`).
   Test del parser: 133/133. Elenco dei nomi in `docs/GLOSSARIO.md`.
+- **Genere e articoli** (passo 4): `giochi/comune/italiano.zil`. In v5 gli
+  oggetti hanno il nome italiano (`%<TRAD "lanterna d'ottone" "brass lantern">`)
+  e genere/numero (`FEMBIT`, `PLURALBIT`); i messaggi sono ancora inglesi, quindi
+  per ora la v5 stampa frasi miste ("There is a piccola cassetta delle lettere
+  here."). La v3 resta l'originale. `test/attesi/zork1-v5.txt` è l'output v5
+  atteso; `test/attesi/zork1-oggetti.txt` l'elenco di articoli (`$oggetti`).
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -75,6 +81,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Parser italiano, passo 4 di `docs/PARSER.md`: genere e articoli.
+1. Parser italiano, passo 5 di `docs/PARSER.md`: messaggi del parser e dei verbi.
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

@@ -20,6 +20,9 @@ SEME=1
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
 LANTERNA=motore/target/release/lanterna
 DIR="build/$GIOCO-$VER"
+# La v3 è l'originale inglese; la v5 ha già parti in italiano, e un suo
+# output atteso.
+if [ "$VER" = v5 ]; then ATTESO="test/attesi/$GIOCO-v5.txt"; else ATTESO="test/attesi/$GIOCO.txt"; fi
 
 # Prima i file comuni, poi quelli del gioco (che possono sostituirli).
 rm -rf "$DIR" && mkdir -p "$DIR" && cp -r giochi/comune/. "$DIR" && cp -r "giochi/$GIOCO/." "$DIR"
@@ -41,12 +44,12 @@ grep -v -e '^Release ' -e '^\[.*\(Punti\|Score\):' "$DIR/uscita-completa.txt" \
   > "$DIR/uscita.txt" || true
 
 if [ -n "$AGGIORNA" ]; then
-  cp "$DIR/uscita.txt" "test/attesi/$GIOCO.txt"
-  echo "aggiornato test/attesi/$GIOCO.txt"
+  cp "$DIR/uscita.txt" "$ATTESO"
+  echo "aggiornato $ATTESO"
 fi
 grep -q 'Your score is 350 (total of 350 points)' "$DIR/uscita.txt" \
   || { echo "ERRORE: la soluzione non arriva a 350 punti"; exit 1; }
-diff -u "test/attesi/$GIOCO.txt" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
+diff -u "$ATTESO" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
 echo "ok: $GIOCO $VER ($STORY) arriva a 350 punti e l'output è quello atteso"
 
@@ -61,4 +64,15 @@ if [ "$VER" = v5 ] && [ -f "$IT" ]; then
   diff -u "$DIR/risposte-en.txt" "$DIR/risposte-it.txt" > "$DIR/differenze-it.txt" \
     || { echo "ERRORE: la soluzione italiana va diversamente, vedi $DIR/differenze-it.txt"; exit 1; }
   echo "ok: $GIOCO $VER, la soluzione in italiano dà le stesse risposte"
+fi
+
+# In v5, l'elenco degli oggetti con articoli e desinenze ($oggetti).
+OGG="test/attesi/$GIOCO-oggetti.txt"
+if [ "$VER" = v5 ]; then
+  printf '$oggetti
+' > "$DIR/oggetti-script.txt"
+  "$LANTERNA" "$STORY" --script "$DIR/oggetti-script.txt" | grep ' / '     | grep -v '^Release ' > "$DIR/oggetti.txt" || true
+  [ -n "$AGGIORNA" ] && cp "$DIR/oggetti.txt" "$OGG" && echo "aggiornato $OGG"
+  diff -u "$OGG" "$DIR/oggetti.txt" > "$DIR/differenze-oggetti.txt"     || { echo "ERRORE: nomi o articoli cambiati, vedi $DIR/differenze-oggetti.txt"; exit 1; }
+  echo "ok: $GIOCO $VER, nomi e articoli degli oggetti come attesi"
 fi

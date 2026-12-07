@@ -13,35 +13,36 @@
 <OBJECT BOARD
 	(IN LOCAL-GLOBALS)
 	(SYNONYM BOARDS BOARD %<ITA ASSE ASSI TAVOLA TAVOLE>)
-	(DESC "board")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "asse" "board">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION BOARD-F)>
 
 <OBJECT TEETH
 	(IN GLOBAL-OBJECTS)
 	(SYNONYM OVERBOARD TEETH %<ITA DENTI DENTIERA>)
-	(DESC "set of teeth")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "denti" "set of teeth">)
+	(FLAGS NDESCBIT %<ITA PLURALBIT>)
 	(ACTION TEETH-F)>
 
 <OBJECT WALL
 	(IN GLOBAL-OBJECTS)
 	(SYNONYM WALL WALLS %<ITA MURO MURI MURA PARETE PARETI>)
 	(ADJECTIVE SURROUNDING %<ITA CIRCOSTANTE CIRCOSTANTI>)
-	(DESC "surrounding wall")>
+	(DESC %<TRAD "muro circostante" "surrounding wall">)>
 
 <OBJECT GRANITE-WALL
 	(IN GLOBAL-OBJECTS)
 	(SYNONYM WALL %<ITA MURO PARETE>)
 	(ADJECTIVE GRANITE %<ITA GRANITO>)
-	(DESC "granite wall")
+	(DESC %<TRAD "parete di granito" "granite wall">)
+	%<ITA (FLAGS FEMBIT)>
 	(ACTION GRANITE-WALL-F)>
 
 <OBJECT SONGBIRD
 	(IN LOCAL-GLOBALS)
-	(SYNONYM BIRD SONGBIRD %<ITA UCCELLO UCCELLINO>)
-	(ADJECTIVE SONG %<ITA CANTERINO CANORO>)
-	(DESC "songbird")
+	(SYNONYM BIRD SONGBIRD %<ITA PETTIROSSO UCCELLO UCCELLINO>)
+	(ADJECTIVE SONG)
+	(DESC %<TRAD "pettirosso" "songbird">)
 	(FLAGS NDESCBIT)
 	(ACTION SONGBIRD-F)>
 
@@ -49,44 +50,44 @@
 	(IN LOCAL-GLOBALS)
 	(SYNONYM HOUSE %<ITA CASA>)
 	(ADJECTIVE WHITE BEAUTIFUL COLONIAL %<ITA BIANCA BELLA COLONIALE>)
-	(DESC "white house")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "casa bianca" "white house">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION WHITE-HOUSE-F)>
 
 <OBJECT FOREST
 	(IN LOCAL-GLOBALS)
 	(SYNONYM FOREST TREES PINES HEMLOCKS %<ITA FORESTA BOSCO ALBERI PINI ABETI>)
-	(DESC "forest")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "foresta" "forest">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION FOREST-F)>
 
 <OBJECT TREE
 	(IN LOCAL-GLOBALS)
 	(SYNONYM TREE BRANCH %<ITA ALBERO RAMO RAMI>)
 	(ADJECTIVE LARGE STORM ;"-TOSSED" %<ITA GRANDE>)
-	(DESC "tree")
+	(DESC %<TRAD "albero" "tree">)
 	(FLAGS NDESCBIT CLIMBBIT)>
 
 <OBJECT MOUNTAIN-RANGE
 	(IN MOUNTAINS)
-	(DESC "mountain range")
+	(DESC %<TRAD "catena montuosa" "mountain range">)
 	(SYNONYM MOUNTAIN RANGE %<ITA MONTAGNE MONTAGNA MONTI CATENA>)
 	(ADJECTIVE IMPASSABLE FLATHEAD %<ITA INVALICABILE INVALICABILI>)
-	(FLAGS NDESCBIT CLIMBBIT)
+	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT>)
 	(ACTION MOUNTAIN-RANGE-F)>
 
 <OBJECT GLOBAL-WATER
 	(IN LOCAL-GLOBALS)
 	(SYNONYM WATER QUANTITY %<ITA ACQUA>)
-	(DESC "water")
-	(FLAGS DRINKBIT)
+	(DESC %<TRAD "acqua" "water">)
+	(FLAGS DRINKBIT %<ITA FEMBIT>)
 	(ACTION WATER-F)>
 
 <OBJECT WATER
 	(IN BOTTLE)
 	(SYNONYM WATER QUANTITY LIQUID H2O %<ITA ACQUA LIQUIDO>)
-	(DESC "quantity of water")
-	(FLAGS TRYTAKEBIT TAKEBIT DRINKBIT)
+	(DESC %<TRAD "quantità d'acqua" "quantity of water">)
+	(FLAGS TRYTAKEBIT TAKEBIT DRINKBIT %<ITA FEMBIT>)
 	(ACTION WATER-F)
 	(SIZE 4)>
 
@@ -94,15 +95,15 @@
 	(IN LOCAL-GLOBALS)
 	(SYNONYM WINDOW %<ITA FINESTRA FINESTRELLA>)
 	(ADJECTIVE KITCHEN SMALL %<ITA CUCINA PICCOLA>)
-	(DESC "kitchen window")
-	(FLAGS DOORBIT NDESCBIT)
+	(DESC %<TRAD "finestra della cucina" "kitchen window">)
+	(FLAGS DOORBIT NDESCBIT %<ITA FEMBIT>)
 	(ACTION KITCHEN-WINDOW-F)>
 
 <OBJECT CHIMNEY
 	(IN LOCAL-GLOBALS)
 	(SYNONYM CHIMNEY %<ITA CAMINO CANNA>)
 	(ADJECTIVE DARK NARROW %<ITA BUIO STRETTO>)
-	(DESC "chimney")
+	(DESC %<TRAD "camino" "chimney">)
 	(ACTION CHIMNEY-F)
 	(FLAGS CLIMBBIT NDESCBIT)>
 
@@ -110,15 +111,15 @@
 	(IN ENTRANCE-TO-HADES)
 	(SYNONYM GHOSTS SPIRITS FIENDS FORCE %<ITA FANTASMI SPIRITI DEMONI>)
 	(ADJECTIVE INVISIBLE EVIL %<ITA INVISIBILI MALVAGI>)
-	(DESC "number of ghosts")
-	(FLAGS ACTORBIT NDESCBIT)
+	(DESC %<TRAD "spiriti" "number of ghosts">)
+	(FLAGS ACTORBIT NDESCBIT %<ITA PLURALBIT>)
 	(ACTION GHOSTS-F)>
 
 <OBJECT SKULL
 	(IN LAND-OF-LIVING-DEAD)
 	(SYNONYM SKULL HEAD TREASURE %<ITA TESCHIO CRANIO TESORO>)
 	(ADJECTIVE CRYSTAL %<ITA CRISTALLO>)
-	(DESC "crystal skull")
+	(DESC %<TRAD "teschio di cristallo" "crystal skull">)
 	(FDESC
 "Lying in one corner of the room is a beautifully carved crystal skull.
 It appears to be grinning at you rather nastily.")
@@ -131,14 +132,14 @@ It appears to be grinning at you rather nastily.")
 	(SYNONYM CAGE DUMBWAITER BASKET %<ITA CESTO CESTELLO MONTAVIVANDE GABBIA>)
 	(ADJECTIVE LOWERED %<ITA CALATO>)
 	(LDESC "From the chain is suspended a basket.")
-	(DESC "basket")
+	(DESC %<TRAD "cesto" "basket">)
 	(FLAGS TRYTAKEBIT)
 	(ACTION BASKET-F)>
 
 <OBJECT RAISED-BASKET
 	(IN SHAFT-ROOM)
 	(SYNONYM CAGE DUMBWAITER BASKET %<ITA CESTO CESTELLO MONTAVIVANDE GABBIA>)
-	(DESC "basket")
+	(DESC %<TRAD "cesto" "basket">)
 	(FLAGS TRANSBIT TRYTAKEBIT CONTBIT OPENBIT)
 	(ACTION BASKET-F)
 	(LDESC "At the end of the chain is a basket.")
@@ -148,7 +149,7 @@ It appears to be grinning at you rather nastily.")
 	(IN SANDWICH-BAG)
 	(SYNONYM FOOD SANDWICH LUNCH DINNER %<ITA PRANZO CIBO PANINO CENA>)
 	(ADJECTIVE HOT PEPPER %<ITA PICCANTE PEPERONCINO>)
-	(DESC "lunch")
+	(DESC %<TRAD "pranzo" "lunch">)
 	(FLAGS TAKEBIT FOODBIT)
 	(LDESC "A hot pepper sandwich is here.")>
 
@@ -156,7 +157,7 @@ It appears to be grinning at you rather nastily.")
 	(IN BAT-ROOM)
 	(SYNONYM BAT VAMPIRE %<ITA PIPISTRELLO VAMPIRO>)
 	(ADJECTIVE VAMPIRE DERANGED %<ITA VAMPIRO SQUILIBRATO>)
-	(DESC "bat")
+	(DESC %<TRAD "pipistrello" "bat">)
 	(FLAGS ACTORBIT TRYTAKEBIT)
 	(DESCFCN BAT-D)
 	(ACTION BAT-F)>
@@ -165,15 +166,15 @@ It appears to be grinning at you rather nastily.")
 	(IN NORTH-TEMPLE)
 	(SYNONYM BELL %<ITA CAMPANA CAMPANELLA>)
 	(ADJECTIVE SMALL BRASS %<ITA PICCOLA OTTONE>)
-	(DESC "brass bell")
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "campanella d'ottone" "brass bell">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(ACTION BELL-F)>
 
 <OBJECT HOT-BELL
 	(SYNONYM BELL %<ITA CAMPANA CAMPANELLA>)
 	(ADJECTIVE BRASS HOT RED SMALL %<ITA OTTONE ROVENTE ROSSA PICCOLA>)
-	(DESC "red hot brass bell")
-	(FLAGS TRYTAKEBIT)
+	(DESC %<TRAD "campanella d'ottone rovente" "red hot brass bell">)
+	(FLAGS TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION HOT-BELL-F)
 	(LDESC "On the ground is a red hot bell.")>
 
@@ -181,8 +182,8 @@ It appears to be grinning at you rather nastily.")
 	(IN TROLL)
 	(SYNONYM AXE AX %<ITA ASCIA SCURE>)
 	(ADJECTIVE BLOODY %<ITA INSANGUINATA>)
-	(DESC "bloody axe")
-	(FLAGS WEAPONBIT TRYTAKEBIT TAKEBIT NDESCBIT)
+	(DESC %<TRAD "ascia insanguinata" "bloody axe">)
+	(FLAGS WEAPONBIT TRYTAKEBIT TAKEBIT NDESCBIT %<ITA FEMBIT>)
 	(ACTION AXE-F)
 	(SIZE 25)>
 
@@ -190,7 +191,7 @@ It appears to be grinning at you rather nastily.")
 	(IN DAM-ROOM)
 	(SYNONYM BOLT NUT %<ITA BULLONE DADO>)
 	(ADJECTIVE METAL LARGE %<ITA METALLO GRANDE>)
-	(DESC "bolt")
+	(DESC %<TRAD "bullone" "bolt">)
 	(FLAGS NDESCBIT TURNBIT TRYTAKEBIT)
 	(ACTION BOLT-F)>
 
@@ -198,14 +199,14 @@ It appears to be grinning at you rather nastily.")
 	(IN DAM-ROOM)
 	(SYNONYM BUBBLE %<ITA BOLLA>)
 	(ADJECTIVE SMALL GREEN PLASTIC %<ITA PICCOLA VERDE PLASTICA>)
-	(DESC "green bubble")
-	(FLAGS NDESCBIT TRYTAKEBIT)
+	(DESC %<TRAD "bolla verde" "green bubble">)
+	(FLAGS NDESCBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION BUBBLE-F)>
 
 <OBJECT ALTAR
 	(IN SOUTH-TEMPLE)
 	(SYNONYM ALTAR %<ITA ALTARE>)
-	(DESC "altar")
+	(DESC %<TRAD "altare" "altar">)
 	(FLAGS NDESCBIT SURFACEBIT CONTBIT OPENBIT)
 	(CAPACITY 50)>
 
@@ -213,7 +214,7 @@ It appears to be grinning at you rather nastily.")
 	(IN ALTAR)
 	(SYNONYM BOOK PRAYER PAGE BOOKS %<ITA LIBRO PREGHIERA PAGINA LIBRI>)
 	(ADJECTIVE LARGE BLACK %<ITA GRANDE NERO>)
-	(DESC "black book")
+	(DESC %<TRAD "libro nero" "black book">)
 	(FLAGS READBIT TAKEBIT CONTBIT BURNBIT TURNBIT)
 	(ACTION BLACK-BOOK)
 	(FDESC "On the altar is a large black book, open to page 569.")
@@ -233,14 +234,14 @@ Surely thou shalt repent of thy cunning." )>
 <OBJECT BROKEN-LAMP
 	(SYNONYM LAMP LANTERN %<ITA LAMPADA LANTERNA>)
 	(ADJECTIVE BROKEN %<ITA ROTTA>)
-	(DESC "broken lantern")
-	(FLAGS TAKEBIT)>
+	(DESC %<TRAD "lanterna rotta" "broken lantern">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)>
 
 <OBJECT SCEPTRE
 	(IN COFFIN)
 	(SYNONYM SCEPTRE SCEPTER TREASURE %<ITA SCETTRO TESORO>)
 	(ADJECTIVE SHARP EGYPTIAN ANCIENT ENAMELED %<ITA APPUNTITO EGIZIO ANTICO SMALTATO>)
-	(DESC "sceptre")
+	(DESC %<TRAD "scettro" "sceptre">)
 	(FLAGS TAKEBIT WEAPONBIT)
 	(ACTION SCEPTRE-FUNCTION)
 	(LDESC
@@ -256,15 +257,15 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN TIMBER-ROOM)
 	(SYNONYM TIMBERS PILE %<ITA TRAVI TRAVE MUCCHIO LEGNAME>)
 	(ADJECTIVE WOODEN BROKEN %<ITA LEGNO ROTTE ROTTA>)
-	(DESC "broken timber")
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "trave spezzata" "broken timber">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(SIZE 50)>
 
 <OBJECT SLIDE
 	(IN LOCAL-GLOBALS)
 	(SYNONYM CHUTE RAMP SLIDE %<ITA SCIVOLO RAMPA>)
 	(ADJECTIVE STEEP METAL TWISTING %<ITA RIPIDO METALLO TORTUOSO>)
-	(DESC "chute")
+	(DESC %<TRAD "scivolo" "chute">)
 	(FLAGS CLIMBBIT)
 	(ACTION SLIDE-FUNCTION)>
 
@@ -272,14 +273,14 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN KITCHEN)
 	(SYNONYM TABLE %<ITA TAVOLO TAVOLA>)
 	(ADJECTIVE KITCHEN %<ITA CUCINA>)
-	(DESC "kitchen table")
+	(DESC %<TRAD "tavolo della cucina" "kitchen table">)
 	(FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
 	(CAPACITY 50)>
 
 <OBJECT ATTIC-TABLE
 	(IN ATTIC)
 	(SYNONYM TABLE %<ITA TAVOLO TAVOLA>)
-	(DESC "table")
+	(DESC %<TRAD "tavolo" "table">)
 	(FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
 	(CAPACITY 40)>
 
@@ -287,7 +288,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN KITCHEN-TABLE)
 	(SYNONYM BAG SACK %<ITA SACCO SACCHETTO>)
 	(ADJECTIVE BROWN ELONGATED SMELLY %<ITA MARRONE ALLUNGATO PUZZOLENTE>)
-	(DESC "brown sack")
+	(DESC %<TRAD "sacchetto marrone" "brown sack">)
 	(FLAGS TAKEBIT CONTBIT BURNBIT)
 	(FDESC
 "On the table is an elongated brown sack, smelling of hot peppers.")
@@ -299,7 +300,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM CHEST CHESTS GROUP TOOLCHESTS %<ITA CASSETTA CASSETTE CASSE GRUPPO>)
 	(ADJECTIVE TOOL %<ITA ATTREZZI>)
-	(DESC "group of tool chests")
+	(DESC %<TRAD "gruppo di cassette degli attrezzi" "group of tool chests">)
 	(FLAGS CONTBIT OPENBIT TRYTAKEBIT SACREDBIT)
 	(ACTION TOOL-CHEST-FCN)>
 
@@ -307,7 +308,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM BUTTON SWITCH %<ITA PULSANTE BOTTONE INTERRUTTORE>)
 	(ADJECTIVE YELLOW %<ITA GIALLO>)
-	(DESC "yellow button")
+	(DESC %<TRAD "pulsante giallo" "yellow button">)
 	(FLAGS NDESCBIT)
 	(ACTION BUTTON-F)>
 
@@ -315,7 +316,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM BUTTON SWITCH %<ITA PULSANTE BOTTONE INTERRUTTORE>)
 	(ADJECTIVE BROWN %<ITA MARRONE>)
-	(DESC "brown button")
+	(DESC %<TRAD "pulsante marrone" "brown button">)
 	(FLAGS NDESCBIT)
 	(ACTION BUTTON-F)>
 
@@ -323,7 +324,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM BUTTON SWITCH %<ITA PULSANTE BOTTONE INTERRUTTORE>)
 	(ADJECTIVE RED %<ITA ROSSO>)
-	(DESC "red button")
+	(DESC %<TRAD "pulsante rosso" "red button">)
 	(FLAGS NDESCBIT)
 	(ACTION BUTTON-F)>
 
@@ -331,7 +332,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM BUTTON SWITCH %<ITA PULSANTE BOTTONE INTERRUTTORE>)
 	(ADJECTIVE BLUE %<ITA BLU>)
-	(DESC "blue button")
+	(DESC %<TRAD "pulsante blu" "blue button">)
 	(FLAGS NDESCBIT)
 	(ACTION BUTTON-F)>
 
@@ -339,8 +340,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN LIVING-ROOM)
 	(SYNONYM CASE %<ITA TECA VETRINA>)
 	(ADJECTIVE TROPHY %<ITA TROFEI>)
-	(DESC "trophy case")
-	(FLAGS TRANSBIT CONTBIT NDESCBIT TRYTAKEBIT SEARCHBIT)
+	(DESC %<TRAD "teca dei trofei" "trophy case">)
+	(FLAGS TRANSBIT CONTBIT NDESCBIT TRYTAKEBIT SEARCHBIT %<ITA FEMBIT>)
 	(ACTION TROPHY-CASE-FCN)
 	(CAPACITY 10000)>
 
@@ -348,7 +349,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN LIVING-ROOM)
 	(SYNONYM RUG CARPET %<ITA TAPPETO>)
 	(ADJECTIVE LARGE ORIENTAL %<ITA GRANDE ORIENTALE>)
-	(DESC "carpet")
+	(DESC %<TRAD "tappeto" "carpet">)
 	(FLAGS NDESCBIT TRYTAKEBIT)
 	(ACTION RUG-FCN)>
 
@@ -356,7 +357,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN TREASURE-ROOM)
 	(SYNONYM CHALICE CUP SILVER TREASURE %<ITA CALICE COPPA ARGENTO TESORO>)
 	(ADJECTIVE SILVER ENGRAVINGS %<ITA ARGENTO INCISO>) ;"engravings exists..."
-	(DESC "chalice")
+	(DESC %<TRAD "calice" "chalice">)
 	(FLAGS TAKEBIT TRYTAKEBIT CONTBIT)
 	(ACTION CHALICE-FCN)
 	(LDESC "There is a silver chalice, intricately engraved, here.")
@@ -368,7 +369,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 <OBJECT GARLIC
 	(IN SANDWICH-BAG)
 	(SYNONYM GARLIC CLOVE %<ITA AGLIO SPICCHIO>)
-	(DESC "clove of garlic")
+	(DESC %<TRAD "spicchio d'aglio" "clove of garlic">)
 	(FLAGS TAKEBIT FOODBIT)
 	(ACTION GARLIC-F)
 	(SIZE 4)>
@@ -377,7 +378,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN ATLANTIS-ROOM)
 	(SYNONYM TRIDENT FORK TREASURE %<ITA TRIDENTE FORCONE TESORO>)
 	(ADJECTIVE POSEIDON OWN CRYSTAL %<ITA POSEIDONE CRISTALLO>)
-	(DESC "crystal trident")
+	(DESC %<TRAD "tridente di cristallo" "crystal trident">)
 	(FLAGS TAKEBIT)
 	(FDESC "On the shore lies Poseidon's own crystal trident.")
 	(SIZE 20)
@@ -388,7 +389,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN CYCLOPS-ROOM)
 	(SYNONYM CYCLOPS MONSTER EYE %<ITA CICLOPE MOSTRO OCCHIO>)
 	(ADJECTIVE HUNGRY GIANT %<ITA AFFAMATO GIGANTE>)
-	(DESC "cyclops")
+	(DESC %<TRAD "ciclope" "cyclops">)
 	(FLAGS ACTORBIT NDESCBIT TRYTAKEBIT)
 	(ACTION CYCLOPS-FCN)
 	(STRENGTH 10000)>
@@ -396,47 +397,47 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 <OBJECT DAM
 	(IN DAM-ROOM)
 	(SYNONYM DAM GATE GATES FCD\#3 %<ITA DIGA CHIUSA CHIUSE PARATOIA PARATOIE>)
-	(DESC "dam")
-	(FLAGS NDESCBIT TRYTAKEBIT)
+	(DESC %<TRAD "diga" "dam">)
+	(FLAGS NDESCBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION DAM-FUNCTION)>
 
 <OBJECT TRAP-DOOR
 	(IN LIVING-ROOM)
 	(SYNONYM DOOR TRAPDOOR TRAP-DOOR COVER %<ITA BOTOLA PORTA COPERCHIO>)
 	(ADJECTIVE TRAP DUSTY %<ITA POLVEROSA>)
-	(DESC "trap door")
-	(FLAGS DOORBIT NDESCBIT INVISIBLE)
+	(DESC %<TRAD "botola" "trap door">)
+	(FLAGS DOORBIT NDESCBIT INVISIBLE %<ITA FEMBIT>)
 	(ACTION TRAP-DOOR-FCN)>
 
 <OBJECT BOARDED-WINDOW
 	(IN LOCAL-GLOBALS)
         (SYNONYM WINDOW %<ITA FINESTRA>)
 	(ADJECTIVE BOARDED %<ITA SBARRATA INCHIODATA>)
-	(DESC "boarded window")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "finestra sbarrata" "boarded window">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION BOARDED-WINDOW-FCN)>
 
 <OBJECT FRONT-DOOR
 	(IN WEST-OF-HOUSE)
 	(SYNONYM DOOR %<ITA PORTA>)
 	(ADJECTIVE FRONT BOARDED %<ITA PRINCIPALE INGRESSO SBARRATA INCHIODATA>)
-	(DESC "door")
-	(FLAGS DOORBIT NDESCBIT)
+	(DESC %<TRAD "porta" "door">)
+	(FLAGS DOORBIT NDESCBIT %<ITA FEMBIT>)
 	(ACTION FRONT-DOOR-FCN)>
 
 <OBJECT BARROW-DOOR	
 	(IN STONE-BARROW)
 	(SYNONYM DOOR %<ITA PORTA>)
 	(ADJECTIVE HUGE STONE %<ITA ENORME PIETRA>)
-	(DESC "stone door")
-	(FLAGS DOORBIT NDESCBIT OPENBIT)
+	(DESC %<TRAD "porta di pietra" "stone door">)
+	(FLAGS DOORBIT NDESCBIT OPENBIT %<ITA FEMBIT>)
 	(ACTION BARROW-DOOR-FCN)>
 
 <OBJECT BARROW
 	(IN STONE-BARROW)
 	(SYNONYM BARROW TOMB %<ITA TUMULO TOMBA>)
 	(ADJECTIVE MASSIVE STONE %<ITA MASSICCIO PIETRA>)
-	(DESC "stone barrow")
+	(DESC %<TRAD "tumulo di pietra" "stone barrow">)
 	(FLAGS NDESCBIT)
 	(ACTION BARROW-FCN)>
 
@@ -444,8 +445,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN KITCHEN-TABLE)
 	(SYNONYM BOTTLE CONTAINER %<ITA BOTTIGLIA CONTENITORE>)
 	(ADJECTIVE CLEAR GLASS %<ITA TRASPARENTE VETRO>)
-	(DESC "glass bottle")
-	(FLAGS TAKEBIT TRANSBIT CONTBIT)
+	(DESC %<TRAD "bottiglia di vetro" "glass bottle">)
+	(FLAGS TAKEBIT TRANSBIT CONTBIT %<ITA FEMBIT>)
 	(ACTION BOTTLE-FUNCTION)
 	(FDESC "A bottle is sitting on the table.")
 	(CAPACITY 4)>
@@ -454,16 +455,16 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN LOCAL-GLOBALS)
 	(SYNONYM CRACK %<ITA CREPA FESSURA>)
 	(ADJECTIVE NARROW %<ITA STRETTA>)
-	(DESC "crack")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "crepa" "crack">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION CRACK-FCN)>
 
 <OBJECT COFFIN
 	(IN EGYPT-ROOM)
 	(SYNONYM COFFIN CASKET TREASURE %<ITA BARA SARCOFAGO TESORO>)
 	(ADJECTIVE SOLID GOLD %<ITA ORO MASSICCIA>)
-	(DESC "gold coffin")
-	(FLAGS TAKEBIT CONTBIT SACREDBIT SEARCHBIT)
+	(DESC %<TRAD "bara d'oro" "gold coffin">)
+	(FLAGS TAKEBIT CONTBIT SACREDBIT SEARCHBIT %<ITA FEMBIT>)
 	(LDESC
 "The solid-gold coffin used for the burial of Ramses II is here.")
 	(CAPACITY 35)
@@ -474,21 +475,21 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 <OBJECT GRATE
 	(IN LOCAL-GLOBALS)
 	(SYNONYM GRATE GRATING %<ITA GRATA GRIGLIA>)
-	(DESC "grating")
-	(FLAGS DOORBIT NDESCBIT INVISIBLE)
+	(DESC %<TRAD "grata" "grating">)
+	(FLAGS DOORBIT NDESCBIT INVISIBLE %<ITA FEMBIT>)
 	(ACTION GRATE-FUNCTION)>
 
 <OBJECT PUMP
 	(IN RESERVOIR-NORTH)
 	(SYNONYM PUMP AIR-PUMP TOOL TOOLS %<ITA POMPA>)
 	(ADJECTIVE SMALL HAND-HELD %<ITA PICCOLA MANO ARIA>)
-	(DESC "hand-held air pump")
-	(FLAGS TAKEBIT TOOLBIT)>
+	(DESC %<TRAD "pompa ad aria manuale" "hand-held air pump">)
+	(FLAGS TAKEBIT TOOLBIT %<ITA FEMBIT>)>
 
 <OBJECT DIAMOND
 	(SYNONYM DIAMOND TREASURE %<ITA DIAMANTE TESORO>)
 	(ADJECTIVE HUGE ENORMOUS %<ITA ENORME>)
-	(DESC "huge diamond")
+	(DESC %<TRAD "diamante enorme" "huge diamond">)
 	(FLAGS TAKEBIT)
 	(LDESC "There is an enormous diamond (perfectly cut) here.")
 	(VALUE 10)
@@ -498,8 +499,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN BAT-ROOM)
 	(SYNONYM FIGURINE TREASURE %<ITA STATUETTA FIGURINA TESORO>)
 	(ADJECTIVE EXQUISITE JADE %<ITA SQUISITA GIADA>)
-	(DESC "jade figurine")
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "statuetta di giada" "jade figurine">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(LDESC "There is an exquisite jade figurine here.")
 	(SIZE 10)
 	(VALUE 5)
@@ -509,7 +510,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN ATTIC-TABLE)
 	(SYNONYM KNIVES KNIFE BLADE %<ITA COLTELLO COLTELLI LAMA>)
 	(ADJECTIVE NASTY UNRUSTY %<ITA CATTIVO AFFILATO>)
-	(DESC "nasty knife")
+	(DESC %<TRAD "coltellaccio" "nasty knife">)
 	(FLAGS TAKEBIT WEAPONBIT TRYTAKEBIT)
 	(FDESC "On a table is a nasty-looking knife.")
 	(ACTION KNIFE-F)>
@@ -517,7 +518,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 <OBJECT BONES
 	(IN MAZE-5)
 	(SYNONYM BONES SKELETON BODY %<ITA OSSA SCHELETRO CORPO>)
-	(DESC "skeleton")
+	(DESC %<TRAD "scheletro" "skeleton">)
 	(FLAGS TRYTAKEBIT NDESCBIT)
 	(ACTION SKELETON)>
 
@@ -525,8 +526,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAZE-5)
 	(SYNONYM LANTERN LAMP %<ITA LANTERNA LAMPADA>)
 	(ADJECTIVE RUSTY BURNED DEAD USELESS %<ITA ARRUGGINITA BRUCIATA ESAURITA INUTILE>)
-	(DESC "burned-out lantern")
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "lanterna esaurita" "burned-out lantern">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(FDESC "The deceased adventurer's useless lantern is here.")
 	(SIZE 20)>
 
@@ -534,8 +535,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAZE-5)
 	(SYNONYM BAG COINS TREASURE %<ITA BORSA SACCHETTO MONETE TESORO>)
 	(ADJECTIVE OLD LEATHER %<ITA VECCHIA CUOIO>)
-	(DESC "leather bag of coins")
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "borsa di cuoio piena di monete" "leather bag of coins">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(LDESC "An old leather bag, bulging with coins, is here.")
 	(ACTION BAG-OF-COINS-F)
 	(SIZE 15)
@@ -546,8 +547,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN LIVING-ROOM)
 	(SYNONYM LAMP LANTERN LIGHT %<ITA LANTERNA LAMPADA LUCE>)
 	(ADJECTIVE BRASS %<ITA OTTONE>)
-	(DESC "brass lantern")
-	(FLAGS TAKEBIT LIGHTBIT)
+	(DESC %<TRAD "lanterna d'ottone" "brass lantern">)
+	(FLAGS TAKEBIT LIGHTBIT %<ITA FEMBIT>)
 	(ACTION LANTERN)
 	(FDESC "A battery-powered brass lantern is on the trophy case.")
 	(LDESC "There is a brass lantern (battery-powered) here.")
@@ -557,7 +558,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN BUOY)
 	(SYNONYM EMERALD TREASURE %<ITA SMERALDO TESORO>)
 	(ADJECTIVE LARGE %<ITA GRANDE>)
-	(DESC "large emerald")
+	(DESC %<TRAD "grosso smeraldo" "large emerald">)
 	(FLAGS TAKEBIT)
 	(VALUE 5)
 	(TVALUE 10)>
@@ -566,7 +567,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(IN MAILBOX)
 	(SYNONYM ADVERTISEMENT LEAFLET BOOKLET MAIL %<ITA VOLANTINO OPUSCOLO PUBBLICITA POSTA>)
 	(ADJECTIVE SMALL %<ITA PICCOLO>)
-	(DESC "leaflet")
+	(DESC %<TRAD "volantino" "leaflet">)
 	(FLAGS READBIT TAKEBIT BURNBIT)
 	(LDESC "A small leaflet is on the ground.")
 	(TEXT
@@ -580,22 +581,22 @@ No computer should be without one!\"")
 <OBJECT LEAK
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM LEAK DRIP PIPE %<ITA PERDITA FALLA TUBO GOCCIOLIO>)
-	(DESC "leak")
-	(FLAGS NDESCBIT INVISIBLE)
+	(DESC %<TRAD "perdita" "leak">)
+	(FLAGS NDESCBIT INVISIBLE %<ITA FEMBIT>)
 	(ACTION LEAK-FUNCTION)>
 
 <OBJECT MACHINE
 	(IN MACHINE-ROOM)
 	(SYNONYM MACHINE PDP10 DRYER LID %<ITA MACCHINA COPERCHIO ASCIUGATRICE>)
-	(DESC "machine")
-	(FLAGS CONTBIT NDESCBIT TRYTAKEBIT)
+	(DESC %<TRAD "macchina" "machine">)
+	(FLAGS CONTBIT NDESCBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION MACHINE-F)
 	(CAPACITY 50)>
 
 <OBJECT INFLATED-BOAT
 	(SYNONYM BOAT RAFT %<ITA BARCA GOMMONE CANOTTO ZATTERA>)
 	(ADJECTIVE INFLATED MAGIC PLASTIC SEAWORTHY %<ITA GONFIATA GONFIATO MAGICA MAGICO PLASTICA>)
-	(DESC "magic boat")
+	(DESC %<TRAD "canotto magico" "magic boat">)
 	(FLAGS TAKEBIT BURNBIT VEHBIT OPENBIT SEARCHBIT)
 	(ACTION RBOAT-FUNCTION)
 	(CAPACITY 100)
@@ -606,8 +607,8 @@ No computer should be without one!\"")
 	(IN WEST-OF-HOUSE)
 	(SYNONYM MAILBOX BOX %<ITA CASSETTA BUCA>)
 	(ADJECTIVE SMALL %<ITA PICCOLA LETTERE POSTA>)
-	(DESC "small mailbox")
-	(FLAGS CONTBIT TRYTAKEBIT)
+	(DESC %<TRAD "piccola cassetta delle lettere" "small mailbox">)
+	(FLAGS CONTBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(CAPACITY 10)
 	(ACTION MAILBOX-F)>
 
@@ -615,8 +616,8 @@ No computer should be without one!\"")
 	(IN DAM-LOBBY)
 	(SYNONYM MATCH MATCHES MATCHBOOK %<ITA FIAMMIFERI FIAMMIFERO BUSTINA>)
 	(ADJECTIVE MATCH %<ITA FIAMMIFERI>)
-	(DESC "matchbook")
-	(FLAGS READBIT TAKEBIT)
+	(DESC %<TRAD "bustina di fiammiferi" "matchbook">)
+	(FLAGS READBIT TAKEBIT %<ITA FEMBIT>)
 	(ACTION MATCH-FUNCTION)
 	(LDESC
 "There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here.")
@@ -641,7 +642,7 @@ you earn your degree from GUE Tech, your future will be brighter." )>
 <OBJECT MIRROR-2
 	(IN MIRROR-ROOM-2)
 	(SYNONYM REFLECTION MIRROR ENORMOUS %<ITA SPECCHIO RIFLESSO>)
-	(DESC "mirror")
+	(DESC %<TRAD "specchio" "mirror">)
 	%<ITA (ADJECTIVE ENORME)>
 	(FLAGS TRYTAKEBIT NDESCBIT)
 	(ACTION MIRROR-MIRROR)>
@@ -649,7 +650,7 @@ you earn your degree from GUE Tech, your future will be brighter." )>
 <OBJECT MIRROR-1
 	(IN MIRROR-ROOM-1)
 	(SYNONYM REFLECTION MIRROR ENORMOUS %<ITA SPECCHIO RIFLESSO>)
-	(DESC "mirror")
+	(DESC %<TRAD "specchio" "mirror">)
 	%<ITA (ADJECTIVE ENORME)>
 	(FLAGS TRYTAKEBIT NDESCBIT)
 	(ACTION MIRROR-MIRROR)>
@@ -658,7 +659,7 @@ you earn your degree from GUE Tech, your future will be brighter." )>
 	(IN GALLERY)
 	(SYNONYM PAINTING ART CANVAS TREASURE %<ITA QUADRO DIPINTO TELA TESORO>)
 	(ADJECTIVE BEAUTIFUL %<ITA BELLO BELLISSIMO>)
-	(DESC "painting")
+	(DESC %<TRAD "quadro" "painting">)
 	(FLAGS TAKEBIT BURNBIT)
 	(ACTION PAINTING-FCN)
 	(FDESC
@@ -673,7 +674,7 @@ the far wall is a painting of unparalleled beauty.")
 	(IN SOUTH-TEMPLE)
 	(SYNONYM CANDLES PAIR %<ITA CANDELE PAIO COPPIA>)
 	(ADJECTIVE BURNING %<ITA ACCESE>)
-	(DESC "pair of candles")
+	(DESC %<TRAD "paio di candele" "pair of candles">)
 	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT)
 	(ACTION CANDLES-FCN)
 	(FDESC "On the two ends of the altar are burning candles.")
@@ -682,7 +683,7 @@ the far wall is a painting of unparalleled beauty.")
 <OBJECT GUNK
 	(SYNONYM GUNK PIECE SLAG %<ITA SCORIA PEZZO PEZZETTO>)
 	(ADJECTIVE SMALL VITREOUS %<ITA PICCOLO VETROSA VETROSO>)
-	(DESC "small piece of vitreous slag")
+	(DESC %<TRAD "pezzetto di scoria vetrosa" "small piece of vitreous slag">)
 	(FLAGS TAKEBIT TRYTAKEBIT)
 	(ACTION GUNK-FUNCTION)
 	(SIZE 10)>
@@ -691,14 +692,14 @@ the far wall is a painting of unparalleled beauty.")
 	(IN LOCAL-GLOBALS)
 	(SYNONYM BODIES BODY REMAINS PILE %<ITA CORPI CORPO RESTI CADAVERI MUCCHIO>)
 	(ADJECTIVE MANGLED %<ITA STRAZIATI>)
-	(DESC "pile of bodies")
+	(DESC %<TRAD "mucchio di cadaveri" "pile of bodies">)
 	(FLAGS NDESCBIT TRYTAKEBIT)
 	(ACTION BODY-FUNCTION)>
 
 <OBJECT LEAVES
 	(IN GRATING-CLEARING)
 	(SYNONYM LEAVES LEAF PILE %<ITA FOGLIE FOGLIA MUCCHIO>)
-	(DESC "pile of leaves")
+	(DESC %<TRAD "mucchio di foglie" "pile of leaves">)
 	(FLAGS TAKEBIT BURNBIT TRYTAKEBIT)
 	(ACTION LEAF-PILE)
 	(LDESC "On the ground is a pile of leaves.")
@@ -707,7 +708,7 @@ the far wall is a painting of unparalleled beauty.")
 <OBJECT PUNCTURED-BOAT
 	(SYNONYM BOAT PILE PLASTIC %<ITA BARCA GOMMONE CANOTTO MUCCHIO PLASTICA>)
 	(ADJECTIVE PLASTIC PUNCTURE LARGE %<ITA PLASTICA FORATA FORATO BUCATA BUCATO GRANDE>)
-	(DESC "punctured boat")
+	(DESC %<TRAD "canotto bucato" "punctured boat">)
 	(FLAGS TAKEBIT BURNBIT)
 	(ACTION DBOAT-FUNCTION)
 	(SIZE 20)>
@@ -716,7 +717,7 @@ the far wall is a painting of unparalleled beauty.")
 	(IN DAM-BASE)
 	(SYNONYM BOAT PILE PLASTIC VALVE %<ITA BARCA GOMMONE CANOTTO MUCCHIO PLASTICA VALVOLA>)
 	(ADJECTIVE PLASTIC INFLATABLE %<ITA PLASTICA GONFIABILE>)
-	(DESC "pile of plastic")
+	(DESC %<TRAD "mucchio di plastica" "pile of plastic">)
 	(FLAGS TAKEBIT BURNBIT)
 	(ACTION IBOAT-FUNCTION)
 	(LDESC
@@ -728,7 +729,7 @@ attached.")
 	(IN LOUD-ROOM)
 	(SYNONYM BAR PLATINUM TREASURE %<ITA LINGOTTO BARRA PLATINO TESORO>)
 	(ADJECTIVE PLATINUM LARGE %<ITA PLATINO GRANDE>)
-	(DESC "platinum bar")
+	(DESC %<TRAD "lingotto di platino" "platinum bar">)
 	(FLAGS TAKEBIT SACREDBIT)
 	(LDESC "On the ground is a large platinum bar.")
 	(SIZE 20)
@@ -739,8 +740,8 @@ attached.")
 	(IN END-OF-RAINBOW)
 	(SYNONYM POT GOLD TREASURE %<ITA PENTOLA ORO TESORO>)
 	(ADJECTIVE GOLD %<ITA ORO>)
-	(DESC "pot of gold")
-	(FLAGS TAKEBIT INVISIBLE)
+	(DESC %<TRAD "pentola d'oro" "pot of gold">)
+	(FLAGS TAKEBIT INVISIBLE %<ITA FEMBIT>)
 	(FDESC "At the end of the rainbow is a pot of gold.")
 	(SIZE 15)
 	(VALUE 10)
@@ -750,8 +751,8 @@ attached.")
 	(IN NORTH-TEMPLE)
 	(SYNONYM PRAYER INSCRIPTION %<ITA PREGHIERA ISCRIZIONE>)
 	(ADJECTIVE ANCIENT OLD %<ITA ANTICA VECCHIA>)
-	(DESC "prayer")
-	(FLAGS READBIT SACREDBIT NDESCBIT)
+	(DESC %<TRAD "preghiera" "prayer">)
+	(FLAGS READBIT SACREDBIT NDESCBIT %<ITA FEMBIT>)
 	(TEXT
 "The prayer is inscribed in an ancient script, rarely used today. It seems
 to be a philippic against small insects, absent-mindedness, and the picking
@@ -763,19 +764,19 @@ Zorkers were obscure." )>
 	(IN DOME-ROOM)
 	(SYNONYM RAILING RAIL %<ITA RINGHIERA PARAPETTO>)
 	(ADJECTIVE WOODEN %<ITA LEGNO>)
-	(DESC "wooden railing")
-	(FLAGS NDESCBIT)>
+	(DESC %<TRAD "ringhiera di legno" "wooden railing">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)>
 
 <OBJECT RAINBOW
 	(IN LOCAL-GLOBALS)
 	(SYNONYM RAINBOW %<ITA ARCOBALENO>)
-	(DESC "rainbow")
+	(DESC %<TRAD "arcobaleno" "rainbow">)
 	(FLAGS NDESCBIT CLIMBBIT)
 	(ACTION RAINBOW-FCN)>
 
 <OBJECT RIVER
 	(IN LOCAL-GLOBALS)
-	(DESC "river")
+	(DESC %<TRAD "fiume" "river">)
 	(SYNONYM RIVER %<ITA FIUME>)
 	(ADJECTIVE FRIGID %<ITA GELIDO>)
 	(ACTION RIVER-FUNCTION)
@@ -785,8 +786,8 @@ Zorkers were obscure." )>
 	(IN RIVER-4)
 	(SYNONYM BUOY %<ITA BOA>)
 	(ADJECTIVE RED %<ITA ROSSA>)
-	(DESC "red buoy")
-	(FLAGS TAKEBIT CONTBIT)
+	(DESC %<TRAD "boa rossa" "red buoy">)
+	(FLAGS TAKEBIT CONTBIT %<ITA FEMBIT>)
 	(FDESC "There is a red buoy here (probably a warning).")
 	(CAPACITY 20)
 	(SIZE 10)
@@ -800,8 +801,8 @@ Zorkers were obscure." )>
 	(IN ATTIC)
 	(SYNONYM ROPE HEMP COIL %<ITA CORDA FUNE ROTOLO>)
 	(ADJECTIVE LARGE %<ITA GRANDE CANAPA>)
-	(DESC "rope")
-	(FLAGS TAKEBIT SACREDBIT TRYTAKEBIT)
+	(DESC %<TRAD "corda" "rope">)
+	(FLAGS TAKEBIT SACREDBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION ROPE-FUNCTION)
 	(FDESC "A large coil of rope is lying in the corner.")
 	(SIZE 10)>
@@ -810,7 +811,7 @@ Zorkers were obscure." )>
 	(IN MAZE-5)
 	(SYNONYM KNIVES KNIFE %<ITA COLTELLO COLTELLI>)
 	(ADJECTIVE RUSTY %<ITA ARRUGGINITO>)
-	(DESC "rusty knife")
+	(DESC %<TRAD "coltello arrugginito" "rusty knife">)
 	(FLAGS TAKEBIT TRYTAKEBIT WEAPONBIT TOOLBIT)
 	(ACTION RUSTY-KNIFE-FCN)
 	(FDESC "Beside the skeleton is a rusty knife.")
@@ -819,15 +820,15 @@ Zorkers were obscure." )>
 <OBJECT SAND
 	(IN SANDY-CAVE)
 	(SYNONYM SAND %<ITA SABBIA>)
-	(DESC "sand")
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "sabbia" "sand">)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION SAND-FUNCTION)>
 
 <OBJECT BRACELET
 	(IN GAS-ROOM)
 	(SYNONYM BRACELET JEWEL SAPPHIRE TREASURE %<ITA BRACCIALE BRACCIALETTO GIOIELLO ZAFFIRO ZAFFIRI TESORO>)
 	(ADJECTIVE SAPPHIRE %<ITA ZAFFIRI>)
-	(DESC "sapphire-encrusted bracelet")
+	(DESC %<TRAD "braccialetto di zaffiri" "sapphire-encrusted bracelet">)
 	(FLAGS TAKEBIT)
 	(SIZE 10)
 	(VALUE 5)
@@ -837,29 +838,29 @@ Zorkers were obscure." )>
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM SCREWDRIVER TOOL TOOLS DRIVER %<ITA CACCIAVITE ATTREZZO ATTREZZI>)
 	(ADJECTIVE SCREW)
-	(DESC "screwdriver")
+	(DESC %<TRAD "cacciavite" "screwdriver">)
 	(FLAGS TAKEBIT TOOLBIT)>
 
 <OBJECT KEYS
 	(IN MAZE-5)
 	(SYNONYM KEY %<ITA CHIAVE>)
 	(ADJECTIVE SKELETON %<ITA SCHELETRO>)
-	(DESC "skeleton key")
-	(FLAGS TAKEBIT TOOLBIT)
+	(DESC %<TRAD "chiave scheletro (Skeleton Key)" "skeleton key">)
+	(FLAGS TAKEBIT TOOLBIT %<ITA FEMBIT>)
 	(SIZE 10)>
 
 <OBJECT SHOVEL
 	(IN SANDY-BEACH)
 	(SYNONYM SHOVEL TOOL TOOLS %<ITA PALA ATTREZZO ATTREZZI>)
-	(DESC "shovel")
-	(FLAGS TAKEBIT TOOLBIT)
+	(DESC %<TRAD "pala" "shovel">)
+	(FLAGS TAKEBIT TOOLBIT %<ITA FEMBIT>)
 	(SIZE 15)>
 
 <OBJECT COAL
 	(IN DEAD-END-5)
 	(SYNONYM COAL PILE HEAP %<ITA CARBONE MUCCHIO MUCCHIETTO>)
 	(ADJECTIVE SMALL %<ITA PICCOLO>)
-	(DESC "small pile of coal")
+	(DESC %<TRAD "mucchietto di carbone" "small pile of coal">)
 	(FLAGS TAKEBIT BURNBIT)
 	(SIZE 20)>
 
@@ -867,14 +868,14 @@ Zorkers were obscure." )>
 	(IN LOCAL-GLOBALS)
 	(SYNONYM LADDER %<ITA SCALA>)
 	(ADJECTIVE WOODEN RICKETY NARROW %<ITA LEGNO TRABALLANTE STRETTA>)
-	(DESC "wooden ladder")
-	(FLAGS NDESCBIT CLIMBBIT)>
+	(DESC %<TRAD "scala di legno" "wooden ladder">)
+	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT>)>
 
 <OBJECT SCARAB
 	(IN SANDY-CAVE)
 	(SYNONYM SCARAB BUG BEETLE TREASURE %<ITA SCARABEO INSETTO TESORO>)
 	(ADJECTIVE BEAUTIFUL CARVED JEWELED %<ITA BELLO BELLISSIMO SCOLPITO INGIOIELLATO>)
-	(DESC "beautiful jeweled scarab")
+	(DESC %<TRAD "splendido scarabeo ingioiellato" "beautiful jeweled scarab">)
 	(FLAGS TAKEBIT INVISIBLE)
 	(SIZE 8)
 	(VALUE 5)
@@ -884,7 +885,7 @@ Zorkers were obscure." )>
 	(IN THIEF)
 	(SYNONYM BAG %<ITA SACCO BORSA>)
 	(ADJECTIVE LARGE THIEFS %<ITA GRANDE LADRO>)
-	(DESC "large bag")
+	(DESC %<TRAD "grosso sacco" "large bag">)
 	(ACTION LARGE-BAG-F)
 	(FLAGS TRYTAKEBIT NDESCBIT)>  
 
@@ -892,7 +893,7 @@ Zorkers were obscure." )>
 	(IN THIEF)
 	(SYNONYM STILETTO %<ITA STILETTO PUGNALE>)
 	(ADJECTIVE VICIOUS %<ITA CRUDELE MALVAGIO>)
-	(DESC "stiletto")
+	(DESC %<TRAD "stiletto" "stiletto">)
 	(ACTION STILETTO-FUNCTION)
 	(FLAGS WEAPONBIT TRYTAKEBIT TAKEBIT NDESCBIT)
 	(SIZE 10)>
@@ -900,7 +901,7 @@ Zorkers were obscure." )>
 <OBJECT MACHINE-SWITCH
 	(IN MACHINE-ROOM)
 	(SYNONYM SWITCH %<ITA INTERRUTTORE>)
-	(DESC "switch")
+	(DESC %<TRAD "interruttore" "switch">)
 	(FLAGS NDESCBIT TURNBIT)
 	(ACTION MSWITCH-FUNCTION)>
 
@@ -908,8 +909,8 @@ Zorkers were obscure." )>
 	(IN LIVING-ROOM)
 	(SYNONYM DOOR LETTERING WRITING %<ITA PORTA SCRITTA ISCRIZIONE>)
 	(ADJECTIVE WOODEN GOTHIC STRANGE WEST %<ITA LEGNO GOTICA STRANA OVEST>)
-	(DESC "wooden door")
-	(FLAGS READBIT DOORBIT NDESCBIT TRANSBIT)
+	(DESC %<TRAD "porta di legno" "wooden door">)
+	(FLAGS READBIT DOORBIT NDESCBIT TRANSBIT %<ITA FEMBIT>)
 	(ACTION FRONT-DOOR-FCN)
 	(TEXT
 "The engravings translate to \"This space intentionally left blank.\"")>
@@ -918,8 +919,8 @@ Zorkers were obscure." )>
 	(IN LIVING-ROOM)
 	(SYNONYM SWORD ORCRIST GLAMDRING BLADE %<ITA SPADA LAMA>)
 	(ADJECTIVE ELVISH OLD ANTIQUE %<ITA ELFICA VECCHIA ANTICA>)
-	(DESC "sword")
-	(FLAGS TAKEBIT WEAPONBIT TRYTAKEBIT)
+	(DESC %<TRAD "spada" "sword">)
+	(FLAGS TAKEBIT WEAPONBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION SWORD-FCN)
 	(FDESC
 "Above the trophy case hangs an elvish sword of great antiquity.")
@@ -930,8 +931,8 @@ Zorkers were obscure." )>
 	(IN TROPHY-CASE)
 	(SYNONYM PARCHMENT MAP %<ITA PERGAMENA MAPPA CARTA>)
 	(ADJECTIVE ANTIQUE OLD ANCIENT %<ITA ANTICA VECCHIA>)
-	(DESC "ancient map")
-	(FLAGS INVISIBLE READBIT TAKEBIT)
+	(DESC %<TRAD "mappa antica" "ancient map">)
+	(FLAGS INVISIBLE READBIT TAKEBIT %<ITA FEMBIT>)
 	(FDESC
 "In the trophy case is an ancient parchment which appears to be a map.")
 	(SIZE 2)
@@ -944,8 +945,8 @@ southwest, is marked \"To Stone Barrow\".")>
 	(IN INFLATED-BOAT)
 	(SYNONYM LABEL FINEPRINT PRINT %<ITA ETICHETTA SCRITTE CLAUSOLE>)
 	(ADJECTIVE TAN FINE %<ITA MARRONCINA BEIGE PICCOLE>)
-	(DESC "tan label")
-	(FLAGS READBIT TAKEBIT BURNBIT)
+	(DESC %<TRAD "etichetta marroncina" "tan label">)
+	(FLAGS READBIT TAKEBIT BURNBIT %<ITA FEMBIT>)
 	(SIZE 2)
 	(TEXT
 "  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!|
@@ -971,7 +972,7 @@ Warning:|
 	(IN ROUND-ROOM)
 	(SYNONYM THIEF ROBBER MAN PERSON %<ITA LADRO BRIGANTE UOMO PERSONA>)
 	(ADJECTIVE SHADY SUSPICIOUS SEEDY %<ITA LOSCO SOSPETTO>)
-	(DESC "thief")
+	(DESC %<TRAD "ladro" "thief">)
 	(FLAGS ACTORBIT INVISIBLE CONTBIT OPENBIT TRYTAKEBIT)
 	(ACTION ROBBER-FUNCTION)
 	(LDESC
@@ -983,7 +984,7 @@ against one wall. He is armed with a deadly stiletto.")
 	(IN TORCH-ROOM)
 	(SYNONYM PEDESTAL %<ITA PIEDISTALLO>)
 	(ADJECTIVE WHITE MARBLE %<ITA BIANCO MARMO>)
-	(DESC "pedestal")
+	(DESC %<TRAD "piedistallo" "pedestal">)
 	(FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
 	(ACTION DUMB-CONTAINER)
 	(CAPACITY 30)>
@@ -992,8 +993,8 @@ against one wall. He is armed with a deadly stiletto.")
 	(IN PEDESTAL)
 	(SYNONYM TORCH IVORY TREASURE %<ITA TORCIA FIACCOLA AVORIO TESORO>)
 	(ADJECTIVE FLAMING IVORY %<ITA ACCESA FIAMMEGGIANTE AVORIO>)
-	(DESC "torch")
-	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT)
+	(DESC %<TRAD "torcia" "torch">)
+	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT %<ITA FEMBIT>)
 	(ACTION TORCH-OBJECT)
 	(FDESC "Sitting on the pedestal is a flaming torch, made of ivory.")
 	(SIZE 20)
@@ -1004,8 +1005,8 @@ against one wall. He is armed with a deadly stiletto.")
 	(IN DAM-LOBBY)
 	(SYNONYM GUIDE BOOK BOOKS GUIDEBOOKS %<ITA GUIDA LIBRO LIBRETTO LIBRI>)
 	(ADJECTIVE TOUR GUIDE %<ITA TURISTICA>)
-	(DESC "tour guidebook")
-	(FLAGS READBIT TAKEBIT BURNBIT)
+	(DESC %<TRAD "guida turistica" "tour guidebook">)
+	(FLAGS READBIT TAKEBIT BURNBIT %<ITA FEMBIT>)
 	(FDESC
 "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception
 desk.")
@@ -1039,7 +1040,7 @@ on your right that...." )>
 	(IN TROLL-ROOM)
 	(SYNONYM TROLL %<ITA TROLL>)
 	(ADJECTIVE NASTY %<ITA CATTIVO>)
-	(DESC "troll")
+	(DESC %<TRAD "troll" "troll">)
 	(FLAGS ACTORBIT OPENBIT TRYTAKEBIT)
 	(ACTION TROLL-FCN)
 	(LDESC
@@ -1051,7 +1052,7 @@ out of the room.")
 	(IN RESERVOIR)
 	(SYNONYM TRUNK CHEST JEWELS TREASURE %<ITA BAULE FORZIERE GIOIELLI TESORO>)
 	(ADJECTIVE OLD %<ITA VECCHIO>)
-	(DESC "trunk of jewels")
+	(DESC %<TRAD "baule di gioielli" "trunk of jewels">)
 	(FLAGS TAKEBIT INVISIBLE)
 	(FDESC
 "Lying half buried in the mud is an old trunk, bulging with jewels.")
@@ -1064,7 +1065,7 @@ out of the room.")
 <OBJECT TUBE
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM TUBE TOOTH PASTE %<ITA TUBETTO DENTIFRICIO PASTA>)
-	(DESC "tube")
+	(DESC %<TRAD "tubetto" "tube">)
 	(FLAGS TAKEBIT CONTBIT READBIT)
 	(ACTION TUBE-FUNCTION)
 	(LDESC
@@ -1079,7 +1080,7 @@ out of the room.")
 	(IN TUBE)
 	(SYNONYM MATERIAL GUNK %<ITA MATERIALE SOSTANZA POLTIGLIA>)
 	(ADJECTIVE VISCOUS %<ITA VISCOSO VISCOSA>)
-	(DESC "viscous material")
+	(DESC %<TRAD "materiale viscoso" "viscous material">)
 	(FLAGS TAKEBIT TOOLBIT)
 	(SIZE 6)
 	(ACTION PUTTY-FCN)>
@@ -1088,8 +1089,8 @@ out of the room.")
 	(IN ENGRAVINGS-CAVE)
 	(SYNONYM WALL ENGRAVINGS INSCRIPTION %<ITA PARETE MURO INCISIONI ISCRIZIONE>)
 	(ADJECTIVE OLD ANCIENT %<ITA VECCHIE ANTICHE>)
-	(DESC "wall with engravings")
-	(FLAGS READBIT SACREDBIT)
+	(DESC %<TRAD "parete incisa" "wall with engravings">)
+	(FLAGS READBIT SACREDBIT %<ITA FEMBIT>)
 	(LDESC "There are old engravings on the walls here.")
 	(TEXT
 "The engravings were incised in the living rock of the cave wall by
@@ -1103,7 +1104,7 @@ excised them.")>
 	(IN STUDIO)
 	(SYNONYM MANUAL PIECE PAPER %<ITA MANUALE FOGLIO CARTA>)
 	(ADJECTIVE ZORK OWNERS SMALL %<ITA ZORK PROPRIETARIO PICCOLO>)
-	(DESC "ZORK owner's manual")
+	(DESC %<TRAD "manuale d'uso di ZORK" "ZORK owner's manual">)
 	(FLAGS READBIT TAKEBIT)
 	(FDESC "Loosely attached to a wall is a small piece of paper.")
 	(TEXT
@@ -1118,22 +1119,23 @@ will provide many months of trouble-free operation.")>
 	(IN LOCAL-GLOBALS)
 	(SYNONYM WALL CLIFF WALLS LEDGE %<ITA PARETE PARETI SCOGLIERA SPORGENZA CORNICIONE>)
 	(ADJECTIVE ROCKY SHEER %<ITA ROCCIOSA SCOSCESA>)
-	(DESC "cliff")
+	(DESC %<TRAD "parete rocciosa" "cliff">)
 	(ACTION CLIFF-OBJECT)
-	(FLAGS NDESCBIT CLIMBBIT)>
+	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT>)>
 
 <OBJECT WHITE-CLIFF
 	(IN LOCAL-GLOBALS)
 	(SYNONYM CLIFF CLIFFS %<ITA SCOGLIERA SCOGLIERE>)
 	(ADJECTIVE WHITE %<ITA BIANCA BIANCHE>)
-	(DESC "white cliffs")
-	(FLAGS NDESCBIT CLIMBBIT)
+	(DESC %<TRAD "bianche scogliere" "white cliffs">)
+	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT PLURALBIT>)
 	(ACTION WCLIF-OBJECT)>
 
 <OBJECT WRENCH
 	(IN MAINTENANCE-ROOM)
 	(SYNONYM WRENCH TOOL TOOLS %<ITA CHIAVE ATTREZZO ATTREZZI>)
-	(DESC "wrench")
+	(DESC %<TRAD "chiave inglese" "wrench">)
+	%<ITA (FLAGS FEMBIT)>
 	%<ITA (ADJECTIVE INGLESE)>
 	(FLAGS TAKEBIT TOOLBIT)
 	(SIZE 10)>
@@ -1142,14 +1144,14 @@ will provide many months of trouble-free operation.")>
 	(IN DAM-ROOM)
 	(SYNONYM PANEL %<ITA PANNELLO>)
 	(ADJECTIVE CONTROL %<ITA CONTROLLO COMANDI>)
-	(DESC "control panel")
+	(DESC %<TRAD "pannello di controllo" "control panel">)
 	(FLAGS NDESCBIT)>
 
 <OBJECT NEST
 	(IN UP-A-TREE)
 	(SYNONYM NEST %<ITA NIDO>)
 	(ADJECTIVE BIRDS %<ITA UCCELLO>)
-	(DESC "bird's nest")
+	(DESC %<TRAD "nido" "bird's nest">)
 	(FLAGS TAKEBIT BURNBIT CONTBIT OPENBIT SEARCHBIT)
 	(FDESC "Beside you on the branch is a small bird's nest.")
 	(CAPACITY 20)>
@@ -1158,7 +1160,7 @@ will provide many months of trouble-free operation.")>
 	(IN NEST)
 	(SYNONYM EGG TREASURE %<ITA UOVO TESORO>)
 	(ADJECTIVE BIRDS ENCRUSTED JEWELED %<ITA UCCELLO INGIOIELLATO TEMPESTATO>)
-	(DESC "jewel-encrusted egg")
+	(DESC %<TRAD "uovo tempestato di gioielli" "jewel-encrusted egg">)
 	(FLAGS TAKEBIT CONTBIT SEARCHBIT)
 	(ACTION EGG-OBJECT)
 	(VALUE 5)
@@ -1174,7 +1176,7 @@ clasp. The egg appears extremely fragile.")>
 <OBJECT BROKEN-EGG
 	(SYNONYM EGG TREASURE %<ITA UOVO TESORO>)
 	(ADJECTIVE BROKEN BIRDS ENCRUSTED JEWEL %<ITA ROTTO UCCELLO INGIOIELLATO TEMPESTATO>)
-	(DESC "broken jewel-encrusted egg")
+	(DESC %<TRAD "uovo ingioiellato rotto" "broken jewel-encrusted egg">)
 	(FLAGS TAKEBIT CONTBIT OPENBIT)
 	(CAPACITY 6)
 	(TVALUE 2)
@@ -1183,7 +1185,7 @@ clasp. The egg appears extremely fragile.")>
 <OBJECT BAUBLE
 	(SYNONYM BAUBLE TREASURE %<ITA NINNOLO GINGILLO TESORO>)
 	(ADJECTIVE BRASS BEAUTIFUL %<ITA OTTONE BELLO>)
-	(DESC "beautiful brass bauble")
+	(DESC %<TRAD "bel ninnolo d'ottone" "beautiful brass bauble">)
 	(FLAGS TAKEBIT)
 	(VALUE 1)
 	(TVALUE 1)>
@@ -1192,7 +1194,7 @@ clasp. The egg appears extremely fragile.")>
 	(IN EGG)
 	(SYNONYM CANARY TREASURE %<ITA CANARINO TESORO>)
 	(ADJECTIVE CLOCKWORK GOLD GOLDEN %<ITA MECCANICO ORO DORATO CARILLON>)
-	(DESC "golden clockwork canary")
+	(DESC %<TRAD "canarino meccanico d'oro" "golden clockwork canary">)
 	(FLAGS TAKEBIT SEARCHBIT)
 	(ACTION CANARY-OBJECT)
 	(VALUE 6)
@@ -1207,7 +1209,7 @@ wound down.")>
 	(IN BROKEN-EGG)
 	(SYNONYM CANARY TREASURE %<ITA CANARINO TESORO>)
 	(ADJECTIVE BROKEN CLOCKWORK GOLD GOLDEN %<ITA ROTTO MECCANICO ORO DORATO CARILLON>)
-	(DESC "broken clockwork canary")
+	(DESC %<TRAD "canarino meccanico rotto" "broken clockwork canary">)
 	(FLAGS TAKEBIT)
 	(ACTION CANARY-OBJECT)
 	(TVALUE 1)

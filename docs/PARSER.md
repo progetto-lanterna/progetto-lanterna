@@ -214,7 +214,8 @@ Ogni oggetto dichiara nel sorgente genere e numero, e se serve l'articolo:
 - `DESINENZA obj`: o / a / i / e, per gli aggettivi e i participi
   ("Pres**a**.", "è apert**o**").
 
-**Nuovi segnaposto per `TELL`** (la macro sta in `gmacros.zil`):
+**Nuovi segnaposto per `TELL`** (la macro sta in `gmacros.zil`; ci sono
+anche `CA` = "Una", e `DEL AL DAL NEL SUL` per le preposizioni articolate):
 
 ```
 <TELL "Hai preso " THE ,PRSO "." CR>        ; Hai preso la lanterna d'ottone.
@@ -289,7 +290,14 @@ per le differenze. Il piano è:
       resta l'originale. Aggettivi anche dopo il nome (`pulsante giallo`).
       Verifica: `test/zork1-soluzione-it.txt` fa la stessa partita della
       soluzione inglese, con le stesse risposte (`test/verifica.sh`).
-4. Genere e articoli: `FEMBIT`/`PLURALBIT`, routine e macro `TELL`.
+4. [fatto] Genere e articoli (`giochi/comune/italiano.zil`): `FEMBIT` e
+   `PLURALBIT` (solo v5: in v3 i 32 flag sono già tutti usati), nomi
+   italiani degli oggetti con `%<TRAD "italiano" "originale">`, token
+   `THE CTHE A CA DEL AL DAL NEL SUL FIN` nella macro `TELL` di
+   `gmacros.zil`. L'articolo si ricava dalle prime lettere del nome, letto
+   con lo stream 3; `(ARTICOLO 8)` = nessun articolo (te stesso).
+   Verifica: `$oggetti` elenca tutti gli oggetti con articoli e desinenze,
+   confrontato con `test/attesi/zork1-oggetti.txt`.
 5. Messaggi del parser e dei verbi (`gverbs.zil`).
 6. Testi di stanze e oggetti (`1dungeon.zil`), poi azioni (`1actions.zil`),
    seguendo `GLOSSARIO.md`.

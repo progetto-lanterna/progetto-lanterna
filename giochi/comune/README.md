@@ -11,7 +11,8 @@ Contiene anche le modifiche del Progetto Lanterna: compatibilità v3/v5 (in
 fondo a `gmacros.zil`) e il parser italiano (vedi `docs/PARSER.md`), in due
 file nuovi, usati solo in v5:
 - `normalizza.zil`: accenti, elisioni, pronomi, parole con più ruoli;
-- `vocabolario.zil`: articoli, preposizioni, direzioni e verbi italiani.
+- `vocabolario.zil`: articoli, preposizioni, direzioni e verbi italiani;
+- `italiano.zil`: articoli e desinenze per i messaggi (THE, A, NEL, FIN...).
 
 I build copiano questa cartella e poi quella del gioco: se un gioco ha un suo
 file con lo stesso nome, vale il suo.

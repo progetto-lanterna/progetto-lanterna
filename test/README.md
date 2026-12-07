@@ -10,6 +10,11 @@ e frasi variati apposta: prendi/prendo/raccogli, nel/nella, pulsante giallo...).
 In v5 `verifica.sh` la gioca e controlla che le risposte siano identiche a
 quelle della soluzione inglese.
 
+Output attesi: `attesi/zork1.txt` è quello della v3 (l'originale inglese),
+`attesi/zork1-v5.txt` quello della v5, che cambia man mano che la traduzione
+avanza. `attesi/zork1-oggetti.txt` è l'elenco degli oggetti con articoli e
+desinenze (comando `$oggetti`): è anche la lista da rileggere per i nomi.
+
 ```sh
 test/verifica.sh zork1              # v5: ricompila, gioca, confronta
 test/verifica.sh zork1 v3           # lo stesso, compilando in v3 (ZIP)
