@@ -12,11 +12,25 @@
    THE obj    la lanterna      CTHE obj   La lanterna
    A obj      una lanterna     CA obj     Una lanterna
    DEL obj    della lanterna   (anche AL, DAL, NEL, SUL)
-   FIN obj    o a i e          (Pres<FIN> -> Presa, apert<FIN> -> aperta)"
+   FIN obj    o a i e          (Pres<FIN> -> Presa, apert<FIN> -> aperta)
+   IS obj     è / sono
+ E la routine SP per le altre forme: <SP ,OBJ \"ha\" \"hanno\">."
 
 <VERSION? (ZIP) (T
 
 <PROPDEF ARTICOLO 0>
+
+;"Nome originale da mostrare fra parentesi la prima volta che si vede
+  l'oggetto e nell'inventario: (ORIGINALE "Skeleton Key")."
+<PROPDEF ORIGINALE 0>
+
+<ROUTINE NOME-ORIGINALE (OBJ "AUX" STR)
+	<COND (<AND <SET STR <GETP .OBJ ,P?ORIGINALE>>
+		    <OR <NOT <FSET? .OBJ ,TOUCHBIT>> <IN? .OBJ ,WINNER>>>
+	       <TELL " (" .STR ")">)>>
+
+;"Forma singolare o plurale secondo l'oggetto: <SP ,OBJ \"ha\" \"hanno\">."
+<ROUTINE SP (OBJ S P) <COND (<FSET? .OBJ ,PLURALBIT> .P) (T .S)>>
 
 ;"Codici: 0 il, 1 lo, 2 la, 3 l' (sing.), 4 i, 5 gli, 6 le, 7 nessuno
   (te stesso: ARTICOLO 8)."
@@ -120,10 +134,17 @@
 	      (T <STAMPA-ART <GET ,ART-PREP-TBL <+ .PREP .C>> .C>)>
 	<PRINTD .OBJ>>
 
-;"Indeterminativo: un uno una un'; al plurale il partitivo (dei, degli,
-  delle). CAP = maiuscola."
+;"Indeterminativo: un uno una un'; al plurale e per i nomi non numerabili
+  (MASSABIT: acqua, sabbia) il partitivo: dei degli delle, dell' della.
+  CAP = maiuscola."
 <ROUTINE A-NOME (OBJ "OPT" (CAP <>) "AUX" (C <ART-CODICE .OBJ>))
-	<COND (<FSET? .OBJ ,PLURALBIT>
+	<COND (<AND <FSET? .OBJ ,MASSABIT> <NOT <FSET? .OBJ ,PLURALBIT>>>
+	       <COND (.CAP <PRINTC 68>) (T <PRINTC 100>)>	;"D d"
+	       <COND (<EQUAL? .C ,ART-L> <PRINTI "ell'">)
+		     (<EQUAL? .C ,ART-LA> <PRINTI "ella ">)
+		     (<EQUAL? .C ,ART-LO> <PRINTI "ello ">)
+		     (T <PRINTI "el ">)>)
+	      (<FSET? .OBJ ,PLURALBIT>
 	       <COND (.CAP <PRINTC 68>) (T <PRINTC 100>)>	;"D d"
 	       <COND (<EQUAL? .C ,ART-LE> <PRINTI "elle ">)
 		     (<EQUAL? .C ,ART-GLI> <PRINTI "egli ">)
@@ -146,6 +167,125 @@
 	       <COND (<FSET? .OBJ ,PLURALBIT> <PRINTC 101>) (T <PRINTC 97>)>)
 	      (<FSET? .OBJ ,PLURALBIT> <PRINTC 105>)
 	      (T <PRINTC 111>)>>
+
+"Domande del parser. Il parser inglese ristampa il verbo scritto dal
+ giocatore (What do you want to take?); in italiano serve l'infinito
+ (Cosa vuoi prendere?), che si cerca per azione. Per alcune azioni c'è la
+ domanda intera (Su cosa vuoi salire?)."
+
+<CONSTANT INFINITI
+	<PLTABLE V?ALARM "svegliare" V?ANSWER "rispondere" V?ATTACK "attaccare"
+		 V?BLAST "far saltare" V?BREATHE "soffiare" V?BRUSH "spazzolare"
+		 V?BURN "bruciare" V?CLIMB-FOO "scalare" V?CLOSE "chiudere"
+		 V?COMMAND "comandare" V?COUNT "contare" V?CROSS "attraversare"
+		 V?CURSES "maledire" V?CUT "tagliare" V?DEFLATE "sgonfiare"
+		 V?DIG "scavare" V?DISENCHANT "disincantare" V?DRINK "bere"
+		 V?DROP "lasciare" V?EAT "mangiare" V?ENCHANT "incantare"
+		 V?EXAMINE "esaminare" V?EXORCISE "esorcizzare" V?FILL "riempire"
+		 V?FIND "trovare" V?FOLLOW "seguire" V?GIVE "dare" V?SGIVE "dare"
+		 V?HATCH "covare" V?HELLO "salutare" V?INFLATE "gonfiare"
+		 V?KICK "prendere a calci" V?KISS "baciare" V?LAMP-OFF "spegnere"
+		 V?LAMP-ON "accendere" V?LAUNCH "varare" V?LEAP "saltare"
+		 V?LEAVE "lasciare" V?LISTEN "ascoltare" V?LOCK "chiudere a chiave"
+		 V?LOOK "guardare" V?LOWER "abbassare" V?MAKE "fare"
+		 V?MELT "sciogliere" V?MOVE "spostare" V?MUNG "distruggere"
+		 V?OIL "lubrificare" V?OPEN "aprire" V?OVERBOARD "gettare fuori bordo"
+		 V?PICK "scassinare" V?PLAY "suonare" V?PLUG "tappare"
+		 V?POUR-ON "versare" V?PUMP "gonfiare" V?PUSH "spingere"
+		 V?PUSH-TO "spingere" V?PUT "mettere" V?PUT-BEHIND "mettere"
+		 V?PUT-ON "mettere" V?PUT-UNDER "mettere" V?RAISE "sollevare"
+		 V?RAPE "molestare" V?READ "leggere" V?READ-PAGE "leggere"
+		 V?RING "suonare" V?RUB "toccare" V?SAY "dire" V?SEARCH "perquisire"
+		 V?SHAKE "scuotere" V?SMELL "annusare" V?SPIN "far girare"
+		 V?SPRAY "spruzzare" V?SSPRAY "spruzzare" V?SQUEEZE "stringere"
+		 V?STAB "pugnalare" V?STRIKE "colpire" V?SWING "brandire"
+		 V?SWIM "attraversare a nuoto" V?TAKE "prendere" V?THROW "lanciare"
+		 V?THROW-OFF "lanciare" V?TIE "legare" V?TIE-UP "legare"
+		 V?TURN "girare" V?UNLOCK "aprire" V?UNTIE "slegare"
+		 V?WAVE "agitare" V?WEAR "indossare" V?WIND "caricare">>
+
+<CONSTANT DOMANDE
+	<PLTABLE V?TELL "Con chi vuoi parlare" V?REPLY "A chi vuoi rispondere"
+		 V?BOARD "Su cosa vuoi salire" V?CLIMB-ON "Su cosa vuoi salire"
+		 V?CLIMB-UP "Su cosa vuoi salire" V?SALI-SU "Su cosa vuoi salire"
+		 V?CLIMB-DOWN "Da dove vuoi scendere"
+		 V?DISEMBARK "Da cosa vuoi scendere" V?SCENDI-DA "Da cosa vuoi scendere"
+		 V?ENTER "Dove vuoi entrare" V?THROUGH "Dove vuoi passare"
+		 V?EXIT "Da dove vuoi uscire" V?WALK "Dove vuoi andare"
+		 V?WALK-TO "Dove vuoi andare" V?WALK-AROUND "Intorno a cosa vuoi girare"
+		 V?KNOCK "Dove vuoi bussare" V?LEAN-ON "A cosa vuoi appoggiarti"
+		 V?LOOK-INSIDE "Dentro cosa vuoi guardare"
+		 V?LOOK-UNDER "Sotto cosa vuoi guardare"
+		 V?LOOK-BEHIND "Dietro cosa vuoi guardare"
+		 V?LOOK-ON "Sopra cosa vuoi guardare" V?DRINK-FROM "Da cosa vuoi bere"
+		 V?SEND "Chi vuoi mandare a chiamare" V?STAND "Dove vuoi alzarti">>
+
+;"Cerca l'azione A in una tabella di coppie: la stringa, o falso."
+<ROUTINE CERCA-AZIONE (TBL A "AUX" (I 1) (N <GET .TBL 0>))
+	<REPEAT ()
+		<COND (<G? .I .N> <RFALSE>)
+		      (<EQUAL? <GET .TBL .I> .A> <RETURN <GET .TBL <+ .I 1>>>)>
+		<SET I <+ .I 2>>>>
+
+<ROUTINE STAMPA-INFINITO (A "AUX" S)
+	<COND (<SET S <CERCA-AZIONE ,INFINITI .A>> <PRINT .S>)
+	      (T <PRINTI "fare">)>>
+
+;"Preposizioni: maiuscola per le domande, prefisso e preposizione
+  articolata per gli oggetti (99 = solo l'articolo):
+  (con la lanterna), (nella teca), (intorno al tavolo)."
+<CONSTANT PREPOSIZIONI
+	<PLTABLE PR?WITH "Con" "con " 99   PR?IN "In" 0 21   PR?ON "Su" 0 28
+		 PR?TO "A" 0 7   PR?AT "A" 0 7   PR?FROM "Da" 0 14
+		 PR?OFF "Da" 0 14   PR?OUT "Fuori da" "fuori " 14
+		 PR?UNDER "Sotto" "sotto " 99   PR?BEHIND "Dietro" "dietro " 99
+		 PR?OVER "Sopra" "sopra " 99   PR?ACROSS "Attraverso" "attraverso " 99
+		 PR?AROUND "Intorno a" "intorno " 7   PR?FOR "Per" "per " 99
+		 PR?UP "Su per" "su per " 99   PR?DOWN "Giù per" "giù per " 99
+		 PR?ABOUT "Di" 0 0   PR?AWAY "Via da" "via " 14>>
+
+<ROUTINE CERCA-PREP (PREP "AUX" (I 1) (N <GET ,PREPOSIZIONI 0>))
+	<REPEAT ()
+		<COND (<G? .I .N> <RFALSE>)
+		      (<EQUAL? <GET ,PREPOSIZIONI .I> .PREP> <RETURN .I>)>
+		<SET I <+ .I 4>>>>
+
+;"Preposizione + oggetto: nella teca, con la lanterna."
+<ROUTINE PREP-OGG (PREP OBJ "AUX" (I <CERCA-PREP .PREP>) P C)
+	<COND (<ZERO? .I> <THE-NOME .OBJ> <RTRUE>)>
+	<COND (<SET P <GET ,PREPOSIZIONI <+ .I 2>>> <PRINT .P>)>
+	<SET C <GET ,PREPOSIZIONI <+ .I 3>>>
+	<COND (<EQUAL? .C 99> <THE-NOME .OBJ>)
+	      (T <PREP-NOME .C .OBJ>)>>
+
+;"La domanda per l'oggetto che manca. SYN è la sintassi scelta, IND? vero
+  se manca l'oggetto indiretto (Con cosa vuoi uccidere il troll?)."
+<ROUTINE DOMANDA-ORFANA (SYN IND? "AUX" (A <GETB .SYN ,P-SACTION>) S I CHI?)
+	<COND (<AND <NOT .IND?> <SET S <CERCA-AZIONE ,DOMANDE .A>>>
+	       <PRINT .S>
+	       <RTRUE>)>
+	<SET CHI? <EQUAL? <GETB .SYN <COND (.IND? ,P-SFWIM2) (T ,P-SFWIM1)>>
+			  ,ACTORBIT>>
+	<COND (<AND .IND? <SET I <CERCA-PREP <GETB .SYN ,P-SPREP2>>>>
+	       <PRINT <GET ,PREPOSIZIONI <+ .I 1>>>
+	       <COND (.CHI? <TELL " chi">) (T <TELL " cosa">)>)
+	      (.CHI? <TELL "Chi">)
+	      (T <TELL "Cosa">)>
+	<TELL " vuoi ">
+	<STAMPA-INFINITO .A>
+	<COND (.IND? <TELL " "> <ARTICOLO-SCRITTO> <THING-PRINT T>)>>
+
+;"Il parser salta gli articoli prima del nome: per ristampare la frase del
+  giocatore (uccidi il troll) si guarda la parola prima del nome."
+<ROUTINE ARTICOLO-SCRITTO ("AUX" (BEG <GET ,P-ITBL ,P-NC1>) W)
+	<COND (<ZERO? .BEG> <RFALSE>)>
+	<SET W <GET <- .BEG 4> 0>>
+	<COND (<EQUAL? .W ,W?IL ,W?LO ,W?LA ,W?GLI>
+	       <PRINTB .W> <TELL " ">)
+	      (<EQUAL? .W ,W?LE ,W?UN ,W?UNO ,W?UNA>
+	       <PRINTB .W> <TELL " ">)
+	      (<EQUAL? .W ,W?L\' ,W?UN\'>
+	       <PRINTB .W>)>>
 
 "$OGGETTI: elenca gli oggetti (non le stanze) con articoli e desinenze, per
  controllare nomi e generi. Va in test/attesi/zork1-oggetti.txt."

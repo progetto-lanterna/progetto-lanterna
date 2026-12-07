@@ -158,25 +158,25 @@
 	       <TELL ">">
 	       <READ-INPUT ,P-INBUF ,P-LEXV>)>
 	<SETG P-LEN <GETB ,P-LEXV ,P-LEXWORDS>>
-	<COND (<ZERO? ,P-LEN> <TELL "I beg your pardon?" CR> <RFALSE>)>
+	<COND (<ZERO? ,P-LEN> <TELL %<TRAD "Prego?" "I beg your pardon?"> CR> <RFALSE>)>
 	<COND (<EQUAL? <SET WRD <GET ,P-LEXV .PTR>> ,W?OOPS>
 	       <COND (<EQUAL? <GET ,P-LEXV <+ .PTR ,P-LEXELEN>>
 			      ,W?PERIOD ,W?COMMA>
 		      <SET PTR <+ .PTR ,P-LEXELEN>>
 		      <SETG P-LEN <- ,P-LEN 1>>)>
 	       <COND (<NOT <G? ,P-LEN 1>>
-		      <TELL "I can't help your clumsiness." CR>
+		      <TELL %<TRAD "Ops cosa? Scrivi OPS e la parola giusta." "I can't help your clumsiness."> CR>
 		      <RFALSE>)
 		     (<GET ,OOPS-TABLE ,O-PTR>
 		      <COND (<AND <G? ,P-LEN 2>
 				  <EQUAL? <GET ,P-LEXV <+ .PTR ,P-LEXELEN>>
 					  ,W?QUOTE>>
 			     <TELL
-"Sorry, you can't correct mistakes in quoted text." CR>
+%<TRAD "Mi dispiace, non puoi correggere gli errori in un testo fra virgolette." "Sorry, you can't correct mistakes in quoted text."> CR>
 			     <RFALSE>)
 			    (<G? ,P-LEN 2>
 			     <TELL
-"Warning: only the first word after OOPS is used." CR>)>
+%<TRAD "Attenzione: uso solo la prima parola dopo OPS." "Warning: only the first word after OOPS is used."> CR>)>
 		      <PUT ,AGAIN-LEXV <GET ,OOPS-TABLE ,O-PTR>
 			   <GET ,P-LEXV <+ .PTR ,P-LEXELEN>>>
 		      <SETG WINNER .OWINNER> ;"maybe fix oops vs. chars.?"
@@ -189,7 +189,7 @@
 		      <INBUF-STUFF ,OOPS-INBUF ,P-INBUF>)
 		     (T
 		      <PUT ,OOPS-TABLE ,O-END <>>
-		      <TELL "There was no word to replace!" CR>
+		      <TELL %<TRAD "Non c'è nessuna parola da sostituire!" "There was no word to replace!"> CR>
 		      <RFALSE>)>)
 	      (T
 	       <COND (<NOT <EQUAL? .WRD ,W?AGAIN ,W?G>>
@@ -197,13 +197,13 @@
 	       <PUT ,OOPS-TABLE ,O-END <>>)>
 	<COND (<EQUAL? <GET ,P-LEXV .PTR> ,W?AGAIN ,W?G>
 	       <COND (<ZERO? <GETB ,OOPS-INBUF 1>>
-		      <TELL "Beg pardon?" CR>
+		      <TELL %<TRAD "Come?" "Beg pardon?"> CR>
 		      <RFALSE>)
 		     (,P-OFLAG
-		      <TELL "It's difficult to repeat fragments." CR>
+		      <TELL %<TRAD "È difficile ripetere un pezzo di frase." "It's difficult to repeat fragments."> CR>
 		      <RFALSE>)
 		     (<NOT ,P-WON>
-		      <TELL "That would just repeat a mistake." CR>
+		      <TELL %<TRAD "Ripeterei solo un errore." "That would just repeat a mistake."> CR>
 		      <RFALSE>)
 		     (<G? ,P-LEN 1>
 		      <COND (<OR <EQUAL? <GET ,P-LEXV <+ .PTR ,P-LEXELEN>>
@@ -214,7 +214,7 @@
 			     <PUTB ,P-LEXV ,P-LEXWORDS
 				   <- <GETB ,P-LEXV ,P-LEXWORDS> 2>>)
 			    (T
-			     <TELL "I couldn't understand that sentence." CR>
+			     <TELL %<TRAD "Non ho capito la frase." "I couldn't understand that sentence."> CR>
 			     <RFALSE>)>)
 		     (T
 		      <SET PTR <+ .PTR ,P-LEXELEN>>
@@ -335,7 +335,7 @@
 					    <PUT ,P-ITBL ,P-PREP1N .WRD>)>)
 				    (<EQUAL? ,P-NCN 2>
 				     <TELL
-"There were too many nouns in that sentence." CR>
+%<TRAD "In questa frase ci sono troppi nomi." "There were too many nouns in that sentence."> CR>
 				     <RFALSE>)
 				    (T
 				     <SETG P-NCN <+ ,P-NCN 1>>
@@ -357,8 +357,9 @@
 				   <WT? .WRD ,PS?VERB ,P1?VERB>
 				   <EQUAL? ,WINNER ,PLAYER>>
 			      <TELL
-"Please consult your manual for the correct way to talk to other people
-or creatures." CR>
+%<TRAD "Per parlare con qualcuno scrivi il suo nome, una virgola e cosa deve
+fare (per esempio: TROLL, VAI A NORD)." "Please consult your manual for the correct way to talk to other people
+or creatures."> CR>
 			      <RFALSE>)
 			     (T
 			      <CANT-USE .PTR>
@@ -669,23 +670,23 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 <ROUTINE UNKNOWN-WORD (PTR "AUX" BUF)
 	<PUT ,OOPS-TABLE ,O-PTR .PTR>
 	<COND (<VERB? SAY>
-	       <TELL "Nothing happens." CR>
+	       <TELL %<TRAD "Non succede niente." "Nothing happens."> CR>
 	       <RFALSE>)>
-	<TELL "I don't know the word \"">
+	<TELL %<TRAD "Non conosco la parola «" "I don't know the word \"">>
 	<WORD-PRINT <GETB <REST ,P-LEXV <SET BUF <* .PTR 2>>> 2>
 		    <GETB <REST ,P-LEXV .BUF> 3>>
-	<TELL "\"." CR>
+	<TELL %<TRAD "»." "\"."> CR>
 	<SETG QUOTE-FLAG <>>
 	<SETG P-OFLAG <>>>
 
 <ROUTINE CANT-USE (PTR "AUX" BUF)
 	<COND (<VERB? SAY>
-	       <TELL "Nothing happens." CR>
+	       <TELL %<TRAD "Non succede niente." "Nothing happens."> CR>
 	       <RFALSE>)>
-	<TELL "You used the word \"">
+	<TELL %<TRAD "Hai usato la parola «" "You used the word \"">>
 	<WORD-PRINT <GETB <REST ,P-LEXV <SET BUF <* .PTR 2>>> 2>
 		    <GETB <REST ,P-LEXV .BUF> 3>>
-	<TELL "\" in a way that I don't understand." CR>
+	<TELL %<TRAD "» in un modo che non capisco." "\" in a way that I don't understand."> CR>
 	<SETG QUOTE-FLAG <>>
 	<SETG P-OFLAG <>>>
 
@@ -711,7 +712,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 <ROUTINE SYNTAX-CHECK ("AUX" SYN LEN NUM OBJ
 		       	    (DRIVE1 <>) (DRIVE2 <>) PREP VERB TMP)
 	<COND (<ZERO? <SET VERB <GET ,P-ITBL ,P-VERB>>>
-	       <TELL "There was no verb in that sentence!" CR>
+	       <TELL %<TRAD "In questa frase manca il verbo!" "There was no verb in that sentence!"> CR>
 	       <RFALSE>)>
 	<SET SYN <GET ,VERBS <- 255 .VERB>>>
 	<SET LEN <GETB .SYN 0>>
@@ -735,7 +736,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 		       <COND (<OR .DRIVE1 .DRIVE2> <RETURN>)
 			     (T
 			      <TELL
-"That sentence isn't one I recognize." CR>
+%<TRAD "Non riconosco questo tipo di frase." "That sentence isn't one I recognize."> CR>
 			      <RFALSE>)>)
 		      (T <SET SYN <REST .SYN ,P-SYNLEN>>)>>
 	<COND (<AND .DRIVE1
@@ -755,12 +756,18 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 	       <PUT ,P-PRSI 1 .OBJ>
 	       <SYNTAX-FOUND .DRIVE2>)
 	      (<EQUAL? .VERB ,ACT?FIND>
-	       <TELL "That question can't be answered." CR>
+	       <TELL %<TRAD "A questa domanda non so rispondere." "That question can't be answered."> CR>
 	       <RFALSE>)
 	      (<NOT <EQUAL? ,WINNER ,PLAYER>>
 	       <CANT-ORPHAN>)
 	      (T
 	       <ORPHAN .DRIVE1 .DRIVE2>
+	       %<ITA <PROG ()
+			     <DOMANDA-ORFANA <COND (.DRIVE1 .DRIVE1) (T .DRIVE2)>
+					     <NOT .DRIVE1>>
+			     <SETG P-OFLAG T>
+			     <TELL "?" CR>
+			     <RFALSE>>>
 	       <TELL "What do you want to ">
 	       <SET TMP <GET ,P-OTBL ,P-VERBN>>
 	       <COND (<EQUAL? .TMP 0> <TELL "tell">)
@@ -779,7 +786,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 	       <RFALSE>)>>
 
 <ROUTINE CANT-ORPHAN ()
-	 <TELL "\"I don't understand! What are you referring to?\"" CR>
+	 <TELL %<TRAD "\"Non capisco! Di che cosa parli?\"" "\"I don't understand! What are you referring to?\""> CR>
 	 <RFALSE>>
 
 
@@ -841,7 +848,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 			      <SET PN T>)
 			     (T
 			      <COND (<AND .FIRST?? <NOT .PN> .CP>
-				     <TELL "the ">)>
+				     <TELL %<TRAD "" "the ">>)>
 			      <COND (<OR ,P-OFLAG ,P-MERGED> <PRINTB .WRD>)
 				    (<AND <EQUAL? .WRD ,W?IT>
 					  <ACCESSIBLE? ,P-IT-OBJECT>>
@@ -913,7 +920,12 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 	       <COND (<EQUAL? <GET ,P-MERGE ,P-MATCHLEN> 1>
 		      <SET OBJ <GET ,P-MERGE 1>>
 		      <TELL "(">
-		      <COND (<AND <NOT <ZERO? .PREP>>
+		      %<TRAD '<COND (<AND <NOT <ZERO? .PREP>>
+					  <NOT ,P-END-ON-PREP>>
+				     <PREP-OGG .PREP .OBJ>
+				     <TELL ")" CR>)
+				    (T <THE-NOME .OBJ> <TELL ")" CR>)>
+			     '<COND (<AND <NOT <ZERO? .PREP>>
 				  <NOT ,P-END-ON-PREP>>
 			     <PRINTB <SET PREP <PREP-FIND .PREP>>>
 			     <COND (<EQUAL? .PREP ,W?OUT>
@@ -925,7 +937,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 				    <TELL "the " D .OBJ>)>
 			     <TELL ")" CR>)
 			    (ELSE
-			     <TELL D .OBJ ")" CR>)>
+			     <TELL D .OBJ ")" CR>)>>
 		      .OBJ)>)
 	      (T <SETG P-GWIMBIT 0> <RFALSE>)>>
 
@@ -1067,7 +1079,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 		     <ZERO? ,P-GWIMBIT>>
 		<COND (.VRB
 		       <TELL
-"There seems to be a noun missing in that sentence!" CR>)>
+%<TRAD "Manca un nome: di quale oggetto parli?" "There seems to be a noun missing in that sentence!"> CR>)>
 		<RFALSE>)>
 	 <COND (<OR <NOT <EQUAL? ,P-GETFLAGS ,P-ALL>> <ZERO? ,P-SLOCBITS>>
 		<SETG P-SLOCBITS -1>)>
@@ -1086,9 +1098,11 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 			   <NOT <ZERO? .LEN>>>
 		      <COND (<NOT <EQUAL? .LEN 1>>
 			     <PUT .TBL 1 <GET .TBL <RANDOM .LEN>>>
-			     <TELL "(How about the ">
-			     <PRINTD <GET .TBL 1>>
-			     <TELL "?)" CR>)>
+			     %<TRAD '<TELL "(Che ne dici " DEL <GET .TBL 1> "?)" CR>
+				    '<PROG ()
+					   <TELL "(How about the ">
+					   <PRINTD <GET .TBL 1>>
+					   <TELL "?)" CR>>>)>
 		      <PUT .TBL ,P-MATCHLEN 1>)
 		     (<OR <G? .LEN 1>
 			  <AND <ZERO? .LEN> <NOT <EQUAL? ,P-SLOCBITS -1>>>>
@@ -1115,7 +1129,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 				    <SETG P-OFLAG T>)
 				   (.VRB
 				    <TELL
-"There seems to be a noun missing in that sentence!" CR>)>
+%<TRAD "Manca un nome: di quale oggetto parli?" "There seems to be a noun missing in that sentence!"> CR>)>
 			     <SETG P-NAM <>>
 			     <SETG P-ADJ <>>
 			     <RFALSE>)>)>
@@ -1133,7 +1147,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 				    <SETG P-ADJ <>>
 				    <SETG P-ADJN <>>
 				    <RTRUE>)
-				   (T <TELL "It's too dark to see!" CR>)>)>
+				   (T <TELL %<TRAD "È troppo buio per vedere!" "It's too dark to see!"> CR>)>)>
 		      <SETG P-NAM <>>
 		      <SETG P-ADJ <>>
 		      <RFALSE>)
@@ -1149,6 +1163,17 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 
 <ROUTINE WHICH-PRINT (TLEN LEN TBL "AUX" OBJ RLEN)
 	 <SET RLEN .LEN>
+	 %<ITA <PROG ()
+		       <TELL "Quale intendi: ">
+		       <REPEAT ()
+			       <SET TLEN <+ .TLEN 1>>
+			       <THE-NOME <GET .TBL .TLEN>>
+			       <COND (<EQUAL? .LEN 2> <TELL " o ">)
+				     (<G? .LEN 2> <TELL ", ">)>
+			       <COND (<L? <SET LEN <- .LEN 1>> 1>
+				      <TELL "?" CR>
+				      <RETURN>)>>
+		       <RTRUE>>>
 	 <TELL "Which ">
          <COND (<OR ,P-OFLAG ,P-MERGED ,P-AND>
 		<PRINTB <COND (,P-NAM ,P-NAM)
@@ -1262,7 +1287,7 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 			       <COND (<EQUAL? .OBJ ,IT>
 				      <COND (<NOT <ACCESSIBLE? ,P-IT-OBJECT>>
 					     <TELL
-"I don't see what you're referring to." CR>
+%<TRAD "Non capisco a cosa ti riferisci." "I don't see what you're referring to."> CR>
 					     <RFALSE>)
 					    (T
 					     <SET OBJ ,P-IT-OBJECT>)>)>
@@ -1284,15 +1309,18 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 					     <COND (<EQUAL? .OBJ
 							    ,NOT-HERE-OBJECT>
 						    <TELL
-"You don't have that!" CR>
+%<TRAD "Non ce l'hai!" "You don't have that!"> CR>
 						    <RFALSE>)>
-					     <TELL "You don't have the ">
-					     <PRINTD .OBJ>
-					     <TELL "." CR>
+					     %<TRAD '<TELL "Non hai " THE .OBJ "." CR>
+						    '<PROG ()
+							   <TELL "You don't have the ">
+							   <PRINTD .OBJ>
+							   <TELL "." CR>>>
 					     <RFALSE>)
 					    (<AND <NOT .TAKEN>
 						  <EQUAL? ,WINNER ,ADVENTURER>>
-					     <TELL "(Taken)" CR>)>)>)>>)
+					     %<TRAD '<TELL "(Pres" FIN .OBJ ")" CR>
+						    '<TELL "(Taken)" CR>>)>)>)>>)
 	       (T)>>
 
 <ROUTINE MANY-CHECK ("AUX" (LOSS <>) TMP)
@@ -1303,16 +1331,18 @@ OOPS-INBUF, leaving the appropriate pointers in AGAIN-LEXV"
 		    <NOT <BTST <GETB ,P-SYNTAX ,P-SLOC2> ,SMANY>>>
 	       <SET LOSS 2>)>
 	<COND (.LOSS
-	       <TELL "You can't use multiple ">
-	       <COND (<EQUAL? .LOSS 2> <TELL "in">)>
-	       <TELL "direct objects with \"">
+	       %<TRAD '<TELL "Con «">
+		      '<PROG ()
+			     <TELL "You can't use multiple ">
+			     <COND (<EQUAL? .LOSS 2> <TELL "in">)>
+			     <TELL "direct objects with \"">>>
 	       <SET TMP <GET ,P-ITBL ,P-VERBN>>
-	       <COND (<ZERO? .TMP> <TELL "tell">)
+	       <COND (<ZERO? .TMP> <TELL %<TRAD "parla" "tell">>)
 		     (<OR ,P-OFLAG ,P-MERGED>
 		      <PRINTB <GET .TMP 0>>)
 		     (T
 		      <WORD-PRINT <GETB .TMP 2> <GETB .TMP 3>>)>
-	       <TELL "\"." CR>
+	       <TELL %<TRAD "» puoi indicare un solo oggetto." "\"."> CR>
 	       <RFALSE>)
 	      (T)>>
 

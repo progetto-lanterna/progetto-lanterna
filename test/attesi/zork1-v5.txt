@@ -1,14 +1,15 @@
-ZORK I: The Great Underground Empire
-Infocom interactive fiction - a fantasy story
-Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. All rights reserved.
-ZORK is a registered trademark of Infocom, Inc.
+ZORK I: Il Grande Impero Sotterraneo
+Un'avventura fantasy interattiva di Infocom
+Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. Tutti i diritti riservati.
+ZORK è un marchio registrato di Infocom, Inc.
+Traduzione amatoriale non ufficiale del Progetto Lanterna.
 
 West of House
 You are standing in an open field west of a white house, with a boarded front door.
-There is a piccola cassetta delle lettere here.
+C'è una piccola cassetta delle lettere qui.
 
 >
-I beg your pardon?
+Prego?
 
 >n
 North of House
@@ -26,7 +27,7 @@ In the bird's nest is a large egg encrusted with precious jewels, apparently sca
 You hear in the distance the chirping of a song bird.
 
 >take egg
-Taken.
+Preso.
 
 >d
 Forest Path
@@ -46,8 +47,8 @@ Kitchen
 You are in the kitchen of the white house. A table seems to have been used recently for the preparation of food. A passage leads to the west and a dark staircase can be seen leading upward. A dark chimney leads down and to the east is a small window which is open.
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
@@ -56,20 +57,20 @@ Above the trophy case hangs an elvish sword of great antiquity.
 A battery-powered brass lantern is on the trophy case.
 
 >take lamp
-Taken.
+Presa.
 
 >take sword
-Taken.
+Presa.
 
 >e
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >turn on lamp
-The lanterna d'ottone is now on.
+La lanterna d'ottone ora è accesa.
 
 >u
 Attic
@@ -78,20 +79,20 @@ A large coil of rope is lying in the corner.
 On a table is a nasty-looking knife.
 
 >take rope
-Taken.
+Presa.
 
 >d
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
 
 >open case
-Opened.
+Aperta.
 
 >move rug
 With a great effort, the rug is moved to one side of the room, revealing the dusty cover of a closed trap door.
@@ -138,14 +139,14 @@ Maze
 This is part of a maze of twisty little passages, all alike. A skeleton, probably the remains of a luckless adventurer, lies here.
 Beside the skeleton is a rusty knife.
 The deceased adventurer's useless lantern is here.
-There is a chiave scheletro (Skeleton Key) here.
+C'è una chiave scheletro (Skeleton Key) qui.
 An old leather bag, bulging with coins, is here.
 
 >take coins
-Taken.
+Presa.
 
 >take key
-Taken.
+Presa.
 
 >sw
 Maze
@@ -167,7 +168,7 @@ A cyclops, who looks prepared to eat horses (much less mere adventurers), blocks
 Your sword has begun to glow very brightly.
 
 >ulysses
-The cyclops, hearing the name of his father's deadly nemesis, flees the room by knocking down the wall on the east of the room.
+Il ciclope, sentendo il nome del nemico giurato di suo padre, fugge dalla stanza sfondando il muro a est.
 Your sword is no longer glowing.
 
 >e
@@ -178,22 +179,22 @@ This is a long passage. To the west is one entrance. On the east there is an old
 Living Room
 
 >put coins in case
-Done.
+Fatto.
 
 >open trap door
 The door reluctantly opens to reveal a rickety staircase descending into darkness.
 
 >drop egg
-Dropped.
+Lasciato.
 
 >drop key
-Dropped.
+Lasciata.
 
 >drop sword
-Dropped.
+Lasciata.
 
 >drop rope
-Dropped.
+Lasciata.
 
 >d
 Cellar
@@ -208,7 +209,7 @@ This is an art gallery. Most of the paintings have been stolen by vandals with e
 Fortunately, there is still one chance for you to be a vandal, for on the far wall is a painting of unparalleled beauty.
 
 >take painting
-Taken.
+Preso.
 
 >n
 Studio
@@ -219,33 +220,33 @@ Loosely attached to a wall is a small piece of paper.
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
-There is a corda here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A borsa di cuoio piena di monete
+C'è una corda qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Una borsa di cuoio piena di monete
 
 >put painting in case
-Done.
+Fatto.
 
 >take rope
-Taken.
+Presa.
 
 >open trap door
-Look around.
+Guardati intorno.
 
 >d
 Cellar
 
 >n
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >e
 East-West Passage
@@ -283,21 +284,21 @@ Some guidebooks entitled "Flood Control Dam #3" are on the reception desk.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
 
 >take matches
-Taken.
+Presa.
 
 >n
 Maintenance Room
 This is what appears to have been the maintenance room for Flood Control Dam #3. Apparently, this room has been ransacked recently, for most of the valuable equipment is gone. On the wall in front of you is a group of buttons colored blue, yellow, brown, and red. There are doorways to the west and south.
-There is a gruppo di cassette degli attrezzi here.
-There is a chiave inglese here.
+C'è un gruppo di cassette degli attrezzi qui.
+C'è una chiave inglese qui.
 There is an object which looks like a tube of toothpaste here.
-There is a cacciavite here.
+C'è un cacciavite qui.
 
 >take wrench
-Taken.
+Presa.
 
 >take screwdriver
-Taken.
+Preso.
 
 >push yellow button
 Click.
@@ -316,7 +317,7 @@ There is a control panel here, on which a large metal bolt is mounted. Directly 
 The sluice gates open and water pours through the dam.
 
 >drop wrench
-Dropped.
+Lasciata.
 
 >s
 Deep Canyon
@@ -347,18 +348,18 @@ A piece of rope descends from the railing above, ending some five feet above you
 Sitting on the pedestal is a flaming torch, made of ivory.
 
 >take torch
-Taken.
+Presa.
 
 >turn off lamp
-The lanterna d'ottone is now off.
+La lanterna d'ottone ora è spenta.
 
 >s
 Temple
 This is the north end of a large temple. On the east wall is an ancient inscription, probably a prayer in a long-forgotten language. Below the prayer is a staircase leading down. The west wall is solid granite. The exit to the north end of the room is through huge marble pillars.
-There is a campanella d'ottone here.
+C'è una campanella d'ottone qui.
 
 >take bell
-Taken.
+Presa.
 
 >s
 Altar
@@ -367,10 +368,10 @@ On the two ends of the altar are burning candles.
 On the altar is a large black book, open to page 569.
 
 >take book
-Taken.
+Preso.
 
 >take candles
-Taken.
+Prese.
 
 >d
 Cave
@@ -391,7 +392,7 @@ The bell suddenly becomes red hot and falls to the ground. The wraiths, as if pa
 In your confusion, the candles drop to the ground (and they are out).
 
 >take candles
-Taken.
+Prese.
 
 >light match
 One of the matches starts to burn.
@@ -410,7 +411,7 @@ You have entered the Land of the Living Dead. Thousands of lost souls can be hea
 Lying in one corner of the room is a beautifully carved crystal skull. It appears to be grinning at you rather nastily.
 
 >take skull
-Taken.
+Preso.
 
 >n
 Entrance to Hades
@@ -435,44 +436,44 @@ East-West Passage
 
 >w
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >s
 Cellar
 
 >u
 Living Room
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A quadro
-    A borsa di cuoio piena di monete
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put skull in case
-Done.
+Fatto.
 
 >drop book
-Dropped.
+Lasciato.
 
 >drop candles
-Dropped.
+Lasciate.
 
 >drop matches
-Dropped.
+Lasciata.
 
 >drop screwdriver
-Dropped.
+Lasciato.
 
 >drop lamp
-Dropped.
+Lasciata.
 
 >d
 Cellar
 
 >n
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >e
 East-West Passage
@@ -499,7 +500,7 @@ This is a room which looks like an Egyptian tomb. There is an ascending staircas
 The solid-gold coffin used for the burial of Ramses II is here.
 
 >take coffin
-Taken.
+Presa.
 
 >w
 Temple
@@ -526,44 +527,44 @@ Behind House
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
 There is a brass lantern (battery-powered) here.
-There is a cacciavite here.
+C'è un cacciavite qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here (providing light).
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui (accese).
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >open coffin
-The bara d'oro opens.
+La bara d'oro si apre.
 A sceptre, possibly that of ancient Egypt itself, is in the coffin. The sceptre is ornamented with colored enamel, and tapers to a sharp point.
 
 >take sceptre
-Taken.
+Preso.
 The candles grow shorter.
 
 >put coffin in case
-Done.
+Fatto.
 
 >drop sceptre
-Dropped.
+Lasciato.
 
 >d
 Cellar
 
 >n
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >e
 East-West Passage
@@ -590,16 +591,16 @@ You are on what used to be a large lake, but which is now a large mud pile. Ther
 Lying half buried in the mud is an old trunk, bulging with jewels.
 
 >take trunk
-Taken.
+Preso.
 
 >n
 Reservoir North
 You are in a large cavernous room, the south of which was formerly a lake. However, with the water level lowered, there is merely a wide stream running through there.
 There is a slimy stairway leaving the room to the north.
-There is a pompa ad aria manuale here.
+C'è una pompa ad aria manuale qui.
 
 >take pump
-Taken.
+Presa.
 
 >n
 Atlantis Room
@@ -607,7 +608,7 @@ This is an ancient room, long under water. There is an exit to the south and a s
 On the shore lies Poseidon's own crystal trident.
 
 >take trident
-Taken.
+Preso.
 
 >s
 Reservoir North
@@ -620,7 +621,7 @@ Reservoir South
 
 >e
 Dam
-There is a chiave inglese here.
+C'è una chiave inglese qui.
 
 >d
 Dam Base
@@ -628,11 +629,11 @@ You are at the base of Flood Control Dam #3, which looms above you and to the no
 There is a folded pile of plastic here which has a small valve attached.
 
 >drop pump
-Dropped.
+Lasciata.
 
 >n
 Dam
-There is a chiave inglese here.
+C'è una chiave inglese qui.
 
 >s
 Deep Canyon
@@ -648,7 +649,7 @@ East-West Passage
 
 >w
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >s
 Cellar
@@ -657,35 +658,35 @@ Cellar
 Living Room
 An ornamented sceptre, tapering to a sharp point, is here.
 There is a brass lantern (battery-powered) here.
-There is a cacciavite here.
+C'è un cacciavite qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here (providing light).
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui (accese).
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put trunk in case
-Done.
+Fatto.
 The candles won't last long now.
 
 >put trident in case
-Done.
+Fatto.
 
 >take sceptre
-Taken.
+Preso.
 
 >e
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >e
 Behind House
@@ -715,7 +716,7 @@ Suddenly, the rainbow appears to become solid and, I venture, walkable (I think 
 A shimmering pot of gold appears at the end of the rainbow.
 
 >take gold
-Taken.
+Presa.
 
 >sw
 Canyon Bottom
@@ -736,39 +737,39 @@ Behind House
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
 There is a brass lantern (battery-powered) here.
-There is a cacciavite here.
+C'è un cacciavite qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put gold in case
-Done.
+Fatto.
 
 >put sceptre in case
-Done.
+Fatto.
 
 >d
 Cellar
 
 >n
 The Troll Room
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >e
 East-West Passage
@@ -784,11 +785,11 @@ Deep Canyon
 
 >e
 Dam
-There is a chiave inglese here.
+C'è una chiave inglese qui.
 
 >d
 Dam Base
-There is a pompa ad aria manuale here.
+C'è una pompa ad aria manuale qui.
 There is a folded pile of plastic here which has a small valve attached.
 
 >inflate plastic with pump
@@ -796,111 +797,111 @@ The boat inflates and appears seaworthy.
 A tan label is lying inside the boat.
 
 >get in boat
-You are now in the canotto magico.
+Ora sei nel canotto magico.
 
 >launch
-(canotto magico)
-Frigid River, in the canotto magico
+(il canotto magico)
+Frigid River, nel canotto magico
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 You are on the Frigid River in the vicinity of the Dam. The river flows quietly here. There is a landing on the west shore.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 The flow of the river carries you downstream.
 
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river turns a corner here making it impossible to see the Dam. The White Cliffs loom on the east bank and large rocks prevent landing on the west.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 The flow of the river carries you downstream.
 
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >look
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river descends here into a valley. There is a narrow beach on the west shore below the cliffs. In the distance a faint rumbling can be heard.
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 The flow of the river carries you downstream.
 
-Frigid River, in the canotto magico
+Frigid River, nel canotto magico
 The river is running faster here and the sound ahead appears to be that of rushing water. On the east shore is a sandy beach. A small area of beach can also be seen below the cliffs on the west shore.
 There is a red buoy here (probably a warning).
-The canotto magico contains:
-  A etichetta marroncina
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >take buoy
-Taken.
+Presa.
 
 >e
-The canotto magico comes to a rest on the shore.
+Il canotto magico si arena sulla riva.
 
-Sandy Beach, in the canotto magico
+Sandy Beach, nel canotto magico
 You are on a large sandy beach on the east shore of the river, which is flowing quickly by. A path runs beside the river to the south here, and a passage is partially buried in sand to the northeast.
-There is a pala here. (outside the canotto magico)
-  The canotto magico contains:
-    A etichetta marroncina
+C'è una pala qui. (fuori dal canotto magico)
+  Il canotto magico contiene:
+    Un'etichetta marroncina
 
 >get out of boat
-You are on your own feet again.
+Sei di nuovo con i piedi per terra.
 
 >take shovel
-Taken.
+Presa.
 
 >ne
 Sandy Cave
@@ -919,13 +920,13 @@ You are surrounded by a wall of sand on all sides.
 You can see a scarab here in the sand.
 
 >take scarab
-Taken.
+Preso.
 
 >sw
 Sandy Beach
-There is a canotto magico here.
-The canotto magico contains:
-  A etichetta marroncina
+C'è un canotto magico qui.
+Il canotto magico contiene:
+  Un'etichetta marroncina
 
 >s
 Shore
@@ -962,91 +963,91 @@ Behind House
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >w
 Living Room
 There is a brass lantern (battery-powered) here.
-There is a cacciavite here.
+C'è un cacciavite qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A scettro
-    A pentola d'oro
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Uno scettro
+    Una pentola d'oro
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >open buoy
-Opening the boa rossa reveals a grosso smeraldo.
+Apri la boa rossa e trovi un grosso smeraldo.
 
 >take emerald
-Taken.
+Preso.
 
 >put emerald in case
-Done.
+Fatto.
 
 >put scarab in case
-Done.
+Fatto.
 
 >drop shovel
-Dropped.
+Lasciata.
 
 >drop buoy
-Dropped.
+Lasciata.
 
 >take lamp
-Taken.
+Presa.
 
 >take screwdriver
-Taken.
+Preso.
 
 >e
 Kitchen
 On the table is an elongated brown sack, smelling of hot peppers.
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
+La bottiglia di vetro contiene:
+  Dell'acqua
 
 >open sack
-Opening the sacchetto marrone reveals a pranzo, and a spicchio d'aglio.
+Apri il sacchetto marrone e trovi un pranzo e uno spicchio d'aglio.
 
 >take garlic
-Taken.
+Preso.
 
 >w
 Living Room
-There is a boa rossa here.
-There is a pala here.
+C'è una boa rossa qui.
+C'è una pala qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A splendido scarabeo ingioiellato
-    A grosso smeraldo
-    A scettro
-    A pentola d'oro
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Uno splendido scarabeo ingioiellato
+    Un grosso smeraldo
+    Uno scettro
+    Una pentola d'oro
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >d
 Cellar
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >n
 The Troll Room
@@ -1089,7 +1090,7 @@ In the corner of the room on the ceiling is a large vampire bat who is obviously
 There is an exquisite jade figurine here.
 
 >take jade
-Taken.
+Presa.
 
 >e
 Shaft Room
@@ -1097,13 +1098,13 @@ This is a large room, in the middle of which is a small shaft descending through
 At the end of the chain is a basket.
 
 >put torch in basket
-Done.
+Fatto.
 
 >put screwdriver in basket
-Done.
+Fatto.
 
 >turn on lamp
-The lanterna d'ottone is now on.
+La lanterna d'ottone ora è accesa.
 
 >n
 Smelly Room
@@ -1112,10 +1113,10 @@ This is a small nondescript room. However, from the direction of a small descend
 >d
 Gas Room
 This is a small room which smells strongly of coal gas. There is a short climb up some stairs and a narrow tunnel leading east.
-There is a braccialetto di zaffiri here.
+C'è un braccialetto di zaffiri qui.
 
 >take bracelet
-Taken.
+Preso.
 
 >e
 Coal Mine
@@ -1132,7 +1133,7 @@ This is a nondescript part of a coal mine.
 >sw
 Coal Mine
 This is a nondescript part of a coal mine.
-There is a manuale d'uso di ZORK here.
+C'è un manuale d'uso di ZORK qui.
 
 >d
 Ladder Top
@@ -1145,10 +1146,10 @@ This is a rather wide room. On one side is the bottom of a narrow wooden ladder.
 >s
 Dead End
 You have come to a dead end in the mine.
-There is a mucchietto di carbone here.
+C'è un mucchietto di carbone qui.
 
 >take coal
-Taken.
+Preso.
 
 >n
 Ladder Bottom
@@ -1158,7 +1159,7 @@ Ladder Top
 
 >u
 Coal Mine
-There is a manuale d'uso di ZORK here.
+C'è un manuale d'uso di ZORK qui.
 
 >n
 Coal Mine
@@ -1178,12 +1179,12 @@ Smelly Room
 >s
 Shaft Room
 At the end of the chain is a basket.
-The cesto contains:
-  A cacciavite
-  A torcia (providing light)
+Il cesto contiene:
+  Un cacciavite
+  Una torcia (accesa)
 
 >put coal in basket
-Done.
+Fatto.
 
 >lower basket
 The basket is lowered to the bottom of the shaft.
@@ -1205,7 +1206,7 @@ Coal Mine
 
 >sw
 Coal Mine
-There is a manuale d'uso di ZORK here.
+C'è un manuale d'uso di ZORK qui.
 
 >d
 Ladder Top
@@ -1216,31 +1217,31 @@ Ladder Bottom
 >w
 Timber Room
 This is a long and narrow passage, which is cluttered with broken timbers. A wide passage comes from the east and turns at the west end of the room into a very narrow passageway. From the west comes a strong draft.
-There is a trave spezzata here.
+C'è una trave spezzata qui.
 
 >drop all
-braccialetto di zaffiri: Dropped.
-statuetta di giada: Dropped.
-spicchio d'aglio: Dropped.
-lanterna d'ottone: Dropped.
+Il braccialetto di zaffiri: Lasciato.
+La statuetta di giada: Lasciata.
+Lo spicchio d'aglio: Lasciato.
+La lanterna d'ottone: Lasciata.
 
 >w
 Drafty Room
 This is a small drafty room in which is the bottom of a long shaft. To the south is a passageway and to the east a very narrow passage. In the shaft can be seen a heavy iron chain.
 At the end of the chain is a basket.
-The cesto contains:
-  A mucchietto di carbone
-  A cacciavite
-  A torcia (providing light)
+Il cesto contiene:
+  Un mucchietto di carbone
+  Un cacciavite
+  Una torcia (accesa)
 
 >take coal
-Taken.
+Preso.
 
 >take screwdriver
-Taken.
+Preso.
 
 >take torch
-Taken.
+Presa.
 
 >s
 Machine Room
@@ -1250,7 +1251,7 @@ This is a large, cold room whose sole exit is to the north. In one corner there 
 The lid opens.
 
 >put coal in machine
-Done.
+Fatto.
 
 >close lid
 The lid closes.
@@ -1259,43 +1260,43 @@ The lid closes.
 The machine comes to life (figuratively) with a dazzling display of colored lights and bizarre noises. After a few moments, the excitement abates.
 
 >open lid
-The lid opens, revealing a diamante enorme.
+The lid opens, revealing un diamante enorme.
 
 >take diamond
-Taken.
+Preso.
 
 >n
 Drafty Room
 At the end of the chain is a basket.
 
 >put diamond in basket
-Done.
+Fatto.
 
 >put torch in basket
-Done.
+Fatto.
 
 >put screwdriver in basket
-Done.
+Fatto.
 
 >e
 Timber Room
 There is a brass lantern (battery-powered) here.
-There is a spicchio d'aglio here.
+C'è uno spicchio d'aglio qui.
 There is an exquisite jade figurine here.
-There is a braccialetto di zaffiri here.
-There is a trave spezzata here.
+C'è un braccialetto di zaffiri qui.
+C'è una trave spezzata qui.
 
 >take lamp
-Taken.
+Presa.
 
 >take garlic
-Taken.
+Preso.
 
 >take jade
-Taken.
+Presa.
 
 >take bracelet
-Taken.
+Preso.
 
 >e
 Ladder Bottom
@@ -1305,7 +1306,7 @@ Ladder Top
 
 >u
 Coal Mine
-There is a manuale d'uso di ZORK here.
+C'è un manuale d'uso di ZORK qui.
 
 >n
 Coal Mine
@@ -1330,10 +1331,10 @@ From the chain is suspended a basket.
 The basket is raised to the top of the shaft.
 
 >take diamond
-Taken.
+Preso.
 
 >take torch
-Taken.
+Presa.
 
 >w
 Bat Room
@@ -1350,90 +1351,90 @@ Slide Room
 
 >d
 Cellar
-There is a ascia insanguinata here.
+C'è un'ascia insanguinata qui.
 
 >u
 Living Room
-There is a boa rossa here.
-There is a pala here.
+C'è una boa rossa qui.
+C'è una pala qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a spada here.
-There is a chiave scheletro (Skeleton Key) here.
-There is a uovo tempestato di gioielli here.
-Your collection of treasures consists of:
-    A splendido scarabeo ingioiellato
-    A grosso smeraldo
-    A scettro
-    A pentola d'oro
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una spada qui.
+C'è una chiave scheletro qui.
+C'è un uovo tempestato di gioielli qui.
+La tua collezione di tesori comprende:
+    Uno splendido scarabeo ingioiellato
+    Un grosso smeraldo
+    Uno scettro
+    Una pentola d'oro
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put jade in case
-Done.
+Fatto.
 
 >put bracelet in case
-Done.
+Fatto.
 
 >put diamond in case
-Done.
+Fatto.
 
 >put torch in case
-Done.
+Fatto.
 
 >drop lamp
-Dropped.
+Lasciata.
 
 >drop garlic
-Dropped.
+Lasciato.
 
 >diagnose
 You are in perfect health.
 You can survive several wounds.
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >wait
-Time passes...
+Il tempo passa...
 
 >take torch
-Taken.
+Presa.
 
 >take sword
-Taken.
+Presa.
 
 >take egg
-Taken.
+Preso.
 
 >w
 Strange Passage
@@ -1486,7 +1487,7 @@ The haft of your spada knocks out the ladro.
 The unconscious ladro cannot defend himself: He dies.
 Almost as soon as the ladro breathes his last breath, a cloud of sinister black fog envelops him, and when the fog lifts, the carcass has disappeared.
 As the thief dies, the power of his magic decreases, and his treasures reappear:
-  A uovo tempestato di gioielli, with a canarino meccanico d'oro
+  A uovo tempestato di gioielli, with un canarino meccanico d'oro
   A stiletto
   A lingotto di platino
 The chalice is now safe to take.
@@ -1495,23 +1496,23 @@ Your sword is no longer glowing.
 >look
 Treasure Room
 This is a large room, whose east wall is solid granite. A number of discarded bags, which crumble at your touch, are scattered about on the floor. There is an exit down a staircase.
-There is a uovo tempestato di gioielli here.
+C'è un uovo tempestato di gioielli qui.
 There is a golden clockwork canary nestled in the egg. It has ruby eyes and a silver beak. Through a crystal window below its left wing you can see intricate machinery inside. It appears to have wound down.
-There is a stiletto here.
+C'è uno stiletto qui.
 On the ground is a large platinum bar.
 There is a silver chalice, intricately engraved, here.
 
 >drop sword
-Dropped.
+Lasciata.
 
 >take egg
-Taken.
+Preso.
 
 >take bar
-Taken.
+Preso.
 
 >take chalice
-Taken.
+Preso.
 
 >d
 Cyclops Room
@@ -1521,53 +1522,53 @@ Strange Passage
 
 >e
 Living Room
-There is a spicchio d'aglio here.
+C'è uno spicchio d'aglio qui.
 There is a brass lantern (battery-powered) here.
-There is a boa rossa here.
-There is a pala here.
+C'è una boa rossa qui.
+C'è una pala qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a chiave scheletro (Skeleton Key) here.
-Your collection of treasures consists of:
-    A diamante enorme
-    A braccialetto di zaffiri
-    A statuetta di giada
-    A splendido scarabeo ingioiellato
-    A grosso smeraldo
-    A scettro
-    A pentola d'oro
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una chiave scheletro qui.
+La tua collezione di tesori comprende:
+    Un diamante enorme
+    Un braccialetto di zaffiri
+    Una statuetta di giada
+    Uno splendido scarabeo ingioiellato
+    Un grosso smeraldo
+    Uno scettro
+    Una pentola d'oro
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put chalice in case
-Done.
+Fatto.
 
 >put bar in case
-Done.
+Fatto.
 
 >put torch in case
-Done.
+Fatto.
 The lamp appears a bit dimmer.
 
 >take canary
-Taken.
+Preso.
 
 >put egg in case
-Done.
+Fatto.
 
 >e
 Kitchen
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
-There is a sacchetto marrone here.
-The sacchetto marrone contains:
-  A pranzo
+La bottiglia di vetro contiene:
+  Dell'acqua
+C'è un sacchetto marrone qui.
+Il sacchetto marrone contiene:
+  Un pranzo
 
 >e
 Behind House
@@ -1583,7 +1584,7 @@ You hear in the distance the chirping of a song bird.
 The canary chirps, slightly off-key, an aria from a forgotten opera. From out of the greenery flies a lovely songbird. It perches on a limb just over your head and opens its beak to sing. As it does so a beautiful brass bauble drops from its mouth, bounces off the top of your head, and lands glimmering in the grass. As the canary winds down, the songbird flies away.
 
 >take bauble
-Taken.
+Preso.
 
 >s
 North of House
@@ -1594,56 +1595,56 @@ Behind House
 >w
 Kitchen
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
-There is a sacchetto marrone here.
-The sacchetto marrone contains:
-  A pranzo
+La bottiglia di vetro contiene:
+  Dell'acqua
+C'è un sacchetto marrone qui.
+Il sacchetto marrone contiene:
+  Un pranzo
 
 >w
 Living Room
-There is a spicchio d'aglio here.
+C'è uno spicchio d'aglio qui.
 There is a brass lantern (battery-powered) here.
-There is a boa rossa here.
-There is a pala here.
+C'è una boa rossa qui.
+C'è una pala qui.
 There is a matchbook whose cover says "Visit Beautiful FCD#3" here.
-There is a paio di candele here.
-There is a libro nero here.
-There is a chiave scheletro (Skeleton Key) here.
-Your collection of treasures consists of:
-    A uovo tempestato di gioielli
-    A torcia (providing light)
-    A lingotto di platino
-    A calice
-    A diamante enorme
-    A braccialetto di zaffiri
-    A statuetta di giada
-    A splendido scarabeo ingioiellato
-    A grosso smeraldo
-    A scettro
-    A pentola d'oro
-    A tridente di cristallo
-    A baule di gioielli
-    A bara d'oro
-    A teschio di cristallo
-    A quadro
-    A borsa di cuoio piena di monete
+Ci sono delle candele qui.
+C'è un libro nero qui.
+C'è una chiave scheletro qui.
+La tua collezione di tesori comprende:
+    Un uovo tempestato di gioielli
+    Una torcia (accesa)
+    Un lingotto di platino
+    Un calice
+    Un diamante enorme
+    Un braccialetto di zaffiri
+    Una statuetta di giada
+    Uno splendido scarabeo ingioiellato
+    Un grosso smeraldo
+    Uno scettro
+    Una pentola d'oro
+    Un tridente di cristallo
+    Un baule di gioielli
+    Una bara d'oro
+    Un teschio di cristallo
+    Un quadro
+    Una borsa di cuoio piena di monete
 
 >put bauble in case
-Done.
+Fatto.
 
 >put canary in case
-Done.
-An almost inaudible voice whispers in your ear, "Look to your treasures for the final secret."
+Fatto.
+Una voce quasi impercettibile ti sussurra all'orecchio: "Cerca fra i tuoi tesori l'ultimo segreto."
 
 >e
 Kitchen
 A bottle is sitting on the table.
-The bottiglia di vetro contains:
-  A quantità d'acqua
-There is a sacchetto marrone here.
-The sacchetto marrone contains:
-  A pranzo
+La bottiglia di vetro contiene:
+  Dell'acqua
+C'è un sacchetto marrone qui.
+Il sacchetto marrone contiene:
+  Un pranzo
 
 >e
 Behind House
@@ -1654,7 +1655,7 @@ North of House
 >w
 West of House
 You are standing in an open field west of a white house, with a boarded front door. A secret path leads southwest into the forest.
-There is a piccola cassetta delle lettere here.
+C'è una piccola cassetta delle lettere qui.
 
 >sw
 Stone Barrow
@@ -1668,6 +1669,6 @@ The ZORK trilogy continues with "ZORK II: The Wizard of Frobozz" and is complete
 Your score is 350 (total of 350 points), in 403 moves.
 This gives you the rank of Master Adventurer.
 
-Would you like to restart the game from the beginning, restore a saved game position, or end this session of the game?
-(Type RESTART, RESTORE, or QUIT):
+Vuoi ricominciare dall'inizio, caricare una partita salvata o finire qui?
+(Scrivi RICOMINCIA, CARICA o FINE):
 >

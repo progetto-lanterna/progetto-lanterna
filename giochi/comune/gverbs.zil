@@ -13,90 +13,105 @@
 <ROUTINE V-VERBOSE ()
 	 <SETG VERBOSE T>
 	 <SETG SUPER-BRIEF <>>
-	 <TELL "Maximum verbosity." CR>>
+	 <TELL %<TRAD "Descrizioni complete." "Maximum verbosity."> CR>>
 
 <ROUTINE V-BRIEF ()
 	 <SETG VERBOSE <>>
 	 <SETG SUPER-BRIEF <>>
-	 <TELL "Brief descriptions." CR>>
+	 <TELL %<TRAD "Descrizioni brevi." "Brief descriptions."> CR>>
 
 <ROUTINE V-SUPER-BRIEF ()
 	 <SETG SUPER-BRIEF T>
-	 <TELL "Superbrief descriptions." CR>>
+	 <TELL %<TRAD "Descrizioni brevissime." "Superbrief descriptions."> CR>>
 
 ;"V-DIAGNOSE is in ACTIONS.ZIL"
 
 <ROUTINE V-INVENTORY ()
 	 <COND (<FIRST? ,WINNER> <PRINT-CONT ,WINNER>)
-	       (T <TELL "You are empty-handed." CR>)>>
+	       (T <TELL %<TRAD "Non porti niente." "You are empty-handed."> CR>)>>
 
 <ROUTINE FINISH ("AUX" WRD)
 	 <V-SCORE>
 	 <REPEAT ()
 		 <CRLF>
 		 <TELL
-"Would you like to restart the game from the beginning, restore a saved
+%<TRAD "Vuoi ricominciare dall'inizio, caricare una partita salvata o
+finire qui?|
+(Scrivi RICOMINCIA, CARICA o FINE):|
+>" "Would you like to restart the game from the beginning, restore a saved
 game position, or end this session of the game?|
 (Type RESTART, RESTORE, or QUIT):|
->">
-		 <READ ,P-INBUF ,P-LEXV>
+>">>
+		 %<TRAD '<READ-INPUT ,P-INBUF ,P-LEXV> '<READ ,P-INBUF ,P-LEXV>>
 		 <SET WRD <GET ,P-LEXV 1>>
-		 <COND (<EQUAL? .WRD ,W?RESTART>
+		 <COND (<EQUAL? .WRD ,W?RESTART %<ITA ,W?RICOMINCIA>>
 			<RESTART>
-			<TELL "Failed." CR>)
-		       (<EQUAL? .WRD ,W?RESTORE>
+			<TELL %<TRAD "Non è riuscito." "Failed."> CR>)
+		       (<EQUAL? .WRD ,W?RESTORE %<ITA ,W?CARICA ,W?RIPRISTINA>>
 			<COND (<RESTORE>
 			       <TELL "Ok." CR>)
 			      (T
-			       <TELL "Failed." CR>)>)
-		       (<EQUAL? .WRD ,W?QUIT ,W?Q>
+			       <TELL %<TRAD "Non è riuscito." "Failed."> CR>)>)
+		       (<EQUAL? .WRD ,W?QUIT ,W?Q %<ITA ,W?FINE>>
 			<QUIT>)>>>
 
 <ROUTINE V-QUIT ("AUX" SCOR)
 	 <V-SCORE>
 	 <TELL 
-"Do you wish to leave the game? (Y is affirmative): ">
+%<TRAD "Vuoi davvero smettere di giocare? (S per sì): " "Do you wish to leave the game? (Y is affirmative): ">>
 	 <COND (<YES?>
 		<QUIT>)
 	       (ELSE <TELL "Ok." CR>)>>
 
 <ROUTINE V-RESTART ()
 	 <V-SCORE T>
-	 <TELL "Do you wish to restart? (Y is affirmative): ">
+	 <TELL %<TRAD "Vuoi davvero ricominciare? (S per sì): " "Do you wish to restart? (Y is affirmative): ">>
 	 <COND (<YES?>
-		<TELL "Restarting." CR>
+		<TELL %<TRAD "Si ricomincia." "Restarting."> CR>
 		<RESTART>
-		<TELL "Failed." CR>)>>
+		<TELL %<TRAD "Non è riuscito." "Failed."> CR>)>>
 
 <ROUTINE V-RESTORE ()
 	 <COND (<RESTORE>
 		<TELL "Ok." CR>
 		<V-FIRST-LOOK>)
 	       (T
-		<TELL "Failed." CR>)>>
+		<TELL %<TRAD "Non è riuscito." "Failed."> CR>)>>
 
 <ROUTINE V-SAVE ()
 	 <COND (<SAVE>
 	        <TELL "Ok." CR>)
 	       (T
-		<TELL "Failed." CR>)>>
+		<TELL %<TRAD "Non è riuscito." "Failed."> CR>)>>
 
 ;"V-SCORE is in ACTIONS.ZIL"
 
 <ROUTINE V-SCRIPT ()
 	<PUT 0 8 <BOR <GET 0 8> 1>>
-	<TELL "Here begins a transcript of interaction with" CR>
+	<TELL %<TRAD "Comincia la trascrizione della partita a" "Here begins a transcript of interaction with"> CR>
 	<V-VERSION>
 	<RTRUE>>
 
 <ROUTINE V-UNSCRIPT ()
-	<TELL "Here ends a transcript of interaction with" CR>
+	<TELL %<TRAD "Finisce la trascrizione della partita a" "Here ends a transcript of interaction with"> CR>
 	<V-VERSION>
 	<PUT 0 8 <BAND <GET 0 8> -2>>
 	<RTRUE>>
 
 <ROUTINE V-VERSION ("AUX" (CNT 17))
-	%<COND (<==? ,ZORK-NUMBER 1>
+	%<COND (<AND <==? ,ZORK-NUMBER 1> <N==? <TRAD 1 0> 0>>
+		'<TELL "ZORK I: Il Grande Impero Sotterraneo|
+Un'avventura fantasy interattiva di Infocom|
+Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986">)
+	       (<AND <==? ,ZORK-NUMBER 2> <N==? <TRAD 1 0> 0>>
+		'<TELL "ZORK II: Lo Stregone di Frobozz|
+Un'avventura fantasy interattiva di Infocom|
+Copyright (c) 1981, 1982, 1983, 1986">)
+	       (<AND <==? ,ZORK-NUMBER 3> <N==? <TRAD 1 0> 0>>
+		'<TELL "ZORK III: Il Signore del Sotterraneo|
+Un'avventura fantasy interattiva di Infocom|
+Copyright 1982, 1983, 1984, 1986">)
+	       (<==? ,ZORK-NUMBER 1>
 		'<TELL "ZORK I: The Great Underground Empire|
 Infocom interactive fiction - a fantasy story|
 Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986">)
@@ -108,11 +123,13 @@ Copyright (c) 1981, 1982, 1983, 1986">)
 		'<TELL "ZORK III: The Dungeon Master|
 Infocom interactive fiction - a fantasy story|
 Copyright 1982, 1983, 1984, 1986">)>
-	<TELL " Infocom, Inc. All rights reserved." CR>
-	<TELL "ZORK is a registered trademark of Infocom, Inc.|
-Release ">
+	<TELL %<TRAD " Infocom, Inc. Tutti i diritti riservati." " Infocom, Inc. All rights reserved."> CR>
+	<TELL %<TRAD "ZORK è un marchio registrato di Infocom, Inc.|
+Traduzione amatoriale non ufficiale del Progetto Lanterna.|
+Release " "ZORK is a registered trademark of Infocom, Inc.|
+Release ">>
 	<PRINTN <BAND <GET 0 1> *3777*>>
-	<TELL " / Serial number ">
+	<TELL %<TRAD " / Numero di serie " " / Serial number ">>
 	<REPEAT ()
 		<COND (<G? <SET CNT <+ .CNT 1>> 23>
 		       <RETURN>)
@@ -121,11 +138,11 @@ Release ">
 	<CRLF>>
 
 <ROUTINE V-VERIFY ()
-	 <TELL "Verifying disk..." CR>
+	 <TELL %<TRAD "Verifica del disco..." "Verifying disk..."> CR>
 	 <COND (<VERIFY>
-		<TELL "The disk is correct." CR>)
+		<TELL %<TRAD "Il disco è a posto." "The disk is correct."> CR>)
 	       (T
-		<TELL CR "** Disk Failure **" CR>)>>
+		<TELL CR %<TRAD "** Disco danneggiato **" "** Disk Failure **"> CR>)>>
 
 <ROUTINE V-COMMAND-FILE ()
 	 <DIRIN 1>
@@ -133,7 +150,7 @@ Release ">
 
 <ROUTINE V-RANDOM ()
 	 <COND (<NOT <EQUAL? ,PRSO ,INTNUM>>
-		<TELL "Illegal call to #RND." CR>)
+		<TELL %<TRAD "Chiamata non valida a #RND." "Illegal call to #RND."> CR>)
 	       (T
 		<RANDOM <- 0 ,P-NUMBER>>
 		<RTRUE>)>>
@@ -151,52 +168,55 @@ Release ">
 "Real Verb Functions"
 
 <ROUTINE V-ADVENT ()
-	 <TELL "A hollow voice says \"Fool.\"" CR>>
+	 <TELL %<TRAD "Una voce cavernosa dice: \"Sciocco.\"" "A hollow voice says \"Fool.\""> CR>>
 
 <ROUTINE V-ALARM ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
 		<COND %<COND (<==? ,ZORK-NUMBER 1>
 			      '(<L? <GETP ,PRSO ,P?STRENGTH> 0>
-		                <TELL "The " D ,PRSO " is rudely awakened." CR>
+		                %<TRAD '<TELL CTHE ,PRSO " si " <SP ,PRSO "sveglia" "svegliano"> " di soprassalto." CR>
+				      '<TELL "The " D ,PRSO " is rudely awakened." CR>>
 		                <AWAKEN ,PRSO>))
 			     (T
 			      '(<NULL-F> <RTRUE>))>
 		      (T
 		       <TELL
-"He's wide awake, or haven't you noticed..." CR>)>)
+%<TRAD "È sveglissimo, o non te ne sei accorto..." "He's wide awake, or haven't you noticed..."> CR>)>)
 	       (T
-		<TELL "The " D ,PRSO " isn't sleeping." CR>)>>
+		%<TRAD '<TELL CTHE ,PRSO " non " <SP ,PRSO "dorme" "dormono"> "." CR>
+		      '<TELL "The " D ,PRSO " isn't sleeping." CR>>)>>
 
 <ROUTINE V-ANSWER ()
-	 <TELL "Nobody seems to be awaiting your answer." CR>
+	 <TELL %<TRAD "Nessuno sembra aspettare una tua risposta." "Nobody seems to be awaiting your answer."> CR>
 	 <SETG P-CONT <>>
 	 <SETG QUOTE-FLAG <>>
 	 <RTRUE>>
 
 <ROUTINE V-ATTACK ()
 	 <COND (<NOT <FSET? ,PRSO ,ACTORBIT>>
-		<TELL
-"I've known strange people, but fighting a " D ,PRSO "?" CR>)
+		%<TRAD '<TELL "Ho conosciuto gente strana, ma combattere contro " A ,PRSO "?" CR>
+		'<TELL
+"I've known strange people, but fighting a " D ,PRSO "?" CR>>)
 	       (<OR <NOT ,PRSI>
 		    <EQUAL? ,PRSI ,HANDS>>
-		<TELL
-"Trying to attack a " D ,PRSO " with your bare hands is suicidal." CR>)
+		%<TRAD '<TELL "Attaccare " A ,PRSO " a mani nude è un suicidio." CR> '<TELL
+"Trying to attack a " D ,PRSO " with your bare hands is suicidal." CR>>)
 	       (<NOT <IN? ,PRSI ,WINNER>>
-		<TELL "You aren't even holding the " D ,PRSI "." CR>)
+		%<TRAD '<TELL "Non hai neanche in mano " THE ,PRSI "." CR> '<TELL "You aren't even holding the " D ,PRSI "." CR>>)
 	       (<NOT <FSET? ,PRSI ,WEAPONBIT>>
-		<TELL
-"Trying to attack the " D ,PRSO " with a " D ,PRSI " is suicidal." CR>)
+		%<TRAD '<TELL "Attaccare " THE ,PRSO " con " A ,PRSI " è un suicidio." CR> '<TELL
+"Trying to attack the " D ,PRSO " with a " D ,PRSI " is suicidal." CR>>)
 	       (T
 	        %<COND (<==? ,ZORK-NUMBER 1>
 			'<HERO-BLOW>)
 		       (T
-			'<TELL "You can't." CR>)>)>>
+			'<TELL %<TRAD "Non puoi." "You can't."> CR>)>)>>
 
 <ROUTINE V-BACK ()
-	 <TELL "Sorry, my memory is poor. Please give a direction." CR>>
+	 <TELL %<TRAD "Mi dispiace, ho poca memoria. Indica una direzione." "Sorry, my memory is poor. Please give a direction."> CR>>
 
 <ROUTINE V-BLAST ()
-	 <TELL "You can't blast anything by using words." CR>>
+	 <TELL %<TRAD "Non puoi far saltare niente a parole." "You can't blast anything by using words."> CR>>
 
 <ROUTINE PRE-BOARD ("AUX" AV)
 	 <SET AV <LOC ,WINNER>>
@@ -207,22 +227,22 @@ Release ">
 		       '(<NULL-F> <RTRUE>))>
 	       (<FSET? ,PRSO ,VEHBIT>
 		<COND (<NOT <IN? ,PRSO ,HERE>>
-		       <TELL
-"The " D ,PRSO " must be on the ground to be boarded." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "deve" "devono"> " essere a terra per salirci." CR> '<TELL
+"The " D ,PRSO " must be on the ground to be boarded." CR>>)
 		      (<FSET? .AV ,VEHBIT>
-		       <TELL "You are already in the " D .AV "!" CR>)
+		       %<TRAD '<TELL "Sei già " NEL .AV "!" CR> '<TELL "You are already in the " D .AV "!" CR>>)
 		      (T
 		       <RFALSE>)>)
 	       (<EQUAL? ,PRSO ,WATER ,GLOBAL-WATER>
 		<PERFORM ,V?SWIM ,PRSO>
 		<RTRUE>)
 	       (T
-		<TELL
-"You have a theory on how to board a " D ,PRSO ", perhaps?" CR>)>
+		%<TRAD '<TELL "Hai forse una teoria su come salire su " A ,PRSO "?" CR> '<TELL
+"You have a theory on how to board a " D ,PRSO ", perhaps?" CR>>)>
 	 <RFATAL>>
 
 <ROUTINE V-BOARD ("AUX" AV)
-	 <TELL "You are now in the " D ,PRSO "." CR>
+	 %<TRAD '<TELL "Ora sei " NEL ,PRSO "." CR> '<TELL "You are now in the " D ,PRSO "." CR>>
 	 <MOVE ,WINNER ,PRSO>
 	 <APPLY <GETP ,PRSO ,P?ACTION> ,M-ENTER>
 	 <RTRUE>>
@@ -231,14 +251,14 @@ Release ">
 	 <PERFORM ,V?INFLATE ,PRSO ,LUNGS>>
 
 <ROUTINE V-BRUSH ()
-	 <TELL "If you wish, but heaven only knows why." CR>>
+	 <TELL %<TRAD "Se proprio vuoi, ma solo il cielo sa perché." "If you wish, but heaven only knows why."> CR>>
 
 <ROUTINE V-BUG ()
 	 <TELL
-"Bug? Not in a flawless program like this! (Cough, cough)." CR>>
+%<TRAD "Un bug? In un programma perfetto come questo? (Coff, coff)." "Bug? Not in a flawless program like this! (Cough, cough)."> CR>>
 
 <ROUTINE TELL-NO-PRSI ()
-	 <TELL "You didn't say with what!" CR>>
+	 <TELL %<TRAD "Non hai detto con cosa!" "You didn't say with what!"> CR>>
 
 <ROUTINE PRE-BURN ()
 	 <COND (<NOT ,PRSI>
@@ -246,7 +266,7 @@ Release ">
 	       (<FLAMING? ,PRSI>
 	        <RFALSE>)
 	       (T
-	        <TELL "With a " D ,PRSI "??!?" CR>)>>
+	        %<TRAD '<TELL "Con " A ,PRSI "??!?" CR> '<TELL "With a " D ,PRSI "??!?" CR>>)>>
 
 <ROUTINE V-BURN ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 2>
@@ -259,22 +279,30 @@ Release ">
 		<COND (<OR <IN? ,PRSO ,WINNER>
 			   <IN? ,WINNER ,PRSO>>
 		       <REMOVE-CAREFULLY ,PRSO>
+		       %<TRAD '<PROG ()
+				     <TELL CTHE ,PRSO " " <SP ,PRSO "prende" "prendono">
+					   " fuoco. Purtroppo ">
+				     <COND (<IN? ,WINNER ,PRSO>
+					    <TELL "ci eri dentro">)
+					   (T <TELL "ce l'avevi in mano">)>
+				     <JIGS-UP " proprio in quel momento.">>
+			      '<PROG ()
 		       <TELL "The " D ,PRSO>
 		       <TELL
 " catches fire. Unfortunately, you were ">
 		       <COND (<IN? ,WINNER ,PRSO>
 			      <TELL "in">)
 			     (T <TELL "holding">)>
-		       <JIGS-UP " it at the time.">)
+		       <JIGS-UP " it at the time.">>>)
 		      (T
 		       <REMOVE-CAREFULLY ,PRSO>
-		       <TELL
-"The " D ,PRSO " catches fire and is consumed." CR>)>)
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "prende fuoco e brucia" "prendono fuoco e bruciano"> " completamente." CR> '<TELL
+"The " D ,PRSO " catches fire and is consumed." CR>>)>)
 	       (T
-		<TELL "You can't burn a " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non puoi bruciare " A ,PRSO "." CR> '<TELL "You can't burn a " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-CHOMP ()
-	 <TELL "Preposterous!" CR>>
+	 <TELL %<TRAD "Assurdo!" "Preposterous!"> CR>>
 
 <ROUTINE V-CLIMB-DOWN () <V-CLIMB-UP ,P?DOWN ,PRSO>>
 
@@ -295,7 +323,7 @@ Release ">
 			'<PERFORM ,V?BOARD ,PRSO>)>
 		<RTRUE>)
 	       (T
-		<TELL "You can't climb onto the " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non puoi salire " SUL ,PRSO "." CR> '<TELL "You can't climb onto the " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-CLIMB-UP ("OPTIONAL" (DIR ,P?UP) (OBJ <>) "AUX" X TX)
 	 <COND (<AND .OBJ <NOT <EQUAL? ,PRSO ,ROOMS>>>
@@ -306,6 +334,10 @@ Release ">
 		       <COND (<OR <EQUAL? .X ,NEXIT>
 				  <AND <EQUAL? .X ,CEXIT ,DEXIT ,UEXIT>
 				       <NOT <GLOBAL-IN? ,PRSO <GET/B .TX ,REXIT>>>>>
+			      %<TRAD '<TELL CTHE .OBJ " non " <SP .OBJ "porta" "portano">
+					    <COND (<==? .DIR ,P?UP> " verso l'alto.")
+						  (T " verso il basso.")> CR>
+				     '<PROG ()
 			      <TELL "The " D .OBJ " do">
 			      <COND (<NOT <EQUAL? .OBJ ,STAIRS>>
 				     <TELL "es">)>
@@ -313,73 +345,73 @@ Release ">
 			      <COND (<==? .DIR ,P?UP>
 				     <TELL "up">)
 				    (T <TELL "down">)>
-			      <TELL "ward." CR>
+			      <TELL "ward." CR>>>
 			      <RTRUE>)>)>
 		<DO-WALK .DIR>
 		<RTRUE>)
 	       (<AND .OBJ
 		     <ZMEMQ ,W?WALL
 			    <SET X <GETPT ,PRSO ,P?SYNONYM>> <PTSIZE .X>>>
-		<TELL "Climbing the walls is to no avail." CR>)
+		<TELL %<TRAD "Arrampicarsi sui muri non serve a niente." "Climbing the walls is to no avail."> CR>)
 	       (%<COND (<==? ,ZORK-NUMBER 1>
 			'<AND <NOT <EQUAL? ,HERE ,PATH>>
 			      <EQUAL? .OBJ <> ,TREE>
 			      <GLOBAL-IN? ,TREE ,HERE>>)
 		       (ELSE '<NULL-F>)>
-		<TELL "There are no climbable trees here." CR>
+		<TELL %<TRAD "Qui non ci sono alberi su cui arrampicarsi." "There are no climbable trees here."> CR>
 		<RTRUE>)
 	       (<EQUAL? .OBJ <> ,ROOMS>
-		<TELL "You can't go that way." CR>)
+		<TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR>)
 	       (T
-	        <TELL "You can't do that!" CR>)>>
+	        <TELL %<TRAD "Non puoi farlo!" "You can't do that!"> CR>)>>
 
 <ROUTINE V-CLOSE ()
 	 <COND (<AND <NOT <FSET? ,PRSO ,CONTBIT>>
 		     <NOT <FSET? ,PRSO ,DOORBIT>>>
-		<TELL "You must tell me how to do that to a " D ,PRSO "." CR>)
+		%<TRAD '<TELL "Dovrai spiegarmi come si fa con " A ,PRSO "." CR> '<TELL "You must tell me how to do that to a " D ,PRSO "." CR>>)
 	       (<AND <NOT <FSET? ,PRSO ,SURFACEBIT>>
 		     <NOT <EQUAL? <GETP ,PRSO ,P?CAPACITY> 0>>>
 		<COND (<FSET? ,PRSO ,OPENBIT>
 		       <FCLEAR ,PRSO ,OPENBIT>
-		       <TELL "Closed." CR>
+		       %<TRAD '<TELL "Chius" FIN ,PRSO "." CR> '<TELL "Closed." CR>>
 		       <COND (<AND ,LIT <NOT <SETG LIT <LIT? ,HERE>>>>
-			      <TELL "It is now pitch black." CR>)>
+			      <TELL %<TRAD "Ora è buio pesto." "It is now pitch black."> CR>)>
 		       <RTRUE>)
 		      (T
-	 	       <TELL "It is already closed." CR>)>)
+	 	       %<TRAD '<TELL <SP ,PRSO "È già chius" "Sono già chius"> FIN ,PRSO "." CR> '<TELL "It is already closed." CR>>)>)
 	       (<FSET? ,PRSO ,DOORBIT>
 		<COND (<FSET? ,PRSO ,OPENBIT>
 		       <FCLEAR ,PRSO ,OPENBIT>
-		       <TELL "The " D ,PRSO " is now closed." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " ora " IS ,PRSO " chius" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is now closed." CR>>)
 		      (T
-	 	       <TELL "It is already closed." CR>)>)
+	 	       %<TRAD '<TELL <SP ,PRSO "È già chius" "Sono già chius"> FIN ,PRSO "." CR> '<TELL "It is already closed." CR>>)>)
 	       (T
-		<TELL "You cannot close that." CR>)>>
+		<TELL %<TRAD "Non si può chiudere." "You cannot close that."> CR>)>>
 
 <ROUTINE V-COMMAND ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
-		<TELL "The " D ,PRSO " pays no attention." CR>)
+		%<TRAD '<TELL CTHE ,PRSO " non ti " <SP ,PRSO "dà" "danno"> " retta." CR> '<TELL "The " D ,PRSO " pays no attention." CR>>)
 	       (T
-		<TELL "You cannot talk to that!" CR>)>>
+		<TELL %<TRAD "Non puoi parlare con una cosa!" "You cannot talk to that!"> CR>)>>
 
 <ROUTINE V-COUNT ()
 	 <COND (<EQUAL? ,PRSO ,BLESSINGS>
-	 	<TELL "Well, for one, you are playing Zork..." CR>)
+	 	<TELL %<TRAD "Be', per cominciare, stai giocando a Zork..." "Well, for one, you are playing Zork..."> CR>)
 	       (T
-		<TELL "You have lost your mind." CR>)>>
+		<TELL %<TRAD "Hai perso la testa." "You have lost your mind."> CR>)>>
 
 <ROUTINE V-CROSS ()
-	 <TELL "You can't cross that!" CR>>
+	 <TELL %<TRAD "Non si può attraversare!" "You can't cross that!"> CR>>
 
 <ROUTINE V-CURSES ()
 	 <COND (,PRSO
 		<COND (<FSET? ,PRSO ,ACTORBIT>
-		       <TELL "Insults of this nature won't help you." CR>)
+		       <TELL %<TRAD "Insulti del genere non ti aiuteranno." "Insults of this nature won't help you."> CR>)
 		      (T
-		       <TELL "What a loony!" CR>)>)
+		       <TELL %<TRAD "Che matto!" "What a loony!"> CR>)>)
 	       (T
 		<TELL
-"Such language in a high-class establishment like this!" CR>)>>
+%<TRAD "Che linguaggio, in un posto così raffinato!" "Such language in a high-class establishment like this!"> CR>)>>
 
 <ROUTINE V-CUT ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
@@ -388,32 +420,33 @@ Release ">
 		     <FSET? ,PRSI ,WEAPONBIT>>
 		<COND (<IN? ,WINNER ,PRSO>
 		       <TELL
-"Not a bright idea, especially since you're in it." CR>
+%<TRAD "Non è una grande idea, soprattutto visto che ci sei dentro." "Not a bright idea, especially since you're in it."> CR>
 		       <RTRUE>)>
 		<REMOVE-CAREFULLY ,PRSO>
-		<TELL "Your skillful " D ,PRSI "smanship slices the " D ,PRSO
-" into innumerable slivers which blow away." CR>)
+		%<TRAD '<TELL "Con grande abilità nell'uso " DEL ,PRSI ", riduci " THE ,PRSO
+" in mille scaglie che volano via." CR> '<TELL "Your skillful " D ,PRSI "smanship slices the " D ,PRSO
+" into innumerable slivers which blow away." CR>>)
 	       (<NOT <FSET? ,PRSI ,WEAPONBIT>>
-		<TELL
-"The \"cutting edge\" of a " D ,PRSI " is hardly adequate." CR>)
+		%<TRAD '<TELL "Il \"filo\" di " A ,PRSI " non è proprio adatto." CR> '<TELL
+"The \"cutting edge\" of a " D ,PRSI " is hardly adequate." CR>>)
 	       (T
-		<TELL "Strange concept, cutting the " D ,PRSO "...." CR>)>>
+		%<TRAD '<TELL "Strana idea, tagliare " THE ,PRSO "..." CR> '<TELL "Strange concept, cutting the " D ,PRSO "...." CR>>)>>
 
 <ROUTINE V-DEFLATE ()
-	 <TELL "Come on, now!" CR>>
+	 <TELL %<TRAD "Ma dai!" "Come on, now!"> CR>>
 
 <ROUTINE V-DIG ()
 	 <COND (<NOT ,PRSI>
 		<SETG PRSI ,HANDS>)>
 	 %<COND (<==? ,ZORK-NUMBER 1>
 		 '<COND (<EQUAL? ,PRSI ,SHOVEL>
-			 <TELL "There's no reason to be digging here." CR>
+			 <TELL %<TRAD "Non c'è motivo di scavare qui." "There's no reason to be digging here."> CR>
 			 <RTRUE>)>)
 		(ELSE T)>
 	 <COND (<FSET? ,PRSI ,TOOLBIT>
-		<TELL "Digging with the " D ,PRSI " is slow and tedious." CR>)
+		%<TRAD '<TELL "Scavare con " THE ,PRSI " è lento e noioso." CR> '<TELL "Digging with the " D ,PRSI " is slow and tedious." CR>>)
 	       (T
-		<TELL "Digging with a " D ,PRSI " is silly." CR>)>>
+		%<TRAD '<TELL "Scavare con " A ,PRSI " è ridicolo." CR> '<TELL "Digging with a " D ,PRSI " is silly." CR>>)>>
 
 <ROUTINE V-DISEMBARK ()
 	 <COND (<AND <EQUAL? ,PRSO ,ROOMS>
@@ -421,14 +454,14 @@ Release ">
 		<PERFORM ,V?DISEMBARK <LOC ,WINNER>>
 		<RTRUE>)
 	       (<NOT <EQUAL? <LOC ,WINNER> ,PRSO>>
-		<TELL "You're not in that!" CR>
+		<TELL %<TRAD "Non ci sei dentro!" "You're not in that!"> CR>
 		<RFATAL>)
 	       (<FSET? ,HERE ,RLANDBIT>
-		<TELL "You are on your own feet again." CR>
+		<TELL %<TRAD "Sei di nuovo con i piedi per terra." "You are on your own feet again."> CR>
 		<MOVE ,WINNER ,HERE>)
 	       (T
 		<TELL
-"You realize that getting out here would be fatal." CR>
+%<TRAD "Ti rendi conto che scendere qui sarebbe fatale." "You realize that getting out here would be fatal."> CR>
 		<RFATAL>)>>
 
 <ROUTINE V-DISENCHANT ()
@@ -440,36 +473,36 @@ Release ">
 		          <EQUAL? ,SPELL-USED ,W?FIERCE ,W?FENCE ,W?FANTASIZE>>
 		          <COND (<FSET? ,PRSO ,ACTORBIT>
 		                 <COND (<EQUAL? ,SPELL-USED ,W?FEEBLE>
-			                <TELL
-"The " D ,PRSO " seems stronger now." CR>)
+			                %<TRAD '<TELL CTHE ,PRSO " ora " <SP ,PRSO "sembra più forte" "sembrano più forti"> "." CR> '<TELL
+"The " D ,PRSO " seems stronger now." CR>>)
 			               (<EQUAL? ,SPELL-USED ,W?FUMBLE>
-			                <TELL
-"The " D ,PRSO " no longer appears clumsy." CR>)
+			                %<TRAD '<TELL CTHE ,PRSO " non " <SP ,PRSO "sembra" "sembrano"> " più goff" FIN ,PRSO "." CR> '<TELL
+"The " D ,PRSO " no longer appears clumsy." CR>>)
 			               (<EQUAL? ,SPELL-USED ,W?FEAR>
-			                <TELL
-"The " D ,PRSO " no longer appears afraid." CR>)
+			                %<TRAD '<TELL CTHE ,PRSO " non " <SP ,PRSO "sembra" "sembrano"> " più spaventat" FIN ,PRSO "." CR> '<TELL
+"The " D ,PRSO " no longer appears afraid." CR>>)
 			               (<EQUAL? ,SPELL-USED ,W?FREEZE>
-			                <TELL
-"The " D ,PRSO " moves again." CR>)
+			                %<TRAD '<TELL CTHE ,PRSO " si " <SP ,PRSO "muove" "muovono"> " di nuovo." CR> '<TELL
+"The " D ,PRSO " moves again." CR>>)
 			               (<EQUAL? ,SPELL-USED ,W?FERMENT>
-			                <TELL
-"The " D ,PRSO " stops swaying." CR>)
+			                %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "smette" "smettono"> " di barcollare." CR> '<TELL
+"The " D ,PRSO " stops swaying." CR>>)
 			               (<EQUAL? ,SPELL-USED ,W?FIERCE>
-			                <TELL
-"The " D ,PRSO " appears more peaceful." CR>)>)>)
+			                %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "sembra" "sembrano"> " più tranquill" FIN ,PRSO "." CR> '<TELL
+"The " D ,PRSO " appears more peaceful." CR>>)>)>)
 	                        (<EQUAL? ,SPELL-USED ,W?FLOAT>
-		                 <TELL
-"The " D ,PRSO " sinks to the ground." CR>)
+		                 %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "scende" "scendono"> " lentamente a terra." CR> '<TELL
+"The " D ,PRSO " sinks to the ground." CR>>)
 	                        (<EQUAL? ,SPELL-USED ,W?FUDGE>
-		                 <TELL "The sweet smell has dispersed." CR>)>)
+		                 <TELL %<TRAD "Il dolce profumo si è dissolto." "The sweet smell has dispersed."> CR>)>)
 		(T
-		 '<TELL "Nothing happens." CR>)>>
+		 '<TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)>>
 
 <ROUTINE V-DRINK ()
 	 <V-EAT>>
 
 <ROUTINE V-DRINK-FROM ()
-	 <TELL "How peculiar!" CR>>
+	 <TELL %<TRAD "Che strano!" "How peculiar!"> CR>>
 
 <ROUTINE PRE-DROP ()
 	 <COND (<EQUAL? ,PRSO <LOC ,WINNER>>
@@ -478,17 +511,17 @@ Release ">
 
 <ROUTINE V-DROP ()
 	 <COND (<IDROP>
-		<TELL "Dropped." CR>)>>
+		%<TRAD '<TELL "Lasciat" FIN ,PRSO "." CR> '<TELL "Dropped." CR>>)>>
 
 <ROUTINE V-EAT ("AUX" (EAT? <>) (DRINK? <>) (NOBJ <>))
 	 <COND (<SET EAT? <FSET? ,PRSO ,FOODBIT>>
 		<COND (<AND <NOT <IN? ,PRSO ,WINNER>>
 			    <NOT <IN? <LOC ,PRSO> ,WINNER>>>
-		       <TELL "You're not holding that." CR>)
+		       <TELL %<TRAD "Non ce l'hai in mano." "You're not holding that."> CR>)
 		      (<VERB? DRINK>
-		       <TELL "How can you drink that?">)
+		       %<TRAD '<TELL "E come faresti a berl" FIN ,PRSO "?"> '<TELL "How can you drink that?">>)
 		      (T
-		       <TELL "Thank you very much. It really hit the spot.">
+		       <TELL %<TRAD "Grazie mille. Proprio quello che ci voleva." "Thank you very much. It really hit the spot.">>
 		       <REMOVE-CAREFULLY ,PRSO>)>
 		<CRLF>)
 	       (<FSET? ,PRSO ,DRINKBIT>
@@ -501,27 +534,27 @@ Release ">
 		      (<OR <NOT .NOBJ>
 			   <NOT <ACCESSIBLE? .NOBJ>>>
 		       <TELL
-"There isn't any water here." CR>)
+%<TRAD "Qui non c'è acqua." "There isn't any water here."> CR>)
 		      (<AND <ACCESSIBLE? .NOBJ>
 			    <NOT <IN? .NOBJ ,WINNER>>>
-		       <TELL
-"You have to be holding the " D .NOBJ " first." CR>)
+		       %<TRAD '<TELL "Prima devi prendere in mano " THE .NOBJ "." CR> '<TELL
+"You have to be holding the " D .NOBJ " first." CR>>)
 		      (<NOT <FSET? .NOBJ ,OPENBIT>>
-		       <TELL
-"You'll have to open the " D .NOBJ " first." CR>)
+		       %<TRAD '<TELL "Prima dovrai aprire " THE .NOBJ "." CR> '<TELL
+"You'll have to open the " D .NOBJ " first." CR>>)
 		      (T
 		       <HIT-SPOT>)>)
 	       (<NOT <OR .EAT? .DRINK?>>
-		<TELL
-"I don't think that the " D ,PRSO " would agree with you." CR>)>>
+		%<TRAD '<TELL "Non credo che " THE ,PRSO " ti " <SP ,PRSO "farebbe" "farebbero"> " bene." CR> '<TELL
+"I don't think that the " D ,PRSO " would agree with you." CR>>)>>
 
 <ROUTINE HIT-SPOT ()
 	 <COND (<AND <EQUAL? ,PRSO ,WATER>
 		     <NOT <GLOBAL-IN? ,GLOBAL-WATER ,HERE>>>
 		<REMOVE-CAREFULLY ,PRSO>)>
 	 <TELL
-"Thank you very much. I was rather thirsty (from all this talking,
-probably)." CR>>
+%<TRAD "Grazie mille. Avevo proprio sete (sarà per tutte queste chiacchiere)." "Thank you very much. I was rather thirsty (from all this talking,
+probably)."> CR>>
 
 <ROUTINE V-ECHO ("AUX" LST MAX (ECH 0) CNT) 
 	 #DECL ((LST) <PRIMTYPE VECTOR> (MAX CNT ECH) FIX)
@@ -543,9 +576,9 @@ probably)." CR>>
 					    (T
 					     <PRINTC <GETB ,P-INBUF .CNT>>)>>
 			           <TELL " ">)>>)
-			(T <TELL "echo echo ..." CR>)>)
+			(T <TELL %<TRAD "eco eco ..." "echo echo ..."> CR>)>)
 		(T
-		 '<TELL "echo echo ..." CR>)>>
+		 '<TELL %<TRAD "eco eco ..." "echo echo ..."> CR>)>>
 
 <ROUTINE V-ENCHANT ()
 %<COND (<==? ,ZORK-NUMBER 2>
@@ -555,55 +588,55 @@ probably)." CR>>
 %<COND (<==? ,ZORK-NUMBER 2>
 	'<COND (,SPELL-VICTIM
 		<COND (<NOT ,SPELL-USED>
-		       <TELL "You must be more specific." CR>
+		       <TELL %<TRAD "Devi essere più preciso." "You must be more specific."> CR>
 		       <RTRUE>)>
 		<COND (<OR <EQUAL? ,SPELL-USED ,W?FEEBLE ,W?FUMBLE ,W?FEAR>
 			   <EQUAL? ,SPELL-USED ,W?FREEZE ,W?FALL ,W?FERMENT>
 			   <EQUAL? ,SPELL-USED ,W?FIERCE ,W?FENCE ,W?FANTASIZE>>
 		       <COND (<FSET? ,PRSO ,ACTORBIT>
 			      <TELL
-"The wand stops glowing, but there is no other obvious effect." CR>)
+%<TRAD "La bacchetta smette di brillare, ma non c'è nessun altro effetto evidente." "The wand stops glowing, but there is no other obvious effect."> CR>)
 			     (T
-			      <TELL
-"That might have done something, but it's hard to tell with a " D ,PRSO "." CR>)>)
+			      %<TRAD '<TELL "Forse è successo qualcosa, ma con " A ,PRSO " è difficile capirlo." CR> '<TELL
+"That might have done something, but it's hard to tell with a " D ,PRSO "." CR>>)>)
 		      ;(<EQUAL? ,SPELL-USED ,W?FIREPROOF>
 		       <RTRUE>)
 		      (<EQUAL? ,SPELL-USED ,W?FUDGE>
 		       <TELL
-"A strong odor of chocolate permeates the room." CR>)
+%<TRAD "Un forte odore di cioccolato riempie la stanza." "A strong odor of chocolate permeates the room."> CR>)
 		      (<EQUAL? ,SPELL-USED ,W?FLUORESCE>
 		       <FSET ,PRSO ,LIGHTBIT>
 		       <FSET ,PRSO ,ONBIT>
 		       <SETG LIT T>
-		       <TELL
-"The " D ,PRSO " begins to glow." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "comincia" "cominciano"> " a brillare." CR> '<TELL
+"The " D ,PRSO " begins to glow." CR>>)
 		      (<EQUAL? ,SPELL-USED ,W?FILCH>
 		       <SETG SPELL-HANDLED? T>
 		       <COND (<FSET? ,PRSO ,TAKEBIT>
 			      <MOVE ,PRSO ,WINNER>
 			      <SCORE-OBJ ,PRSO>
-			      <TELL "Filched!" CR>)
+			      %<TRAD '<TELL "Sgraffignat" FIN ,PRSO "!" CR> '<TELL "Filched!" CR>>)
 			     (ELSE
-			      <TELL "You can't filch the " D ,PRSO "!" CR>)>)
+			      %<TRAD '<TELL "Non puoi sgraffignare " THE ,PRSO "!" CR> '<TELL "You can't filch the " D ,PRSO "!" CR>>)>)
 		      (<AND <EQUAL? ,SPELL-USED ,W?FLOAT>
 			    <FSET? ,PRSO ,TAKEBIT>>
 		       <COND (<AND <EQUAL? ,SPELL-VICTIM ,COLLAR>
 				   <IN? ,COLLAR ,CERBERUS>>
 			      <SETG SPELL-VICTIM ,CERBERUS>)>
-		       <TELL
-"The " D ,PRSO " floats serenely in midair." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "fluttua" "fluttuano"> " serenamente a mezz'aria." CR> '<TELL
+"The " D ,PRSO " floats serenely in midair." CR>>)
 		      (<AND <EQUAL? ,SPELL-USED ,W?FRY>
 			    <FSET? ,PRSO ,TAKEBIT>>
 		       <SETG SPELL-HANDLED? T>
 		       <REMOVE-CAREFULLY ,PRSO>
-		       <TELL "The " D ,PRSO " goes up in a puff of smoke." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "svanisce" "svaniscono"> " in uno sbuffo di fumo." CR> '<TELL "The " D ,PRSO " goes up in a puff of smoke." CR>>)
 		      (ELSE
 		       <SETG SPELL-VICTIM <>>
 		       <TELL
-"The wand stops glowing, but there is no other apparent effect." CR>)>)
+%<TRAD "La bacchetta smette di brillare, ma non si vede nessun altro effetto." "The wand stops glowing, but there is no other apparent effect."> CR>)>)
 	       (ELSE
 		<SETG SPELL-VICTIM <>>
-		<TELL "Nothing happens." CR>)>)
+		<TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)>)
        (T
 	'<V-DISENCHANT>)>>
 
@@ -614,7 +647,7 @@ probably)." CR>>
 	 <REMOVE .OBJ>
 	 <SETG LIT <LIT? ,HERE>>
 	 <COND (<AND .OLIT <NOT <EQUAL? .OLIT ,LIT>>>
-		<TELL "You are left in the dark..." CR>)>
+		<TELL %<TRAD "Rimani al buio..." "You are left in the dark..."> CR>)>
 	 T>
 
 <ROUTINE V-ENTER ()
@@ -627,7 +660,7 @@ probably)." CR>>
 		    <FSET? ,PRSO ,DOORBIT>>
 		<V-LOOK-INSIDE>)
 	       (T
-		<TELL "There's nothing special about the " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non noti niente di particolare " NEL ,PRSO "." CR> '<TELL "There's nothing special about the " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-EXIT ()
 	 <COND (<AND <EQUAL? ,PRSO <> ,ROOMS>
@@ -641,7 +674,7 @@ probably)." CR>>
 		<DO-WALK ,P?OUT>)>>
 
 <ROUTINE V-EXORCISE ()
-	 <TELL "What a bizarre concept!" CR>>
+	 <TELL %<TRAD "Che idea bizzarra!" "What a bizarre concept!"> CR>>
 
 <ROUTINE PRE-FILL ("AUX" TX)
 	 <COND (<NOT ,PRSI>
@@ -653,7 +686,7 @@ probably)." CR>>
 		       <PERFORM ,V?FILL ,PRSO ,WATER>
 		       <RTRUE>)
 		      (T
-		       <TELL "There is nothing to fill it with." CR>
+		       %<TRAD '<TELL "Non c'è niente con cui riempirl" FIN ,PRSO "." CR> '<TELL "There is nothing to fill it with." CR>>
 		       <RTRUE>)>)>
 	 <COND (<EQUAL? ,PRSI ,WATER>
 		<RFALSE>)
@@ -670,169 +703,171 @@ probably)." CR>>
 		       <PERFORM ,V?FILL ,PRSO ,WATER>
 		       <RTRUE>)
 		      (T
-		       <TELL "There's nothing to fill it with." CR>)>)
+		       %<TRAD '<TELL "Non c'è niente con cui riempirl" FIN ,PRSO "." CR> '<TELL "There's nothing to fill it with." CR>>)>)
 	       (T
-		<TELL "You may know how to do that, but I don't." CR>)>>
+		<TELL %<TRAD "Forse tu sai come si fa, ma io no." "You may know how to do that, but I don't."> CR>)>>
 
 <ROUTINE V-FIND ("AUX" (L <LOC ,PRSO>))
 	 <COND (<EQUAL? ,PRSO ,HANDS ,LUNGS>
 		<TELL
-"Within six feet of your head, assuming you haven't left that
-somewhere." CR>)
+%<TRAD "A meno di due metri dalla tua testa, sempre che tu non l'abbia lasciata
+da qualche parte." "Within six feet of your head, assuming you haven't left that
+somewhere."> CR>)
 	       (<EQUAL? ,PRSO ,ME>
-		<TELL "You're around here somewhere..." CR>)
+		<TELL %<TRAD "Sei qui da qualche parte..." "You're around here somewhere..."> CR>)
 	       (<EQUAL? .L ,GLOBAL-OBJECTS>
-		<TELL "You find it." CR>)
+		%<TRAD '<TELL "Trovat" FIN ,PRSO "." CR> '<TELL "You find it." CR>>)
 	       (<IN? ,PRSO ,WINNER>
-		<TELL "You have it." CR>)
+		<TELL %<TRAD "Ce l'hai tu." "You have it."> CR>)
 	       (<OR <IN? ,PRSO ,HERE>
 		    <GLOBAL-IN? ,PRSO ,HERE>
 		    <EQUAL? ,PRSO ,PSEUDO-OBJECT>>
-		<TELL "It's right here." CR>)
+		%<TRAD '<TELL <SP ,PRSO "È" "Sono"> " proprio qui." CR> '<TELL "It's right here." CR>>)
 	       (<FSET? .L ,ACTORBIT>
-		<TELL "The " D .L " has it." CR>)
+		%<TRAD '<TELL "Ce l'ha " THE .L "." CR> '<TELL "The " D .L " has it." CR>>)
 	       (<FSET? .L ,SURFACEBIT>
-		<TELL "It's on the " D .L "." CR>)
+		%<TRAD '<TELL <SP ,PRSO "È " "Sono "> SUL .L "." CR> '<TELL "It's on the " D .L "." CR>>)
 	       (<FSET? .L ,CONTBIT>
-		<TELL "It's in the " D .L "." CR>)
+		%<TRAD '<TELL <SP ,PRSO "È " "Sono "> NEL .L "." CR> '<TELL "It's in the " D .L "." CR>>)
 	       (T
-		<TELL "Beats me." CR>)>>
+		<TELL %<TRAD "Non ne ho idea." "Beats me."> CR>)>>
 
 <ROUTINE V-FOLLOW ()
-	 <TELL "You're nuts!" CR>>
+	 <TELL %<TRAD "Sei matto!" "You're nuts!"> CR>>
 
 <ROUTINE V-FROBOZZ ()
 	 <TELL
-"The FROBOZZ Corporation created, owns, and operates this dungeon." CR>>
+%<TRAD "La FROBOZZ Corporation ha creato questo sotterraneo, ne è la proprietaria
+e lo gestisce." "The FROBOZZ Corporation created, owns, and operates this dungeon."> CR>>
 
 <ROUTINE PRE-GIVE ()
 	 <COND (<NOT <HELD? ,PRSO>>
-		<TELL 
-"That's easy for you to say since you don't even have the " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Facile a dirsi, visto che non hai nemmeno " THE ,PRSO "." CR> '<TELL 
+"That's easy for you to say since you don't even have the " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-GIVE ()
 	 <COND (<NOT <FSET? ,PRSI ,ACTORBIT>>
-		<TELL "You can't give a " D ,PRSO " to a " D ,PRSI "!" CR>)
+		%<TRAD '<TELL "Non puoi dare " A ,PRSO " a " A ,PRSI "!" CR> '<TELL "You can't give a " D ,PRSO " to a " D ,PRSI "!" CR>>)
 	       (T
-		<TELL "The " D ,PRSI " refuses it politely." CR>)>>
+		%<TRAD '<TELL CTHE ,PRSI " l" FIN ,PRSO " " <SP ,PRSI "rifiuta" "rifiutano"> " gentilmente." CR> '<TELL "The " D ,PRSI " refuses it politely." CR>>)>>
 
 <ROUTINE V-HATCH ()
-	 <TELL "Bizarre!" CR>>
+	 <TELL %<TRAD "Bizzarro!" "Bizarre!"> CR>>
 
 <GLOBAL HS 0> ;"counts occurences of HELLO, SAILOR"
 
 <ROUTINE V-HELLO ()
 	 <COND (,PRSO
 		<COND (<FSET? ,PRSO ,ACTORBIT>
-		       <TELL
-"The " D ,PRSO " bows his head to you in greeting." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " ti " <SP ,PRSO "saluta" "salutano"> " con un inchino." CR> '<TELL
+"The " D ,PRSO " bows his head to you in greeting." CR>>)
 		      (T
-		       <TELL
+		       %<TRAD '<TELL "È risaputo che solo gli schizofrenici dicono \"Ciao\" a " A ,PRSO "." CR> '<TELL
 "It's a well known fact that only schizophrenics say \"Hello\" to a "
-D ,PRSO "." CR>)>)
+D ,PRSO "." CR>>)>)
 	       (T
 		<TELL <PICK-ONE ,HELLOS> CR>)>>
 
 <ROUTINE V-INCANT ()
 %<COND (<==? ,ZORK-NUMBER 2>
 	'<COND (,SPELL-USED
-		<TELL "Nothing happens." CR>)
+		<TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)
 	       (,WAND-ON
 		<SETG SPELL-VICTIM ,WAND-ON>
 		<SETG SPELL-USED <GET ,P-LEXV ,P-CONT>>
-		<TELL "The wand glows very brightly for a moment." CR>
+		<TELL %<TRAD "Per un attimo la bacchetta brilla intensamente." "The wand glows very brightly for a moment."> CR>
 		<ENABLE <QUEUE I-SPELL <+ 10 <RANDOM 10>>>>
 		<SETG WAND-ON <>>
 		<PERFORM ,V?ENCHANT ,SPELL-VICTIM>)
 	       (T
 		<TELL
-"The incantation echoes back faintly, but nothing else happens." CR>)>)
+%<TRAD "L'incantesimo risuona debolmente, ma non succede nient'altro." "The incantation echoes back faintly, but nothing else happens."> CR>)>)
        (T
 	'<TELL
-"The incantation echoes back faintly, but nothing else happens." CR>)>
+%<TRAD "L'incantesimo risuona debolmente, ma non succede nient'altro." "The incantation echoes back faintly, but nothing else happens."> CR>)>
 	 <SETG QUOTE-FLAG <>>
 	 <SETG P-CONT <>>
 	 <RTRUE>>
 
 <ROUTINE V-INFLATE ()
-	 <TELL "How can you inflate that?" CR>>
+	 <TELL %<TRAD "E come si gonfia?" "How can you inflate that?"> CR>>
 
-<ROUTINE V-KICK () <HACK-HACK "Kicking the ">>
+<ROUTINE V-KICK () <HACK-HACK %<TRAD "Prendere a calci " "Kicking the ">>>
 
 <ROUTINE V-KISS ()
-	 <TELL "I'd sooner kiss a pig." CR>>
+	 <TELL %<TRAD "Piuttosto bacerei un maiale." "I'd sooner kiss a pig."> CR>>
 
 <ROUTINE V-KNOCK ()
 	 <COND (<FSET? ,PRSO ,DOORBIT>
-		<TELL "Nobody's home." CR>)
+		<TELL %<TRAD "Non c'è nessuno in casa." "Nobody's home."> CR>)
 	       (T
-		<TELL "Why knock on a " D ,PRSO "?" CR>)>>
+		%<TRAD '<TELL "Perché mai bussare su " A ,PRSO "?" CR> '<TELL "Why knock on a " D ,PRSO "?" CR>>)>>
 
 <ROUTINE V-LAMP-OFF ()
 	 <COND (<FSET? ,PRSO ,LIGHTBIT>
 		<COND (<NOT <FSET? ,PRSO ,ONBIT>>
-		       <TELL "It is already off." CR>)
+		       %<TRAD '<TELL <SP ,PRSO "È già spent" "Sono già spent"> FIN ,PRSO "." CR> '<TELL "It is already off." CR>>)
 		      (T
 		       <FCLEAR ,PRSO ,ONBIT>
 		       <COND (,LIT
 			      <SETG LIT <LIT? ,HERE>>)>
-		       <TELL "The " D ,PRSO " is now off." CR>
+		       %<TRAD '<TELL CTHE ,PRSO " ora " IS ,PRSO " spent" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is now off." CR>>
 		       <COND (<NOT ,LIT>
-			      <TELL "It is now pitch black." CR>)>)>)
+			      <TELL %<TRAD "Ora è buio pesto." "It is now pitch black."> CR>)>)>)
 	       (T
-		<TELL "You can't turn that off." CR>)>
+		<TELL %<TRAD "Non si può spegnere." "You can't turn that off."> CR>)>
 	 <RTRUE>>
 
 <ROUTINE V-LAMP-ON ()
 	 <COND (<FSET? ,PRSO ,LIGHTBIT>
 		<COND (<FSET? ,PRSO ,ONBIT>
-		       <TELL "It is already on." CR>)
+		       %<TRAD '<TELL <SP ,PRSO "È già acces" "Sono già acces"> FIN ,PRSO "." CR> '<TELL "It is already on." CR>>)
 		      (T
 		       <FSET ,PRSO ,ONBIT>
-		       <TELL "The " D ,PRSO " is now on." CR>
+		       %<TRAD '<TELL CTHE ,PRSO " ora " IS ,PRSO " acces" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is now on." CR>>
 		       <COND (<NOT ,LIT>
 			      <SETG LIT <LIT? ,HERE>>
 			      <CRLF>
 			      <V-LOOK>)>)>)
 	       (<FSET? ,PRSO ,BURNBIT>
-		<TELL
-"If you wish to burn the " D ,PRSO ", you should say so." CR>)
+		%<TRAD '<TELL "Se vuoi bruciare " THE ,PRSO ", devi dirlo." CR> '<TELL
+"If you wish to burn the " D ,PRSO ", you should say so." CR>>)
 	       (T
-		<TELL "You can't turn that on." CR>)>
+		<TELL %<TRAD "Non si può accendere." "You can't turn that on."> CR>)>
 	 <RTRUE>>
 
 <ROUTINE V-LAUNCH ()
 	 <COND (<FSET? ,PRSO ,VEHBIT>
-		<TELL "You can't launch that by saying \"launch\"!" CR>)
+		<TELL %<TRAD "Non basta dire \"vara\" per varare qualcosa!" "You can't launch that by saying \"launch\"!"> CR>)
 	       (T
-		<TELL "That's pretty weird." CR>)>>
+		<TELL %<TRAD "È piuttosto strano." "That's pretty weird."> CR>)>>
 
 <ROUTINE V-LEAN-ON ()
-	 <TELL "Getting tired?" CR>>
+	 <TELL %<TRAD "Sei stanco?" "Getting tired?"> CR>>
 
 <ROUTINE V-LEAP ("AUX" TX S)
 	 <COND (,PRSO
 		<COND (<IN? ,PRSO ,HERE>
 		       <COND (<FSET? ,PRSO ,ACTORBIT>
-			      <TELL
-"The " D ,PRSO " is too big to jump over." CR>)
+			      %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "è troppo grande" "sono troppo grandi"> " per saltarci sopra." CR> '<TELL
+"The " D ,PRSO " is too big to jump over." CR>>)
 			     (T
 			      <V-SKIP>)>)
 		      (T
-		       <TELL "That would be a good trick." CR>)>)
+		       <TELL %<TRAD "Sarebbe un bel trucco." "That would be a good trick."> CR>)>)
 	       (<SET TX <GETPT ,HERE ,P?DOWN>>
 		<SET S <PTSIZE .TX>>
 		<COND (<OR <EQUAL? .S ,NEXIT>
        			   <AND <EQUAL? .S ,CEXIT>
 				<NOT <VALUE <GETB .TX ,CEXITFLAG>>>>>
 		       <TELL
-"This was not a very safe place to try jumping." CR>
+%<TRAD "Non era un posto molto sicuro per provare a saltare." "This was not a very safe place to try jumping."> CR>
 		       <JIGS-UP <PICK-ONE ,JUMPLOSS>>)
 		      %<COND (<==? ,ZORK-NUMBER 1>
 			      '(<EQUAL? ,HERE ,UP-A-TREE>
 		                <TELL
-"In a feat of unaccustomed daring, you manage to land on your feet without
-killing yourself." CR CR>
+%<TRAD "Con un'audacia insolita, riesci ad atterrare in piedi senza ammazzarti." "In a feat of unaccustomed daring, you manage to land on your feet without
+killing yourself."> CR CR>
 		                <DO-WALK ,P?DOWN>
 		                <RTRUE>))
 			     (T '(<NULL-F> T))>
@@ -843,82 +878,82 @@ killing yourself." CR CR>
 
 <GLOBAL JUMPLOSS
 	<LTABLE 0
-	       "You should have looked before you leaped."
-	       "In the movies, your life would be passing before your eyes."
+	       %<TRAD "Avresti dovuto guardare prima di saltare." "You should have looked before you leaped.">
+	       %<TRAD "In un film, ora vedresti tutta la tua vita scorrerti davanti agli occhi." "In the movies, your life would be passing before your eyes.">
 	       "Geronimo...">>
 
 <ROUTINE V-LEAVE () <DO-WALK ,P?OUT>>
 
 <ROUTINE V-LISTEN ()
-	 <TELL "The " D ,PRSO " makes no sound." CR>>
+	 %<TRAD '<TELL CTHE ,PRSO " non " <SP ,PRSO "fa" "fanno"> " alcun rumore." CR> '<TELL "The " D ,PRSO " makes no sound." CR>>>
 
 <ROUTINE V-LOCK ()
-	 <TELL "It doesn't seem to work." CR>>
+	 <TELL %<TRAD "Non sembra funzionare." "It doesn't seem to work."> CR>>
 
 <ROUTINE V-LOOK ()
 	 <COND (<DESCRIBE-ROOM T>
 		<DESCRIBE-OBJECTS T>)>>
 
 <ROUTINE V-LOOK-BEHIND ()
-	 <TELL "There is nothing behind the " D ,PRSO "." CR>>
+	 %<TRAD '<TELL "Dietro " THE ,PRSO " non c'è niente." CR> '<TELL "There is nothing behind the " D ,PRSO "." CR>>>
 
 <ROUTINE V-LOOK-INSIDE ()
 	 <COND (<FSET? ,PRSO ,DOORBIT>
 		<COND (<FSET? ,PRSO ,OPENBIT>
-		       <TELL
-"The " D ,PRSO " is open, but I can't tell what's beyond it.">)
+		       %<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " apert" FIN ,PRSO ", ma non so dire cosa ci sia dall'altra parte."> '<TELL
+"The " D ,PRSO " is open, but I can't tell what's beyond it.">>)
 		      (T
-		       <TELL "The " D ,PRSO " is closed.">)>
+		       %<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " chius" FIN ,PRSO "."> '<TELL "The " D ,PRSO " is closed.">>)>
 		<CRLF>)
 	       (<FSET? ,PRSO ,CONTBIT>
 		<COND (<FSET? ,PRSO ,ACTORBIT>
-		       <TELL "There is nothing special to be seen." CR>)
+		       <TELL %<TRAD "Non c'è niente di speciale da vedere." "There is nothing special to be seen."> CR>)
 		      (<SEE-INSIDE? ,PRSO>
 		       <COND (<AND <FIRST? ,PRSO>
 				   <PRINT-CONT ,PRSO>>
 			      <RTRUE>)
 			     %<COND (<==? ,ZORK-NUMBER 3>
 				     '(<FSET? ,PRSO ,SURFACEBIT>
-				       <TELL
-"There is nothing on the " D ,PRSO "." CR>))
+				       %<TRAD '<TELL "Non c'è niente " SUL ,PRSO "." CR> '<TELL
+"There is nothing on the " D ,PRSO "." CR>>))
 				    (ELSE '(<NULL-F> <RTRUE>))>
 			     (T
-			      <TELL "The " D ,PRSO " is empty." CR>)>)
+			      %<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " vuot" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is empty." CR>>)>)
 		      (T
-		       <TELL "The " D ,PRSO " is closed." CR>)>)
+		       %<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " chius" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is closed." CR>>)>)
 	       (T
-		<TELL "You can't look inside a " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non puoi guardare dentro " A ,PRSO "." CR> '<TELL "You can't look inside a " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-LOOK-ON ()
 	 <COND (<FSET? ,PRSO ,SURFACEBIT>
 		<PERFORM ,V?LOOK-INSIDE ,PRSO>
 		<RTRUE>)
 	       (T
-		<TELL "Look on a " D ,PRSO "???" CR>)>>
+		%<TRAD '<TELL "Guardare sopra " A ,PRSO "???" CR> '<TELL "Look on a " D ,PRSO "???" CR>>)>>
 
 <ROUTINE V-LOOK-UNDER ()
-	 <TELL "There is nothing but dust there." CR>>
+	 <TELL %<TRAD "Lì c'è solo polvere." "There is nothing but dust there."> CR>>
 
-<ROUTINE V-LOWER () <HACK-HACK "Playing in this way with the ">>
+<ROUTINE V-LOWER () <HACK-HACK %<TRAD "Giocherellare così con " "Playing in this way with the ">>>
 
 <ROUTINE V-MAKE ()
-    	<TELL "You can't do that." CR>>
+    	<TELL %<TRAD "Non puoi farlo." "You can't do that."> CR>>
 
 <ROUTINE V-MELT ()
-	 <TELL "It's not clear that a " D ,PRSO " can be melted." CR>>
+	 %<TRAD '<TELL "Non è detto che " A ,PRSO " si possa sciogliere." CR> '<TELL "It's not clear that a " D ,PRSO " can be melted." CR>>>
 
 <ROUTINE PRE-MOVE ()
 	 <COND (<HELD? ,PRSO>
-		<TELL "You aren't an accomplished enough juggler." CR>)>>
+		<TELL %<TRAD "Non sei un giocoliere così abile." "You aren't an accomplished enough juggler."> CR>)>>
 
 <ROUTINE V-MOVE ()
 	 <COND (<FSET? ,PRSO ,TAKEBIT>
-		<TELL "Moving the " D ,PRSO " reveals nothing." CR>)
+		%<TRAD '<TELL "Spostando " THE ,PRSO " non trovi niente." CR> '<TELL "Moving the " D ,PRSO " reveals nothing." CR>>)
 	       (T
-		<TELL "You can't move the " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non puoi spostare " THE ,PRSO "." CR> '<TELL "You can't move the " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-MUMBLE ()
-	 <TELL "You'll have to speak up if you expect me to hear you!" CR>>
+	 <TELL %<TRAD "Dovrai parlare più forte, se vuoi che ti senta!" "You'll have to speak up if you expect me to hear you!"> CR>>
 
 <ROUTINE PRE-MUNG ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 3>
@@ -928,19 +963,25 @@ killing yourself." CR CR>
 		       '(<NULL-F> <RTRUE>))>
 	       (<OR <NOT ,PRSI>
 		    <NOT <FSET? ,PRSI ,WEAPONBIT>>>
+		%<TRAD '<PROG ()
+			       <TELL "Cercare di distruggere " THE ,PRSO>
+			       <COND (<NOT ,PRSI> <TELL " a mani nude">)
+				     (T <TELL " con " A ,PRSI>)>
+			       <TELL " è inutile." CR>>
+		       '<PROG ()
 		<TELL "Trying to destroy the " D ,PRSO " with ">
 		<COND (<NOT ,PRSI>
 		       <TELL "your bare hands">)
 		      (T
 		       <TELL "a " D ,PRSI>)>
-		<TELL " is futile." CR>)>>
+		<TELL " is futile." CR>>>)>>
 
 <ROUTINE V-MUNG ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
 		<PERFORM ,V?ATTACK ,PRSO>
 		<RTRUE>)
 	       (T
-		<TELL "Nice try." CR>)>>
+		<TELL %<TRAD "Bel tentativo." "Nice try."> CR>)>>
 
 <ROUTINE V-ODYSSEUS ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
@@ -950,82 +991,84 @@ killing yourself." CR CR>
 		         <DISABLE <INT I-CYCLOPS>>
 		         <SETG CYCLOPS-FLAG T>
 		         <TELL 
-"The cyclops, hearing the name of his father's deadly nemesis, flees the room
-by knocking down the wall on the east of the room." CR>
+%<TRAD "Il ciclope, sentendo il nome del nemico giurato di suo padre, fugge dalla
+stanza sfondando il muro a est." "The cyclops, hearing the name of his father's deadly nemesis, flees the room
+by knocking down the wall on the east of the room."> CR>
 		        <SETG MAGIC-FLAG T>
 		        <FCLEAR ,CYCLOPS ,FIGHTBIT>
 		        <REMOVE-CAREFULLY ,CYCLOPS>))
 		      (T
 		       '(<NULL-F> T))>
 	       (T
-		<TELL "Wasn't he a sailor?" CR>)>>
+		<TELL %<TRAD "Non era un marinaio?" "Wasn't he a sailor?"> CR>)>>
 
 <ROUTINE V-OIL ()
-	 <TELL "You probably put spinach in your gas tank, too." CR>>
+	 <TELL %<TRAD "Scommetto che metti anche gli spinaci nel serbatoio della macchina." "You probably put spinach in your gas tank, too."> CR>>
 
 <ROUTINE V-OPEN ("AUX" F STR)
 	 <COND (<AND <FSET? ,PRSO ,CONTBIT>
 		     <NOT <EQUAL? <GETP ,PRSO ,P?CAPACITY> 0>>>
 		<COND (<FSET? ,PRSO ,OPENBIT>
-		       <TELL "It is already open." CR>)
+		       %<TRAD '<TELL <SP ,PRSO "È già apert" "Sono già apert"> FIN ,PRSO "." CR> '<TELL "It is already open." CR>>)
 		      (T
 		       <FSET ,PRSO ,OPENBIT>
 		       <FSET ,PRSO ,TOUCHBIT>
 		       <COND (<OR <NOT <FIRST? ,PRSO>> <FSET? ,PRSO ,TRANSBIT>>
-			      <TELL "Opened." CR>)
+			      %<TRAD '<TELL "Apert" FIN ,PRSO "." CR> '<TELL "Opened." CR>>)
 			     (<AND <SET F <FIRST? ,PRSO>>
 				   <NOT <NEXT? .F>>
 				   <NOT <FSET? .F ,TOUCHBIT>>
 				   <SET STR <GETP .F ,P?FDESC>>>
-			      <TELL "The " D ,PRSO " opens." CR>
+			      %<TRAD '<TELL CTHE ,PRSO " si " <SP ,PRSO "apre" "aprono"> "." CR> '<TELL "The " D ,PRSO " opens." CR>>
 			      <TELL .STR CR>)
 			     (T
-			      <TELL "Opening the " D ,PRSO " reveals ">
+			      %<TRAD '<TELL "Apri " THE ,PRSO " e trovi "> '<TELL "Opening the " D ,PRSO " reveals ">>
 			      <PRINT-CONTENTS ,PRSO>
 			      <TELL "." CR>)>)>)
 	       (<FSET? ,PRSO ,DOORBIT>
 		<COND (<FSET? ,PRSO ,OPENBIT>
-		       <TELL "It is already open." CR>)
+		       %<TRAD '<TELL <SP ,PRSO "È già apert" "Sono già apert"> FIN ,PRSO "." CR> '<TELL "It is already open." CR>>)
 		      (T
-		       <TELL "The " D ,PRSO " opens." CR>
+		       %<TRAD '<TELL CTHE ,PRSO " si " <SP ,PRSO "apre" "aprono"> "." CR> '<TELL "The " D ,PRSO " opens." CR>>
 		       <FSET ,PRSO ,OPENBIT>)>)
 	       (T
-		<TELL
-"You must tell me how to do that to a " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Dovrai spiegarmi come si fa con " A ,PRSO "." CR> '<TELL
+"You must tell me how to do that to a " D ,PRSO "." CR>>)>>
 
 <ROUTINE V-OVERBOARD ("AUX" LOCN)
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
 		       '(<EQUAL? ,PRSI ,TEETH>
 			 <COND (<FSET? <SET LOCN <LOC ,WINNER>> ,VEHBIT>
 				<MOVE ,PRSO <LOC .LOCN>>
-				<TELL "Ahoy -- " D ,PRSO " overboard!" CR>)
+				%<TRAD '<TELL "Ohè! " CTHE ,PRSO " fuori bordo!" CR> '<TELL "Ahoy -- " D ,PRSO " overboard!" CR>>)
 			       (T
-				<TELL "You're not in anything!" CR>)>))
+				<TELL %<TRAD "Non sei dentro niente!" "You're not in anything!"> CR>)>))
 		      (T '(<NULL-F> T))>
 	       (<FSET? <LOC ,WINNER> ,VEHBIT>
 		<PERFORM ,V?THROW ,PRSO>
 		<RTRUE>)
 	       (T
-		<TELL "Huh?" CR>)>>
+		<TELL %<TRAD "Eh?" "Huh?"> CR>)>>
 
-<ROUTINE V-PICK () <TELL "You can't pick that." CR>>
+<ROUTINE V-PICK () <TELL %<TRAD "Non si può scassinare." "You can't pick that."> CR>>
 
 <ROUTINE V-PLAY ()
     <COND (<FSET? ,PRSO ,ACTORBIT>
-	   <TELL
+	   %<TRAD '<TELL "Ti immedesimi così tanto nel ruolo " DEL ,PRSO " che ti uccidi,
+proprio come avrebbe fatto lui!" CR> '<TELL
 "You become so engrossed in the role of the " D ,PRSO " that
-you kill yourself, just as he might have done!" CR>
+you kill yourself, just as he might have done!" CR>>
 	   <JIGS-UP "">)
-	  (ELSE <TELL "That's silly!" CR>)>>
+	  (ELSE <TELL %<TRAD "Che sciocchezza!" "That's silly!"> CR>)>>
 
 <ROUTINE V-PLUG ()
-	 <TELL "This has no effect." CR>>
+	 <TELL %<TRAD "Non ha alcun effetto." "This has no effect."> CR>>
 
 <ROUTINE V-POUR-ON ()
 	 <COND (<EQUAL? ,PRSO ,WATER>
 		<REMOVE-CAREFULLY ,PRSO>
 	        <COND (<FLAMING? ,PRSI>
-		       <TELL "The " D ,PRSI " is extinguished." CR>
+		       %<TRAD '<TELL CTHE ,PRSI " si " <SP ,PRSI "spegne" "spengono"> "." CR> '<TELL "The " D ,PRSI " is extinguished." CR>>
 		       %<COND (<==? ,ZORK-NUMBER 2>
 			       '<COND (<EQUAL? ,PRSI ,BINF-FLAG>
 				       <SETG BINF-FLAG <>>)>)
@@ -1033,15 +1076,15 @@ you kill yourself, just as he might have done!" CR>
 		       <FCLEAR ,PRSI ,ONBIT>
 		       <FCLEAR ,PRSI ,FLAMEBIT>)
 	              (T
-		       <TELL
-"The water spills over the " D ,PRSI ", to the floor, and evaporates." CR>)>)
+		       %<TRAD '<TELL "L'acqua scorre " SUL ,PRSI ", cade a terra ed evapora." CR> '<TELL
+"The water spills over the " D ,PRSI ", to the floor, and evaporates." CR>>)>)
 	       %<COND (<==? ,ZORK-NUMBER 1>
 		       '(<EQUAL? ,PRSO ,PUTTY>
 			 <PERFORM ,V?PUT ,PUTTY ,PRSI>))
 		      (T
 		       '(<NULL-F> <RTRUE>))>
 	       (T
-		<TELL "You can't pour that." CR>)>>
+		<TELL %<TRAD "Non si può versare." "You can't pour that."> CR>)>>
 
 <ROUTINE V-PRAY ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
@@ -1051,12 +1094,12 @@ you kill yourself, just as he might have done!" CR>
 		       '(<NULL-F> <RTRUE>))>
 	       (T
 		<TELL
-"If you pray enough, your prayers may be answered." CR>)>>
+%<TRAD "Se preghi abbastanza, forse le tue preghiere saranno esaudite." "If you pray enough, your prayers may be answered."> CR>)>>
 
 <ROUTINE V-PUMP ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
 		       '(<AND ,PRSI <NOT <EQUAL? ,PRSI ,PUMP>>>
-		         <TELL "Pump it up with a " D ,PRSI "?" CR>))
+		         %<TRAD '<TELL "Gonfiarl" FIN ,PRSO " con " A ,PRSI "?" CR> '<TELL "Pump it up with a " D ,PRSI "?" CR>>))
 		      (T
 		       '(<NULL-F> <RTRUE>))>
 	       %<COND (<==? ,ZORK-NUMBER 1>
@@ -1065,12 +1108,12 @@ you kill yourself, just as he might have done!" CR>
 		      (T
 		       '(<NULL-F> <RTRUE>))>
 	       (T
-		<TELL "It's really not clear how." CR>)>>
+		<TELL %<TRAD "Non è affatto chiaro come." "It's really not clear how."> CR>)>>
 
-<ROUTINE V-PUSH () <HACK-HACK "Pushing the ">>
+<ROUTINE V-PUSH () <HACK-HACK %<TRAD "Spingere " "Pushing the ">>>
 
 <ROUTINE V-PUSH-TO ()
-	 <TELL "You can't push things to that." CR>>
+	 <TELL %<TRAD "Non puoi spingere le cose fin lì." "You can't push things to that."> CR>>
 
 <ROUTINE PRE-PUT ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 3>
@@ -1087,22 +1130,22 @@ you kill yourself, just as he might have done!" CR>
 		    <OPENABLE? ,PRSI>
 		    <FSET? ,PRSI ,VEHBIT>>)
 	       (T
-		<TELL "You can't do that." CR>
+		<TELL %<TRAD "Non puoi farlo." "You can't do that."> CR>
 		<RTRUE>)>
 	 <COND (<NOT <FSET? ,PRSI ,OPENBIT>>
-		<TELL "The " D ,PRSI " isn't open." CR>
+		%<TRAD '<TELL CTHE ,PRSI " non " IS ,PRSI " apert" FIN ,PRSI "." CR> '<TELL "The " D ,PRSI " isn't open." CR>>
 		<THIS-IS-IT ,PRSI>)
 	       (<EQUAL? ,PRSI ,PRSO>
-		<TELL "How can you do that?" CR>)
+		<TELL %<TRAD "E come potresti farlo?" "How can you do that?"> CR>)
 	       (<IN? ,PRSO ,PRSI>
-		<TELL "The " D ,PRSO " is already in the " D ,PRSI "." CR>)
+		%<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " già " NEL ,PRSI "." CR> '<TELL "The " D ,PRSO " is already in the " D ,PRSI "." CR>>)
 	       (<G? <- <+ <WEIGHT ,PRSI> <WEIGHT ,PRSO>>
 		       <GETP ,PRSI ,P?SIZE>>
 		    <GETP ,PRSI ,P?CAPACITY>>
-		<TELL "There's no room." CR>)
+		<TELL %<TRAD "Non c'è spazio." "There's no room."> CR>)
 	       (<AND <NOT <HELD? ,PRSO>>
 		     <FSET? ,PRSO ,TRYTAKEBIT>>
-		<TELL "You don't have the " D ,PRSO "." CR>
+		%<TRAD '<TELL "Non hai " THE ,PRSO "." CR> '<TELL "You don't have the " D ,PRSO "." CR>>
 		<RTRUE>)
 	       (<AND <NOT <HELD? ,PRSO>>
 		     <NOT <ITAKE>>>
@@ -1111,10 +1154,10 @@ you kill yourself, just as he might have done!" CR>
 		<MOVE ,PRSO ,PRSI>
 		<FSET ,PRSO ,TOUCHBIT>
 		<SCORE-OBJ ,PRSO>
-		<TELL "Done." CR>)>>
+		<TELL %<TRAD "Fatto." "Done."> CR>)>>
 
 <ROUTINE V-PUT-BEHIND ()
-	 <TELL "That hiding place is too obvious." CR>>
+	 <TELL %<TRAD "È un nascondiglio troppo ovvio." "That hiding place is too obvious."> CR>>
 
 <ROUTINE V-PUT-ON ()
 	 <COND (<EQUAL? ,PRSI ,GROUND>
@@ -1123,26 +1166,26 @@ you kill yourself, just as he might have done!" CR>
 	       (<FSET? ,PRSI ,SURFACEBIT>
 		<V-PUT>)
 	       (T
-		<TELL "There's no good surface on the " D ,PRSI "." CR>)>>
+		%<TRAD '<TELL "Non c'è una superficie adatta " SUL ,PRSI "." CR> '<TELL "There's no good surface on the " D ,PRSI "." CR>>)>>
 
 <ROUTINE V-PUT-UNDER ()
-	 <TELL "You can't do that." CR>>
+	 <TELL %<TRAD "Non puoi farlo." "You can't do that."> CR>>
 
 <ROUTINE V-RAISE ()
 	 <V-LOWER>>
 
 <ROUTINE V-RAPE ()
-	 <TELL "What a (ahem!) strange idea." CR>>
+	 <TELL %<TRAD "Che idea (ehm!) strana." "What a (ahem!) strange idea."> CR>>
 
 <ROUTINE PRE-READ ()
 	 <COND (<NOT ,LIT>
-		<TELL "It is impossible to read in the dark." CR>)
+		<TELL %<TRAD "È impossibile leggere al buio." "It is impossible to read in the dark."> CR>)
 	       (<AND ,PRSI <NOT <FSET? ,PRSI ,TRANSBIT>>>
-		<TELL "How does one look through a " D ,PRSI "?" CR>)>>
+		%<TRAD '<TELL "Come si fa a guardare attraverso " A ,PRSI "?" CR> '<TELL "How does one look through a " D ,PRSI "?" CR>>)>>
 
 <ROUTINE V-READ ()
 	 <COND (<NOT <FSET? ,PRSO ,READBIT>>
-		<TELL "How does one read a " D ,PRSO "?" CR>)
+		%<TRAD '<TELL "Come si fa a leggere " A ,PRSO "?" CR> '<TELL "How does one read a " D ,PRSO "?" CR>>)
 	       (T
 		<TELL <GETP ,PRSO ,P?TEXT> CR>)>>
 
@@ -1151,18 +1194,18 @@ you kill yourself, just as he might have done!" CR>
 	 <RTRUE>>
 
 <ROUTINE V-REPENT ()
-	 <TELL "It could very well be too late!" CR>>
+	 <TELL %<TRAD "Potrebbe essere ormai troppo tardi!" "It could very well be too late!"> CR>>
 
 <ROUTINE V-REPLY ()
-	 <TELL "It is hardly likely that the " D ,PRSO " is interested." CR>
+	 %<TRAD '<TELL "È poco probabile che " THE ,PRSO " " <SP ,PRSO "sia" "siano"> " interessat" FIN ,PRSO "." CR> '<TELL "It is hardly likely that the " D ,PRSO " is interested." CR>>
 	 <SETG P-CONT <>>
 	 <SETG QUOTE-FLAG <>>
 	 <RTRUE>>
 
 <ROUTINE V-RING ()
-	 <TELL "How, exactly, can you ring that?" CR>>
+	 <TELL %<TRAD "E come, di preciso, pensi di suonarlo?" "How, exactly, can you ring that?"> CR>>
 
-<ROUTINE V-RUB () <HACK-HACK "Fiddling with the ">>
+<ROUTINE V-RUB () <HACK-HACK %<TRAD "Toccare " "Fiddling with the ">>>
 
 <ROUTINE V-SAY ("AUX" V)
 	 %<COND (<==? ,ZORK-NUMBER 2>
@@ -1178,30 +1221,30 @@ you kill yourself, just as he might have done!" CR>
 		                <CRLF>
 		                <GOTO ,FRONT-DOOR>)
 		               (T
-		                <TELL "Nothing happens." CR>)>
+		                <TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)>
 		                <RTRUE>)>)
 		(T
 		 '<COND (<NOT ,P-CONT>
-			 <TELL "Say what?" CR>
+			 <TELL %<TRAD "Dire cosa?" "Say what?"> CR>
 			 <RTRUE>)>)>
 	 <SETG QUOTE-FLAG <>>
 	 <COND (<SET V <FIND-IN ,HERE ,ACTORBIT>>
-		<TELL "You must address the " D .V " directly." CR>
+		%<TRAD '<TELL "Devi rivolgerti direttamente " AL .V "." CR> '<TELL "You must address the " D .V " directly." CR>>
 		<SETG P-CONT <>>)
 	       (<NOT <EQUAL? <GET ,P-LEXV ,P-CONT> ,W?HELLO>>
 	        <SETG P-CONT <>>
 		<TELL
-"Talking to yourself is a sign of impending mental collapse." CR>)>
+%<TRAD "Parlare da soli è segno di un imminente crollo mentale." "Talking to yourself is a sign of impending mental collapse."> CR>)>
 	 <RTRUE>>
 
 <ROUTINE V-SEARCH ()
-	 <TELL "You find nothing unusual." CR>>
+	 <TELL %<TRAD "Non trovi niente di strano." "You find nothing unusual."> CR>>
 
 <ROUTINE V-SEND ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
-		<TELL "Why would you send for the " D ,PRSO "?" CR>)
+		%<TRAD '<TELL "Perché mai dovresti mandare a chiamare " THE ,PRSO "?" CR> '<TELL "Why would you send for the " D ,PRSO "?" CR>>)
 	       (T
-		<TELL "That doesn't make sends." CR>)>>
+		<TELL %<TRAD "Non ha alcun senso." "That doesn't make sends."> CR>)>>
 
 <ROUTINE PRE-SGIVE ()
 	 <PERFORM ,V?GIVE ,PRSI ,PRSO>
@@ -1212,32 +1255,32 @@ you kill yourself, just as he might have done!" CR>
 
 <ROUTINE V-SHAKE ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
-		<TELL "This seems to have no effect." CR>)
+		<TELL %<TRAD "Non sembra avere alcun effetto." "This seems to have no effect."> CR>)
 	       (<NOT <FSET? ,PRSO ,TAKEBIT>>
-		<TELL "You can't take it; thus, you can't shake it!" CR>)
+		%<TRAD '<TELL "Non puoi prenderl" FIN ,PRSO ", quindi non puoi scuoterl" FIN ,PRSO "!" CR> '<TELL "You can't take it; thus, you can't shake it!" CR>>)
 	       (<FSET? ,PRSO ,CONTBIT>
 		<COND (<FSET? ,PRSO ,OPENBIT>
 		       <COND (<FIRST? ,PRSO>
 			      <SHAKE-LOOP>
-			      <TELL "The contents of the " D, PRSO " spill ">
+			      %<TRAD '<TELL "Il contenuto " DEL ,PRSO " si rovescia "> '<TELL "The contents of the " D, PRSO " spill ">>
 	                      <COND (%<COND (<==? ,ZORK-NUMBER 3>
 					     '<FSET? ,HERE ,NONLANDBIT>)
 					    (ELSE
 					     '<NOT <FSET? ,HERE ,RLANDBIT>>)>
-		                     <TELL "out and disappears">)
+		                     <TELL %<TRAD "fuori e scompare" "out and disappears">>)
 	                            (T
-		                     <TELL "to the ground">)>
+		                     <TELL %<TRAD "a terra" "to the ground">>)>
 	                      <TELL "." CR>)
 			     (T
-			      <TELL "Shaken." CR>)>)
+			      %<TRAD '<TELL "Scoss" FIN ,PRSO "." CR> '<TELL "Shaken." CR>>)>)
 		      (T
 		       <COND (<FIRST? ,PRSO>
-			      <TELL
-"It sounds like there is something inside the " D ,PRSO "." CR>)
+			      %<TRAD '<TELL "Sembra che ci sia qualcosa dentro " THE ,PRSO "." CR> '<TELL
+"It sounds like there is something inside the " D ,PRSO "." CR>>)
 			     (T
-			      <TELL "The " D, PRSO " sounds empty." CR>)>)>)
+			      %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "sembra" "sembrano"> " vuot" FIN ,PRSO "." CR> '<TELL "The " D, PRSO " sounds empty." CR>>)>)>)
 	       (T
-		<TELL "Shaken." CR>)>>
+		%<TRAD '<TELL "Scoss" FIN ,PRSO "." CR> '<TELL "Shaken." CR>>)>>
 
 <ROUTINE SHAKE-LOOP ("AUX" X)
 	 <REPEAT ()
@@ -1270,25 +1313,25 @@ you kill yourself, just as he might have done!" CR>
 	 <TELL <PICK-ONE ,WHEEEEE> CR>>
 
 <GLOBAL WHEEEEE
-	<LTABLE 0 "Very good. Now you can go to the second grade."
-	       "Are you enjoying yourself?"
-	       "Wheeeeeeeeee!!!!!"
-	       "Do you expect me to applaud?">>
+	<LTABLE 0 %<TRAD "Bravo. Ora puoi passare in seconda elementare." "Very good. Now you can go to the second grade.">
+	       %<TRAD "Ti stai divertendo?" "Are you enjoying yourself?">
+	       %<TRAD "Uiiiiiiiiiii!!!!!" "Wheeeeeeeeee!!!!!">
+	       %<TRAD "Ti aspetti un applauso?" "Do you expect me to applaud?">>>
 
 <ROUTINE V-SMELL ()
-	 <TELL "It smells like a " D ,PRSO "." CR>>
+	 %<TRAD '<TELL <SP ,PRSO "Ha" "Hanno"> " l'odore " DEL ,PRSO "." CR> '<TELL "It smells like a " D ,PRSO "." CR>>>
 
 <ROUTINE V-SPIN ()
-	 <TELL "You can't spin that!" CR>>
+	 <TELL %<TRAD "Non puoi far girare una cosa del genere!" "You can't spin that!"> CR>>
 
 <ROUTINE V-SPRAY ()
 	 <V-SQUEEZE>>
 
 <ROUTINE V-SQUEEZE ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
-		<TELL "The " D ,PRSO " does not understand this.">)
+		%<TRAD '<TELL CTHE ,PRSO " non " <SP ,PRSO "capisce" "capiscono"> " cosa vuoi fare."> '<TELL "The " D ,PRSO " does not understand this.">>)
 	       (T
-		<TELL "How singularly useless.">)>
+		<TELL %<TRAD "Perfettamente inutile." "How singularly useless.">>)>
 	 <CRLF>>
 
 <ROUTINE V-SSPRAY ()
@@ -1299,24 +1342,24 @@ you kill yourself, just as he might have done!" CR>
 		<PERFORM ,V?ATTACK ,PRSO .W>
 		<RTRUE>)
 	       (T
-		<TELL
-"No doubt you propose to stab the " D ,PRSO " with your pinky?" CR>)>>
+		%<TRAD '<TELL "Immagino tu voglia pugnalare " THE ,PRSO " col mignolo?" CR> '<TELL
+"No doubt you propose to stab the " D ,PRSO " with your pinky?" CR>>)>>
 
 <ROUTINE V-STAND ()
 	 <COND (<FSET? <LOC ,WINNER> ,VEHBIT>
 		<PERFORM ,V?DISEMBARK <LOC ,WINNER>>
 		<RTRUE>)
 	       (T
-		<TELL "You are already standing, I think." CR>)>>
+		<TELL %<TRAD "Sei già in piedi, mi pare." "You are already standing, I think."> CR>)>>
 
 <ROUTINE V-STAY ()
-	 <TELL "You will be lost without me!" CR>>
+	 <TELL %<TRAD "Senza di me ti perderai!" "You will be lost without me!"> CR>>
 
 <ROUTINE V-STRIKE ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
-		<TELL
+		%<TRAD '<TELL "Il corpo a corpo non è il tuo forte: meglio attaccare " THE ,PRSO " con un'arma." CR> '<TELL
 "Since you aren't versed in hand-to-hand combat, you'd better attack the "
-D ,PRSO " with a weapon." CR>)
+D ,PRSO " with a weapon." CR>>)
 	       (T
 		<PERFORM ,V?LAMP-ON ,PRSO>
 		<RTRUE>)>>
@@ -1325,41 +1368,41 @@ D ,PRSO " with a weapon." CR>)
 	 <COND %<COND (<OR <==? ,ZORK-NUMBER 1>
 			   <==? ,ZORK-NUMBER 2>>
 		       '(<GLOBAL-IN? ,GLOBAL-WATER ,HERE>
-		         <TELL "Swimming isn't usually allowed in the ">
+		         <TELL %<TRAD "Di solito non è permesso nuotare " "Swimming isn't usually allowed in the ">>
 		         <COND (<NOT <EQUAL? ,PRSO ,WATER ,GLOBAL-WATER>>
-	                        <TELL D ,PRSO ".">)
+	                        %<TRAD '<TELL NEL ,PRSO "."> '<TELL D ,PRSO ".">>)
 		               (T
-		                <TELL "dungeon.">)>
+		                <TELL %<TRAD "nel sotterraneo." "dungeon.">>)>
 		         <CRLF>))
 		      (T
 		       '(<EQUAL? ,HERE ,ON-LAKE ,IN-LAKE>
-		         <TELL "What do you think you're doing?" CR>))>
+		         <TELL %<TRAD "Cosa credi di fare?" "What do you think you're doing?"> CR>))>
 	       %<COND (<==? ,ZORK-NUMBER 3>
 		       '(<EQUAL? ,HERE ,FLATHEAD-OCEAN>
 		         <TELL
-"Between the rocks and waves, you wouldn't last a minute!" CR>))
+%<TRAD "Fra scogli e onde non dureresti un minuto!" "Between the rocks and waves, you wouldn't last a minute!"> CR>))
 		      (T
 		       '(<NULL-F>
 			 <RFALSE>))>
 	       (T
-		<TELL "Go jump in a lake!" CR>)>>
+		<TELL %<TRAD "Va' a buttarti in un lago!" "Go jump in a lake!"> CR>)>>
 
 <ROUTINE V-SWING ()
 	 <COND (<NOT ,PRSI>
-		<TELL "Whoosh!" CR>)
+		<TELL %<TRAD "Swish!" "Whoosh!"> CR>)
 	       (T
 		<PERFORM ,V?ATTACK ,PRSI ,PRSO>)>>
 
 <ROUTINE PRE-TAKE ()
 	 <COND (<IN? ,PRSO ,WINNER>
 		<COND (<FSET? ,PRSO ,WEARBIT>
-		       <TELL "You are already wearing it." CR>)
+		       <TELL %<TRAD "Ce l'hai già addosso." "You are already wearing it."> CR>)
 		      (T
-		       <TELL "You already have that!" CR>)>)
+		       <TELL %<TRAD "Ce l'hai già!" "You already have that!"> CR>)>)
 	       (<AND <FSET? <LOC ,PRSO> ,CONTBIT>
 		     <NOT <FSET? <LOC ,PRSO> ,OPENBIT>>>
 		<TELL
-"You can't reach something that's inside a closed container." CR>
+%<TRAD "Non puoi raggiungere qualcosa che è dentro un contenitore chiuso." "You can't reach something that's inside a closed container."> CR>
 		<RTRUE>)
 	       (,PRSI
 		<COND (<EQUAL? ,PRSI ,GROUND>
@@ -1372,19 +1415,19 @@ D ,PRSO " with a weapon." CR>)
 		       (ELSE
 			'<NULL-F>)>
 		<COND (<NOT <EQUAL? ,PRSI <LOC ,PRSO>>>
-		       <TELL "The " D ,PRSO " isn't in the " D ,PRSI "." CR>)
+		       %<TRAD '<TELL CTHE ,PRSO " non " IS ,PRSO " " NEL ,PRSI "." CR> '<TELL "The " D ,PRSO " isn't in the " D ,PRSI "." CR>>)
 		      (T
 		       <SETG PRSI <>>
 		       <RFALSE>)>)
 	       (<EQUAL? ,PRSO <LOC ,WINNER>>
-		<TELL "You're inside of it!" CR>)>>
+		<TELL %<TRAD "Ci sei dentro!" "You're inside of it!"> CR>)>>
 
 <ROUTINE V-TAKE ()
 	 <COND (<EQUAL? <ITAKE> T>
 		<COND (<FSET? ,PRSO ,WEARBIT>
-		       <TELL "You are now wearing the " D ,PRSO "." CR>)
+		       %<TRAD '<TELL "Ora indossi " THE ,PRSO "." CR> '<TELL "You are now wearing the " D ,PRSO "." CR>>)
 		      (T
-		       <TELL "Taken." CR>)>)>>
+		       %<TRAD '<TELL "Pres" FIN ,PRSO "." CR> '<TELL "Taken." CR>>)>)>>
 
 <ROUTINE V-TELL ()
 	 <COND (<FSET? ,PRSO ,ACTORBIT>
@@ -1392,11 +1435,11 @@ D ,PRSO " with a weapon." CR>)
 		       <SETG WINNER ,PRSO>
 		       <SETG HERE <LOC ,WINNER>>)
 		      (T
-		       <TELL "The " D ,PRSO
+		       %<TRAD '<TELL CTHE ,PRSO " si " <SP ,PRSO "ferma" "fermano"> " un momento, forse pensando che dovresti rileggere il manuale." CR> '<TELL "The " D ,PRSO
 " pauses for a moment, perhaps thinking that you should reread
-the manual." CR>)>)
+the manual." CR>>)>)
 	       (T
-		<TELL "You can't talk to the " D ,PRSO "!" CR>
+		%<TRAD '<TELL "Non puoi parlare con " THE ,PRSO "!" CR> '<TELL "You can't talk to the " D ,PRSO "!" CR>>
 		<SETG QUOTE-FLAG <>>
 		<SETG P-CONT <>>
 		<RFATAL>)>>
@@ -1432,44 +1475,44 @@ the manual." CR>)>)
 			      <RTRUE>)
 			     (<EQUAL? ,PRSO ,CURTAIN>
 			      <TELL
-"You can't go more than part way through the curtain." CR>
+%<TRAD "Puoi attraversare la tenda solo in parte." "You can't go more than part way through the curtain."> CR>
 			      <RTRUE>)>)
 		      (ELSE '<NULL-F>)>
-	       <TELL
-"You hit your head against the " D ,PRSO " as you attempt this feat." CR>)
+	       %<TRAD '<TELL "Tentando l'impresa, sbatti la testa contro " THE ,PRSO "." CR> '<TELL
+"You hit your head against the " D ,PRSO " as you attempt this feat." CR>>)
 	      (<IN? ,PRSO ,WINNER>
-	       <TELL "That would involve quite a contortion!" CR>)
+	       <TELL %<TRAD "Servirebbe un bel contorsionismo!" "That would involve quite a contortion!"> CR>)
 	      (T
 	       <TELL <PICK-ONE ,YUKS> CR>)>>
 
 <ROUTINE V-THROW ()
 	 <COND (<IDROP>
 		<COND (<EQUAL? ,PRSI ,ME>
-		       <TELL
-"A terrific throw! The " D ,PRSO>
+		       %<TRAD '<TELL "Un lancio formidabile! " CTHE ,PRSO> '<TELL
+"A terrific throw! The " D ,PRSO>>
 		       <SETG WINNER ,PLAYER>
-		       <JIGS-UP " hits you squarely in the head. Normally,
+		       %<TRAD '<JIGS-UP " ti colpisce in piena testa. Di solito non farebbe gran danno, ma per un'incredibile sfortuna, cercando di schivare il colpo cadi all'indietro e ti rompi l'osso del collo: nel Grande Impero Sotterraneo la giustizia è rapida e misericordiosa."> '<JIGS-UP " hits you squarely in the head. Normally,
 this wouldn't do much damage, but by incredible mischance, you fall over
 backwards trying to duck, and break your neck, justice being swift and
-merciful in the Great Underground Empire.">)
+merciful in the Great Underground Empire.">>)
 		      (<AND ,PRSI <FSET? ,PRSI ,ACTORBIT>>
-		       <TELL
+		       %<TRAD '<TELL CTHE ,PRSI " si " <SP ,PRSI "abbassa" "abbassano"> " e " THE ,PRSO " " <SP ,PRSO "vola" "volano"> " oltre, schiantandosi a terra." CR> '<TELL
 "The " D ,PRSI " ducks as the " D ,PRSO " flies by and crashes to the ground."
-CR>)
-		      (T <TELL "Thrown." CR>)>)
-	       (ELSE <TELL "Huh?" CR>)>>
+CR>>)
+		      (T %<TRAD '<TELL "Lanciat" FIN ,PRSO "." CR> '<TELL "Thrown." CR>>)>)
+	       (ELSE <TELL %<TRAD "Eh?" "Huh?"> CR>)>>
 
 <ROUTINE V-THROW-OFF ()
-	 <TELL "You can't throw anything off of that!" CR>>
+	 <TELL %<TRAD "Da lì non puoi buttare giù niente!" "You can't throw anything off of that!"> CR>>
 
 <ROUTINE V-TIE ()
 	 <COND (<EQUAL? ,PRSI ,WINNER>
-		<TELL "You can't tie anything to yourself." CR>)
+		<TELL %<TRAD "Non puoi legare niente a te stesso." "You can't tie anything to yourself."> CR>)
 	       (T
-		<TELL "You can't tie the " D ,PRSO " to that." CR>)>>
+		%<TRAD '<TELL "Non puoi legare " THE ,PRSO " a una cosa del genere." CR> '<TELL "You can't tie the " D ,PRSO " to that." CR>>)>>
 
 <ROUTINE V-TIE-UP ()
-	 <TELL "You could certainly never tie it with that!" CR>>
+	 <TELL %<TRAD "Con quello non ci riusciresti mai!" "You could certainly never tie it with that!"> CR>>
 
 <ROUTINE V-TREASURE ()
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
@@ -1483,14 +1526,14 @@ CR>)
 		      (T
 		       '(<NULL-F> <RTRUE>))>
 	       (T
-		<TELL "Nothing happens." CR>)>>
+		<TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)>>
 
 <ROUTINE PRE-TURN ()
 	 %<COND (<==? ,ZORK-NUMBER 3>
 		 '<COND (<AND <EQUAL? ,PRSI <> ,ROOMS>
 			      <EQUAL? ,PRSO ,DIAL ,TM-DIAL ,T-BAR>>
-			 <TELL
-"You should turn the " D ,PRSO " to something." CR>
+			 %<TRAD '<TELL "Dovresti girare " THE ,PRSO " su qualcosa." CR> '<TELL
+"You should turn the " D ,PRSO " to something." CR>>
 			 <RTRUE>)>)
 		(ELSE T)>
 	 <COND (%<COND (<==? ,ZORK-NUMBER 1>
@@ -1498,21 +1541,21 @@ CR>)
 			      <NOT <EQUAL? ,PRSO ,BOOK>>>)
 		       (ELSE
 			'<EQUAL? ,PRSI <> ,ROOMS>)>
-		<TELL "Your bare hands don't appear to be enough." CR>)
+		<TELL %<TRAD "A mani nude non sembra possibile." "Your bare hands don't appear to be enough."> CR>)
 	       (<NOT <FSET? ,PRSO ,TURNBIT>>
-		<TELL "You can't turn that!" CR>)>>
+		<TELL %<TRAD "Non puoi girare una cosa del genere!" "You can't turn that!"> CR>)>>
 
 <ROUTINE V-TURN ()
-	 <TELL "This has no effect." CR>>
+	 <TELL %<TRAD "Non ha alcun effetto." "This has no effect."> CR>>
 
 <ROUTINE V-UNLOCK ()
 	 <V-LOCK>>
 
 <ROUTINE V-UNTIE ()
-	 <TELL "This cannot be tied, so it cannot be untied!" CR>>
+	 <TELL %<TRAD "Non si può legare, quindi non si può nemmeno slegare!" "This cannot be tied, so it cannot be untied!"> CR>>
 
 <ROUTINE V-WAIT ("OPTIONAL" (NUM 3))
-	 <TELL "Time passes..." CR>
+	 <TELL %<TRAD "Il tempo passa..." "Time passes..."> CR>
 	 <REPEAT ()
 		 <COND (<L? <SET NUM <- .NUM 1>> 0> <RETURN>)
 		       (<CLOCKER> <RETURN>)>>
@@ -1545,7 +1588,7 @@ CR>)
 			      <TELL .STR CR>
 			      <RFATAL>)
 			     (T
-			      <TELL "You can't go that way." CR>
+			      <TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR>
 			      <RFATAL>)>)
 		      (<EQUAL? .PTS ,DEXIT>
 		       <COND (<FSET? <SET OBJ <GET/B .PT ,DEXITOBJ>> ,OPENBIT>
@@ -1554,7 +1597,7 @@ CR>)
 			      <TELL .STR CR>
 			      <RFATAL>)
 			     (T
-			      <TELL "The " D .OBJ " is closed." CR>
+			      %<TRAD '<TELL CTHE .OBJ " " IS .OBJ " chius" FIN .OBJ "." CR> '<TELL "The " D .OBJ " is closed." CR>>
 			      <THIS-IS-IT .OBJ>
 			      <RFATAL>)>)>)
 	       (<AND <NOT ,LIT>
@@ -1563,59 +1606,59 @@ CR>)
 		     <NOT <FSET? ,HERE ,NONLANDBIT>>>
 		<COND (,SPRAYED?
 		       <TELL
-"There are odd noises in the darkness, and there is no exit in that
-direction." CR>
+%<TRAD "Si sentono strani rumori nel buio, e da quella parte non c'è uscita." "There are odd noises in the darkness, and there is no exit in that
+direction."> CR>
 		       <RFATAL>)
 		      %<COND (<==? ,ZORK-NUMBER 3>
 			      '(<EQUAL? ,HERE ,DARK-1 ,DARK-2>
 		                <JIGS-UP
-"Oh, no! You have walked into a den of hungry grues and it's dinner time!">))
+%<TRAD "Oh, no! Sei entrato dritto in una tana di grue affamati, ed è ora di cena!" "Oh, no! You have walked into a den of hungry grues and it's dinner time!">>))
 			     (T
 			      '(<NULL-F>
 				<RFALSE>))>
 		      (T
 		       <JIGS-UP
-"Oh, no! You have walked into the slavering fangs of a lurking grue!">)>)
+%<TRAD "Oh, no! Sei finito dritto fra le fauci bavose di un grue in agguato!" "Oh, no! You have walked into the slavering fangs of a lurking grue!">>)>)
 	       (T
-		<TELL "You can't go that way." CR>
+		<TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR>
 		<RFATAL>)>>
 
 <ROUTINE V-WALK-AROUND ()
-	 <TELL "Use compass directions for movement." CR>>
+	 <TELL %<TRAD "Per muoverti usa i punti cardinali." "Use compass directions for movement."> CR>>
 
 <ROUTINE V-WALK-TO ()
 	 <COND (<AND ,PRSO
 		     <OR <IN? ,PRSO ,HERE>
 			 <GLOBAL-IN? ,PRSO ,HERE>>>
-		<TELL "It's here!" CR>)
+		<TELL %<TRAD "È qui!" "It's here!"> CR>)
 	       (T
-		<TELL "You should supply a direction!" CR>)>>
+		<TELL %<TRAD "Dovresti indicare una direzione!" "You should supply a direction!"> CR>)>>
 
 <ROUTINE V-WAVE ()
-	 <HACK-HACK "Waving the ">>
+	 <HACK-HACK %<TRAD "Agitare " "Waving the ">>>
 
 <ROUTINE V-WEAR ()
 	 <COND (<NOT <FSET? ,PRSO ,WEARBIT>>
-		<TELL "You can't wear the " D ,PRSO "." CR>)
+		%<TRAD '<TELL "Non puoi indossare " THE ,PRSO "." CR> '<TELL "You can't wear the " D ,PRSO "." CR>>)
 	       (T
 		<PERFORM ,V?TAKE ,PRSO>
 		<RTRUE>)>>
 
 <ROUTINE V-WIN ()
-	 <TELL "Naturally!" CR>>
+	 <TELL %<TRAD "Naturalmente!" "Naturally!"> CR>>
 
 <ROUTINE V-WIND ()
-	 <TELL "You cannot wind up a " D ,PRSO "." CR>>
+	 %<TRAD '<TELL "Non puoi caricare " A ,PRSO "." CR> '<TELL "You cannot wind up a " D ,PRSO "." CR>>>
 
 <ROUTINE V-WISH ()
 	 %<COND (<==? ,ZORK-NUMBER 2>
 		 '<PERFORM ,V?MAKE ,WISH>)
 		(T
-		 '<TELL "With luck, your wish will come true." CR>)>>
+		 '<TELL %<TRAD "Con un po' di fortuna, il tuo desiderio si avvererà." "With luck, your wish will come true."> CR>)>>
 
 <ROUTINE V-YELL () <TELL "Aaaarrrrgggghhhh!" CR>>
 
-<ROUTINE V-ZORK () <TELL "At your service!" CR>>
+<ROUTINE V-ZORK () <TELL %<TRAD "Al tuo servizio!" "At your service!"> CR>>
 
 ^L
 
@@ -1635,15 +1678,15 @@ direction." CR>
 <ROUTINE DESCRIBE-ROOM ("OPTIONAL" (LOOK? <>) "AUX" V? STR AV)
 	 <SET V? <OR .LOOK? ,VERBOSE>>
 	 <COND (<NOT ,LIT>
-		<TELL "It is pitch black.">
+		<TELL %<TRAD "È buio pesto." "It is pitch black.">>
 		<COND (<NOT ,SPRAYED?>
-		       <TELL " You are likely to be eaten by a grue.">)>
+		       <TELL %<TRAD " Rischi di essere divorato da un grue." " You are likely to be eaten by a grue.">>)>
 		<CRLF>
 		%<COND (<==? ,ZORK-NUMBER 3>
 			'<COND (<EQUAL? ,HERE ,DARK-2>
 		                <TELL
-"The ground continues to slope upwards away from the lake. You can barely
-detect a dim light from the east." CR>)>)
+%<TRAD "Il terreno continua a salire, allontanandosi dal lago. A est riesci appena a scorgere una luce fioca." "The ground continues to slope upwards away from the lake. You can barely
+detect a dim light from the east."> CR>)>)
 		       (T
 			'<NULL-F>)>
 		<RFALSE>)>
@@ -1659,7 +1702,7 @@ detect a dim light from the east." CR>)>)
 		;"Was <TELL D ,HERE CR>"
 		<TELL D ,HERE>
 		<COND (<FSET? <SET AV <LOC ,WINNER>> ,VEHBIT>
-		       <TELL ", in the " D .AV>)>
+		       %<TRAD '<TELL ", " NEL .AV> '<TELL ", in the " D .AV>>)>
 		<CRLF>)>
 	 <COND (%<COND (<==? ,ZORK-NUMBER 2>
 			'<OR .LOOK? <NOT ,SUPER-BRIEF> <EQUAL? ,HERE ,ZORK3>>)
@@ -1683,7 +1726,7 @@ detect a dim light from the east." CR>)>)
 		<COND (<FIRST? ,HERE>
 		       <PRINT-CONT ,HERE <SET V? <OR .V? ,VERBOSE>> -1>)>)
 	       (T
-		<TELL "Only bats can see in the dark. And you're not one." CR>)>>
+		<TELL %<TRAD "Solo i pipistrelli vedono al buio. E tu non sei un pipistrello." "Only bats can see in the dark. And you're not one."> CR>)>>
 
 "DESCRIBE-OBJECT -- takes object and flag.  if flag is true will print a
 long description (fdesc or ldesc), otherwise will print short."
@@ -1701,28 +1744,28 @@ long description (fdesc or ldesc), otherwise will print short."
 			 <SET STR <GETP .OBJ ,P?LDESC>>>>
 		<TELL .STR>)
 	       (<0? .LEVEL>
-		<TELL "There is a " D .OBJ " here">
+		%<TRAD '<PROG () <TELL <SP .OBJ "C'è " "Ci sono "> A .OBJ> <NOME-ORIGINALE .OBJ> <TELL " qui">> '<TELL %<TRAD "Qui c'è " "There is a "> D .OBJ " here">>
 		<COND (<FSET? .OBJ ,ONBIT>
-		       <TELL " (providing light)">)>
+		       %<TRAD '<TELL " (acces" FIN .OBJ ")"> '<TELL " (providing light)">>)>
 		<TELL ".">)
 	       (T
 		<TELL <GET ,INDENTS .LEVEL>>
-		<TELL "A " D .OBJ>
+		%<TRAD '<PROG () <TELL CA .OBJ> <NOME-ORIGINALE .OBJ>> '<TELL "A " D .OBJ>>
 		<COND (<FSET? .OBJ ,ONBIT>
-		       <TELL " (providing light)">)
+		       %<TRAD '<TELL " (acces" FIN .OBJ ")"> '<TELL " (providing light)">>)
 		      (<AND <FSET? .OBJ ,WEARBIT>
 			    <IN? .OBJ ,WINNER>>
-		       <TELL " (being worn)">)>)>
+		       %<TRAD '<TELL " (indossat" FIN .OBJ ")"> '<TELL " (being worn)">>)>)>
 	 %<COND (<==? ,ZORK-NUMBER 2>
 		 '<COND (<AND <EQUAL? .OBJ ,SPELL-VICTIM>
 		              <EQUAL? ,SPELL-USED ,W?FLOAT>>
-		         <TELL " (floating in midair)">)>)
+		         %<TRAD '<TELL " (sospes" FIN .OBJ " a mezz'aria)"> '<TELL " (floating in midair)">>)>)
 		(T
 		 '<NULL-F>)>
 	 <COND (<AND <0? .LEVEL>
 		     <SET AV <LOC ,WINNER>>
 		     <FSET? .AV ,VEHBIT>>
-		<TELL " (outside the " D .AV ")">)>
+		%<TRAD '<TELL " (fuori " DAL .AV ")"> '<TELL " (outside the " D .AV ")">>)>
 	 <CRLF>
 	 <COND (<AND <SEE-INSIDE? .OBJ> <FIRST? .OBJ>>
 		<PRINT-CONT .OBJ .V? .LEVEL>)>>
@@ -1731,11 +1774,13 @@ long description (fdesc or ldesc), otherwise will print short."
 	 <COND (<SET F <FIRST? .OBJ>>
 		<REPEAT ()
 			<SET N <NEXT? .F>>
-			<COND (.1ST? <SET 1ST? <>>)
+			%<TRAD '<COND (.1ST? <SET 1ST? <>>)
+			      (<NOT .N> <TELL " e ">)
+			      (ELSE <TELL ", ">)> '<COND (.1ST? <SET 1ST? <>>)
 			      (ELSE
 			       <TELL ", ">
-			       <COND (<NOT .N> <TELL "and ">)>)>
-			<TELL "a " D .F>
+			       <COND (<NOT .N> <TELL "and ">)>)>>
+			%<TRAD '<TELL A .F> '<TELL "a " D .F>>
 			<COND (<AND <NOT .IT?> <NOT .TWO?>>
 			       <SET IT? .F>)
 			      (ELSE
@@ -1764,9 +1809,9 @@ long description (fdesc or ldesc), otherwise will print short."
 					<COND (<AND <0? .LEVEL>
 						    <==? ,SPELL? ,S-FANTASIZE>
 						    <PROB 20>>
-					       <TELL "There is a "
+					       <TELL %<TRAD "Qui c'è " "There is a ">
 						     <PICK-ONE ,FANTASIES>
-						     " here." CR>
+						     %<TRAD "." " here."> CR>
 					       <SET 1ST? <>>)>
 					<RETURN>))
 				     (ELSE
@@ -1819,20 +1864,20 @@ long description (fdesc or ldesc), otherwise will print short."
 	 <COND %<COND (<==? ,ZORK-NUMBER 1>
 		       '(<EQUAL? .OBJ ,TROPHY-CASE>
 		         <TELL
-"Your collection of treasures consists of:" CR>))
+%<TRAD "La tua collezione di tesori comprende:" "Your collection of treasures consists of:"> CR>))
 		      (T
 		       '(<NULL-F> <RTRUE>))>
 	       (<EQUAL? .OBJ ,WINNER>
-		<TELL "You are carrying:" CR>)
+		<TELL %<TRAD "Porti con te:" "You are carrying:"> CR>)
 	       (<NOT <IN? .OBJ ,ROOMS>>
 		<COND (<G? .LEVEL 0>
 		       <TELL <GET ,INDENTS .LEVEL>>)>
 		<COND (<FSET? .OBJ ,SURFACEBIT>
-		       <TELL "Sitting on the " D .OBJ " is: " CR>)
+		       %<TRAD '<TELL "Sopra " THE .OBJ " c'è:" CR> '<TELL "Sitting on the " D .OBJ " is: " CR>>)
 		      (<FSET? .OBJ ,ACTORBIT>
-		       <TELL "The " D .OBJ " is holding: " CR>)
+		       %<TRAD '<TELL CTHE .OBJ " " <SP .OBJ "ha" "hanno"> " con sé:" CR> '<TELL "The " D .OBJ " is holding: " CR>>)
 		      (T
-		       <TELL "The " D .OBJ " contains:" CR>)>)>>
+		       %<TRAD '<TELL CTHE .OBJ " " <SP .OBJ "contiene" "contengono"> ":" CR> '<TELL "The " D .OBJ " contains:" CR>>)>)>>
 
 <ROUTINE SEE-INSIDE? (OBJ)
 	 <AND <NOT <FSET? .OBJ ,INVISIBLE>>
@@ -1857,9 +1902,9 @@ long description (fdesc or ldesc), otherwise will print short."
 		         <SETG WON-FLAG T>
 		         <FCLEAR ,MAP ,INVISIBLE>
 		         <FCLEAR ,WEST-OF-HOUSE ,TOUCHBIT>
-		         <TELL
+		         %<TRAD '<TELL "Una voce quasi impercettibile ti sussurra all'orecchio: \"Cerca fra i tuoi tesori l'ultimo segreto.\"" CR> '<TELL
 "An almost inaudible voice whispers in your ear, \"Look to your treasures
-for the final secret.\"" CR>)>)
+for the final secret.\"" CR>>)>)
 		(T
 		 '<NULL-F>)>
 	 T>
@@ -1871,8 +1916,8 @@ for the final secret.\"" CR>)>)
 
 <ROUTINE YES? ()
 	 <PRINTI ">">
-	 <READ ,P-INBUF ,P-LEXV>
-	 <COND (<EQUAL? <GET ,P-LEXV 1> ,W?YES ,W?Y>
+	 %<TRAD '<READ-INPUT ,P-INBUF ,P-LEXV> '<READ ,P-INBUF ,P-LEXV>>
+	 <COND (<EQUAL? <GET ,P-LEXV 1> ,W?YES ,W?Y %<ITA ,W?SI ,W?S>>
 		<RTRUE>)
 	       (T
 		<RFALSE>)>>
@@ -1903,7 +1948,7 @@ for the final secret.\"" CR>)>)
 		       '(,DEAD
 		         <COND (.VB
 				<TELL
-"Your hand passes through its object." CR>)>
+%<TRAD "La tua mano passa attraverso l'oggetto." "Your hand passes through its object."> CR>)>
 		         <RFALSE>))
 		      (T
 		       '(<NULL-F>
@@ -1917,9 +1962,9 @@ for the final secret.\"" CR>)>)
 		              <EQUAL? ,SPELL-USED ,W?FLOAT ,W?FREEZE>>
 		         <COND (<EQUAL? ,SPELL-USED ,W?FLOAT>
 		                <TELL
-"You can't reach that. It's floating above your head." CR>)
+%<TRAD "Non ci arrivi: fluttua sopra la tua testa." "You can't reach that. It's floating above your head."> CR>)
 		               (T
-		                <TELL "It seems rooted to the spot." CR>)>
+		                <TELL %<TRAD "Sembra inchiodato al suo posto." "It seems rooted to the spot."> CR>)>
 		         <RFALSE>))
 		      (T
 		       '(<NULL-F>
@@ -1931,9 +1976,9 @@ for the final secret.\"" CR>)>)
 	       (<AND <NOT <IN? <LOC ,PRSO> ,WINNER>>
 		     <G? <+ <WEIGHT ,PRSO> <WEIGHT ,WINNER>> ,LOAD-ALLOWED>>
 		<COND (.VB
-		       <TELL "Your load is too heavy">
+		       <TELL %<TRAD "Hai un carico troppo pesante" "Your load is too heavy">>
 		       <COND (<L? ,LOAD-ALLOWED ,LOAD-MAX>
-			      <TELL", especially in light of your condition.">)
+			      <TELL%<TRAD ", soprattutto nelle tue condizioni." ", especially in light of your condition.">>)
 			     (T
 			      <TELL ".">)>
 		       <CRLF>)>
@@ -1942,7 +1987,7 @@ for the final secret.\"" CR>)>)
 		     <G? <SET CNT <CCOUNT ,WINNER>> ,FUMBLE-NUMBER>
 		     <PROB <* .CNT ,FUMBLE-PROB>>>
 		<TELL
-"You're holding too many things already!" CR>
+%<TRAD "Hai già troppe cose in mano!" "You're holding too many things already!"> CR>
 		<RFALSE>)
 	       (T
 		<MOVE ,PRSO ,WINNER>
@@ -1951,8 +1996,8 @@ for the final secret.\"" CR>)>)
 		%<COND (<==? ,ZORK-NUMBER 2>
 			'<COND (<EQUAL? ,SPELL? ,S-FILCH>
 		                <COND (<RIPOFF ,PRSO ,WIZARD-CASE>
-			               <TELL
-"When you touch the " D ,PRSO " it immediately disappears!" CR>
+			               %<TRAD '<TELL "Appena tocchi " THE ,PRSO ", " <SP ,PRSO "scompare" "scompaiono"> "!" CR> '<TELL
+"When you touch the " D ,PRSO " it immediately disappears!" CR>>
 			               <RFALSE>)>)>)
 		       (T
 			'<NULL-F>)>
@@ -1966,11 +2011,11 @@ for the final secret.\"" CR>)>)
 <ROUTINE IDROP ()
 	 <COND (<AND <NOT <IN? ,PRSO ,WINNER>>
 		     <NOT <IN? <LOC ,PRSO> ,WINNER>>>
-		<TELL "You're not carrying the " D ,PRSO "." CR>
+		%<TRAD '<TELL "Non hai " THE ,PRSO "." CR> '<TELL "You're not carrying the " D ,PRSO "." CR>>
 		<RFALSE>)
 	       (<AND <NOT <IN? ,PRSO ,WINNER>>
 		     <NOT <FSET? <LOC ,PRSO> ,OPENBIT>>>
-		<TELL "The " D ,PRSO " is closed." CR>
+		%<TRAD '<TELL CTHE ,PRSO " " IS ,PRSO " chius" FIN ,PRSO "." CR> '<TELL "The " D ,PRSO " is closed." CR>>
 		<RFALSE>)
 	       (T
 		<MOVE ,PRSO <LOC ,WINNER>>
@@ -2041,22 +2086,22 @@ for the final secret.\"" CR>)>)
 <ROUTINE HACK-HACK (STR)
 	 <COND (<AND <IN? ,PRSO ,GLOBAL-OBJECTS>
 		     <VERB? WAVE RAISE LOWER>>
-		<TELL "The " D ,PRSO " isn't here!" CR>)
+		%<TRAD '<TELL CTHE ,PRSO " qui non " <SP ,PRSO "c'è" "ci sono"> "!" CR> '<TELL "The " D ,PRSO " isn't here!" CR>>)
 	       (T
-		<TELL .STR D ,PRSO <PICK-ONE ,HO-HUM> CR>)>>
+		%<TRAD '<TELL .STR THE ,PRSO <PICK-ONE ,HO-HUM> CR> '<TELL .STR D ,PRSO <PICK-ONE ,HO-HUM> CR>>)>>
 
 <GLOBAL HO-HUM
 	<LTABLE
 	 0
-	 " doesn't seem to work."
-	 " isn't notably helpful."
-	 " has no effect.">>
+	 %<TRAD " non sembra servire." " doesn't seem to work.">
+	 %<TRAD " non è di grande aiuto." " isn't notably helpful.">
+	 %<TRAD " non ha alcun effetto." " has no effect.">>>
 
 <ROUTINE NO-GO-TELL (AV WLOC)
 	 <COND (.AV
-		<TELL "You can't go there in a " D .WLOC ".">)
+		%<TRAD '<TELL "Non puoi andarci a bordo di " A .WLOC "."> '<TELL "You can't go there in a " D .WLOC ".">>)
 	       (T
-		<TELL "You can't go there without a vehicle.">)>
+		<TELL %<TRAD "Non puoi andarci senza un mezzo." "You can't go there without a vehicle.">>)>
 	 <CRLF>>
 
 <ROUTINE GOTO (RM "OPTIONAL" (V? T)
@@ -2090,19 +2135,19 @@ for the final secret.\"" CR>)>)
 			    <NOT ,DEAD>
 			    <FSET? .WLOC ,VEHBIT>>
 		       %<COND (<==? ,ZORK-NUMBER 1>
-			       '<TELL
-"The " D .WLOC " comes to a rest on the shore." CR CR>)
+			       '%<TRAD '<TELL CTHE .WLOC " si " <SP .WLOC "arena" "arenano"> " sulla riva." CR CR> '<TELL
+"The " D .WLOC " comes to a rest on the shore." CR CR>>)
 			      (<==? ,ZORK-NUMBER 2>
 			       '<COND (<EQUAL? .WLOC ,BALLOON>
-				       <TELL
-"The balloon lands." CR>)
+				       %<TRAD '<TELL CTHE .WLOC " atterra." CR> '<TELL
+"The balloon lands." CR>>)
 				      (<FSET? .WLOC ,VEHBIT>
-				       <TELL
-"The " D .WLOC " comes to a stop." CR CR>)>)
+				       %<TRAD '<TELL CTHE .WLOC " si ferma." CR CR> '<TELL
+"The " D .WLOC " comes to a stop." CR CR>>)>)
 			      (<==? ,ZORK-NUMBER 3>
 			       '<COND (<FSET? .WLOC ,VEHBIT>
-				       <TELL
-"The " D .WLOC " comes to a stop." CR CR>)>)>)>
+				       %<TRAD '<TELL CTHE .WLOC " si ferma." CR CR> '<TELL
+"The " D .WLOC " comes to a stop." CR CR>>)>)>)>
 		<COND (.AV
 		       <MOVE .WLOC .RM>)
 		      (T
@@ -2114,33 +2159,33 @@ for the final secret.\"" CR>)>)
 			    <PROB 80>>
 		       <COND (,SPRAYED?
 			      <TELL
-"There are sinister gurgling noises in the darkness all around you!" CR>)
+%<TRAD "Tutto intorno a te, nel buio, si sentono sinistri gorgoglii!" "There are sinister gurgling noises in the darkness all around you!"> CR>)
 			     %<COND (<==? ,ZORK-NUMBER 3>
 				     '(<EQUAL? ,HERE ,DARK-1 ,DARK-2>
 		                       <JIGS-UP
-"Oh, no! Dozen of lurking grues attack and devour you! You must have
-stumbled into an authentic grue lair!">))
+%<TRAD "Oh, no! Decine di grue in agguato ti assalgono e ti divorano! Questa doveva essere un'autentica tana di grue!" "Oh, no! Dozen of lurking grues attack and devour you! You must have
+stumbled into an authentic grue lair!">>))
 				    (T
 				     '(<NULL-F>
 				       <RFALSE>))>
 			     (T
-			      <TELL
-"Oh, no! A lurking grue slithered into the ">
+			      %<TRAD '<TELL "Oh, no! Un grue in agguato è strisciato "> '<TELL
+"Oh, no! A lurking grue slithered into the ">>
 			      <COND (<FSET? <LOC ,WINNER> ,VEHBIT>
-				     <TELL D <LOC ,WINNER>>)
-				    (T <TELL "room">)>
-			      <JIGS-UP " and devoured you!">
+				     %<TRAD '<TELL NEL <LOC ,WINNER>> '<TELL D <LOC ,WINNER>>>)
+				    (T <TELL %<TRAD "nella stanza" "room">>)>
+			      <JIGS-UP %<TRAD " e ti ha divorato!" " and devoured you!">>
 			      <RTRUE>)>)>
 		<COND (<AND <NOT ,LIT>
 			    <EQUAL? ,WINNER ,ADVENTURER>>
-		       <TELL "You have moved into a dark place." CR>
+		       <TELL %<TRAD "Ti ritrovi in un luogo buio." "You have moved into a dark place."> CR>
 		       <SETG P-CONT <>>)>
 		<APPLY <GETP ,HERE ,P?ACTION> ,M-ENTER>
 		<SCORE-OBJ .RM>
 		<COND (<NOT <EQUAL? ,HERE .RM>> <RTRUE>)
 		      (<AND <NOT <EQUAL? ,ADVENTURER ,WINNER>>
 			    <IN? ,ADVENTURER .OHERE>>
-		       <TELL "The " D ,WINNER " leaves the room." CR>)
+		       %<TRAD '<TELL CTHE ,WINNER " " <SP ,WINNER "esce" "escono"> " dalla stanza." CR> '<TELL "The " D ,WINNER " leaves the room." CR>>)
 		      %<COND (<==? ,ZORK-NUMBER 1>
 			      '(<AND <EQUAL? ,HERE .OHERE>
 				      ;"no double description"
@@ -2210,25 +2255,25 @@ stumbled into an authentic grue lair!">))
 
 <COND (<N==? ,ZORK-NUMBER 3>
        <GLOBAL SWIMYUKS
-	       <LTABLE 0 "You can't swim in the dungeon.">>)>
+	       <LTABLE 0 %<TRAD "Non puoi nuotare nel sotterraneo." "You can't swim in the dungeon.">>>)>
 
 <GLOBAL HELLOS
-	<LTABLE 0 "Hello."
-	       "Good day."
-	       "Nice weather we've been having lately."
-	       "Goodbye.">>
+	<LTABLE 0 %<TRAD "Ciao." "Hello.">
+	       %<TRAD "Buongiorno." "Good day.">
+	       %<TRAD "Bel tempo, ultimamente, eh?" "Nice weather we've been having lately.">
+	       %<TRAD "Arrivederci." "Goodbye.">>>
 
 <GLOBAL YUKS
 	<LTABLE
 	 0
-	 "A valiant attempt."
-	 "You can't be serious."
+	 %<TRAD "Un tentativo coraggioso." "A valiant attempt.">
+	 %<TRAD "Non dirai sul serio." "You can't be serious.">
 	 ;"Not bloody likely."
-	 "An interesting idea..."
-	 "What a concept!">>
+	 %<TRAD "Un'idea interessante..." "An interesting idea...">
+	 %<TRAD "Che idea geniale!" "What a concept!">>>
 
 <GLOBAL DUMMY
 	<LTABLE 0 
-		"Look around."
-	        "Too late for that."
-	        "Have your eyes checked.">>
+		%<TRAD "Guardati intorno." "Look around.">
+	        %<TRAD "Ormai è troppo tardi." "Too late for that.">
+	        %<TRAD "Fatti controllare la vista." "Have your eyes checked.">>>

@@ -84,9 +84,9 @@
 			  <SET V <PERFORM ,PRSA>>
 			  <SETG PRSO <>>)
 			 (<NOT ,LIT>
-			  <TELL "It's too dark to see." CR>)
+			  <TELL %<TRAD "È troppo buio per vedere." "It's too dark to see."> CR>)
 			 (T
-			  <TELL "It's not clear what you're referring to." CR>
+			  <TELL %<TRAD "Non è chiaro a cosa ti riferisci." "It's not clear what you're referring to."> CR>
 			  <SET V <>>)>)
 		  (T
 		   <SETG P-NOT-HERE 0>
@@ -96,6 +96,20 @@
 		   <REPEAT ()
 			   <COND (<G? <SET CNT <+ .CNT 1>> .NUM>
 				  <COND (<G? ,P-NOT-HERE 0>
+					 %<TRAD '<PROG ()
+						<COND (<EQUAL? ,P-NOT-HERE 1>
+						       <TELL "L'">
+						       <COND (<NOT <EQUAL? ,P-NOT-HERE .NUM>>
+							      <TELL "altro">)
+							     (T <TELL "oggetto">)>
+						       <TELL " che hai nominato non c'è." CR>)
+						      (T
+						       <TELL "Gli ">
+						       <COND (<NOT <EQUAL? ,P-NOT-HERE .NUM>>
+							      <TELL "altri">)
+							     (T <TELL "oggetti">)>
+						       <TELL " che hai nominato non ci sono." CR>)>>
+					'<PROG ()
 					 <TELL "The ">
 					 <COND (<NOT <EQUAL? ,P-NOT-HERE .NUM>>
 						<TELL "other ">)>
@@ -106,10 +120,10 @@
 					 <COND (<NOT <EQUAL? ,P-NOT-HERE 1>>
 						<TELL "are">)
 					       (T <TELL "is">)>
-					 <TELL "n't here." CR>)
+					 <TELL "n't here." CR>>>)
 					(<NOT .TMP>
 					 <TELL
-"There's nothing here you can take." CR>)>
+%<TRAD "Qui non c'è niente che tu possa prendere." "There's nothing here you can take."> CR>)>
 				  <RETURN>)
 				 (T
 				  <COND (.PTBL <SET OBJ1 <GET ,P-PRSO .CNT>>)
@@ -138,9 +152,12 @@
 				<FSET? .O ,TRYTAKEBIT>>>>>
 	      <AGAIN>)
 	     (ELSE
-	      <COND (<EQUAL? .OBJ1 ,IT>
+	      %<TRAD '<COND (<EQUAL? .OBJ1 ,IT>
+			     <CTHE-NOME ,P-IT-OBJECT>)
+			    (T <CTHE-NOME .OBJ1>)>
+		     '<COND (<EQUAL? .OBJ1 ,IT>
 		     <PRINTD ,P-IT-OBJECT>)
-		    (T <PRINTD .OBJ1>)>
+		    (T <PRINTD .OBJ1>)>>
 	      <TELL ": ">)>)>
 ;"end multiple exceptions"
 				  <SETG PRSO .O>
@@ -193,7 +210,7 @@
 	<SET OI ,PRSI>
 	<COND (<AND <EQUAL? ,IT .I .O>
 		    <NOT <ACCESSIBLE? ,P-IT-OBJECT>>>
-	       <TELL "I don't see what you are referring to." CR>
+	       <TELL %<TRAD "Non capisco a cosa ti riferisci." "I don't see what you are referring to."> CR>
 	       <RFATAL>)>
 	<COND (<==? .O ,IT> <SET O ,P-IT-OBJECT>)>
 	<COND (<==? .I ,IT> <SET I ,P-IT-OBJECT>)>
@@ -245,7 +262,7 @@
 	<SET OI ,PRSI>
 	<COND (<AND <EQUAL? ,IT .I .O>
 		    <NOT <ACCESSIBLE? ,P-IT-OBJECT>>>
-	       <TELL "I don't see what you are referring to." CR>
+	       <TELL %<TRAD "Non capisco a cosa ti riferisci." "I don't see what you are referring to."> CR>
 	       <RFATAL>)>
 	<COND (<==? .O ,IT> <SET O ,P-IT-OBJECT>)>
 	<COND (<==? .I ,IT> <SET I ,P-IT-OBJECT>)>

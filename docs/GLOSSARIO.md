@@ -56,7 +56,14 @@
 | It is pitch black. | È buio pesto. | |
 | Time passes... | Il tempo passa... | |
 | You can't go that way. | Di lì non si passa. | |
-| Taken. / Dropped. | Preso. / Lasciato. | concordare il genere se possibile |
+| Taken. / Dropped. | Preso. / Lasciato. | con il genere dell'oggetto (Presa., Lasciate.) |
+| Done. | Fatto. | |
+| You are carrying: | Porti con te: | inventario |
+| There is a X here. | C'è un X qui. | plurale: Ci sono; sostanze: C'è dell'acqua qui. |
+| (providing light) | (acceso/accesa) | |
+| The X contains: | Il X contiene: | |
+| You can't see any X here! | Qui non c'è traccia di «X»! | la parola è quella scritta dal giocatore |
+| lurking grue | grue in agguato | |
 
 ## Imprecazioni
 

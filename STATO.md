@@ -55,6 +55,11 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   per ora la v5 stampa frasi miste ("There is a piccola cassetta delle lettere
   here."). La v3 resta l'originale. `test/attesi/zork1-v5.txt` è l'output v5
   atteso; `test/attesi/zork1-oggetti.txt` l'elenco di articoli (`$oggetti`).
+- **Messaggi del parser e dei verbi** (passo 5): `gparser`, `gmain`, `gverbs`,
+  `gglobals` tradotti. In v5 ora si legge «C'è una chiave scheletro (Skeleton Key)
+  qui.», «Porti con te:», «Cosa vuoi prendere?»; restano in inglese stanze,
+  punteggio e morte (`1actions.zil`, passo 6). v3 identica byte per byte
+  all'originale ZILF, Zork II/III v3 invariati, parser 137/137.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -81,6 +86,6 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Parser italiano, passo 5 di `docs/PARSER.md`: messaggi del parser e dei verbi.
+1. Passo 6 di `docs/PARSER.md`: testi di stanze, oggetti e azioni (`1dungeon`, `1actions`).
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

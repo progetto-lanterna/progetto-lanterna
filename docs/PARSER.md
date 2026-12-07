@@ -298,7 +298,17 @@ per le differenze. Il piano è:
    con lo stream 3; `(ARTICOLO 8)` = nessun articolo (te stesso).
    Verifica: `$oggetti` elenca tutti gli oggetti con articoli e desinenze,
    confrontato con `test/attesi/zork1-oggetti.txt`.
-5. Messaggi del parser e dei verbi (`gverbs.zil`).
+5. [fatto] Messaggi del parser e dei verbi: `gparser`, `gmain`, `gverbs`,
+   `gglobals` (`gclock` non ha testi). Ogni testo è `%<TRAD "it" "en">` o
+   `%<TRAD '<TELL ...it...> '<TELL ...en...>>`; codice solo italiano con
+   `%<ITA ...>` (in v3 non genera niente: le story v3 restano identiche byte
+   per byte). Domande orfane con l'infinito («Cosa vuoi prendere?»),
+   elenchi con «e», «C'è un'ascia qui.», partitivo per le sostanze
+   (`MASSABIT`: «dell'acqua»), nome originale fra parentesi la prima volta e
+   nell'inventario (`(ORIGINALE "Skeleton Key")`), sì/no con SI, S, YES, Y.
+   Restano in inglese i testi di `1actions.zil` (punteggio, morte, stanze):
+   passo 6. Quando si traduce `V-SCORE`, va aggiornato il controllo dei 350
+   punti in `test/verifica.sh`.
 6. Testi di stanze e oggetti (`1dungeon.zil`), poi azioni (`1actions.zil`),
    seguendo `GLOSSARIO.md`.
 

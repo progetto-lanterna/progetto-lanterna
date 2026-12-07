@@ -80,14 +80,14 @@
 	(IN LOCAL-GLOBALS)
 	(SYNONYM WATER QUANTITY %<ITA ACQUA>)
 	(DESC %<TRAD "acqua" "water">)
-	(FLAGS DRINKBIT %<ITA FEMBIT>)
+	(FLAGS DRINKBIT %<ITA FEMBIT MASSABIT>)
 	(ACTION WATER-F)>
 
 <OBJECT WATER
 	(IN BOTTLE)
 	(SYNONYM WATER QUANTITY LIQUID H2O %<ITA ACQUA LIQUIDO>)
-	(DESC %<TRAD "quantità d'acqua" "quantity of water">)
-	(FLAGS TRYTAKEBIT TAKEBIT DRINKBIT %<ITA FEMBIT>)
+	(DESC %<TRAD "acqua" "quantity of water">)
+	(FLAGS TRYTAKEBIT TAKEBIT DRINKBIT %<ITA FEMBIT MASSABIT>)
 	(ACTION WATER-F)
 	(SIZE 4)>
 
@@ -674,8 +674,8 @@ the far wall is a painting of unparalleled beauty.")
 	(IN SOUTH-TEMPLE)
 	(SYNONYM CANDLES PAIR %<ITA CANDELE PAIO COPPIA>)
 	(ADJECTIVE BURNING %<ITA ACCESE>)
-	(DESC %<TRAD "paio di candele" "pair of candles">)
-	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT)
+	(DESC %<TRAD "candele" "pair of candles">)
+	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT %<ITA FEMBIT PLURALBIT>)
 	(ACTION CANDLES-FCN)
 	(FDESC "On the two ends of the altar are burning candles.")
 	(SIZE 10)>
@@ -821,7 +821,7 @@ Zorkers were obscure." )>
 	(IN SANDY-CAVE)
 	(SYNONYM SAND %<ITA SABBIA>)
 	(DESC %<TRAD "sabbia" "sand">)
-	(FLAGS NDESCBIT %<ITA FEMBIT>)
+	(FLAGS NDESCBIT %<ITA FEMBIT MASSABIT>)
 	(ACTION SAND-FUNCTION)>
 
 <OBJECT BRACELET
@@ -845,7 +845,8 @@ Zorkers were obscure." )>
 	(IN MAZE-5)
 	(SYNONYM KEY %<ITA CHIAVE>)
 	(ADJECTIVE SKELETON %<ITA SCHELETRO>)
-	(DESC %<TRAD "chiave scheletro (Skeleton Key)" "skeleton key">)
+	(DESC %<TRAD "chiave scheletro" "skeleton key">)
+	%<ITA (ORIGINALE "Skeleton Key")>
 	(FLAGS TAKEBIT TOOLBIT %<ITA FEMBIT>)
 	(SIZE 10)>
 

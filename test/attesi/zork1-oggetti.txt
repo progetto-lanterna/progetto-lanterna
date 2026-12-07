@@ -42,10 +42,10 @@ Lo splendido scarabeo ingioiellato / uno splendido scarabeo ingioiellato / nello
 La scala di legno / una scala di legno / nella scala di legno / dalla scala di legno / aperta
 Il mucchietto di carbone / un mucchietto di carbone / nel mucchietto di carbone / dal mucchietto di carbone / aperto
 La pala / una pala / nella pala / dalla pala / aperta
-La chiave scheletro (Skeleton Key) / una chiave scheletro (Skeleton Key) / nella chiave scheletro (Skeleton Key) / dalla chiave scheletro (Skeleton Key) / aperta
+La chiave scheletro / una chiave scheletro / nella chiave scheletro / dalla chiave scheletro / aperta
 Il cacciavite / un cacciavite / nel cacciavite / dal cacciavite / aperto
 Il braccialetto di zaffiri / un braccialetto di zaffiri / nel braccialetto di zaffiri / dal braccialetto di zaffiri / aperto
-La sabbia / una sabbia / nella sabbia / dalla sabbia / aperta
+La sabbia / della sabbia / nella sabbia / dalla sabbia / aperta
 Il coltello arrugginito / un coltello arrugginito / nel coltello arrugginito / dal coltello arrugginito / aperto
 La corda / una corda / nella corda / dalla corda / aperta
 Il fiume / un fiume / nel fiume / dal fiume / aperto
@@ -59,7 +59,7 @@ Il canotto bucato / un canotto bucato / nel canotto bucato / dal canotto bucato 
 Il mucchio di foglie / un mucchio di foglie / nel mucchio di foglie / dal mucchio di foglie / aperto
 Il mucchio di cadaveri / un mucchio di cadaveri / nel mucchio di cadaveri / dal mucchio di cadaveri / aperto
 Il pezzetto di scoria vetrosa / un pezzetto di scoria vetrosa / nel pezzetto di scoria vetrosa / dal pezzetto di scoria vetrosa / aperto
-Il paio di candele / un paio di candele / nel paio di candele / dal paio di candele / aperto
+Le candele / delle candele / nelle candele / dalle candele / aperte
 Il quadro / un quadro / nel quadro / dal quadro / aperto
 Lo specchio / uno specchio / nello specchio / dallo specchio / aperto
 Lo specchio / uno specchio / nello specchio / dallo specchio / aperto
@@ -123,8 +123,8 @@ Gli spiriti / degli spiriti / negli spiriti / dagli spiriti / aperti
 Il camino / un camino / nel camino / dal camino / aperto
 La finestra della cucina / una finestra della cucina / nella finestra della cucina / dalla finestra della cucina / aperta
 La bottiglia di vetro / una bottiglia di vetro / nella bottiglia di vetro / dalla bottiglia di vetro / aperta
-La quantità d'acqua / una quantità d'acqua / nella quantità d'acqua / dalla quantità d'acqua / aperta
-L'acqua / un'acqua / nell'acqua / dall'acqua / aperta
+L'acqua / dell'acqua / nell'acqua / dall'acqua / aperta
+L'acqua / dell'acqua / nell'acqua / dall'acqua / aperta
 La catena montuosa / una catena montuosa / nella catena montuosa / dalla catena montuosa / aperta
 L'albero / un albero / nell'albero / dall'albero / aperto
 La foresta / una foresta / nella foresta / dalla foresta / aperta

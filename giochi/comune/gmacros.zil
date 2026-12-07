@@ -52,6 +52,8 @@
 					       <MAPRET <FORM PREP-NOME ,PREP-SU .O>>)
 					      (<=? .P "FIN">
 					       <MAPRET <FORM FIN .O>>)
+					      (<=? .P "IS">
+					       <MAPRET <FORM PRINT <FORM SP .O "è" "sono">>>)
 					      (<OR <=? .P "NUM">
 						   <=? .P "N">>
 					       <MAPRET <FORM PRINTN .O>>)

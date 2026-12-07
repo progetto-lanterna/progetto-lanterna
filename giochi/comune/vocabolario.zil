@@ -21,6 +21,8 @@
  parser confronta una per una (ALL, EXCEPT, THEN, AGAIN, OOPS)."
 
 <BUZZ TUTTO TUTTI TUTTE TRANNE ECCETTO POI ANCORA OPS>
+;"Risposta alle domande sì/no (YES? in gverbs)."
+<BUZZ SI>
 
 "Preposizioni"
 
