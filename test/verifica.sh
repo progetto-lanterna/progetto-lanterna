@@ -47,7 +47,7 @@ if [ -n "$AGGIORNA" ]; then
   cp "$DIR/uscita.txt" "$ATTESO"
   echo "aggiornato $ATTESO"
 fi
-grep -q 'Your score is 350 (total of 350 points)' "$DIR/uscita.txt" \
+grep -q -e 'Your score is 350 (total of 350 points)'   -e 'Il tuo punteggio è 350 (su un totale di 350 punti)' "$DIR/uscita.txt" \
   || { echo "ERRORE: la soluzione non arriva a 350 punti"; exit 1; }
 diff -u "$ATTESO" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }

@@ -309,8 +309,13 @@ per le differenze. Il piano è:
    Restano in inglese i testi di `1actions.zil` (punteggio, morte, stanze):
    passo 6. Quando si traduce `V-SCORE`, va aggiornato il controllo dei 350
    punti in `test/verifica.sh`.
-6. Testi di stanze e oggetti (`1dungeon.zil`), poi azioni (`1actions.zil`),
-   seguendo `GLOSSARIO.md`.
+6. [fatto, da rivedere giocando] Testi di stanze e oggetti (`1dungeon.zil`) e
+   azioni (`1actions.zil`), seguendo `GLOSSARIO.md`. Nomi delle stanze in
+   italiano (anche nella riga di stato: Punti, Mosse). Combattimenti: nelle
+   tabelle v5 i segnaposto `F-TUO`/`F-CTUO` stampano «il tuo»/«la tua» secondo
+   l'arma, `F-FIN` la desinenza. Stanza del frastuono: legge con
+   `READ-INPUT` e capisce le parole italiane (ECO, vai, ovest...).
+   La soluzione inglese non mostra più testo inglese.
 
 Dopo ogni passo: compilare, giocare le soluzioni (inglese finché c'è, poi
 italiana) e controllare che arrivino a 350 punti.

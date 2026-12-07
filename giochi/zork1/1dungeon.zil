@@ -121,8 +121,9 @@
 	(ADJECTIVE CRYSTAL %<ITA CRISTALLO>)
 	(DESC %<TRAD "teschio di cristallo" "crystal skull">)
 	(FDESC
-"Lying in one corner of the room is a beautifully carved crystal skull.
-It appears to be grinning at you rather nastily.")
+%<TRAD "In un angolo della stanza giace un teschio di cristallo finemente intagliato.
+Sembra che ti sorrida in modo piuttosto maligno." "Lying in one corner of the room is a beautifully carved crystal skull.
+It appears to be grinning at you rather nastily.">)
 	(FLAGS TAKEBIT)
 	(VALUE 10)
 	(TVALUE 10)>
@@ -131,7 +132,7 @@ It appears to be grinning at you rather nastily.")
 	(IN LOWER-SHAFT)
 	(SYNONYM CAGE DUMBWAITER BASKET %<ITA CESTO CESTELLO MONTAVIVANDE GABBIA>)
 	(ADJECTIVE LOWERED %<ITA CALATO>)
-	(LDESC "From the chain is suspended a basket.")
+	(LDESC %<TRAD "Alla catena è appeso un cesto." "From the chain is suspended a basket.">)
 	(DESC %<TRAD "cesto" "basket">)
 	(FLAGS TRYTAKEBIT)
 	(ACTION BASKET-F)>
@@ -142,7 +143,7 @@ It appears to be grinning at you rather nastily.")
 	(DESC %<TRAD "cesto" "basket">)
 	(FLAGS TRANSBIT TRYTAKEBIT CONTBIT OPENBIT)
 	(ACTION BASKET-F)
-	(LDESC "At the end of the chain is a basket.")
+	(LDESC %<TRAD "All'estremità della catena c'è un cesto." "At the end of the chain is a basket.">)
 	(CAPACITY 50)>
 
 <OBJECT LUNCH
@@ -151,7 +152,7 @@ It appears to be grinning at you rather nastily.")
 	(ADJECTIVE HOT PEPPER %<ITA PICCANTE PEPERONCINO>)
 	(DESC %<TRAD "pranzo" "lunch">)
 	(FLAGS TAKEBIT FOODBIT)
-	(LDESC "A hot pepper sandwich is here.")>
+	(LDESC %<TRAD "Qui c'è un panino al peperoncino piccante." "A hot pepper sandwich is here.">)>
 
 <OBJECT BAT
 	(IN BAT-ROOM)
@@ -176,7 +177,7 @@ It appears to be grinning at you rather nastily.")
 	(DESC %<TRAD "campanella d'ottone rovente" "red hot brass bell">)
 	(FLAGS TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION HOT-BELL-F)
-	(LDESC "On the ground is a red hot bell.")>
+	(LDESC %<TRAD "Per terra c'è una campana rovente." "On the ground is a red hot bell.">)>
 
 <OBJECT AXE
 	(IN TROLL)
@@ -217,10 +218,19 @@ It appears to be grinning at you rather nastily.")
 	(DESC %<TRAD "libro nero" "black book">)
 	(FLAGS READBIT TAKEBIT CONTBIT BURNBIT TURNBIT)
 	(ACTION BLACK-BOOK)
-	(FDESC "On the altar is a large black book, open to page 569.")
+	(FDESC %<TRAD "Sull'altare c'è un grosso libro nero, aperto a pagina 569." "On the altar is a large black book, open to page 569.">)
 	(SIZE 10)
 	(TEXT
-"Commandment #12592|
+%<TRAD "Comandamento n. 12592|
+|
+O voi che andate dicendo a ciascuno: \"Ciao, marinaio\":|
+Conoscete forse la grandezza del vostro peccato davanti agli dèi?|
+Sì, in verità, sarete macinati fra due pietre.|
+Getteranno forse gli dèi adirati i vostri corpi nel gorgo?|
+Certo, i vostri occhi saranno cavati con un bastone appuntito!|
+Fino ai confini della terra vagherete, e|
+Nella terra dei morti sarete infine mandati.|
+Certo vi pentirete della vostra astuzia." "Commandment #12592|
 |
 Oh ye who go about saying unto each:  \"Hello sailor\":|
 Dost thou know the magnitude of thy sin before the gods?|
@@ -229,7 +239,7 @@ Shall the angry gods cast thy body into the whirlpool?|
 Surely, thy eye shall be put out with a sharp stick!|
 Even unto the ends of the earth shalt thou wander and|
 Unto the land of the dead shalt thou be sent at last.|
-Surely thou shalt repent of thy cunning." )>
+Surely thou shalt repent of thy cunning."> )>
 
 <OBJECT BROKEN-LAMP
 	(SYNONYM LAMP LANTERN %<ITA LAMPADA LANTERNA>)
@@ -245,10 +255,11 @@ Surely thou shalt repent of thy cunning." )>
 	(FLAGS TAKEBIT WEAPONBIT)
 	(ACTION SCEPTRE-FUNCTION)
 	(LDESC
-"An ornamented sceptre, tapering to a sharp point, is here.")
+%<TRAD "Qui c'è uno scettro ornato, che termina con una punta acuminata." "An ornamented sceptre, tapering to a sharp point, is here.">)
 	(FDESC
-"A sceptre, possibly that of ancient Egypt itself, is in the coffin. The
-sceptre is ornamented with colored enamel, and tapers to a sharp point.")
+%<TRAD "Nella bara c'è uno scettro, forse appartenuto all'antico Egitto in persona.
+Lo scettro è decorato con smalti colorati e termina con una punta acuminata." "A sceptre, possibly that of ancient Egypt itself, is in the coffin. The
+sceptre is ornamented with colored enamel, and tapers to a sharp point.">)
 	(SIZE 3)
 	(VALUE 4)
 	(TVALUE 6)>
@@ -291,7 +302,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(DESC %<TRAD "sacchetto marrone" "brown sack">)
 	(FLAGS TAKEBIT CONTBIT BURNBIT)
 	(FDESC
-"On the table is an elongated brown sack, smelling of hot peppers.")
+%<TRAD "Sul tavolo c'è un sacchetto marrone allungato, che profuma di peperoncino." "On the table is an elongated brown sack, smelling of hot peppers.">)
 	(CAPACITY 9)
 	(SIZE 9)
 	(ACTION SANDWICH-BAG-FCN)>
@@ -360,7 +371,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(DESC %<TRAD "calice" "chalice">)
 	(FLAGS TAKEBIT TRYTAKEBIT CONTBIT)
 	(ACTION CHALICE-FCN)
-	(LDESC "There is a silver chalice, intricately engraved, here.")
+	(LDESC %<TRAD "Qui c'è un calice d'argento, finemente cesellato." "There is a silver chalice, intricately engraved, here.">)
 	(CAPACITY 5)
 	(SIZE 10)
 	(VALUE 10)
@@ -380,7 +391,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE POSEIDON OWN CRYSTAL %<ITA POSEIDONE CRISTALLO>)
 	(DESC %<TRAD "tridente di cristallo" "crystal trident">)
 	(FLAGS TAKEBIT)
-	(FDESC "On the shore lies Poseidon's own crystal trident.")
+	(FDESC %<TRAD "Sulla riva giace il tridente di cristallo di Poseidone in persona." "On the shore lies Poseidon's own crystal trident.">)
 	(SIZE 20)
 	(VALUE 4)
 	(TVALUE 11)>
@@ -448,7 +459,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(DESC %<TRAD "bottiglia di vetro" "glass bottle">)
 	(FLAGS TAKEBIT TRANSBIT CONTBIT %<ITA FEMBIT>)
 	(ACTION BOTTLE-FUNCTION)
-	(FDESC "A bottle is sitting on the table.")
+	(FDESC %<TRAD "Sul tavolo c'è una bottiglia." "A bottle is sitting on the table.">)
 	(CAPACITY 4)>
 
 <OBJECT CRACK
@@ -466,7 +477,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(DESC %<TRAD "bara d'oro" "gold coffin">)
 	(FLAGS TAKEBIT CONTBIT SACREDBIT SEARCHBIT %<ITA FEMBIT>)
 	(LDESC
-"The solid-gold coffin used for the burial of Ramses II is here.")
+%<TRAD "Qui c'è la bara d'oro massiccio usata per la sepoltura di Ramses II." "The solid-gold coffin used for the burial of Ramses II is here.">)
 	(CAPACITY 35)
 	(SIZE 55)
 	(VALUE 10)
@@ -491,7 +502,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE HUGE ENORMOUS %<ITA ENORME>)
 	(DESC %<TRAD "diamante enorme" "huge diamond">)
 	(FLAGS TAKEBIT)
-	(LDESC "There is an enormous diamond (perfectly cut) here.")
+	(LDESC %<TRAD "Qui c'è un diamante enorme (dal taglio perfetto)." "There is an enormous diamond (perfectly cut) here.">)
 	(VALUE 10)
 	(TVALUE 10)>
 
@@ -501,7 +512,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE EXQUISITE JADE %<ITA SQUISITA GIADA>)
 	(DESC %<TRAD "statuetta di giada" "jade figurine">)
 	(FLAGS TAKEBIT %<ITA FEMBIT>)
-	(LDESC "There is an exquisite jade figurine here.")
+	(LDESC %<TRAD "Qui c'è una squisita statuetta di giada." "There is an exquisite jade figurine here.">)
 	(SIZE 10)
 	(VALUE 5)
 	(TVALUE 5)>
@@ -512,7 +523,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE NASTY UNRUSTY %<ITA CATTIVO AFFILATO>)
 	(DESC %<TRAD "coltellaccio" "nasty knife">)
 	(FLAGS TAKEBIT WEAPONBIT TRYTAKEBIT)
-	(FDESC "On a table is a nasty-looking knife.")
+	(FDESC %<TRAD "Su un tavolo c'è un coltello dall'aria minacciosa." "On a table is a nasty-looking knife.">)
 	(ACTION KNIFE-F)>
 
 <OBJECT BONES
@@ -528,7 +539,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE RUSTY BURNED DEAD USELESS %<ITA ARRUGGINITA BRUCIATA ESAURITA INUTILE>)
 	(DESC %<TRAD "lanterna esaurita" "burned-out lantern">)
 	(FLAGS TAKEBIT %<ITA FEMBIT>)
-	(FDESC "The deceased adventurer's useless lantern is here.")
+	(FDESC %<TRAD "Qui c'è l'inutile lanterna dell'avventuriero defunto." "The deceased adventurer's useless lantern is here.">)
 	(SIZE 20)>
 
 <OBJECT BAG-OF-COINS
@@ -537,7 +548,7 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE OLD LEATHER %<ITA VECCHIA CUOIO>)
 	(DESC %<TRAD "borsa di cuoio piena di monete" "leather bag of coins">)
 	(FLAGS TAKEBIT %<ITA FEMBIT>)
-	(LDESC "An old leather bag, bulging with coins, is here.")
+	(LDESC %<TRAD "Qui c'è una vecchia borsa di cuoio, piena di monete." "An old leather bag, bulging with coins, is here.">)
 	(ACTION BAG-OF-COINS-F)
 	(SIZE 15)
 	(VALUE 10)
@@ -550,8 +561,8 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(DESC %<TRAD "lanterna d'ottone" "brass lantern">)
 	(FLAGS TAKEBIT LIGHTBIT %<ITA FEMBIT>)
 	(ACTION LANTERN)
-	(FDESC "A battery-powered brass lantern is on the trophy case.")
-	(LDESC "There is a brass lantern (battery-powered) here.")
+	(FDESC %<TRAD "Sulla teca dei trofei c'è una lanterna d'ottone a batterie." "A battery-powered brass lantern is on the trophy case.">)
+	(LDESC %<TRAD "Qui c'è una lanterna d'ottone (a batterie)." "There is a brass lantern (battery-powered) here.">)
 	(SIZE 15)>
 
 <OBJECT EMERALD
@@ -569,13 +580,17 @@ sceptre is ornamented with colored enamel, and tapers to a sharp point.")
 	(ADJECTIVE SMALL %<ITA PICCOLO>)
 	(DESC %<TRAD "volantino" "leaflet">)
 	(FLAGS READBIT TAKEBIT BURNBIT)
-	(LDESC "A small leaflet is on the ground.")
+	(LDESC %<TRAD "Per terra c'è un piccolo volantino." "A small leaflet is on the ground.">)
 	(TEXT
-"\"WELCOME TO ZORK!|
+%<TRAD "\"BENVENUTO IN ZORK!|
+|
+ZORK è un gioco di avventura, pericolo e astuzia meschina. Esplorerai
+alcuni dei territori più straordinari mai visti da occhio mortale.
+Nessun computer dovrebbe esserne privo!\"" "\"WELCOME TO ZORK!|
 |
 ZORK is a game of adventure, danger, and low cunning. In it you
 will explore some of the most amazing territory ever seen by mortals.
-No computer should be without one!\"")
+No computer should be without one!\"">)
 	(SIZE 2)>
 
 <OBJECT LEAK
@@ -620,10 +635,24 @@ No computer should be without one!\"")
 	(FLAGS READBIT TAKEBIT %<ITA FEMBIT>)
 	(ACTION MATCH-FUNCTION)
 	(LDESC
-"There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here.")
+%<TRAD "Qui c'è una bustina di fiammiferi con scritto sulla copertina \"Visitate la splendida DC#3\"." "There is a matchbook whose cover says \"Visit Beautiful FCD#3\" here.">)
 	(SIZE 2)
 	(TEXT
-"|
+%<TRAD "|
+(Chiudere la copertina prima di accendere)|
+|
+Anche TU puoi fare un MUCCHIO DI SOLDI nell'appassionante campo del RIMESCOLAMENTO DI SCARTOFFIE!|
+|
+Il signor Anderson di Muddle, Mass., racconta: \"Prima di questo corso ero
+un umile smanettone di bit. Ora, con quello che ho imparato alla GUE Tech,
+mi sento davvero importante e so offuscare e confondere come i migliori.\"|
+|
+Il dottor Blank ci ha detto: \"Appena dieci giorni fa, l'unica prospettiva
+che avevo era un lavoro senza futuro come medico. Ora ho un futuro promettente
+e guadagno zorkmid a palate.\"|
+|
+La GUE Tech non può promettere a tutti questi risultati fantastici. Ma
+quando avrai la tua laurea della GUE Tech, il tuo futuro sarà più luminoso." "|
 (Close cover before striking)|
 |
 YOU too can make BIG MONEY in the exciting field of PAPER SHUFFLING!|
@@ -637,7 +666,7 @@ forward to was a dead-end job as a doctor. Now I have a promising
 future and make really big Zorkmids.\"|
 |
 GUE Tech can't promise these fantastic results to everyone. But when
-you earn your degree from GUE Tech, your future will be brighter." )>
+you earn your degree from GUE Tech, your future will be brighter."> )>
 
 <OBJECT MIRROR-2
 	(IN MIRROR-ROOM-2)
@@ -663,9 +692,10 @@ you earn your degree from GUE Tech, your future will be brighter." )>
 	(FLAGS TAKEBIT BURNBIT)
 	(ACTION PAINTING-FCN)
 	(FDESC
-"Fortunately, there is still one chance for you to be a vandal, for on
-the far wall is a painting of unparalleled beauty.")
-	(LDESC "A painting by a neglected genius is here.")
+%<TRAD "Per fortuna ti resta ancora un'occasione per fare il vandalo: sulla parete
+di fondo c'è un quadro di bellezza ineguagliabile." "Fortunately, there is still one chance for you to be a vandal, for on
+the far wall is a painting of unparalleled beauty.">)
+	(LDESC %<TRAD "Qui c'è un quadro di un genio incompreso." "A painting by a neglected genius is here.">)
 	(SIZE 15)
 	(VALUE 4)
 	(TVALUE 6)>
@@ -677,7 +707,7 @@ the far wall is a painting of unparalleled beauty.")
 	(DESC %<TRAD "candele" "pair of candles">)
 	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT %<ITA FEMBIT PLURALBIT>)
 	(ACTION CANDLES-FCN)
-	(FDESC "On the two ends of the altar are burning candles.")
+	(FDESC %<TRAD "Alle due estremità dell'altare ardono delle candele." "On the two ends of the altar are burning candles.">)
 	(SIZE 10)>
 
 <OBJECT GUNK
@@ -702,7 +732,7 @@ the far wall is a painting of unparalleled beauty.")
 	(DESC %<TRAD "mucchio di foglie" "pile of leaves">)
 	(FLAGS TAKEBIT BURNBIT TRYTAKEBIT)
 	(ACTION LEAF-PILE)
-	(LDESC "On the ground is a pile of leaves.")
+	(LDESC %<TRAD "Per terra c'è un mucchio di foglie." "On the ground is a pile of leaves.">)
 	(SIZE 25)>
 
 <OBJECT PUNCTURED-BOAT
@@ -721,8 +751,8 @@ the far wall is a painting of unparalleled beauty.")
 	(FLAGS TAKEBIT BURNBIT)
 	(ACTION IBOAT-FUNCTION)
 	(LDESC
-"There is a folded pile of plastic here which has a small valve
-attached.")
+%<TRAD "Qui c'è un fagotto di plastica ripiegata, con una piccola valvola attaccata." "There is a folded pile of plastic here which has a small valve
+attached.">)
 	(SIZE 20)>
 
 <OBJECT BAR
@@ -731,7 +761,7 @@ attached.")
 	(ADJECTIVE PLATINUM LARGE %<ITA PLATINO GRANDE>)
 	(DESC %<TRAD "lingotto di platino" "platinum bar">)
 	(FLAGS TAKEBIT SACREDBIT)
-	(LDESC "On the ground is a large platinum bar.")
+	(LDESC %<TRAD "Per terra c'è un grosso lingotto di platino." "On the ground is a large platinum bar.">)
 	(SIZE 20)
 	(VALUE 10)
 	(TVALUE 5)>
@@ -742,7 +772,7 @@ attached.")
 	(ADJECTIVE GOLD %<ITA ORO>)
 	(DESC %<TRAD "pentola d'oro" "pot of gold">)
 	(FLAGS TAKEBIT INVISIBLE %<ITA FEMBIT>)
-	(FDESC "At the end of the rainbow is a pot of gold.")
+	(FDESC %<TRAD "Alla fine dell'arcobaleno c'è una pentola d'oro." "At the end of the rainbow is a pot of gold.">)
 	(SIZE 15)
 	(VALUE 10)
 	(TVALUE 10)>
@@ -754,11 +784,14 @@ attached.")
 	(DESC %<TRAD "preghiera" "prayer">)
 	(FLAGS READBIT SACREDBIT NDESCBIT %<ITA FEMBIT>)
 	(TEXT
-"The prayer is inscribed in an ancient script, rarely used today. It seems
+%<TRAD "La preghiera è incisa in un'antica scrittura, oggi usata di rado. Sembra
+un'invettiva contro gli insetti, la distrazione e il raccogliere e posare
+piccoli oggetti. L'ultimo versetto condanna gli intrusi alla terra dei
+morti. Tutto fa pensare che le credenze degli antichi Zorkiani fossero oscure." "The prayer is inscribed in an ancient script, rarely used today. It seems
 to be a philippic against small insects, absent-mindedness, and the picking
 up and dropping of small objects. The final verse consigns trespassers to
 the land of the dead. All evidence indicates that the beliefs of the ancient
-Zorkers were obscure." )>
+Zorkers were obscure."> )>
 
 <OBJECT RAILING
 	(IN DOME-ROOM)
@@ -788,7 +821,7 @@ Zorkers were obscure." )>
 	(ADJECTIVE RED %<ITA ROSSA>)
 	(DESC %<TRAD "boa rossa" "red buoy">)
 	(FLAGS TAKEBIT CONTBIT %<ITA FEMBIT>)
-	(FDESC "There is a red buoy here (probably a warning).")
+	(FDESC %<TRAD "Qui c'è una boa rossa (probabilmente un avvertimento)." "There is a red buoy here (probably a warning).">)
 	(CAPACITY 20)
 	(SIZE 10)
 	(ACTION TREASURE-INSIDE)>
@@ -804,7 +837,7 @@ Zorkers were obscure." )>
 	(DESC %<TRAD "corda" "rope">)
 	(FLAGS TAKEBIT SACREDBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION ROPE-FUNCTION)
-	(FDESC "A large coil of rope is lying in the corner.")
+	(FDESC %<TRAD "In un angolo giace un grosso rotolo di corda." "A large coil of rope is lying in the corner.">)
 	(SIZE 10)>
 
 <OBJECT RUSTY-KNIFE
@@ -814,7 +847,7 @@ Zorkers were obscure." )>
 	(DESC %<TRAD "coltello arrugginito" "rusty knife">)
 	(FLAGS TAKEBIT TRYTAKEBIT WEAPONBIT TOOLBIT)
 	(ACTION RUSTY-KNIFE-FCN)
-	(FDESC "Beside the skeleton is a rusty knife.")
+	(FDESC %<TRAD "Accanto allo scheletro c'è un coltello arrugginito." "Beside the skeleton is a rusty knife.">)
 	(SIZE 20)>
 
 <OBJECT SAND
@@ -914,7 +947,7 @@ Zorkers were obscure." )>
 	(FLAGS READBIT DOORBIT NDESCBIT TRANSBIT %<ITA FEMBIT>)
 	(ACTION FRONT-DOOR-FCN)
 	(TEXT
-"The engravings translate to \"This space intentionally left blank.\"")>
+%<TRAD "Le incisioni dicono: \"Questo spazio è stato lasciato intenzionalmente vuoto.\"" "The engravings translate to \"This space intentionally left blank.\"">)>
 
 <OBJECT SWORD
 	(IN LIVING-ROOM)
@@ -924,7 +957,7 @@ Zorkers were obscure." )>
 	(FLAGS TAKEBIT WEAPONBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION SWORD-FCN)
 	(FDESC
-"Above the trophy case hangs an elvish sword of great antiquity.")
+%<TRAD "Sopra la teca dei trofei è appesa una spada elfica di grande antichità." "Above the trophy case hangs an elvish sword of great antiquity.">)
 	(SIZE 30)
 	(TVALUE 0)>
 
@@ -935,12 +968,14 @@ Zorkers were obscure." )>
 	(DESC %<TRAD "mappa antica" "ancient map">)
 	(FLAGS INVISIBLE READBIT TAKEBIT %<ITA FEMBIT>)
 	(FDESC
-"In the trophy case is an ancient parchment which appears to be a map.")
+%<TRAD "Nella teca dei trofei c'è un'antica pergamena che sembra una mappa." "In the trophy case is an ancient parchment which appears to be a map.">)
 	(SIZE 2)
 	(TEXT
-"The map shows a forest with three clearings. The largest clearing contains
+%<TRAD "La mappa mostra una foresta con tre radure. Nella radura più grande c'è una
+casa. Dalla radura grande partono tre sentieri. Su uno di questi, diretto a
+sud-ovest, c'è scritto \"Al Tumulo di pietra\"." "The map shows a forest with three clearings. The largest clearing contains
 a house. Three paths leave the large clearing. One of these paths, leading
-southwest, is marked \"To Stone Barrow\".")>
+southwest, is marked \"To Stone Barrow\".">)>
 
 <OBJECT BOAT-LABEL
 	(IN INFLATED-BOAT)
@@ -950,7 +985,25 @@ southwest, is marked \"To Stone Barrow\".")>
 	(FLAGS READBIT TAKEBIT BURNBIT %<ITA FEMBIT>)
 	(SIZE 2)
 	(TEXT
-"  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!|
+%<TRAD " !!!!COMPAGNIA FROBOZZ BARCHE MAGICHE!!!!|
+|
+Ciao, marinaio!|
+|
+Istruzioni per l'uso:|
+|
+   Per entrare in uno specchio d'acqua, di' \"Vara\".|
+   Per raggiungere la riva, di' \"Approda\" o la direzione in cui vuoi
+manovrare la barca.|
+|
+Garanzia:|
+|
+  Questa barca è garantita contro tutti i difetti per un periodo di 76
+millisecondi dalla data di acquisto o fino al primo utilizzo, a seconda di
+quale evento si verifichi prima.|
+|
+Attenzione:|
+   Questa barca è fatta di plastica sottile.|
+   Buona fortuna!" "  !!!!FROBOZZ MAGIC BOAT COMPANY!!!!|
 |
 Hello, Sailor!|
 |
@@ -967,7 +1020,7 @@ milliseconds from date of purchase or until first used, whichever comes first.|
 |
 Warning:|
    This boat is made of thin plastic.|
-   Good Luck!" )>
+   Good Luck!"> )>
 
 <OBJECT THIEF
 	(IN ROUND-ROOM)
@@ -977,8 +1030,9 @@ Warning:|
 	(FLAGS ACTORBIT INVISIBLE CONTBIT OPENBIT TRYTAKEBIT)
 	(ACTION ROBBER-FUNCTION)
 	(LDESC
-"There is a suspicious-looking individual, holding a large bag, leaning
-against one wall. He is armed with a deadly stiletto.")
+%<TRAD "Appoggiato a una parete c'è un individuo dall'aria sospetta, con in mano un
+grosso sacco. È armato di uno stiletto micidiale." "There is a suspicious-looking individual, holding a large bag, leaning
+against one wall. He is armed with a deadly stiletto.">)
 	(STRENGTH 5)>
 
 <OBJECT PEDESTAL
@@ -997,7 +1051,7 @@ against one wall. He is armed with a deadly stiletto.")
 	(DESC %<TRAD "torcia" "torch">)
 	(FLAGS TAKEBIT FLAMEBIT ONBIT LIGHTBIT %<ITA FEMBIT>)
 	(ACTION TORCH-OBJECT)
-	(FDESC "Sitting on the pedestal is a flaming torch, made of ivory.")
+	(FDESC %<TRAD "Sul piedistallo c'è una torcia d'avorio accesa." "Sitting on the pedestal is a flaming torch, made of ivory.">)
 	(SIZE 20)
 	(VALUE 14)
 	(TVALUE 6)>
@@ -1009,10 +1063,34 @@ against one wall. He is armed with a deadly stiletto.")
 	(DESC %<TRAD "guida turistica" "tour guidebook">)
 	(FLAGS READBIT TAKEBIT BURNBIT %<ITA FEMBIT>)
 	(FDESC
-"Some guidebooks entitled \"Flood Control Dam #3\" are on the reception
-desk.")
+%<TRAD "Sul banco della reception ci sono alcune guide intitolate \"Diga di
+Contenimento n. 3\"." "Some guidebooks entitled \"Flood Control Dam #3\" are on the reception
+desk.">)
 	(TEXT
-"\"	Flood Control Dam #3|
+%<TRAD "\"	Diga di Contenimento n. 3|
+|
+La DC#3 fu costruita nell'anno 783 del Grande Impero Sotterraneo per
+imbrigliare il possente Fiume Frigido. L'opera fu finanziata con un
+contributo di 37 milioni di zorkmid dal vostro onnipotente tiranno locale,
+Lord Dimwit Flathead l'Eccessivo. Questa imponente struttura è composta da
+370.000 piedi cubi di calcestruzzo, è alta 256 piedi al centro e larga 193
+piedi in cima. Il lago creato dietro la diga ha un volume di 1,7 miliardi di
+piedi cubi, una superficie di 12 milioni di piedi quadrati e una linea di
+costa di 36 mila piedi.|
+|
+La costruzione della DC#3 richiese 112 giorni dalla posa della prima pietra
+all'inaugurazione. Servì una forza lavoro di 384 schiavi, 34 aguzzini, 12
+ingegneri, 2 tortorelle e una pernice su un pero. I lavori furono diretti da
+una squadra di comando composta da 2345 burocrati, 2347 segretarie (almeno
+due delle quali sapevano scrivere a macchina), 12.256 passacarte, 52.469
+timbratori, 245.193 addetti alle lungaggini burocratiche e quasi un milione
+di alberi morti.|
+|
+Ora vi mostreremo alcune delle caratteristiche più interessanti della DC#3,
+nel corso di una visita guidata degli impianti:|
+|
+        1) La visita comincia qui, nell'Atrio della diga. Noterete alla
+vostra destra che...." "\"	Flood Control Dam #3|
 |
 FCD#3 was constructed in year 783 of the Great Underground Empire to
 harness the mighty Frigid River. This work was supported by a grant of
@@ -1035,7 +1113,7 @@ We will now point out some of the more interesting features
 of FCD#3 as we conduct you on a guided tour of the facilities:|
 |
         1) You start your tour here in the Dam Lobby. You will notice
-on your right that...." )>
+on your right that...."> )>
 
 <OBJECT TROLL
 	(IN TROLL-ROOM)
@@ -1045,8 +1123,9 @@ on your right that...." )>
 	(FLAGS ACTORBIT OPENBIT TRYTAKEBIT)
 	(ACTION TROLL-FCN)
 	(LDESC
-"A nasty-looking troll, brandishing a bloody axe, blocks all passages
-out of the room.")
+%<TRAD "Un troll dall'aria feroce, brandendo un'ascia insanguinata, blocca tutte
+le uscite della stanza." "A nasty-looking troll, brandishing a bloody axe, blocks all passages
+out of the room.">)
 	(STRENGTH 2)>
 
 <OBJECT TRUNK
@@ -1056,8 +1135,8 @@ out of the room.")
 	(DESC %<TRAD "baule di gioielli" "trunk of jewels">)
 	(FLAGS TAKEBIT INVISIBLE)
 	(FDESC
-"Lying half buried in the mud is an old trunk, bulging with jewels.")
-	(LDESC "There is an old trunk here, bulging with assorted jewels.")
+%<TRAD "Mezzo sepolto nel fango c'è un vecchio baule, pieno di gioielli." "Lying half buried in the mud is an old trunk, bulging with jewels.">)
+	(LDESC %<TRAD "Qui c'è un vecchio baule, pieno di gioielli assortiti." "There is an old trunk here, bulging with assorted jewels.">)
 	(ACTION TRUNK-F)
 	(SIZE 35)
 	(VALUE 15)
@@ -1070,12 +1149,13 @@ out of the room.")
 	(FLAGS TAKEBIT CONTBIT READBIT)
 	(ACTION TUBE-FUNCTION)
 	(LDESC
-	 "There is an object which looks like a tube of toothpaste here.")
+	 %<TRAD "Qui c'è un oggetto che sembra un tubetto di dentifricio." "There is an object which looks like a tube of toothpaste here.">)
 	(CAPACITY 7)
 	(SIZE 5)
 	(TEXT
-"---> Frobozz Magic Gunk Company <---|
-	  All-Purpose Gunk")>
+%<TRAD "---> Frobozz Magic Gunk Company <---|
+	  Poltiglia multiuso" "---> Frobozz Magic Gunk Company <---|
+	  All-Purpose Gunk">)>
 
 <OBJECT PUTTY
 	(IN TUBE)
@@ -1092,14 +1172,19 @@ out of the room.")
 	(ADJECTIVE OLD ANCIENT %<ITA VECCHIE ANTICHE>)
 	(DESC %<TRAD "parete incisa" "wall with engravings">)
 	(FLAGS READBIT SACREDBIT %<ITA FEMBIT>)
-	(LDESC "There are old engravings on the walls here.")
+	(LDESC %<TRAD "Qui sulle pareti ci sono antiche incisioni." "There are old engravings on the walls here.">)
 	(TEXT
-"The engravings were incised in the living rock of the cave wall by
+%<TRAD "Le incisioni furono scolpite nella roccia viva della parete della grotta da
+una mano sconosciuta. Raffigurano, in forma simbolica, le credenze degli
+antichi Zorkiani. Abilmente intrecciati ai bassorilievi ci sono passi che
+illustrano i principali dogmi religiosi dell'epoca. Purtroppo un'epoca
+successiva sembra averli considerati blasfemi, e li ha cancellati con
+altrettanta abilità." "The engravings were incised in the living rock of the cave wall by
 an unknown hand. They depict, in symbolic form, the beliefs of the
 ancient Zorkers. Skillfully interwoven with the bas reliefs are excerpts
 illustrating the major religious tenets of that time. Unfortunately, a
 later age seems to have considered them blasphemous and just as skillfully
-excised them.")>
+excised them.">)>
 
 <OBJECT OWNERS-MANUAL
 	(IN STUDIO)
@@ -1107,14 +1192,19 @@ excised them.")>
 	(ADJECTIVE ZORK OWNERS SMALL %<ITA ZORK PROPRIETARIO PICCOLO>)
 	(DESC %<TRAD "manuale d'uso di ZORK" "ZORK owner's manual">)
 	(FLAGS READBIT TAKEBIT)
-	(FDESC "Loosely attached to a wall is a small piece of paper.")
+	(FDESC %<TRAD "Debolmente attaccato a una parete c'è un foglietto di carta." "Loosely attached to a wall is a small piece of paper.">)
 	(TEXT
-"Congratulations!|
+%<TRAD "Congratulazioni!|
+|
+Sei il fortunato proprietario di ZORK I: Il Grande Impero Sotterraneo,
+un universo autonomo e autosufficiente. Se usato e mantenuto secondo le
+normali procedure operative per piccoli universi, ZORK garantirà molti
+mesi di funzionamento senza problemi." "Congratulations!|
 |
 You are the privileged owner of ZORK I: The Great Underground Empire,
 a self-contained and self-maintaining universe. If used and maintained
 in accordance with normal operating practices for small universes, ZORK
-will provide many months of trouble-free operation.")>
+will provide many months of trouble-free operation.">)>
 
 <OBJECT CLIMBABLE-CLIFF
 	(IN LOCAL-GLOBALS)
@@ -1154,7 +1244,7 @@ will provide many months of trouble-free operation.")>
 	(ADJECTIVE BIRDS %<ITA UCCELLO>)
 	(DESC %<TRAD "nido" "bird's nest">)
 	(FLAGS TAKEBIT BURNBIT CONTBIT OPENBIT SEARCHBIT)
-	(FDESC "Beside you on the branch is a small bird's nest.")
+	(FDESC %<TRAD "Accanto a te, sul ramo, c'è un piccolo nido." "Beside you on the branch is a small bird's nest.">)
 	(CAPACITY 20)>
 
 <OBJECT EGG
@@ -1168,11 +1258,15 @@ will provide many months of trouble-free operation.")>
 	(TVALUE 5)
 	(CAPACITY 6)
 	(FDESC
-"In the bird's nest is a large egg encrusted with precious jewels,
+%<TRAD "Nel nido c'è un grosso uovo tempestato di pietre preziose, a quanto pare
+raccolto da un pettirosso senza figli. L'uovo è ricoperto di fini intarsi
+d'oro e decorato con lapislazzuli e madreperla. A differenza della maggior
+parte delle uova, questo ha una cerniera ed è chiuso da un fermaglio
+dall'aria delicata. L'uovo sembra estremamente fragile." "In the bird's nest is a large egg encrusted with precious jewels,
 apparently scavenged by a childless songbird. The egg is covered with
 fine gold inlay, and ornamented in lapis lazuli and mother-of-pearl.
 Unlike most eggs, this one is hinged and closed with a delicate looking
-clasp. The egg appears extremely fragile.")>
+clasp. The egg appears extremely fragile.">)>
 
 <OBJECT BROKEN-EGG
 	(SYNONYM EGG TREASURE %<ITA UOVO TESORO>)
@@ -1181,7 +1275,7 @@ clasp. The egg appears extremely fragile.")>
 	(FLAGS TAKEBIT CONTBIT OPENBIT)
 	(CAPACITY 6)
 	(TVALUE 2)
-	(LDESC "There is a somewhat ruined egg here.")>
+	(LDESC %<TRAD "Qui c'è un uovo piuttosto malconcio." "There is a somewhat ruined egg here.">)>
 
 <OBJECT BAUBLE
 	(SYNONYM BAUBLE TREASURE %<ITA NINNOLO GINGILLO TESORO>)
@@ -1201,10 +1295,12 @@ clasp. The egg appears extremely fragile.")>
 	(VALUE 6)
 	(TVALUE 4)
 	(FDESC
-"There is a golden clockwork canary nestled in the egg. It has ruby
+%<TRAD "Nell'uovo è annidato un canarino meccanico d'oro. Ha gli occhi di rubino e
+il becco d'argento. Attraverso una finestrella di cristallo sotto l'ala
+sinistra si intravede un congegno complesso. Sembra che la carica sia esaurita." "There is a golden clockwork canary nestled in the egg. It has ruby
 eyes and a silver beak. Through a crystal window below its left
 wing you can see intricate machinery inside. It appears to have
-wound down.")>
+wound down.">)>
 
 <OBJECT BROKEN-CANARY
 	(IN BROKEN-EGG)
@@ -1215,12 +1311,17 @@ wound down.")>
 	(ACTION CANARY-OBJECT)
 	(TVALUE 1)
 	(FDESC
-"There is a golden clockwork canary nestled in the egg. It seems to
+%<TRAD "Nell'uovo è annidato un canarino meccanico d'oro. Sembra che di recente abbia
+avuto una brutta esperienza. Le incastonature degli occhi, simili a gioielli,
+sono vuote, e il becco d'argento è accartocciato. Attraverso una finestrella
+di cristallo incrinata sotto l'ala sinistra si vedono i resti di un congegno
+complesso. Non è chiaro cosa succederebbe a caricarlo, dato che la molla
+principale sembra saltata." "There is a golden clockwork canary nestled in the egg. It seems to
 have recently had a bad experience. The mountings for its jewel-like
 eyes are empty, and its silver beak is crumpled. Through a cracked
 crystal window below its left wing you can see the remains of
 intricate machinery. It is not clear what result winding it would
-have, as the mainspring seems sprung.")>
+have, as the mainspring seems sprung.">)>
 
 \
 
@@ -1244,13 +1345,13 @@ have, as the mainspring seems sprung.")>
 
 <ROOM WEST-OF-HOUSE
       (IN ROOMS)
-      (DESC "West of House")
+      (DESC %<TRAD "A ovest della casa" "West of House">)
       (NORTH TO NORTH-OF-HOUSE)
       (SOUTH TO SOUTH-OF-HOUSE)
       (NE TO NORTH-OF-HOUSE)
       (SE TO SOUTH-OF-HOUSE)
       (WEST TO FOREST-1)
-      (EAST "The door is boarded and you can't remove the boards.")
+      (EAST %<TRAD "La porta è sbarrata da assi e non riesci a toglierle." "The door is boarded and you can't remove the boards.">)
       (SW TO STONE-BARROW IF WON-FLAG)
       (IN TO STONE-BARROW IF WON-FLAG)
       (ACTION WEST-HOUSE)
@@ -1260,9 +1361,10 @@ have, as the mainspring seems sprung.")>
 <ROOM STONE-BARROW
       (IN ROOMS)
       (LDESC
-"You are standing in front of a massive barrow of stone. In the east face
-is a huge stone door which is open. You cannot see into the dark of the tomb.")
-      (DESC "Stone Barrow")
+%<TRAD "Ti trovi davanti a un massiccio tumulo di pietra. Sul lato est c'è un'enorme
+porta di pietra, aperta. Non riesci a vedere nel buio della tomba." "You are standing in front of a massive barrow of stone. In the east face
+is a huge stone door which is open. You cannot see into the dark of the tomb.">)
+      (DESC %<TRAD "Tumulo di pietra" "Stone Barrow">)
       (NE TO WEST-OF-HOUSE)
       (ACTION STONE-BARROW-FCN)
       (FLAGS RLANDBIT ONBIT SACREDBIT)>
@@ -1270,37 +1372,39 @@ is a huge stone door which is open. You cannot see into the dark of the tomb.")
 <ROOM NORTH-OF-HOUSE
       (IN ROOMS)
       (LDESC
-"You are facing the north side of a white house. There is no door here,
+%<TRAD "Sei davanti al lato nord di una casa bianca. Qui non ci sono porte, e tutte le
+finestre sono sbarrate da assi. A nord un sentiero stretto si snoda fra gli alberi." "You are facing the north side of a white house. There is no door here,
 and all the windows are boarded up. To the north a narrow path winds through
-the trees.")
-      (DESC "North of House")
+the trees.">)
+      (DESC %<TRAD "A nord della casa" "North of House">)
       (SW TO WEST-OF-HOUSE)
       (SE TO EAST-OF-HOUSE)
       (WEST TO WEST-OF-HOUSE)
       (EAST TO EAST-OF-HOUSE)
       (NORTH TO PATH)
-      (SOUTH "The windows are all boarded.")
+      (SOUTH %<TRAD "Le finestre sono tutte sbarrate da assi." "The windows are all boarded.">)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (GLOBAL BOARDED-WINDOW BOARD WHITE-HOUSE FOREST)>
 
 <ROOM SOUTH-OF-HOUSE
       (IN ROOMS)
       (LDESC
-"You are facing the south side of a white house. There is no door here,
-and all the windows are boarded.")
-      (DESC "South of House")
+%<TRAD "Sei davanti al lato sud di una casa bianca. Qui non ci sono porte, e tutte le
+finestre sono sbarrate da assi." "You are facing the south side of a white house. There is no door here,
+and all the windows are boarded.">)
+      (DESC %<TRAD "A sud della casa" "South of House">)
       (WEST TO WEST-OF-HOUSE)
       (EAST TO EAST-OF-HOUSE)
       (NE TO EAST-OF-HOUSE)
       (NW TO WEST-OF-HOUSE)
       (SOUTH TO FOREST-3)
-      (NORTH "The windows are all boarded.")
+      (NORTH %<TRAD "Le finestre sono tutte sbarrate da assi." "The windows are all boarded.">)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (GLOBAL BOARDED-WINDOW BOARD WHITE-HOUSE FOREST)>
 
 <ROOM EAST-OF-HOUSE
       (IN ROOMS)
-      (DESC "Behind House")
+      (DESC %<TRAD "Dietro la casa" "Behind House">)
       (NORTH TO NORTH-OF-HOUSE)
       (SOUTH TO SOUTH-OF-HOUSE)
       (SW TO SOUTH-OF-HOUSE)
@@ -1315,24 +1419,25 @@ and all the windows are boarded.")
 <ROOM FOREST-1
       (IN ROOMS)
       (LDESC
-"This is a forest, with trees in all directions. To the east,
-there appears to be sunlight.")
-      (DESC "Forest")
-      (UP "There is no tree here suitable for climbing.")
+%<TRAD "Questa è una foresta, con alberi in tutte le direzioni. A est sembra di
+vedere la luce del sole." "This is a forest, with trees in all directions. To the east,
+there appears to be sunlight.">)
+      (DESC %<TRAD "Foresta" "Forest">)
+      (UP %<TRAD "Qui non c'è un albero adatto per arrampicarsi." "There is no tree here suitable for climbing.">)
       (NORTH TO GRATING-CLEARING)
       (EAST TO PATH)
       (SOUTH TO FOREST-3)
-      (WEST "You would need a machete to go further west.")
+      (WEST %<TRAD "Per andare più a ovest ti servirebbe un machete." "You would need a machete to go further west.">)
       (ACTION FOREST-ROOM)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (GLOBAL TREE SONGBIRD WHITE-HOUSE FOREST)>
 
 <ROOM FOREST-2
       (IN ROOMS)
-      (LDESC "This is a dimly lit forest, with large trees all around.")
-      (DESC "Forest")
-      (UP "There is no tree here suitable for climbing.")
-      (NORTH "The forest becomes impenetrable to the north.")
+      (LDESC %<TRAD "Questa è una foresta poco illuminata, circondata da grandi alberi." "This is a dimly lit forest, with large trees all around.">)
+      (DESC %<TRAD "Foresta" "Forest">)
+      (UP %<TRAD "Qui non c'è un albero adatto per arrampicarsi." "There is no tree here suitable for climbing.">)
+      (NORTH %<TRAD "A nord la foresta diventa impenetrabile." "The forest becomes impenetrable to the north.">)
       (EAST TO MOUNTAINS)
       (SOUTH TO CLEARING)
       (WEST TO PATH)
@@ -1342,11 +1447,11 @@ there appears to be sunlight.")
 
 <ROOM MOUNTAINS
       (IN ROOMS)
-      (LDESC "The forest thins out, revealing impassable mountains.")
-      (DESC "Forest")
-      (UP "The mountains are impassable.")
+      (LDESC %<TRAD "La foresta si dirada, e lascia vedere montagne invalicabili." "The forest thins out, revealing impassable mountains.">)
+      (DESC %<TRAD "Foresta" "Forest">)
+      (UP %<TRAD "Le montagne sono invalicabili." "The mountains are impassable.">)
       (NORTH TO FOREST-2)
-      (EAST "The mountains are impassable.")
+      (EAST %<TRAD "Le montagne sono invalicabili." "The mountains are impassable.">)
       (SOUTH TO FOREST-2)
       (WEST TO FOREST-2)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -1354,12 +1459,12 @@ there appears to be sunlight.")
 
 <ROOM FOREST-3
       (IN ROOMS)
-      (LDESC "This is a dimly lit forest, with large trees all around.")
-      (DESC "Forest")
-      (UP "There is no tree here suitable for climbing.")
+      (LDESC %<TRAD "Questa è una foresta poco illuminata, circondata da grandi alberi." "This is a dimly lit forest, with large trees all around.">)
+      (DESC %<TRAD "Foresta" "Forest">)
+      (UP %<TRAD "Qui non c'è un albero adatto per arrampicarsi." "There is no tree here suitable for climbing.">)
       (NORTH TO CLEARING)
-      (EAST "The rank undergrowth prevents eastward movement.")
-      (SOUTH "Storm-tossed trees block your way.")
+      (EAST %<TRAD "La fitta boscaglia impedisce di andare verso est." "The rank undergrowth prevents eastward movement.">)
+      (SOUTH %<TRAD "Gli alberi sradicati dalla tempesta ti sbarrano la strada." "Storm-tossed trees block your way.">)
       (WEST TO FOREST-1)
       (NW TO SOUTH-OF-HOUSE)
       (ACTION FOREST-ROOM)
@@ -1369,10 +1474,12 @@ there appears to be sunlight.")
 <ROOM PATH
       (IN ROOMS)
       (LDESC
-"This is a path winding through a dimly lit forest. The path heads
+%<TRAD "Questo è un sentiero che si snoda in una foresta poco illuminata. Qui il
+sentiero va da nord a sud. Sul bordo del sentiero c'è un albero
+particolarmente grande, con alcuni rami bassi." "This is a path winding through a dimly lit forest. The path heads
 north-south here. One particularly large tree with some low branches
-stands at the edge of the path.")
-      (DESC "Forest Path")
+stands at the edge of the path.">)
+      (DESC %<TRAD "Sentiero nella foresta" "Forest Path">)
       (UP TO UP-A-TREE)
       (NORTH TO GRATING-CLEARING)
       (EAST TO FOREST-2)
@@ -1384,17 +1491,17 @@ stands at the edge of the path.")
 
 <ROOM UP-A-TREE
       (IN ROOMS)
-      (DESC "Up a Tree")
+      (DESC %<TRAD "Su un albero" "Up a Tree">)
       (DOWN TO PATH)
-      (UP "You cannot climb any higher.")
+      (UP %<TRAD "Più in alto non riesci ad arrampicarti." "You cannot climb any higher.">)
       (ACTION TREE-ROOM)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (GLOBAL TREE FOREST SONGBIRD WHITE-HOUSE)>
 
 <ROOM GRATING-CLEARING
       (IN ROOMS)
-      (DESC "Clearing")
-      (NORTH "The forest becomes impenetrable to the north.")
+      (DESC %<TRAD "Radura" "Clearing">)
+      (NORTH %<TRAD "A nord la foresta diventa impenetrabile." "The forest becomes impenetrable to the north.">)
       (EAST TO FOREST-2)
       (WEST TO FOREST-1)
       (SOUTH TO PATH)
@@ -1408,18 +1515,19 @@ stands at the edge of the path.")
 		<COND (<FSET? ,GRATE ,OPENBIT>
 		       ,GRATING-ROOM)
 		      (T
-		       <TELL "The grating is closed!" CR>
+		       <TELL %<TRAD "La grata è chiusa!" "The grating is closed!"> CR>
 		       <THIS-IS-IT ,GRATE>
 		       <RFALSE>)>)
-	       (T <TELL "You can't go that way." CR> <RFALSE>)>>
+	       (T <TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR> <RFALSE>)>>
 
 <ROOM CLEARING
       (IN ROOMS)
       (LDESC
-"You are in a small clearing in a well marked forest path that
-extends to the east and west.")
-      (DESC "Clearing")
-      (UP "There is no tree here suitable for climbing.")
+%<TRAD "Sei in una piccola radura, lungo un sentiero ben tracciato che attraversa
+la foresta da est a ovest." "You are in a small clearing in a well marked forest path that
+extends to the east and west.">)
+      (DESC %<TRAD "Radura" "Clearing">)
+      (UP %<TRAD "Qui non c'è un albero adatto per arrampicarsi." "There is no tree here suitable for climbing.">)
       (EAST TO CANYON-VIEW)
       (NORTH TO FOREST-2)
       (SOUTH TO FOREST-3)
@@ -1434,13 +1542,13 @@ extends to the east and west.")
 
 <ROOM KITCHEN
       (IN ROOMS)
-      (DESC "Kitchen")
+      (DESC %<TRAD "Cucina" "Kitchen">)
       (EAST TO EAST-OF-HOUSE IF KITCHEN-WINDOW IS OPEN)
       (WEST TO LIVING-ROOM)
       (OUT TO EAST-OF-HOUSE IF KITCHEN-WINDOW IS OPEN)
       (UP TO ATTIC)
       (DOWN TO STUDIO IF FALSE-FLAG ELSE
-	 "Only Santa Claus climbs down chimneys.")
+	 %<TRAD "Solo Babbo Natale scende dai camini." "Only Santa Claus climbs down chimneys.">)
       (ACTION KITCHEN-FCN)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (VALUE 10)
@@ -1448,17 +1556,17 @@ extends to the east and west.")
 
 <ROOM ATTIC
       (IN ROOMS)
-      (LDESC "This is the attic. The only exit is a stairway leading down.")
-      (DESC "Attic")
+      (LDESC %<TRAD "Questa è la soffitta. L'unica uscita è una scala che scende." "This is the attic. The only exit is a stairway leading down.">)
+      (DESC %<TRAD "Soffitta" "Attic">)
       (DOWN TO KITCHEN)
       (FLAGS RLANDBIT SACREDBIT)
       (GLOBAL STAIRS)>
 
 <ROOM LIVING-ROOM
       (IN ROOMS)
-      (DESC "Living Room")
+      (DESC %<TRAD "Soggiorno" "Living Room">)
       (EAST TO KITCHEN)
-      (WEST TO STRANGE-PASSAGE IF MAGIC-FLAG ELSE "The door is nailed shut.")
+      (WEST TO STRANGE-PASSAGE IF MAGIC-FLAG ELSE %<TRAD "La porta è inchiodata." "The door is nailed shut.">)
       (DOWN PER TRAP-DOOR-EXIT)
       (ACTION LIVING-ROOM-FCN)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -1471,12 +1579,12 @@ extends to the east and west.")
 
 <ROOM CELLAR
       (IN ROOMS)
-      (DESC "Cellar")
+      (DESC %<TRAD "Cantina" "Cellar">)
       (NORTH TO TROLL-ROOM)
       (SOUTH TO EAST-OF-CHASM)
       (UP TO LIVING-ROOM IF TRAP-DOOR IS OPEN)
       (WEST
-"You try to ascend the ramp, but it is impossible, and you slide back down.")
+%<TRAD "Provi a risalire la rampa, ma è impossibile, e scivoli di nuovo giù." "You try to ascend the ramp, but it is impossible, and you slide back down.">)
       (ACTION CELLAR-FCN)
       (FLAGS RLANDBIT)
       (VALUE 25)
@@ -1485,38 +1593,43 @@ extends to the east and west.")
 <ROOM TROLL-ROOM
       (IN ROOMS)
       (LDESC
-"This is a small room with passages to the east and south and a
+%<TRAD "Questa è una piccola stanza con passaggi a est e a sud e un buco dall'aria
+minacciosa verso ovest. Macchie di sangue e graffi profondi (forse fatti da
+un'ascia) sfregiano le pareti." "This is a small room with passages to the east and south and a
 forbidding hole leading west. Bloodstains and deep scratches
-(perhaps made by an axe) mar the walls.")
-      (DESC "The Troll Room")
+(perhaps made by an axe) mar the walls.">)
+      (DESC %<TRAD "La stanza del troll" "The Troll Room">)
       (SOUTH TO CELLAR)
       (EAST TO EW-PASSAGE
-       IF TROLL-FLAG ELSE "The troll fends you off with a menacing gesture.")
+       IF TROLL-FLAG ELSE %<TRAD "Il troll ti respinge con un gesto minaccioso." "The troll fends you off with a menacing gesture.">)
       (WEST TO MAZE-1
-       IF TROLL-FLAG ELSE "The troll fends you off with a menacing gesture.")
+       IF TROLL-FLAG ELSE %<TRAD "Il troll ti respinge con un gesto minaccioso." "The troll fends you off with a menacing gesture.">)
       (FLAGS RLANDBIT)
       (ACTION TROLL-ROOM-F)>
 
 <ROOM EAST-OF-CHASM
       (IN ROOMS)
       (LDESC
-"You are on the east edge of a chasm, the bottom of which cannot be
+%<TRAD "Sei sul bordo est di un baratro, di cui non si vede il fondo. Un passaggio
+stretto va verso nord, e il sentiero su cui ti trovi prosegue verso est." "You are on the east edge of a chasm, the bottom of which cannot be
 seen. A narrow passage goes north, and the path you are on continues
-to the east.")
-      (DESC "East of Chasm")
+to the east.">)
+      (DESC %<TRAD "A est del baratro" "East of Chasm">)
       (NORTH TO CELLAR)
       (EAST TO GALLERY)
-      (DOWN "The chasm probably leads straight to the infernal regions.")
+      (DOWN %<TRAD "Il baratro probabilmente porta dritto alle regioni infernali." "The chasm probably leads straight to the infernal regions.">)
       (FLAGS RLANDBIT)
       (PSEUDO "CHASM" CHASM-PSEUDO)>
 
 <ROOM GALLERY
       (IN ROOMS)
       (LDESC
-"This is an art gallery. Most of the paintings have been stolen by
+%<TRAD "Questa è una galleria d'arte. Quasi tutti i quadri sono stati rubati da
+vandali dal gusto eccezionale. I vandali se ne sono andati dall'uscita
+nord o da quella ovest." "This is an art gallery. Most of the paintings have been stolen by
 vandals with exceptional taste. The vandals left through either the
-north or west exits.")
-      (DESC "Gallery")
+north or west exits.">)
+      (DESC %<TRAD "Galleria" "Gallery">)
       (WEST TO EAST-OF-CHASM)
       (NORTH TO STUDIO)
       (FLAGS RLANDBIT ONBIT)>
@@ -1524,13 +1637,17 @@ north or west exits.")
 <ROOM STUDIO
       (IN ROOMS)
       (LDESC
-"This appears to have been an artist's studio. The walls and floors are
+%<TRAD "Questo sembra essere stato lo studio di un artista. Pareti e pavimenti sono
+schizzati di vernici di 69 colori diversi. Stranamente, qui non è appeso
+niente di valore. All'estremità sud della stanza c'è una porta aperta (anche
+lei coperta di vernice). Da un camino sale una canna fumaria buia e stretta:
+forse riusciresti a risalirla, ma difficilmente potresti poi tornare giù." "This appears to have been an artist's studio. The walls and floors are
 splattered with paints of 69 different colors. Strangely enough, nothing
 of value is hanging here. At the south end of the room is an open door
 (also covered with paint). A dark and narrow chimney leads up from a
 fireplace; although you might be able to get up it, it seems unlikely
-you could get back down.")
-      (DESC "Studio")
+you could get back down.">)
+      (DESC %<TRAD "Studio" "Studio">)
       (SOUTH TO GALLERY)
       (UP PER UP-CHIMNEY-FUNCTION)
       (FLAGS RLANDBIT)
@@ -1543,8 +1660,8 @@ you could get back down.")
 
 <ROOM MAZE-1
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (EAST TO TROLL-ROOM)
       (NORTH TO MAZE-1)
       (SOUTH TO MAZE-2)
@@ -1553,8 +1670,8 @@ you could get back down.")
 
 <ROOM MAZE-2
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (SOUTH TO MAZE-1)
       (DOWN PER MAZE-DIODES) ;"to MAZE-4"
       (EAST TO MAZE-3)
@@ -1562,8 +1679,8 @@ you could get back down.")
 
 <ROOM MAZE-3
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (WEST TO MAZE-2)
       (NORTH TO MAZE-4)
       (UP TO MAZE-5)
@@ -1571,8 +1688,8 @@ you could get back down.")
 
 <ROOM MAZE-4
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (WEST TO MAZE-3)
       (NORTH TO MAZE-1)
       (EAST TO DEAD-END-1)
@@ -1580,16 +1697,17 @@ you could get back down.")
 
 <ROOM DEAD-END-1
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei finito in un vicolo cieco del labirinto." "You have come to a dead end in the maze.">)
       (SOUTH TO MAZE-4)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-5
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.
-A skeleton, probably the remains of a luckless adventurer, lies here.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali. Qui giace
+uno scheletro, probabilmente i resti di uno sfortunato avventuriero." "This is part of a maze of twisty little passages, all alike.
+A skeleton, probably the remains of a luckless adventurer, lies here.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (EAST TO DEAD-END-2)
       (NORTH TO MAZE-3)
       (SW TO MAZE-6)
@@ -1597,15 +1715,15 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM DEAD-END-2
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei finito in un vicolo cieco del labirinto." "You have come to a dead end in the maze.">)
       (WEST TO MAZE-5)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-6
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (DOWN TO MAZE-5)
       (EAST TO MAZE-7)
       (WEST TO MAZE-6)
@@ -1614,8 +1732,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-7
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (UP TO MAZE-14)
       (WEST TO MAZE-6)
       (DOWN PER MAZE-DIODES) ;"to DEAD-END-1"
@@ -1625,8 +1743,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-8
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (NE TO MAZE-7)
       (WEST TO MAZE-8)
       (SE TO DEAD-END-3)
@@ -1634,15 +1752,15 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM DEAD-END-3
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei finito in un vicolo cieco del labirinto." "You have come to a dead end in the maze.">)
       (NORTH TO MAZE-8)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-9
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (NORTH TO MAZE-6)
       (DOWN PER MAZE-DIODES) ;"to MAZE-11"
       (EAST TO MAZE-10)
@@ -1653,8 +1771,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-10
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (EAST TO MAZE-9)
       (WEST TO MAZE-13)
       (UP TO MAZE-11)
@@ -1662,8 +1780,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-11
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
        (NE TO GRATING-ROOM)
       (DOWN TO MAZE-10)
       (NW TO MAZE-13)
@@ -1672,18 +1790,18 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM GRATING-ROOM
       (IN ROOMS)
-      (DESC "Grating Room")
+      (DESC %<TRAD "Stanza della grata" "Grating Room">)
       (SW TO MAZE-11)
       (UP TO GRATING-CLEARING
-       IF GRATE IS OPEN ELSE "The grating is closed.")
+       IF GRATE IS OPEN ELSE %<TRAD "La grata è chiusa." "The grating is closed.">)
       (ACTION MAZE-11-FCN)
       (GLOBAL GRATE)
       (FLAGS RLANDBIT)>
 
 <ROOM MAZE-12
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (DOWN PER MAZE-DIODES) ;"to MAZE-5"
       (SW TO MAZE-11)
       (EAST TO MAZE-13)
@@ -1693,15 +1811,15 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM DEAD-END-4
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the maze.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei finito in un vicolo cieco del labirinto." "You have come to a dead end in the maze.">)
       (SOUTH TO MAZE-12)
       (FLAGS RLANDBIT MAZEBIT)>
 
 <ROOM MAZE-13
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (EAST TO MAZE-9)
       (DOWN TO MAZE-12)
       (SOUTH TO MAZE-10)
@@ -1710,8 +1828,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-14
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
        (WEST TO MAZE-15)
       (NW TO MAZE-14)
       (NE TO MAZE-7)
@@ -1720,8 +1838,8 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM MAZE-15
       (IN ROOMS)
-      (LDESC "This is part of a maze of twisty little passages, all alike.")
-      (DESC "Maze")
+      (LDESC %<TRAD "Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali." "This is part of a maze of twisty little passages, all alike.">)
+      (DESC %<TRAD "Labirinto" "Maze">)
       (WEST TO MAZE-14)
       (SOUTH TO MAZE-7)
       (SE TO CYCLOPS-ROOM)
@@ -1733,12 +1851,12 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 
 <ROOM CYCLOPS-ROOM
       (IN ROOMS)
-      (DESC "Cyclops Room")
+      (DESC %<TRAD "Stanza del ciclope" "Cyclops Room">)
       (NW TO MAZE-15)
       (EAST TO STRANGE-PASSAGE
-       IF MAGIC-FLAG ELSE "The east wall is solid rock.")
+       IF MAGIC-FLAG ELSE %<TRAD "La parete est è di roccia compatta." "The east wall is solid rock.">)
       (UP TO TREASURE-ROOM IF CYCLOPS-FLAG
-        ELSE "The cyclops doesn't look like he'll let you past.")
+        ELSE %<TRAD "Il ciclope non ha l'aria di volerti lasciar passare." "The cyclops doesn't look like he'll let you past.">)
       (ACTION CYCLOPS-ROOM-FCN)
       (FLAGS RLANDBIT)
       (GLOBAL STAIRS)>
@@ -1746,10 +1864,11 @@ A skeleton, probably the remains of a luckless adventurer, lies here.")
 <ROOM STRANGE-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a long passage. To the west is one entrance. On the
+%<TRAD "Questo è un lungo passaggio. A ovest c'è un ingresso. A est c'è una vecchia
+porta di legno, con una grossa apertura (più o meno della taglia di un ciclope)." "This is a long passage. To the west is one entrance. On the
 east there is an old wooden door, with a large opening in it (about
-cyclops sized).")
-      (DESC "Strange Passage")
+cyclops sized).">)
+      (DESC %<TRAD "Passaggio strano" "Strange Passage">)
       (WEST TO CYCLOPS-ROOM)
       (IN TO CYCLOPS-ROOM)
       (EAST TO LIVING-ROOM)
@@ -1758,10 +1877,12 @@ cyclops sized).")
 <ROOM TREASURE-ROOM
       (IN ROOMS)
       (LDESC
-"This is a large room, whose east wall is solid granite. A number
+%<TRAD "Questa è una grande stanza, la cui parete est è di granito compatto. Sul
+pavimento sono sparsi alcuni sacchi abbandonati, che si sbriciolano al
+tocco. C'è un'uscita lungo una scala che scende." "This is a large room, whose east wall is solid granite. A number
 of discarded bags, which crumble at your touch, are scattered about
-on the floor. There is an exit down a staircase.")
-      (DESC "Treasure Room")
+on the floor. There is an exit down a staircase.">)
+      (DESC %<TRAD "Stanza del tesoro" "Treasure Room">)
       (DOWN TO CYCLOPS-ROOM)
       (ACTION TREASURE-ROOM-FCN)
       (FLAGS RLANDBIT ;"CANT-HAVE-ONBIT")
@@ -1774,13 +1895,13 @@ on the floor. There is an exit down a staircase.")
 
 <ROOM RESERVOIR-SOUTH
       (IN ROOMS)
-      (DESC "Reservoir South")
+      (DESC %<TRAD "Bacino, lato sud" "Reservoir South">)
       (SE TO DEEP-CANYON)
       (SW TO CHASM-ROOM)
       (EAST TO DAM-ROOM)
       (WEST TO STREAM-VIEW)
       (NORTH TO RESERVOIR
-       IF LOW-TIDE ELSE "You would drown.")
+       IF LOW-TIDE ELSE %<TRAD "Affogheresti." "You would drown.">)
       (ACTION RESERVOIR-SOUTH-FCN)
       (FLAGS RLANDBIT)
       (GLOBAL GLOBAL-WATER)
@@ -1788,12 +1909,12 @@ on the floor. There is an exit down a staircase.")
 
 <ROOM RESERVOIR
       (IN ROOMS)
-      (DESC "Reservoir")
+      (DESC %<TRAD "Bacino" "Reservoir">)
       (NORTH TO RESERVOIR-NORTH)
       (SOUTH TO RESERVOIR-SOUTH)
       (UP TO IN-STREAM)
       (WEST TO IN-STREAM)
-      (DOWN "The dam blocks your way.")
+      (DOWN %<TRAD "La diga ti sbarra la strada." "The dam blocks your way.">)
       (ACTION RESERVOIR-FCN)
       (FLAGS NONLANDBIT )
       (PSEUDO "STREAM" STREAM-PSEUDO)
@@ -1801,10 +1922,10 @@ on the floor. There is an exit down a staircase.")
 
 <ROOM RESERVOIR-NORTH
       (IN ROOMS)
-      (DESC "Reservoir North")
+      (DESC %<TRAD "Bacino, lato nord" "Reservoir North">)
       (NORTH TO ATLANTIS-ROOM)
       (SOUTH TO RESERVOIR
-       IF LOW-TIDE ELSE "You would drown.")
+       IF LOW-TIDE ELSE %<TRAD "Affogheresti." "You would drown.">)
       (ACTION RESERVOIR-NORTH-FCN)
       (FLAGS RLANDBIT)
       (GLOBAL GLOBAL-WATER STAIRS)
@@ -1813,11 +1934,12 @@ on the floor. There is an exit down a staircase.")
 <ROOM STREAM-VIEW
       (IN ROOMS)
       (LDESC
-"You are standing on a path beside a gently flowing stream. The path
-follows the stream, which flows from west to east.")
-      (DESC "Stream View")
+%<TRAD "Sei su un sentiero accanto a un torrente che scorre placido. Il sentiero
+segue il torrente, che scorre da ovest a est." "You are standing on a path beside a gently flowing stream. The path
+follows the stream, which flows from west to east.">)
+      (DESC %<TRAD "Vista sul torrente" "Stream View">)
       (EAST TO RESERVOIR-SOUTH)
-      (WEST "The stream emerges from a spot too small for you to enter.")
+      (WEST %<TRAD "Il torrente sgorga da un punto troppo piccolo per entrarci." "The stream emerges from a spot too small for you to enter.">)
       (FLAGS RLANDBIT)
       (GLOBAL GLOBAL-WATER)
       (PSEUDO "STREAM" STREAM-PSEUDO)>
@@ -1825,12 +1947,14 @@ follows the stream, which flows from west to east.")
 <ROOM IN-STREAM
       (IN ROOMS)
       (LDESC
-"You are on the gently flowing stream. The upstream route is too narrow
+%<TRAD "Sei sul torrente che scorre placido. Risalendo la corrente il percorso è
+troppo stretto per navigare, e a valle non si vede niente per via delle
+pareti tortuose. C'è una spiaggetta stretta dove approdare." "You are on the gently flowing stream. The upstream route is too narrow
 to navigate, and the downstream route is invisible due to twisting
-walls. There is a narrow beach to land on.")
-      (DESC "Stream")
-      (UP "The channel is too narrow.")
-      (WEST "The channel is too narrow.")
+walls. There is a narrow beach to land on.">)
+      (DESC %<TRAD "Torrente" "Stream">)
+      (UP %<TRAD "Il canale è troppo stretto." "The channel is too narrow.">)
+      (WEST %<TRAD "Il canale è troppo stretto." "The channel is too narrow.">)
       (LAND TO STREAM-VIEW)
       (DOWN TO RESERVOIR)
       (EAST TO RESERVOIR)
@@ -1844,7 +1968,7 @@ walls. There is a narrow beach to land on.")
 
 <ROOM MIRROR-ROOM-1
       (IN ROOMS)
-      (DESC "Mirror Room")
+      (DESC %<TRAD "Stanza dello specchio" "Mirror Room">)
       (NORTH TO COLD-PASSAGE)
       (WEST TO TWISTING-PASSAGE)
       (EAST TO SMALL-CAVE)
@@ -1853,7 +1977,7 @@ walls. There is a narrow beach to land on.")
 
 <ROOM MIRROR-ROOM-2
       (IN ROOMS)
-      (DESC "Mirror Room")
+      (DESC %<TRAD "Stanza dello specchio" "Mirror Room">)
       (WEST TO WINDING-PASSAGE)
       (NORTH TO NARROW-PASSAGE)
       (EAST TO TINY-CAVE)
@@ -1863,9 +1987,9 @@ walls. There is a narrow beach to land on.")
 <ROOM SMALL-CAVE
       (IN ROOMS)
       (LDESC
-"This is a tiny cave with entrances west and north, and a staircase
-leading down.")
-      (DESC "Cave")
+%<TRAD "Questa è una minuscola grotta con ingressi a ovest e a nord, e una scala che scende." "This is a tiny cave with entrances west and north, and a staircase
+leading down.">)
+      (DESC %<TRAD "Grotta" "Cave">)
       (NORTH TO MIRROR-ROOM-1)
       (DOWN TO ATLANTIS-ROOM)
       (SOUTH TO ATLANTIS-ROOM)
@@ -1876,9 +2000,10 @@ leading down.")
 <ROOM TINY-CAVE
       (IN ROOMS)
       (LDESC
-"This is a tiny cave with entrances west and north, and a dark,
-forbidding staircase leading down.")
-      (DESC "Cave")
+%<TRAD "Questa è una minuscola grotta con ingressi a ovest e a nord, e una scala
+buia e minacciosa che scende." "This is a tiny cave with entrances west and north, and a dark,
+forbidding staircase leading down.">)
+      (DESC %<TRAD "Grotta" "Cave">)
       (NORTH TO MIRROR-ROOM-2)
       (WEST TO WINDING-PASSAGE)
       (DOWN TO ENTRANCE-TO-HADES)
@@ -1889,9 +2014,10 @@ forbidding staircase leading down.")
 <ROOM COLD-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a cold and damp corridor where a long east-west passageway
-turns into a southward path.")
-      (DESC "Cold Passage")
+%<TRAD "Questo è un corridoio freddo e umido, dove un lungo passaggio est-ovest
+diventa un sentiero verso sud." "This is a cold and damp corridor where a long east-west passageway
+turns into a southward path.">)
+      (DESC %<TRAD "Passaggio freddo" "Cold Passage">)
       (SOUTH TO MIRROR-ROOM-1)
       (WEST TO SLIDE-ROOM)
       (FLAGS RLANDBIT)>
@@ -1899,9 +2025,10 @@ turns into a southward path.")
 <ROOM NARROW-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a long and narrow corridor where a long north-south passageway
-briefly narrows even further.")
-      (DESC "Narrow Passage")
+%<TRAD "Questo è un corridoio lungo e stretto, dove un lungo passaggio nord-sud si
+restringe ancora di più per un breve tratto." "This is a long and narrow corridor where a long north-south passageway
+briefly narrows even further.">)
+      (DESC %<TRAD "Passaggio stretto" "Narrow Passage">)
       (NORTH TO ROUND-ROOM)
       (SOUTH TO MIRROR-ROOM-2)
       (FLAGS RLANDBIT)>
@@ -1909,9 +2036,9 @@ briefly narrows even further.")
 <ROOM WINDING-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a winding passage. It seems that there are only exits
-on the east and north.")
-      (DESC "Winding Passage")
+%<TRAD "Questo è un passaggio tortuoso. Sembra che ci siano uscite solo a est e a nord." "This is a winding passage. It seems that there are only exits
+on the east and north.">)
+      (DESC %<TRAD "Passaggio tortuoso" "Winding Passage">)
       (NORTH TO MIRROR-ROOM-2)
       (EAST TO TINY-CAVE)
       (FLAGS RLANDBIT)>
@@ -1919,9 +2046,9 @@ on the east and north.")
 <ROOM TWISTING-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a winding passage. It seems that there are only exits
-on the east and north.")
-      (DESC "Twisting Passage")
+%<TRAD "Questo è un passaggio tortuoso. Sembra che ci siano uscite solo a est e a nord." "This is a winding passage. It seems that there are only exits
+on the east and north.">)
+      (DESC %<TRAD "Passaggio sinuoso" "Twisting Passage">)
       (NORTH TO MIRROR-ROOM-1)
       (EAST TO SMALL-CAVE)
       (FLAGS RLANDBIT)>
@@ -1929,9 +2056,10 @@ on the east and north.")
 <ROOM ATLANTIS-ROOM
       (IN ROOMS)
       (LDESC
-"This is an ancient room, long under water. There is an exit to
-the south and a staircase leading up.")
-      (DESC "Atlantis Room")
+%<TRAD "Questa è una stanza antica, rimasta a lungo sott'acqua. C'è un'uscita a sud
+e una scala che sale." "This is an ancient room, long under water. There is an exit to
+the south and a staircase leading up.">)
+      (DESC %<TRAD "Stanza di Atlantide" "Atlantis Room">)
       (UP TO SMALL-CAVE)
       (SOUTH TO RESERVOIR-NORTH)
       (FLAGS RLANDBIT)
@@ -1944,9 +2072,10 @@ the south and a staircase leading up.")
 <ROOM EW-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a narrow east-west passageway. There is a narrow stairway
-leading down at the north end of the room.")
-      (DESC "East-West Passage")
+%<TRAD "Questo è un passaggio stretto che va da est a ovest. All'estremità nord
+della stanza c'è una scala stretta che scende." "This is a narrow east-west passageway. There is a narrow stairway
+leading down at the north end of the room.">)
+      (DESC %<TRAD "Passaggio est-ovest" "East-West Passage">)
       (EAST TO ROUND-ROOM)
       (WEST TO TROLL-ROOM)
       (DOWN TO CHASM-ROOM)
@@ -1958,9 +2087,10 @@ leading down at the north end of the room.")
 <ROOM ROUND-ROOM
       (IN ROOMS)
       (LDESC
-"This is a circular stone room with passages in all directions. Several
-of them have unfortunately been blocked by cave-ins.")
-      (DESC "Round Room")
+%<TRAD "Questa è una stanza circolare di pietra, con passaggi in tutte le
+direzioni. Purtroppo parecchi sono stati bloccati da crolli." "This is a circular stone room with passages in all directions. Several
+of them have unfortunately been blocked by cave-ins.">)
+      (DESC %<TRAD "Stanza rotonda" "Round Room">)
       (EAST TO LOUD-ROOM)
       (WEST TO EW-PASSAGE)
       (NORTH TO NS-PASSAGE)
@@ -1970,7 +2100,7 @@ of them have unfortunately been blocked by cave-ins.")
 
 <ROOM DEEP-CANYON
       (IN ROOMS)
-      (DESC "Deep Canyon")
+      (DESC %<TRAD "Canyon profondo" "Deep Canyon">)
       (NW TO RESERVOIR-SOUTH) ;COFFIN-CURE
       (EAST TO DAM-ROOM)
       (SW TO NS-PASSAGE)
@@ -1982,18 +2112,19 @@ of them have unfortunately been blocked by cave-ins.")
 <ROOM DAMP-CAVE
       (IN ROOMS)
       (LDESC
-"This cave has exits to the west and east, and narrows to a crack toward
-the south. The earth is particularly damp here.")
-      (DESC "Damp Cave")
+%<TRAD "Questa grotta ha uscite a ovest e a est, e verso sud si restringe fino a
+diventare una fessura. Qui la terra è particolarmente umida." "This cave has exits to the west and east, and narrows to a crack toward
+the south. The earth is particularly damp here.">)
+      (DESC %<TRAD "Grotta umida" "Damp Cave">)
       (WEST TO LOUD-ROOM)
       (EAST TO WHITE-CLIFFS-NORTH)
-      (SOUTH "It is too narrow for most insects.")
+      (SOUTH %<TRAD "È troppo stretta perfino per gran parte degli insetti." "It is too narrow for most insects.">)
       (FLAGS RLANDBIT)
       (GLOBAL CRACK)>
 
 <ROOM LOUD-ROOM
       (IN ROOMS)
-      (DESC "Loud Room")
+      (DESC %<TRAD "Stanza del frastuono" "Loud Room">)
       (EAST TO DAMP-CAVE)
       (WEST TO ROUND-ROOM)
       (UP TO DEEP-CANYON)
@@ -2004,8 +2135,8 @@ the south. The earth is particularly damp here.")
 <ROOM NS-PASSAGE
       (IN ROOMS)
       (LDESC
-"This is a high north-south passage, which forks to the northeast.")
-      (DESC "North-South Passage")
+%<TRAD "Questo è un passaggio alto che va da nord a sud, e si biforca verso nord-est." "This is a high north-south passage, which forks to the northeast.">)
+      (DESC %<TRAD "Passaggio nord-sud" "North-South Passage">)
       (NORTH TO CHASM-ROOM)
       (NE TO DEEP-CANYON)
       (SOUTH TO ROUND-ROOM)
@@ -2014,14 +2145,15 @@ the south. The earth is particularly damp here.")
 <ROOM CHASM-ROOM
       (IN ROOMS)
       (LDESC
-"A chasm runs southwest to northeast and the path follows it. You are
-on the south side of the chasm, where a crack opens into a passage.")
-      (DESC "Chasm")
+%<TRAD "Un baratro corre da sud-ovest a nord-est, e il sentiero lo segue. Sei sul
+lato sud del baratro, dove una fessura si apre in un passaggio." "A chasm runs southwest to northeast and the path follows it. You are
+on the south side of the chasm, where a crack opens into a passage.">)
+      (DESC %<TRAD "Baratro" "Chasm">)
       (NE TO RESERVOIR-SOUTH)
       (SW TO EW-PASSAGE)
       (UP TO EW-PASSAGE)
       (SOUTH TO NS-PASSAGE)
-      (DOWN "Are you out of your mind?")
+      (DOWN %<TRAD "Sei fuori di testa?" "Are you out of your mind?">)
       (FLAGS RLANDBIT)
       (GLOBAL CRACK STAIRS)
       (PSEUDO "CHASM" CHASM-PSEUDO)>
@@ -2032,12 +2164,12 @@ on the south side of the chasm, where a crack opens into a passage.")
 
 <ROOM ENTRANCE-TO-HADES
       (IN ROOMS)
-      (DESC "Entrance to Hades")
+      (DESC %<TRAD "Ingresso dell'Ade" "Entrance to Hades">)
       (UP TO TINY-CAVE)
       (IN TO LAND-OF-LIVING-DEAD IF LLD-FLAG
-       ELSE "Some invisible force prevents you from passing through the gate.")
+       ELSE %<TRAD "Una forza invisibile ti impedisce di attraversare il cancello." "Some invisible force prevents you from passing through the gate.">)
       (SOUTH TO LAND-OF-LIVING-DEAD IF LLD-FLAG
-       ELSE "Some invisible force prevents you from passing through the gate.")
+       ELSE %<TRAD "Una forza invisibile ti impedisce di attraversare il cancello." "Some invisible force prevents you from passing through the gate.">)
       (ACTION LLD-ROOM)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL BODIES)
@@ -2046,11 +2178,13 @@ on the south side of the chasm, where a crack opens into a passage.")
 <ROOM LAND-OF-LIVING-DEAD
       (IN ROOMS)
       (LDESC
-"You have entered the Land of the Living Dead. Thousands of lost souls
+%<TRAD "Sei entrato nella Terra dei Morti Viventi. Si sentono migliaia di anime
+perdute piangere e lamentarsi. In un angolo sono ammucchiati i resti di
+decine di avventurieri meno fortunati di te. Un passaggio esce verso nord." "You have entered the Land of the Living Dead. Thousands of lost souls
 can be heard weeping and moaning. In the corner are stacked the remains
 of dozens of previous adventurers less fortunate than yourself.
-A passage exits to the north.")
-      (DESC "Land of the Dead")
+A passage exits to the north.">)
+      (DESC %<TRAD "Terra dei morti" "Land of the Dead">)
       (OUT TO ENTRANCE-TO-HADES)
       (NORTH TO ENTRANCE-TO-HADES)
       (FLAGS RLANDBIT ONBIT)
@@ -2063,8 +2197,8 @@ A passage exits to the north.")
 <ROOM ENGRAVINGS-CAVE	;"was CAVE4"
       (IN ROOMS)
       (LDESC
-"You have entered a low cave with passages leading northwest and east.")
-      (DESC "Engravings Cave")
+%<TRAD "Sei entrato in una grotta bassa, con passaggi verso nord-ovest ed est." "You have entered a low cave with passages leading northwest and east.">)
+      (DESC %<TRAD "Grotta delle incisioni" "Engravings Cave">)
       (NW TO ROUND-ROOM)
       (EAST TO DOME-ROOM)
       (FLAGS RLANDBIT)>
@@ -2072,9 +2206,9 @@ A passage exits to the north.")
 <ROOM EGYPT-ROOM	;"was EGYPT"
       (IN ROOMS)
       (LDESC
-"This is a room which looks like an Egyptian tomb. There is an
-ascending staircase to the west.")
-      (DESC "Egyptian Room")
+%<TRAD "Questa stanza sembra una tomba egizia. A ovest c'è una scala che sale." "This is a room which looks like an Egyptian tomb. There is an
+ascending staircase to the west.">)
+      (DESC %<TRAD "Stanza egizia" "Egyptian Room">)
       (WEST TO NORTH-TEMPLE)
       (UP TO NORTH-TEMPLE)
       (FLAGS RLANDBIT)
@@ -2082,18 +2216,18 @@ ascending staircase to the west.")
 
 <ROOM DOME-ROOM	;"was DOME"
       (IN ROOMS)
-      (DESC "Dome Room")
+      (DESC %<TRAD "Stanza della cupola" "Dome Room">)
       (WEST TO ENGRAVINGS-CAVE)
       (DOWN TO TORCH-ROOM
-       IF DOME-FLAG ELSE "You cannot go down without fracturing many bones.")
+       IF DOME-FLAG ELSE %<TRAD "Non puoi scendere senza romperti parecchie ossa." "You cannot go down without fracturing many bones.">)
       (ACTION DOME-ROOM-FCN)
       (FLAGS RLANDBIT)
       (PSEUDO "DOME" DOME-PSEUDO)>
 
 <ROOM TORCH-ROOM
       (IN ROOMS)
-      (DESC "Torch Room")
-      (UP "You cannot reach the rope.")
+      (DESC %<TRAD "Stanza della torcia" "Torch Room">)
+      (UP %<TRAD "Non arrivi alla corda." "You cannot reach the rope.">)
       (SOUTH TO NORTH-TEMPLE)
       (DOWN TO NORTH-TEMPLE)
       (ACTION TORCH-ROOM-FCN)
@@ -2104,12 +2238,15 @@ ascending staircase to the west.")
 <ROOM NORTH-TEMPLE	;"was TEMP1"
       (IN ROOMS)
       (LDESC
-"This is the north end of a large temple. On the east wall is an
+%<TRAD "Questa è l'estremità nord di un grande tempio. Sulla parete est c'è
+un'antica iscrizione, probabilmente una preghiera in una lingua dimenticata
+da tempo. Sotto la preghiera c'è una scala che scende. La parete ovest è di
+granito compatto. L'uscita a nord della stanza passa fra enormi colonne di marmo." "This is the north end of a large temple. On the east wall is an
 ancient inscription, probably a prayer in a long-forgotten language.
 Below the prayer is a staircase leading down. The west wall is solid
 granite. The exit to the north end of the room is through huge
-marble pillars.")
-      (DESC "Temple")
+marble pillars.">)
+      (DESC %<TRAD "Tempio" "Temple">)
       (DOWN TO EGYPT-ROOM)
       (EAST TO EGYPT-ROOM)
       (NORTH TO TORCH-ROOM)
@@ -2123,14 +2260,16 @@ marble pillars.")
       (IN ROOMS)
       (LDESC
 
-"This is the south end of a large temple. In front of you is what
+%<TRAD "Questa è l'estremità sud di un grande tempio. Davanti a te c'è quello che
+sembra un altare. In un angolo c'è un piccolo buco nel pavimento che porta
+nell'oscurità. Probabilmente non riusciresti a risalirlo." "This is the south end of a large temple. In front of you is what
 appears to be an altar. In one corner is a small hole in the floor
-which leads into darkness. You probably could not get back up it.")
-      (DESC "Altar")
+which leads into darkness. You probably could not get back up it.">)
+      (DESC %<TRAD "Altare" "Altar">)
       (NORTH TO NORTH-TEMPLE)
       (DOWN TO TINY-CAVE
        IF COFFIN-CURE
-       ELSE "You haven't a prayer of getting the coffin down there.")
+       ELSE %<TRAD "Non hai la minima speranza di far passare la bara là sotto." "You haven't a prayer of getting the coffin down there.">)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (ACTION SOUTH-TEMPLE-FCN)>
 
@@ -2140,7 +2279,7 @@ which leads into darkness. You probably could not get back up it.")
 
 <ROOM DAM-ROOM	;"was DAM"
       (IN ROOMS)
-      (DESC "Dam")
+      (DESC %<TRAD "Diga" "Dam">)
       (SOUTH TO DEEP-CANYON)
       (DOWN TO DAM-BASE)
       (EAST TO DAM-BASE)
@@ -2153,10 +2292,12 @@ which leads into darkness. You probably could not get back up it.")
 <ROOM DAM-LOBBY	;"was LOBBY"
       (IN ROOMS)
       (LDESC
-"This room appears to have been the waiting room for groups touring
+%<TRAD "Questa stanza sembra essere stata la sala d'attesa per i gruppi in visita
+alla diga. A nord e a est ci sono due porte aperte con la scritta
+\"Privato\", e un sentiero porta verso sud passando sopra la diga." "This room appears to have been the waiting room for groups touring
 the dam. There are open doorways here to the north and east marked
-\"Private\", and there is a path leading south over the top of the dam.")
-      (DESC "Dam Lobby")
+\"Private\", and there is a path leading south over the top of the dam.">)
+      (DESC %<TRAD "Atrio della diga" "Dam Lobby">)
       (SOUTH TO DAM-ROOM)
       (NORTH TO MAINTENANCE-ROOM)
       (EAST TO MAINTENANCE-ROOM)
@@ -2165,12 +2306,15 @@ the dam. There are open doorways here to the north and east marked
 <ROOM MAINTENANCE-ROOM	;"was MAINT"
       (IN ROOMS)
       (LDESC
-"This is what appears to have been the maintenance room for Flood
+%<TRAD "Questa sembra essere stata la sala manutenzione della Diga di Contenimento
+n. 3. A quanto pare la stanza è stata saccheggiata di recente, perché quasi
+tutta l'attrezzatura di valore è sparita. Sulla parete davanti a te c'è una
+fila di pulsanti: blu, giallo, marrone e rosso. Ci sono porte a ovest e a sud." "This is what appears to have been the maintenance room for Flood
 Control Dam #3. Apparently, this room has been ransacked recently, for
 most of the valuable equipment is gone. On the wall in front of you is a
 group of buttons colored blue, yellow, brown, and red. There are doorways to
-the west and south.")
-      (DESC "Maintenance Room")
+the west and south.">)
+      (DESC %<TRAD "Sala manutenzione" "Maintenance Room">)
       (SOUTH TO DAM-LOBBY)
       (WEST TO DAM-LOBBY)
       (FLAGS RLANDBIT)>
@@ -2182,12 +2326,15 @@ the west and south.")
 <ROOM DAM-BASE	;"was DOCK"
       (IN ROOMS)
       (LDESC
-"You are at the base of Flood Control Dam #3, which looms above you
+%<TRAD "Sei alla base della Diga di Contenimento n. 3, che incombe sopra di te, a
+nord. Qui scorre il Fiume Frigido. Lungo il fiume ci sono le Bianche
+Scogliere, che sembrano formare pareti giganti da nord a sud lungo le rive
+del fiume, mentre si snoda verso valle." "You are at the base of Flood Control Dam #3, which looms above you
 and to the north. The river Frigid is flowing by here. Along the
 river are the White Cliffs which seem to form giant walls stretching
 from north to south along the shores of the river as it winds its
-way downstream.")
-      (DESC "Dam Base")
+way downstream.">)
+      (DESC %<TRAD "Base della diga" "Dam Base">)
       (NORTH TO DAM-ROOM)
       (UP TO DAM-ROOM)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -2196,40 +2343,44 @@ way downstream.")
 <ROOM RIVER-1	;"was RIVR1"
       (IN ROOMS)
       (LDESC
-"You are on the Frigid River in the vicinity of the Dam. The river
-flows quietly here. There is a landing on the west shore.")
-      (DESC "Frigid River")
-      (UP "You cannot go upstream due to strong currents.")
+%<TRAD "Sei sul Fiume Frigido, vicino alla diga. Qui il fiume scorre tranquillo.
+Sulla riva ovest c'è un approdo." "You are on the Frigid River in the vicinity of the Dam. The river
+flows quietly here. There is a landing on the west shore.">)
+      (DESC %<TRAD "Fiume Frigido" "Frigid River">)
+      (UP %<TRAD "Non puoi risalire il fiume per via delle forti correnti." "You cannot go upstream due to strong currents.">)
       (WEST TO DAM-BASE)
       (LAND TO DAM-BASE)
       (DOWN TO RIVER-2)
-      (EAST "The White Cliffs prevent your landing here.")
+      (EAST %<TRAD "Le Bianche Scogliere ti impediscono di approdare qui." "The White Cliffs prevent your landing here.">)
       (FLAGS NONLANDBIT SACREDBIT ONBIT)
       (GLOBAL GLOBAL-WATER RIVER)>
 
 <ROOM RIVER-2	;"was RIVR2"
       (IN ROOMS)
       (LDESC
-"The river turns a corner here making it impossible to see the
+%<TRAD "Qui il fiume fa una curva e non si vede più la diga. Sulla riva est
+incombono le Bianche Scogliere, e a ovest dei grossi massi impediscono di
+approdare." "The river turns a corner here making it impossible to see the
 Dam. The White Cliffs loom on the east bank and large rocks prevent
-landing on the west.")
-      (DESC "Frigid River")
-      (UP "You cannot go upstream due to strong currents.")
+landing on the west.">)
+      (DESC %<TRAD "Fiume Frigido" "Frigid River">)
+      (UP %<TRAD "Non puoi risalire il fiume per via delle forti correnti." "You cannot go upstream due to strong currents.">)
       (DOWN TO RIVER-3)
-      (LAND "There is no safe landing spot here.")
-      (EAST "The White Cliffs prevent your landing here.")
-      (WEST "Just in time you steer away from the rocks.")
+      (LAND %<TRAD "Qui non c'è un punto sicuro dove approdare." "There is no safe landing spot here.">)
+      (EAST %<TRAD "Le Bianche Scogliere ti impediscono di approdare qui." "The White Cliffs prevent your landing here.">)
+      (WEST %<TRAD "Appena in tempo, ti allontani dagli scogli." "Just in time you steer away from the rocks.">)
       (FLAGS NONLANDBIT SACREDBIT)
       (GLOBAL GLOBAL-WATER RIVER)>
 
 <ROOM RIVER-3	;"was RIVR3"
       (IN ROOMS)
       (LDESC
-"The river descends here into a valley. There is a narrow beach on the
+%<TRAD "Qui il fiume scende in una valle. Sulla riva ovest, sotto le scogliere, c'è
+una spiaggia stretta. In lontananza si sente un debole rombo." "The river descends here into a valley. There is a narrow beach on the
 west shore below the cliffs. In the distance a faint rumbling can be
-heard.")
-      (DESC "Frigid River")
-      (UP "You cannot go upstream due to strong currents.")
+heard.">)
+      (DESC %<TRAD "Fiume Frigido" "Frigid River">)
+      (UP %<TRAD "Non puoi risalire il fiume per via delle forti correnti." "You cannot go upstream due to strong currents.">)
       (DOWN TO RIVER-4)
       (LAND TO WHITE-CLIFFS-NORTH)
       (WEST TO WHITE-CLIFFS-NORTH)
@@ -2239,12 +2390,14 @@ heard.")
 <ROOM WHITE-CLIFFS-NORTH	;"was WCLF1"
       (IN ROOMS)
       (LDESC
-"You are on a narrow strip of beach which runs along the base of the
+%<TRAD "Sei su una stretta striscia di spiaggia che corre ai piedi delle Bianche
+Scogliere. Un sentiero stretto va verso sud lungo le scogliere, e un
+passaggio angusto porta a ovest dentro le scogliere stesse." "You are on a narrow strip of beach which runs along the base of the
 White Cliffs. There is a narrow path heading south along the Cliffs
-and a tight passage leading west into the cliffs themselves.")
-      (DESC "White Cliffs Beach")
-      (SOUTH TO WHITE-CLIFFS-SOUTH IF DEFLATE ELSE "The path is too narrow.")
-      (WEST TO DAMP-CAVE IF DEFLATE ELSE "The path is too narrow.")
+and a tight passage leading west into the cliffs themselves.">)
+      (DESC %<TRAD "Spiaggia delle Bianche Scogliere" "White Cliffs Beach">)
+      (SOUTH TO WHITE-CLIFFS-SOUTH IF DEFLATE ELSE %<TRAD "Il sentiero è troppo stretto." "The path is too narrow.">)
+      (WEST TO DAMP-CAVE IF DEFLATE ELSE %<TRAD "Il sentiero è troppo stretto." "The path is too narrow.">)
       (ACTION WHITE-CLIFFS-FUNCTION)
       (FLAGS RLANDBIT SACREDBIT)
       (GLOBAL GLOBAL-WATER WHITE-CLIFF RIVER)>
@@ -2252,11 +2405,12 @@ and a tight passage leading west into the cliffs themselves.")
 <ROOM WHITE-CLIFFS-SOUTH	;"was WCLF2"
       (IN ROOMS)
       (LDESC
-"You are on a rocky, narrow strip of beach beside the Cliffs. A
-narrow path leads north along the shore.")
-      (DESC "White Cliffs Beach")
+%<TRAD "Sei su una stretta striscia di spiaggia rocciosa accanto alle scogliere. Un
+sentiero stretto va verso nord lungo la riva." "You are on a rocky, narrow strip of beach beside the Cliffs. A
+narrow path leads north along the shore.">)
+      (DESC %<TRAD "Spiaggia delle Bianche Scogliere" "White Cliffs Beach">)
       (NORTH TO WHITE-CLIFFS-NORTH
-       IF DEFLATE ELSE "The path is too narrow.")
+       IF DEFLATE ELSE %<TRAD "Il sentiero è troppo stretto." "The path is too narrow.">)
       (ACTION WHITE-CLIFFS-FUNCTION)
       (FLAGS RLANDBIT SACREDBIT)
       (GLOBAL GLOBAL-WATER WHITE-CLIFF RIVER)>
@@ -2264,13 +2418,15 @@ narrow path leads north along the shore.")
 <ROOM RIVER-4	;"was RIVR4"
       (IN ROOMS)
       (LDESC
-"The river is running faster here and the sound ahead appears to be
+%<TRAD "Qui il fiume scorre più veloce, e il rumore più avanti sembra quello di
+acqua impetuosa. Sulla riva est c'è una spiaggia sabbiosa. Si vede anche un
+piccolo tratto di spiaggia sotto le scogliere, sulla riva ovest." "The river is running faster here and the sound ahead appears to be
 that of rushing water. On the east shore is a sandy beach. A small
-area of beach can also be seen below the cliffs on the west shore.")
-      (DESC "Frigid River")
-      (UP "You cannot go upstream due to strong currents.")
+area of beach can also be seen below the cliffs on the west shore.">)
+      (DESC %<TRAD "Fiume Frigido" "Frigid River">)
+      (UP %<TRAD "Non puoi risalire il fiume per via delle forti correnti." "You cannot go upstream due to strong currents.">)
       (DOWN TO RIVER-5)
-      (LAND "You can land either to the east or the west.")
+      (LAND %<TRAD "Puoi approdare a est o a ovest." "You can land either to the east or the west.">)
       (WEST TO WHITE-CLIFFS-SOUTH)
       (EAST TO SANDY-BEACH)
       (ACTION RIVR4-ROOM)
@@ -2280,10 +2436,11 @@ area of beach can also be seen below the cliffs on the west shore.")
 <ROOM RIVER-5	;"was RIVR5"
       (IN ROOMS)
       (LDESC
-"The sound of rushing water is nearly unbearable here. On the east
-shore is a large landing area.")
-      (DESC "Frigid River")
-      (UP "You cannot go upstream due to strong currents.")
+%<TRAD "Qui il fragore dell'acqua è quasi insopportabile. Sulla riva est c'è un
+ampio approdo." "The sound of rushing water is nearly unbearable here. On the east
+shore is a large landing area.">)
+      (DESC %<TRAD "Fiume Frigido" "Frigid River">)
+      (UP %<TRAD "Non puoi risalire il fiume per via delle forti correnti." "You cannot go upstream due to strong currents.">)
       (EAST TO SHORE)
       (LAND TO SHORE)
       (FLAGS NONLANDBIT SACREDBIT ONBIT)
@@ -2292,10 +2449,12 @@ shore is a large landing area.")
 <ROOM SHORE	;"was FANTE"
       (IN ROOMS)
       (LDESC
-"You are on the east shore of the river. The water here seems somewhat
+%<TRAD "Sei sulla riva est del fiume. Qui l'acqua sembra piuttosto infida. Un
+sentiero va da nord a sud, e la sua estremità sud gira subito dietro una
+curva stretta." "You are on the east shore of the river. The water here seems somewhat
 treacherous. A path travels from north to south here, the south end
-quickly turning around a sharp corner.")
-      (DESC "Shore")
+quickly turning around a sharp corner.">)
+      (DESC %<TRAD "Riva" "Shore">)
       (NORTH TO SANDY-BEACH)
       (SOUTH TO ARAGAIN-FALLS)
       (FLAGS RLANDBIT SACREDBIT ONBIT)
@@ -2305,10 +2464,12 @@ quickly turning around a sharp corner.")
       (IN ROOMS)
       (LDESC
 
-"You are on a large sandy beach on the east shore of the river, which is
+%<TRAD "Sei su un'ampia spiaggia sabbiosa sulla riva est del fiume, che scorre
+veloce. Un sentiero costeggia il fiume verso sud, e a nord-est c'è un
+passaggio in parte sepolto dalla sabbia." "You are on a large sandy beach on the east shore of the river, which is
 flowing quickly by. A path runs beside the river to the south here, and
-a passage is partially buried in sand to the northeast.")
-      (DESC "Sandy Beach")
+a passage is partially buried in sand to the northeast.">)
+      (DESC %<TRAD "Spiaggia sabbiosa" "Sandy Beach">)
       (NE TO SANDY-CAVE)
       (SOUTH TO SHORE)
       (FLAGS RLANDBIT SACREDBIT)
@@ -2317,16 +2478,16 @@ a passage is partially buried in sand to the northeast.")
 <ROOM SANDY-CAVE	;"was TCAVE"
       (IN ROOMS)
       (LDESC
-"This is a sand-filled cave whose exit is to the southwest.")
-      (DESC "Sandy Cave")
+%<TRAD "Questa è una grotta piena di sabbia, con l'uscita a sud-ovest." "This is a sand-filled cave whose exit is to the southwest.">)
+      (DESC %<TRAD "Grotta sabbiosa" "Sandy Cave">)
       (SW TO SANDY-BEACH)
       (FLAGS RLANDBIT)>
 
 <ROOM ARAGAIN-FALLS	;"was FALLS"
       (IN ROOMS)
-      (DESC "Aragain Falls")
+      (DESC %<TRAD "Cascate Aragain" "Aragain Falls">)
       (WEST TO ON-RAINBOW IF RAINBOW-FLAG)
-      (DOWN "It's a long way...")
+      (DOWN %<TRAD "È un bel salto..." "It's a long way...">)
       (NORTH TO SHORE)
       (UP TO ON-RAINBOW IF RAINBOW-FLAG)
       (ACTION FALLS-ROOM)
@@ -2336,10 +2497,12 @@ a passage is partially buried in sand to the northeast.")
 <ROOM ON-RAINBOW	;"was RAINB"
       (IN ROOMS)
       (LDESC
-"You are on top of a rainbow (I bet you never thought you would walk
+%<TRAD "Sei in cima a un arcobaleno (scommetto che non avresti mai pensato di
+camminare su un arcobaleno), con una vista magnifica sulle cascate. Qui
+l'arcobaleno va da est a ovest." "You are on top of a rainbow (I bet you never thought you would walk
 on a rainbow), with a magnificent view of the Falls. The rainbow
-travels east-west here.")
-      (DESC "On the Rainbow")
+travels east-west here.">)
+      (DESC %<TRAD "Sull'arcobaleno" "On the Rainbow">)
       (WEST TO END-OF-RAINBOW)
       (EAST TO ARAGAIN-FALLS)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -2348,12 +2511,16 @@ travels east-west here.")
 <ROOM END-OF-RAINBOW	;"was POG"
       (IN ROOMS)
       (LDESC
-"You are on a small, rocky beach on the continuation of the Frigid
+%<TRAD "Sei su una piccola spiaggia rocciosa, dove il Fiume Frigido prosegue oltre
+le cascate. La spiaggia è stretta per via delle Bianche Scogliere. Qui il
+canyon del fiume si apre e dall'alto entra la luce del sole. A est un
+arcobaleno passa sopra le cascate, e un sentiero stretto prosegue verso
+sud-ovest." "You are on a small, rocky beach on the continuation of the Frigid
 River past the Falls. The beach is narrow due to the presence of the
 White Cliffs. The river canyon opens here and sunlight shines in
 from above. A rainbow crosses over the falls to the east and a narrow
-path continues to the southwest.")
-      (DESC "End of Rainbow")
+path continues to the southwest.">)
+      (DESC %<TRAD "Fine dell'arcobaleno" "End of Rainbow">)
       (UP TO ON-RAINBOW IF RAINBOW-FLAG)
       (NE TO ON-RAINBOW IF RAINBOW-FLAG)
       (EAST TO ON-RAINBOW IF RAINBOW-FLAG)
@@ -2364,10 +2531,12 @@ path continues to the southwest.")
 <ROOM CANYON-BOTTOM	;"was CLBOT"
       (IN ROOMS)
       (LDESC
-"You are beneath the walls of the river canyon which may be climbable
+%<TRAD "Sei ai piedi delle pareti del canyon del fiume, che qui forse si possono
+scalare. Più in basso scorre la parte minore delle acque delle Cascate
+Aragain. A nord c'è un sentiero stretto." "You are beneath the walls of the river canyon which may be climbable
 here. The lesser part of the runoff of Aragain Falls flows by below.
-To the north is a narrow path.")
-      (DESC "Canyon Bottom")
+To the north is a narrow path.">)
+      (DESC %<TRAD "Fondo del canyon" "Canyon Bottom">)
       (UP TO CLIFF-MIDDLE)
       (NORTH TO END-OF-RAINBOW)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -2376,12 +2545,15 @@ To the north is a narrow path.")
 <ROOM CLIFF-MIDDLE	;"was CLMID"
       (IN ROOMS)
       (LDESC
-"You are on a ledge about halfway up the wall of the river canyon.
+%<TRAD "Sei su una sporgenza a metà circa della parete del canyon. Da qui vedi che
+il flusso principale delle Cascate Aragain si snoda in un passaggio in cui
+non puoi entrare. Sotto di te c'è il fondo del canyon. Sopra di te la parete
+continua, e sembra scalabile." "You are on a ledge about halfway up the wall of the river canyon.
 You can see from here that the main flow from Aragain Falls twists
 along a passage which it is impossible for you to enter. Below you is the
 canyon bottom. Above you is more cliff, which appears
-climbable.")
-      (DESC "Rocky Ledge")
+climbable.">)
+      (DESC %<TRAD "Sporgenza rocciosa" "Rocky Ledge">)
       (UP TO CANYON-VIEW)
       (DOWN TO CANYON-BOTTOM)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
@@ -2390,7 +2562,14 @@ climbable.")
 <ROOM CANYON-VIEW	;"was CLTOP"
       (IN ROOMS)
       (LDESC
-"You are at the top of the Great Canyon on its west wall. From here
+%<TRAD "Sei in cima al Grande Canyon, sulla sua parete ovest. Da qui c'è una vista
+meravigliosa sul canyon e su parte del Fiume Frigido, a monte. Dall'altra
+parte del canyon, le pareti delle Bianche Scogliere si uniscono ai possenti
+bastioni dei Monti Flathead, a est. Seguendo il canyon verso nord, a monte,
+si vedono le Cascate Aragain, arcobaleno compreso. Il possente Fiume Frigido
+sgorga da una grande caverna buia. A ovest e a sud si vede un'immensa
+foresta, che si estende per miglia e miglia. Un sentiero va verso nord-ovest.
+Da qui è possibile scendere nel canyon." "You are at the top of the Great Canyon on its west wall. From here
 there is a marvelous view of the canyon and parts of the Frigid River
 upstream. Across the canyon, the walls of the White Cliffs join the
 mighty ramparts of the Flathead Mountains to the east. Following the
@@ -2398,13 +2577,13 @@ Canyon upstream to the north, Aragain Falls may be seen, complete with
 rainbow. The mighty Frigid River flows out from a great dark cavern. To
 the west and south can be seen an immense forest, stretching for miles
 around. A path leads northwest. It is possible to climb down into
-the canyon from here.")
-      (DESC "Canyon View")
+the canyon from here.">)
+      (DESC %<TRAD "Vista sul canyon" "Canyon View">)
       (EAST TO CLIFF-MIDDLE)
       (DOWN TO CLIFF-MIDDLE)
       (NW TO CLEARING)
       (WEST TO FOREST-3)
-      (SOUTH "Storm-tossed trees block your way.")
+      (SOUTH %<TRAD "Gli alberi sradicati dalla tempesta ti sbarrano la strada." "Storm-tossed trees block your way.">)
       (FLAGS RLANDBIT ONBIT SACREDBIT)
       (GLOBAL CLIMBABLE-CLIFF RIVER RAINBOW)
       (ACTION CANYON-VIEW-F)>
@@ -2413,7 +2592,7 @@ the canyon from here.")
 	 <COND (<AND <==? .RARG ,M-BEG>
 		     <VERB? LEAP>
 		     <NOT ,PRSO>>
-		<JIGS-UP "Nice view, lousy place to jump.">
+		<JIGS-UP %<TRAD "Bel panorama, pessimo posto per saltare." "Nice view, lousy place to jump.">>
 		<RTRUE>)>>
 	       
 
@@ -2425,10 +2604,11 @@ the canyon from here.")
       (IN ROOMS)
       (LDESC
 
-"You are standing at the entrance of what might have been a coal mine.
+%<TRAD "Sei all'ingresso di quella che forse era una miniera di carbone. Il pozzo
+entra nella parete ovest, e c'è un'altra uscita all'estremità sud della stanza." "You are standing at the entrance of what might have been a coal mine.
 The shaft enters the west wall, and there is another exit on the south
-end of the room.")
-      (DESC "Mine Entrance")
+end of the room.">)
+      (DESC %<TRAD "Ingresso della miniera" "Mine Entrance">)
       (SOUTH TO SLIDE-ROOM)
       (IN TO SQUEEKY-ROOM)
       (WEST TO SQUEEKY-ROOM)
@@ -2437,16 +2617,17 @@ end of the room.")
 <ROOM SQUEEKY-ROOM	;"was SQUEE"
       (IN ROOMS)
       (LDESC
-"You are in a small room. Strange squeaky sounds may be heard coming
-from the passage at the north end. You may also escape to the east.")
-      (DESC "Squeaky Room")
+%<TRAD "Sei in una piccola stanza. Dal passaggio all'estremità nord arrivano strani
+squittii. Puoi anche scappare verso est." "You are in a small room. Strange squeaky sounds may be heard coming
+from the passage at the north end. You may also escape to the east.">)
+      (DESC %<TRAD "Stanza degli squittii" "Squeaky Room">)
       (NORTH TO BAT-ROOM)
       (EAST TO MINE-ENTRANCE)
       (FLAGS RLANDBIT)>
 
 <ROOM BAT-ROOM	;"was BATS"
       (IN ROOMS)
-      (DESC "Bat Room")
+      (DESC %<TRAD "Stanza dei pipistrelli" "Bat Room">)
       (SOUTH TO SQUEEKY-ROOM)
       (EAST TO SHAFT-ROOM)
       (ACTION BATS-ROOM)
@@ -2455,12 +2636,15 @@ from the passage at the north end. You may also escape to the east.")
 <ROOM SHAFT-ROOM	;"was TSHAF"
       (IN ROOMS)
       (LDESC
-"This is a large room, in the middle of which is a small shaft
+%<TRAD "Questa è una grande stanza, in mezzo alla quale un piccolo pozzo scende
+nel buio attraverso il pavimento. Le uscite sono a ovest e a nord. Sopra il
+pozzo è costruita un'impalcatura di metallo, a cui è fissata una pesante
+catena di ferro." "This is a large room, in the middle of which is a small shaft
 descending through the floor into darkness below. To the west and
 the north are exits from this room. Constructed over the top of the
-shaft is a metal framework to which a heavy iron chain is attached.")
-      (DESC "Shaft Room")
-      (DOWN "You wouldn't fit and would die if you could.")
+shaft is a metal framework to which a heavy iron chain is attached.">)
+      (DESC %<TRAD "Stanza del pozzo" "Shaft Room">)
+      (DOWN %<TRAD "Non ci entreresti, e se ci entrassi moriresti." "You wouldn't fit and would die if you could.">)
       (WEST TO BAT-ROOM)
       (NORTH TO SMELLY-ROOM)
       (FLAGS RLANDBIT)
@@ -2469,10 +2653,11 @@ shaft is a metal framework to which a heavy iron chain is attached.")
 <ROOM SMELLY-ROOM	;"was SMELL"
       (IN ROOMS)
       (LDESC
-"This is a small nondescript room. However, from the direction
+%<TRAD "Questa è una piccola stanza anonima. Però, dalla direzione di una piccola
+scala che scende, si sente un odore nauseabondo. A sud c'è un tunnel stretto." "This is a small nondescript room. However, from the direction
 of a small descending staircase a foul odor can be detected. To the
-south is a narrow tunnel.")
-      (DESC "Smelly Room")
+south is a narrow tunnel.">)
+      (DESC %<TRAD "Stanza maleodorante" "Smelly Room">)
       (DOWN TO GAS-ROOM)
       (SOUTH TO SHAFT-ROOM)
       (FLAGS RLANDBIT)
@@ -2482,9 +2667,10 @@ south is a narrow tunnel.")
 <ROOM GAS-ROOM	;"was BOOM"
       (IN ROOMS)
       (LDESC
-"This is a small room which smells strongly of coal gas. There is a
-short climb up some stairs and a narrow tunnel leading east.")
-      (DESC "Gas Room")
+%<TRAD "Questa è una piccola stanza che puzza fortemente di gas di carbone. Una
+breve scala sale, e un tunnel stretto porta verso est." "This is a small room which smells strongly of coal gas. There is a
+short climb up some stairs and a narrow tunnel leading east.">)
+      (DESC %<TRAD "Stanza del gas" "Gas Room">)
       (UP TO SMELLY-ROOM)
       (EAST TO MINE-1)
       (ACTION BOOM-ROOM)
@@ -2495,10 +2681,11 @@ short climb up some stairs and a narrow tunnel leading east.")
 <ROOM LADDER-TOP	;"was TLADD"
       (IN ROOMS)
       (LDESC
-"This is a very small room. In the corner is a rickety wooden
+%<TRAD "Questa è una stanza molto piccola. In un angolo c'è una traballante scala a
+pioli di legno, che scende. Forse è sicuro scendere. C'è anche una scala che sale." "This is a very small room. In the corner is a rickety wooden
 ladder, leading downward. It might be safe to descend. There is
-also a staircase leading upward.")
-      (DESC "Ladder Top")
+also a staircase leading upward.">)
+      (DESC %<TRAD "Cima della scala" "Ladder Top">)
       (DOWN TO LADDER-BOTTOM)
       (UP TO MINE-4)
       (FLAGS RLANDBIT)
@@ -2507,10 +2694,11 @@ also a staircase leading upward.")
 <ROOM LADDER-BOTTOM	;"was BLADD"
       (IN ROOMS)
       (LDESC
-"This is a rather wide room. On one side is the bottom of a
+%<TRAD "Questa è una stanza piuttosto ampia. Da un lato c'è il fondo di una stretta
+scala a pioli di legno. A ovest e a sud ci sono passaggi che escono dalla stanza." "This is a rather wide room. On one side is the bottom of a
 narrow wooden ladder. To the west and the south are passages
-leaving the room.")
-      (DESC "Ladder Bottom")
+leaving the room.">)
+      (DESC %<TRAD "Fondo della scala" "Ladder Bottom">)
       (SOUTH TO DEAD-END-5)
       (WEST TO TIMBER-ROOM)
       (UP TO LADDER-TOP)
@@ -2519,47 +2707,51 @@ leaving the room.")
 
 <ROOM DEAD-END-5	;"was DEAD7"
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the mine.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei finito in un vicolo cieco della miniera." "You have come to a dead end in the mine.">)
       (NORTH TO LADDER-BOTTOM)
       (FLAGS RLANDBIT)>
 
 <ROOM TIMBER-ROOM	;"was TIMBE"
       (IN ROOMS)
       (LDESC
-"This is a long and narrow passage, which is cluttered with broken
+%<TRAD "Questo è un passaggio lungo e stretto, ingombro di travi spezzate. Un
+passaggio largo arriva da est e, all'estremità ovest della stanza, diventa un
+passaggio strettissimo. Da ovest arriva una forte corrente d'aria." "This is a long and narrow passage, which is cluttered with broken
 timbers. A wide passage comes from the east and turns at the
 west end of the room into a very narrow passageway. From the west
-comes a strong draft.")
-      (DESC "Timber Room")
+comes a strong draft.">)
+      (DESC %<TRAD "Stanza delle travi" "Timber Room">)
       (EAST TO LADDER-BOTTOM)
       (WEST TO LOWER-SHAFT
        IF EMPTY-HANDED
-       ELSE "You cannot fit through this passage with that load.")
+       ELSE %<TRAD "Con quel carico non riesci a passare da questo passaggio." "You cannot fit through this passage with that load.">)
       (ACTION NO-OBJS)
       (FLAGS RLANDBIT SACREDBIT)>
 
 <ROOM LOWER-SHAFT	;"was BSHAF"
       (IN ROOMS)
       (LDESC
-"This is a small drafty room in which is the bottom of a long
+%<TRAD "Questa è una piccola stanza piena di spifferi, dove si trova il fondo di un
+lungo pozzo. A sud c'è un passaggio e a est un passaggio strettissimo. Nel
+pozzo si vede una pesante catena di ferro." "This is a small drafty room in which is the bottom of a long
 shaft. To the south is a passageway and to the east a very narrow
-passage. In the shaft can be seen a heavy iron chain.")
-      (DESC "Drafty Room")
+passage. In the shaft can be seen a heavy iron chain.">)
+      (DESC %<TRAD "Stanza degli spifferi" "Drafty Room">)
       (SOUTH TO MACHINE-ROOM)
       (OUT TO TIMBER-ROOM
        IF EMPTY-HANDED
-       ELSE "You cannot fit through this passage with that load.")
+       ELSE %<TRAD "Con quel carico non riesci a passare da questo passaggio." "You cannot fit through this passage with that load.">)
       (EAST TO TIMBER-ROOM
        IF EMPTY-HANDED
-       ELSE "You cannot fit through this passage with that load.")
+       ELSE %<TRAD "Con quel carico non riesci a passare da questo passaggio." "You cannot fit through this passage with that load.">)
       (ACTION NO-OBJS)
       (FLAGS RLANDBIT SACREDBIT)
       (PSEUDO "CHAIN" CHAIN-PSEUDO)>
 
 <ROOM MACHINE-ROOM	;"was MACHI"
       (IN ROOMS)
-      (DESC "Machine Room")
+      (DESC %<TRAD "Sala macchine" "Machine Room">)
       (NORTH TO LOWER-SHAFT)
       (ACTION MACHINE-ROOM-FCN)
       (FLAGS RLANDBIT)>
@@ -2570,8 +2762,8 @@ passage. In the shaft can be seen a heavy iron chain.")
 
 <ROOM MINE-1	;"was MINE1"
       (IN ROOMS)
-      (LDESC "This is a nondescript part of a coal mine.")
-      (DESC "Coal Mine")
+      (LDESC %<TRAD "Questa è una parte anonima di una miniera di carbone." "This is a nondescript part of a coal mine.">)
+      (DESC %<TRAD "Miniera di carbone" "Coal Mine">)
       (NORTH TO GAS-ROOM)
       (EAST TO MINE-1)
       (NE TO MINE-2)
@@ -2579,8 +2771,8 @@ passage. In the shaft can be seen a heavy iron chain.")
 
 <ROOM MINE-2	;"was MINE2"
       (IN ROOMS)
-      (LDESC "This is a nondescript part of a coal mine.")
-      (DESC "Coal Mine")
+      (LDESC %<TRAD "Questa è una parte anonima di una miniera di carbone." "This is a nondescript part of a coal mine.">)
+      (DESC %<TRAD "Miniera di carbone" "Coal Mine">)
       (NORTH TO MINE-2)
       (SOUTH TO MINE-1)
       (SE TO MINE-3)
@@ -2588,8 +2780,8 @@ passage. In the shaft can be seen a heavy iron chain.")
 
 <ROOM MINE-3	;"was MINE3"
       (IN ROOMS)
-      (LDESC "This is a nondescript part of a coal mine.")
-      (DESC "Coal Mine")
+      (LDESC %<TRAD "Questa è una parte anonima di una miniera di carbone." "This is a nondescript part of a coal mine.">)
+      (DESC %<TRAD "Miniera di carbone" "Coal Mine">)
       (SOUTH TO MINE-3)
       (SW TO MINE-4)
       (EAST TO MINE-2)
@@ -2597,8 +2789,8 @@ passage. In the shaft can be seen a heavy iron chain.")
 
 <ROOM MINE-4	;"was MINE4"
       (IN ROOMS)
-      (LDESC "This is a nondescript part of a coal mine.")
-      (DESC "Coal Mine")
+      (LDESC %<TRAD "Questa è una parte anonima di una miniera di carbone." "This is a nondescript part of a coal mine.">)
+      (DESC %<TRAD "Miniera di carbone" "Coal Mine">)
       (NORTH TO MINE-3)
       (WEST TO MINE-4)
       (DOWN TO LADDER-TOP)
@@ -2607,12 +2799,15 @@ passage. In the shaft can be seen a heavy iron chain.")
 <ROOM SLIDE-ROOM	;"was SLIDE"
       (IN ROOMS)
       (LDESC
-"This is a small chamber, which appears to have been part of a
+%<TRAD "Questa è una piccola camera, che sembra aver fatto parte di una miniera di
+carbone. Sulla parete sud sono incise nella roccia le parole \"Muro di
+granito\". A est c'è un lungo passaggio, e uno scivolo di metallo ripido
+scende tortuoso. A nord c'è una piccola apertura." "This is a small chamber, which appears to have been part of a
 coal mine. On the south wall of the chamber the letters \"Granite
 Wall\" are etched in the rock. To the east is a long passage, and
 there is a steep metal slide twisting downward. To the north is
-a small opening.")
-      (DESC "Slide Room")
+a small opening.">)
+      (DESC %<TRAD "Stanza dello scivolo" "Slide Room">)
       (EAST TO COLD-PASSAGE)
       (NORTH TO MINE-ENTRANCE)
       (DOWN TO CELLAR)

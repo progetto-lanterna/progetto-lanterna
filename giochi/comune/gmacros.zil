@@ -226,10 +226,10 @@
 	<CURSET 1 2>
 	<PRINTD ,HERE>
 	<CURSET 1 <- .W 21>>
-	<PRINTI "Score: ">
+	<PRINTI "Punti: ">
 	<PRINTN ,SCORE>
 	<CURSET 1 <- .W 9>>
-	<PRINTI "Moves: ">
+	<PRINTI "Mosse: ">
 	<PRINTN ,MOVES>
 	<HLIGHT 0>
 	<SCREEN 0>>)>

@@ -60,6 +60,9 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   qui.», «Porti con te:», «Cosa vuoi prendere?»; restano in inglese stanze,
   punteggio e morte (`1actions.zil`, passo 6). v3 identica byte per byte
   all'originale ZILF, Zork II/III v3 invariati, parser 137/137.
+- **Testi di Zork I** (passo 6): stanze, oggetti, azioni, combattimenti, morte e
+  punteggio in italiano. La soluzione completa (inglese e italiana) arriva a
+  350 punti senza una parola d'inglese; «eco» risolve la Stanza del frastuono.
 - L'interprete in v5 è verificato con l'esempio Cloak of Darkness di ZILF
   (finestra superiore, parser, undo): ok.
 - **Fase 3, Zork I: fatta.** `test/zork1-soluzione.txt` arriva a 350/350 in 403 mosse
@@ -86,6 +89,7 @@ Non verificato:
 - Partite complete: mancano gli script di soluzione.
 
 Prossimi passi (vedi `docs/PIANO.md`):
-1. Passo 6 di `docs/PARSER.md`: testi di stanze, oggetti e azioni (`1dungeon`, `1actions`).
+1. Rigiocare Zork I in italiano e rivedere i testi (passo 6 fatto il 7/12/2026:
+   `1dungeon` e `1actions` tradotti, v5 118 KB).
 2. Soluzioni complete e porting v5 di Zork II e III (stesso metodo).
 3. GitHub (org dedicata, repo pubblico) quando Cristian decide.

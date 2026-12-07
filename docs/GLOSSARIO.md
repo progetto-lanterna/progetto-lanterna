@@ -65,6 +65,93 @@
 | You can't see any X here! | Qui non c'è traccia di «X»! | la parola è quella scritta dal giocatore |
 | lurking grue | grue in agguato | |
 
+## Stanze di Zork I
+
+| Inglese | Italiano |
+|---------|----------|
+| West of House | A ovest della casa |
+| Stone Barrow | Tumulo di pietra |
+| North of House | A nord della casa |
+| South of House | A sud della casa |
+| Behind House | Dietro la casa |
+| Forest | Foresta |
+| Forest Path | Sentiero nella foresta |
+| Up a Tree | Su un albero |
+| Clearing | Radura |
+| Kitchen | Cucina |
+| Attic | Soffitta |
+| Living Room | Soggiorno |
+| Cellar | Cantina |
+| The Troll Room | La stanza del troll |
+| East of Chasm | A est del baratro |
+| Gallery | Galleria |
+| Studio | Studio |
+| Maze | Labirinto |
+| Dead End | Vicolo cieco |
+| Grating Room | Stanza della grata |
+| Cyclops Room | Stanza del ciclope |
+| Strange Passage | Passaggio strano |
+| Treasure Room | Stanza del tesoro |
+| Reservoir South | Bacino, lato sud |
+| Reservoir | Bacino |
+| Reservoir North | Bacino, lato nord |
+| Stream View | Vista sul torrente |
+| Stream | Torrente |
+| Mirror Room | Stanza dello specchio |
+| Cave | Grotta |
+| Cold Passage | Passaggio freddo |
+| Narrow Passage | Passaggio stretto |
+| Winding Passage | Passaggio tortuoso |
+| Twisting Passage | Passaggio sinuoso |
+| Atlantis Room | Stanza di Atlantide |
+| East-West Passage | Passaggio est-ovest |
+| Round Room | Stanza rotonda |
+| Deep Canyon | Canyon profondo |
+| Damp Cave | Grotta umida |
+| Loud Room | Stanza del frastuono |
+| North-South Passage | Passaggio nord-sud |
+| Chasm | Baratro |
+| Entrance to Hades | Ingresso dell'Ade |
+| Land of the Dead | Terra dei morti |
+| Engravings Cave | Grotta delle incisioni |
+| Egyptian Room | Stanza egizia |
+| Dome Room | Stanza della cupola |
+| Torch Room | Stanza della torcia |
+| Temple | Tempio |
+| Altar | Altare |
+| Dam | Diga |
+| Dam Lobby | Atrio della diga |
+| Maintenance Room | Sala manutenzione |
+| Dam Base | Base della diga |
+| Frigid River | Fiume Frigido |
+| White Cliffs Beach | Spiaggia delle Bianche Scogliere |
+| Shore | Riva |
+| Sandy Beach | Spiaggia sabbiosa |
+| Sandy Cave | Grotta sabbiosa |
+| Aragain Falls | Cascate Aragain |
+| On the Rainbow | Sull'arcobaleno |
+| End of Rainbow | Fine dell'arcobaleno |
+| Canyon Bottom | Fondo del canyon |
+| Rocky Ledge | Sporgenza rocciosa |
+| Canyon View | Vista sul canyon |
+| Mine Entrance | Ingresso della miniera |
+| Squeaky Room | Stanza degli squittii |
+| Bat Room | Stanza dei pipistrelli |
+| Shaft Room | Stanza del pozzo |
+| Smelly Room | Stanza maleodorante |
+| Gas Room | Stanza del gas |
+| Ladder Top | Cima della scala |
+| Ladder Bottom | Fondo della scala |
+| Timber Room | Stanza delle travi |
+| Drafty Room | Stanza degli spifferi |
+| Machine Room | Sala macchine |
+| Coal Mine | Miniera di carbone |
+| Slide Room | Stanza dello scivolo |
+
+Altri nomi: Fiume Frigido (Frigid River), Bianche Scogliere (White Cliffs),
+Monti Flathead, Grande Canyon, Cascate Aragain, Diga di Contenimento n. 3 (DC#3),
+Terra dei Morti Viventi, Tumulo di pietra. Comando per la Stanza del frastuono: ECO (o ECHO).
+
 ## Imprecazioni
 
 Letterali, come l'originale (shit, fuck, damn): merda, cazzo, fanculo,
