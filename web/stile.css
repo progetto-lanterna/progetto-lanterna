@@ -200,8 +200,8 @@ select option { background: var(--sfondo); color: var(--testo); }
 }
 #area-mappa { flex: 1; overflow: auto; padding: 1em; }
 #mappa { display: block; font-family: var(--carattere); }
-#mappa .m-passaggi line { stroke: var(--tenue); stroke-width: 2; }
-#mappa .m-passaggi line.m-trat { stroke-dasharray: 5 4; }
+#mappa .m-passaggi path { stroke: var(--tenue); stroke-width: 2; fill: none; }
+#mappa .m-passaggi path.m-trat { stroke-dasharray: 5 4; }
 #mappa .m-etich {
   fill: var(--testo); font-size: 11px; text-anchor: middle;
   stroke: var(--sfondo); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round;
@@ -266,4 +266,5 @@ select option { background: var(--sfondo); color: var(--testo); }
 @media (prefers-reduced-motion: reduce) {
   .marchio::after { animation: none !important; }
 }
-#piede a { color: inherit; }
+#piede a { color: inherit; text-decoration: none; }
+#piede a:hover { color: var(--testo); }

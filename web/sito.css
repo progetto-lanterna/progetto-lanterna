@@ -141,7 +141,7 @@ h2::before { content: "> "; color: var(--tenue); }
 .barra .indietro { flex-basis: 100%; color: var(--oro); text-decoration: none; font-size: .95em; padding: .2em 0; }
 .pagina-testo h1 { color: var(--oro); font-size: 1.6em; margin: .6em 0 .2em; line-height: 1.3; }
 .pagina-testo .sommario { color: var(--tenue); margin-top: 0; }
-.piede a { color: var(--tenue); }
+.piede a { color: var(--tenue); text-decoration: none; }
 .piede a:hover { color: var(--oro); }
 
 /* ---- schede della home, pagina del gioco ----------------------------------- */
