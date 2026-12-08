@@ -1,0 +1,48 @@
+/* Banner dei cookie (CookieConsent v3): usa i colori della pagina, così nel
+   gioco segue il tema scelto (fosforo, ambra, C64...) e nel sito l'oro. */
+#cc-main {
+  --cc-font-family: var(--carattere);
+  --cc-bg: var(--pannello, var(--sfondo));
+  --cc-primary-color: var(--testo);
+  --cc-secondary-color: var(--tenue);
+  --cc-link-color: var(--oro, var(--testo));
+  --cc-modal-border-radius: 0;
+  --cc-btn-border-radius: 0;
+  --cc-overlay-bg: rgba(0, 0, 0, .6);
+
+  --cc-btn-primary-bg: var(--oro, var(--testo));
+  --cc-btn-primary-color: var(--sfondo);
+  --cc-btn-primary-border-color: var(--cc-btn-primary-bg);
+  --cc-btn-primary-hover-bg: var(--testo);
+  --cc-btn-primary-hover-color: var(--sfondo);
+  --cc-btn-primary-hover-border-color: var(--testo);
+
+  --cc-btn-secondary-bg: transparent;
+  --cc-btn-secondary-color: var(--testo);
+  --cc-btn-secondary-border-color: var(--tenue);
+  --cc-btn-secondary-hover-bg: transparent;
+  --cc-btn-secondary-hover-color: var(--oro, var(--testo));
+  --cc-btn-secondary-hover-border-color: var(--oro, var(--testo));
+
+  --cc-separator-border-color: var(--tenue);
+  --cc-toggle-on-bg: var(--oro, var(--testo));
+  --cc-toggle-off-bg: var(--tenue);
+  --cc-toggle-readonly-bg: var(--tenue);
+  --cc-toggle-on-knob-bg: var(--sfondo);
+  --cc-toggle-off-knob-bg: var(--sfondo);
+  --cc-toggle-readonly-knob-bg: var(--sfondo);
+
+  --cc-cookie-category-block-bg: var(--sfondo);
+  --cc-cookie-category-block-border: var(--tenue);
+  --cc-cookie-category-block-hover-bg: var(--sfondo);
+  --cc-cookie-category-block-hover-border: var(--testo);
+  --cc-section-category-border: var(--tenue);
+  --cc-cookie-category-expanded-block-bg: var(--sfondo);
+  --cc-cookie-category-expanded-block-hover-bg: var(--sfondo);
+
+  --cc-footer-bg: var(--sfondo);
+  --cc-footer-color: var(--tenue);
+  --cc-footer-border-color: var(--tenue);
+}
+#cc-main .cm, #cc-main .pm { border: 1px solid var(--tenue); box-shadow: 6px 6px 0 rgba(0, 0, 0, .45); }
+#cc-main .cm__btn, #cc-main .pm__btn { font-weight: bold; letter-spacing: .03em; }

@@ -2,11 +2,31 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Progetto Lanterna: Zork I in italiano</title>
 <meta name="description" content="Zork I: Il Grande Impero Sotterraneo, traduzione amatoriale in italiano giocabile nel browser.">
+<link rel="canonical" href="https://progettolanterna.com/gioca.html?gioco=zork1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Progetto Lanterna">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Zork I: Il Grande Impero Sotterraneo, in italiano">
+<meta property="og:description" content="Gioca a Zork I in italiano nel browser, su telefono e tablet. Gratis.">
+<meta property="og:url" content="https://progettolanterna.com/gioca.html?gioco=zork1">
+<meta property="og:image" content="https://progettolanterna.com/grafica/icone/anteprima.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="stile.css">
+<link rel="stylesheet" href="vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="consenso.css">
 <link rel="icon" type="image/svg+xml" href="grafica/lanterna.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="grafica/icone/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0b07">
+<meta name="apple-mobile-web-app-title" content="Lanterna">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script src="pwa.js" defer></script>
+<script src="vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+<script src="consenso.js" defer></script>
 </head>
 <body class="tema-fosforo">
 <header id="testata">
@@ -14,8 +34,8 @@
     class="m-scritta" role="img" aria-label="Progetto Lanterna"></span></a>
   <nav>
     <button id="b-mappa" title="Mostra o nascondi la mappa (si disegna mentre esplori)" hidden>Mappa</button>
-    <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta salvataggio</button>
-    <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa salvataggio</button>
+    <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta<span class="lungo"> salvataggio</span></button>
+    <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa<span class="lungo"> salvataggio</span></button>
     <select id="tema" title="Colori">
       <option value="tema-fosforo">Fosforo</option>
       <option value="tema-ambra">Ambra</option>
@@ -35,8 +55,9 @@
   <div id="testo"></div>
   <form id="riga" autocomplete="off">
     <input id="comando" type="text" spellcheck="false" autocapitalize="off"
-           autocorrect="off" enterkeyhint="send" aria-label="Comando">
+           autocorrect="off" autocomplete="off" enterkeyhint="send" aria-label="Comando">
   </form>
+  <button id="b-avanti" type="button" hidden>Tocca per continuare</button>
 </main>
 <aside id="pannello-mappa" hidden>
   <div class="m-testata">
@@ -50,9 +71,10 @@
 </aside>
 </div>
 <footer id="piede">
-  Traduzione amatoriale non ufficiale. Sorgenti originali di Infocom (1980),
-  pubblicati da Microsoft con licenza MIT. Scrivi <b>aiuto</b> per i comandi.
-  Si salva con <b>salva</b> e si riprende con <b>carica</b> (nel browser).
+  Traduzione amatoriale non ufficiale.<span class="lungo"> Sorgenti originali di Infocom,
+  pubblicati da Microsoft con licenza MIT.</span> Scrivi <b>aiuto</b> per i comandi.
+  Si salva con <b>salva</b> e si riprende con <b>carica</b><span class="lungo"> (nel browser)</span>.
+  <a href="privacy.html">Privacy</a> · <a href="#" data-cc="show-preferencesModal">Cookie</a>
 </footer>
 <script src="mappa.js"></script>
 <script src="lanterna.js"></script>

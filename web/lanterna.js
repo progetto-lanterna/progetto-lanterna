@@ -209,7 +209,9 @@ function gira() {
       case STATO.NEED_CHAR:
         attesa = "tasto";
         comando.disabled = false;
-        comando.focus();
+        // Sul touch non c'è un «tasto qualsiasi» comodo: un pulsante grande.
+        $("b-avanti").hidden = !touch;
+        if (!touch) comando.focus();
         return;
       case STATO.QUIT:
         attesa = null;
@@ -225,8 +227,21 @@ function gira() {
   }
 }
 
+const touch = matchMedia("(pointer: coarse)").matches;
+
+// Risposta a «premi un tasto».
+function tasto(codice) {
+  attesa = null;
+  $("b-avanti").hidden = true;
+  comando.value = "";
+  w.lt_provide_char(codice);
+  gira();
+}
+$("b-avanti").addEventListener("click", () => { if (attesa === "tasto") tasto(10); });
+
 $("riga").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (attesa === "tasto") { tasto(10); return; }
   if (attesa !== "riga") return;
   const riga = comando.value;
   comando.value = "";
@@ -246,12 +261,12 @@ $("riga").addEventListener("submit", (e) => {
 
 comando.addEventListener("keydown", (e) => {
   if (attesa === "tasto") {
+    // Le tastiere virtuali di Android mandano spesso «Unidentified»: in quel
+    // caso il carattere arriva con l'evento input, qui sotto.
+    if (e.key === "Unidentified" || e.key === "Process") return;
     e.preventDefault();
     const c = e.key === "Enter" ? "\n" : e.key === "Escape" ? "\x1b" : e.key.length === 1 ? e.key : null;
-    if (c === null) return;
-    attesa = null;
-    w.lt_provide_char(c.codePointAt(0));
-    gira();
+    if (c !== null) tasto(c.codePointAt(0));
     return;
   }
   // Cronologia dei comandi con le frecce.
@@ -265,11 +280,28 @@ comando.addEventListener("keydown", (e) => {
   }
 });
 
+comando.addEventListener("input", () => {
+  if (attesa === "tasto" && comando.value) tasto(comando.value.codePointAt(0));
+});
+
 // Un clic in qualunque punto del testo riporta il cursore sulla riga di comando
 // (ma non se si sta selezionando del testo da copiare).
 schermo.addEventListener("click", () => {
+  if (attesa === "tasto" && touch) { tasto(10); return; }
   if (!getSelection().toString()) comando.focus();
 });
+
+// Telefoni e tablet: la pagina occupa solo la parte visibile sopra la tastiera
+// virtuale (iOS non ridimensiona la pagina da solo), e l'ultima riga resta in vista.
+if (window.visualViewport) {
+  const adatta = () => {
+    document.documentElement.style.setProperty("--alt", `${visualViewport.height}px`);
+    if (document.activeElement === comando) scrollTo(0, 0);
+    schermo.scrollTop = schermo.scrollHeight;
+  };
+  visualViewport.addEventListener("resize", adatta);
+  adatta();
+}
 
 $("b-salva").addEventListener("click", esporta);
 $("b-carica").addEventListener("click", () => $("file-carica").click());

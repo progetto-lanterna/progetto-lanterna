@@ -5,8 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Progetto Lanterna: le avventure testuali classiche in italiano</title>
 <meta name="description" content="Il Progetto Lanterna traduce in italiano le avventure testuali storiche rilasciate con licenza libera. Si comincia con la trilogia di Zork, giocabile nel browser.">
+<link rel="canonical" href="https://progettolanterna.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Progetto Lanterna">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Progetto Lanterna: le avventure testuali classiche in italiano">
+<meta property="og:description" content="La Trilogia di Zork tradotta in italiano, giocabile nel browser, su telefono e tablet. Gratis.">
+<meta property="og:url" content="https://progettolanterna.com/">
+<meta property="og:image" content="https://progettolanterna.com/grafica/icone/anteprima.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="sito.css">
+<link rel="stylesheet" href="vendor/cookieconsent/cookieconsent.css">
+<link rel="stylesheet" href="consenso.css">
 <link rel="icon" type="image/svg+xml" href="grafica/lanterna.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="grafica/icone/apple-touch-icon.png">
+<meta name="theme-color" content="#0e0b07">
+<meta name="apple-mobile-web-app-title" content="Lanterna">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="pwa.js" defer></script>
+<script src="vendor/cookieconsent/cookieconsent.umd.js" defer></script>
+<script src="consenso.js" defer></script>
 </head>
 <body>
 
@@ -15,51 +35,71 @@
   <h1><span class="scritta" role="img" aria-label="Progetto Lanterna"></span></h1>
   <p class="motto">Le leggendarie avventure testuali degli anni '80,<br>finalmente in italiano.</p>
   <a class="pulsante grande" href="gioca.html?gioco=zork1">Gioca a Zork I</a>
-  <p class="nota">Nel browser, gratis, senza installare niente.</p>
+  <p class="nota">Nel tuo browser o dove vuoi tu. Gratis.</p>
+  <p class="nota" id="installa" hidden><button class="link" type="button">Installa l'app</button></p>
+  <p class="nota" id="installa-nota" hidden></p>
 </header>
 
 <main>
 
 <section id="progetto">
   <h2>Il progetto</h2>
-  <p>Il Progetto Lanterna porta in italiano le grandi avventure testuali dell'epoca
-  d'oro, partendo da quelle i cui sorgenti sono stati resi pubblici con una licenza
-  libera. Non è una traduzione "sopra" il gioco: i testi sono tradotti direttamente
-  nei sorgenti originali, che poi vengono ricompilati.</p>
-  <p>Tutti i testi sono in italiano e il parser capisce l'italiano di tutti i giorni:
-  articoli, preposizioni articolate, apostrofi, accenti facoltativi. Si gioca dal
-  browser, e presto anche con un'app per PC. I salvataggi sono compresi.</p>
+  <p>C'è stato un tempo in cui i videogiochi erano fatti di sole parole: il gioco
+  ti raccontava dove ti trovavi, tu scrivevi cosa fare, e tutto il resto lo
+  disegnava la fantasia. In Italia, però, quelle parole erano in inglese. Si
+  giocava col dizionario aperto accanto alla tastiera, si provavano verbi a caso
+  finché il gioco non capiva, e certi enigmi restavano lì per settimane solo
+  perché mancava la parola giusta.</p>
+  <p>Il Progetto Lanterna nasce per restituire quei giochi a chi non ha mai potuto
+  goderseli fino in fondo, e per farli scoprire a chi allora non c'era. Da quando
+  Microsoft ne ha liberato i sorgenti, Zork si può tradurre dall'interno, riga per
+  riga, e ricompilare. Il gioco è quello di allora, ma adesso parla italiano e
+  soprattutto lo capisce: scrivi «apri la cassetta» o «prendi l'ascia», come ti viene.</p>
+  <p>Si gioca nel browser, sul telefono, sul tablet, anche senza connessione.
+  La lampada è accesa: la casa bianca ti aspetta.</p>
 </section>
 
 <section id="giochi">
-  <h2>La trilogia del Grande Impero Sotterraneo</h2>
-  <p>Nel novembre 2025 Microsoft ha pubblicato con licenza MIT i sorgenti originali
-  di Zork I, II e III, i classici di Infocom del 1980-1982. Sono i primi titoli del progetto.</p>
+  <h2>La Trilogia di Zork</h2>
+  <p>Tre giochi usciti fra il 1980 e il 1982, un unico mondo sotterraneo. Ognuno
+  si può giocare da solo, ma chi li affronta in ordine scoprirà che le profondità
+  hanno ancora qualcosa da dire.</p>
 
   <div class="schede">
     <article class="scheda">
       <img class="copertina" src="grafica/copertina-zork1.svg" alt="Zork I">
-      <h3>Il Grande Impero Sotterraneo</h3>
-      <p>Davanti a una casa bianca abbandonata, con la porta sbarrata, comincia la
-      discesa in un mondo sotterraneo di caverne, fiumi e labirinti. Con una lampada
-      e un po' di coraggio, dovrai riportare alla luce i suoi tesori.</p>
+      <h3><a href="zork1.html">Il Grande Impero Sotterraneo</a></h3>
+      <p>Una casa bianca ai margini di una foresta nasconde una delle vie d'accesso
+      a un antico impero sotterraneo. Un Avventuriero senza nome si appresta a
+      esplorarne le profondità in cerca di gloria e ricchezza. Soprattutto ricchezza.</p>
+      <p>Riuscirà il nostro «eroe» a recuperare i 20 tesori nascosti nelle profondità
+      della terra, superando infidi trabocchetti, spietati avversari e diabolici labirinti?</p>
       <p class="stato pronto">Disponibile</p>
-      <a class="pulsante" href="gioca.html?gioco=zork1">Gioca</a>
+      <p class="azioni"><a class="pulsante" href="gioca.html?gioco=zork1">Gioca</a>
+      <a href="zork1.html">Scopri di più</a></p>
     </article>
 
     <article class="scheda in-arrivo">
       <img class="copertina" src="grafica/copertina-zork2.svg" alt="Zork II">
       <h3>Lo Stregone di Frobozz</h3>
-      <p>Più in profondità si stende il regno di uno stregone capriccioso, che non ama
-      gli intrusi. Nuovi enigmi, nuove creature e un potere antico da sfidare.</p>
-      <p class="stato">In lavorazione</p>
+      <p>Più in basso, dove l'impero sotterraneo si fa ancora più strano, vive lo
+      Stregone di Frobozz. Un tempo era un mago potente; oggi è un vecchietto
+      svanito che si diverte a spuntare dal nulla e a lanciare incantesimi sugli
+      intrusi. Che, purtroppo, funzionano ancora.</p>
+      <p>Riuscirà il nostro «eroe» a mettere le mani sui tesori dello Stregone senza
+      farsi trasformare in qualcosa di imbarazzante?</p>
+      <p class="stato">Il prossimo</p>
     </article>
 
     <article class="scheda in-arrivo">
       <img class="copertina" src="grafica/copertina-zork3.svg" alt="Zork III">
       <h3>Il Signore del Sotterraneo</h3>
-      <p>Nel cuore più remoto del sotterraneo qualcuno ti osserva e ti mette alla
-      prova. Il capitolo finale della trilogia, il più misterioso.</p>
+      <p>Nel punto più profondo dell'impero, dove anche le leggende si fanno vaghe,
+      l'Avventuriero scopre che qualcuno lo osserva fin dall'inizio. È il Signore
+      del Sotterraneo, e sta cercando un successore.</p>
+      <p>Stavolta niente tesori da accumulare, solo prove da superare. Riuscirà il
+      nostro «eroe» a dimostrarsi degno, o finirà dimenticato in fondo a un corridoio
+      come tanti prima di lui?</p>
       <p class="stato">In arrivo</p>
     </article>
   </div>
@@ -73,24 +113,18 @@
     <div><span class="k"><code>guarda</code></span><span>descrive il luogo (anche <code>l</code>)</span></div>
     <div><span class="k"><code>nord</code>, <code>vai a est</code></span><span>per muoverti (anche <code>n</code>, <code>e</code>, <code>su</code>, <code>giù</code>…)</span></div>
     <div><span class="k"><code>apri la cassetta</code></span><span>verbo e oggetto, come parleresti</span></div>
-    <div><span class="k"><code>prendi tutto</code></span><span>raccoglie quello che c'è</span></div>
     <div><span class="k"><code>inventario</code></span><span>cosa porti con te (anche <code>i</code>)</span></div>
-    <div><span class="k"><code>salva</code>, <code>carica</code></span><span>salvataggio nel browser</span></div>
-    <div><span class="k"><code>aiuto</code></span><span>l'elenco dei comandi</span></div>
   </div>
-  <ul class="extra">
-    <li><b>Mappa automatica</b>: si disegna da sola mentre esplori, e mostra solo quello che hai visto.</li>
-    <li><b>Temi</b>: fosforo verde, ambra, carta, oppure i colori di Amiga, Commodore 64, MS-DOS e ZX Spectrum.</li>
-    <li><b>Salvataggi</b>: restano nel browser; puoi esportarli in un file e riprenderli su un altro computer. Il formato è quello standard (Quetzal), compatibile con gli altri interpreti.</li>
-    <li><b>Comandi in inglese</b>: chi conosce l'originale può continuare a scrivere <code>north</code> o <code>take lamp</code>.</li>
-  </ul>
+  <p>Mappa automatica, temi d'epoca, salvataggi, consigli per chi comincia:
+  <a href="come-si-gioca.html">leggi la guida completa</a>.</p>
 </section>
 
 <section id="licenze">
   <h2>Licenze e crediti</h2>
-  <p><b>Traduzione amatoriale non ufficiale.</b> Il Progetto Lanterna non è affiliato
-  a Microsoft, Activision o Infocom. "Zork" è un marchio dei rispettivi proprietari
-  ed è usato solo per identificare i giochi tradotti.</p>
+  <p><b>Traduzione amatoriale non ufficiale.</b> Il Progetto Lanterna è un omaggio a
+  dei capolavori del passato, fatto per passione e senza scopo di lucro. Non è
+  affiliato a Microsoft, Activision o Infocom. ZORK è un marchio registrato di
+  Activision ed è usato solo per identificare i giochi tradotti.</p>
   <ul>
     <li>Giochi originali: Infocom (1980-1982), di Marc Blank e Dave Lebling, dallo Zork del MIT (1977) di Tim Anderson, Marc Blank, Bruce Daniels e Dave Lebling.</li>
     <li>Sorgenti dei giochi: Copyright (c) 2025 Microsoft, licenza MIT.</li>
@@ -102,8 +136,31 @@
 </main>
 
 <footer class="piede">
-  <img src="grafica/lanterna.svg" alt="" width="18" height="24">
-  Progetto Lanterna, 2026
+  <div class="condividi">
+    <p>Ti è piaciuto? Passa la lanterna.</p>
+    <div class="social">
+      <button type="button" data-condividi hidden>Condividi…</button>
+      <a data-social="whatsapp" href="#">WhatsApp</a>
+      <a data-social="telegram" href="#">Telegram</a>
+      <a data-social="facebook" href="#">Facebook</a>
+      <a data-social="x" href="#">X (Twitter)</a>
+      <a data-social="bluesky" href="#">Bluesky</a>
+      <a data-social="email" href="#">Email</a>
+      <button type="button" data-copia>Copia link</button>
+    </div>
+  </div>
+  <nav class="link-piede">
+    <a href="come-si-gioca.html">Come si gioca</a> ·
+    <a href="domande.html">Domande</a> ·
+    <a href="diario.html">Diario</a> ·
+    <a href="contatti.html">Contatti</a> ·
+    <a href="privacy.html">Privacy</a> ·
+    <a href="#" data-cc="show-preferencesModal">Preferenze cookie</a>
+  </nav>
+  <p class="firma"><img src="grafica/lanterna.svg" alt="" width="18" height="24">
+  Licenza MIT. © 2026 <a href="https://cristiancastellari.it">Cristian Castellari</a>.
+  Traduzione amatoriale non ufficiale, non affiliata con Microsoft, Activision o Infocom.</p>
 </footer>
+<script src="condividi.js"></script>
 </body>
 </html>

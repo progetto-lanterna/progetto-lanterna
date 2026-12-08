@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>È buio pesto · Progetto Lanterna</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/sito.css">
+<link rel="icon" type="image/svg+xml" href="/grafica/lanterna.svg">
+<meta name="theme-color" content="#0e0b07">
+<style>
+  /* La lanterna è spenta; passando sul pulsante (o toccandolo) si accende. */
+  .buio { background: none; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; }
+  .lanterne { position: relative; display: inline-block; width: 96px; height: 128px; }
+  .lanterne img { position: absolute; inset: 0; width: 96px; height: 128px; image-rendering: pixelated; transition: opacity .4s; }
+  .lanterne .accesa { opacity: 0; filter: drop-shadow(0 0 22px rgba(255, 180, 60, .6)); }
+  .buio:has(.pulsante:hover, .pulsante:focus-visible, .pulsante:active) .accesa { opacity: 1; }
+  .buio .motto { color: var(--tenue); }
+</style>
+</head>
+<body>
+<header class="eroe buio">
+  <span class="lanterne" aria-hidden="true">
+    <img class="spenta" src="/grafica/lanterna-spenta.svg" alt="">
+    <img class="accesa" src="/grafica/lanterna.svg" alt="">
+  </span>
+  <p class="motto">È buio pesto.<br>Rischi di essere divorato da un grue.</p>
+  <p class="nota">La pagina che cercavi non c'è (errore 404).</p>
+  <a class="pulsante grande" href="/">Accendi la lanterna</a>
+</header>
+</body>
+</html>

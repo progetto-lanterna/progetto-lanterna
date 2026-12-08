@@ -1,0 +1,23 @@
+{
+  "name": "Progetto Lanterna",
+  "short_name": "Lanterna",
+  "description": "Le avventure testuali classiche in italiano: la Trilogia di Zork, giocabile anche offline.",
+  "lang": "it",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e0b07",
+  "theme_color": "#0e0b07",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "grafica/icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "grafica/icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "grafica/icone/icona-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Gioca a Zork I", "short_name": "Zork I", "url": "gioca.html?gioco=zork1",
+      "icons": [{ "src": "grafica/icone/icona-192.png", "sizes": "192x192" }] }
+  ]
+}

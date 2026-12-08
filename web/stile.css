@@ -17,8 +17,12 @@
 
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   display: flex; flex-direction: column;
+  /* --alt: l'altezza visibile sopra la tastiera virtuale (lanterna.js). */
+  height: var(--alt, 100dvh); overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: var(--bordo, var(--sfondo)); color: var(--testo);
   font-family: var(--carattere); font-size: 17px; line-height: 1.45;
 }
@@ -50,8 +54,10 @@ body {
 /* Una versione del titolo per tipo di macchina: si vede solo quella del tema. */
 .titolo-gioco > .t-v-pixel, .titolo-gioco > pre { display: none; }
 .titolo-gioco pre { margin: 0 auto; width: max-content; max-width: 100%; text-align: left; overflow: hidden; }
-.t-v-blocchi { font-size: 22px; line-height: 1; }
-.t-v-dos { font-size: 9px; line-height: 1; color: #ffffff; }
+/* Sugli schermi stretti i titoli rimpiccioliscono invece di essere tagliati
+   (37 e 74 caratteri di larghezza, un carattere monospace è circa 0,6em). */
+.t-v-blocchi { font-size: min(22px, 3.9vw); line-height: 1; }
+.t-v-dos { font-size: min(9px, 1.95vw); line-height: 1; color: #ffffff; }
 .t-v-dos .retino { color: #555555; }
 .t-v-hash { font-size: 14px; line-height: 1.15; }
 
@@ -117,6 +123,9 @@ select option { background: var(--sfondo); color: var(--testo); }
   width: 70%; padding: 0; caret-color: var(--testo);
 }
 #comando:disabled { display: none; }
+/* «Premi un tasto» su telefoni e tablet. */
+#b-avanti { display: block; margin: 1em auto; padding: .6em 1.4em; font-size: 15px; }
+#b-avanti[hidden] { display: none; }
 
 #piede {
   font-size: 12px; color: var(--tenue); padding: .4em 1em;
@@ -149,13 +158,29 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
 
 @media (max-width: 800px) {
-  #pannello-mappa { position: fixed; inset: 0; width: auto; z-index: 10; border: none; }
+  #pannello-mappa {
+    position: fixed; inset: 0; bottom: auto; height: var(--alt, 100dvh); width: auto; min-width: 0;
+    z-index: 10; border: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
 }
 
 @media (max-width: 600px) {
   body { font-size: 15px; }
-  #testata { flex-direction: column; align-items: flex-start; gap: .3em; }
+  #testata { flex-wrap: wrap; gap: .4em; padding: .4em .7em; }
+  .m-scritta { width: 150px; height: 11px; }
+  nav { gap: .35em; }
+  #schermo { padding: .7em; }
   #comando { width: 90%; }
+  .lungo { display: none; }
+  #piede { padding: .3em .7em; font-size: 11px; }
+}
+/* Touch: bersagli più grandi da toccare, e 16px nel campo di testo perché
+   iOS altrimenti ingrandisce la pagina quando lo si tocca. */
+@media (pointer: coarse) {
+  #comando { font-size: max(16px, 1em); }
+  button, select { min-height: 36px; font-size: 14px; }
+  .m-testata button { min-width: 36px; }
 }
 
 /* ---- Tocchi distintivi dei temi d'epoca (disegnati da noi, niente loghi ufficiali) ---- */
@@ -185,3 +210,4 @@ select option { background: var(--sfondo); color: var(--testo); }
 @media (prefers-reduced-motion: reduce) {
   .marchio::after { animation: none !important; }
 }
+#piede a { color: inherit; }

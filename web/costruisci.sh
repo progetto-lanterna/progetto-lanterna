@@ -14,8 +14,11 @@ GIOCHI="zork1"
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
-cp web/index.html web/gioca.html web/sito.css web/stile.css web/lanterna.js web/mappa.js dist/
-mkdir -p dist/grafica && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
+cp web/*.html web/*.css web/*.js web/manifest.webmanifest web/robots.txt web/sitemap.xml dist/
+rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
+cp -r web/vendor dist/
+mkdir -p dist/grafica/icone && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
+cp web/grafica/icone/*.png dist/grafica/icone/
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do
@@ -30,4 +33,12 @@ for G in $GIOCHI; do
   [ -n "$N" ] || { echo "HERE non trovata in ${G}_data.zap"; exit 1; }
   echo "{ \"here\": $((N - 1)) }" > "dist/giochi/$G.json"
 done
+
+# Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e
+# una versione che cambia quando cambia qualunque file.
+FILE=$(cd dist && find . -type f | sed 's#^\./##' | sort)
+VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
+ELENCO=$(echo "$FILE" | sed 's/.*/"&"/' | paste -sd, -)
+sed -e "s/__VERSIONE__/$VERSIONE/" -e "s#__FILE__#[$ELENCO]#" web/sw.js > dist/sw.js
+echo "service worker: versione $VERSIONE, $(echo "$FILE" | wc -l) file"
 ls -l dist dist/giochi
