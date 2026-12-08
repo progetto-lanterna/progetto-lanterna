@@ -70,13 +70,44 @@ function stampa(s, classe) {
 // Stili della Z-machine (bit) → classi CSS.
 const STILI = [[1, "s-inv"], [2, "s-gr"], [4, "s-cor"], [8, "s-fisso"]];
 
+// Giochi con il titolo in pixel art (web/grafica/<gioco>.svg).
+const TITOLI = { zork1: "ZORK I" };
+let titolo = null;   // il riquadro del titolo, in attesa del sottotitolo
+
+// Il titolo fatto di # (testo a spaziatura fissa, stile 8) diventa l'immagine;
+// la riga «ZORK I: sottotitolo» che lo segue va centrata sotto.
+function mostraTitolo() {
+  const d = document.createElement("div");
+  d.className = "titolo-gioco";
+  d.innerHTML = `<span class="t-ombra"><span class="t-logo" role="img"></span></span><span class="t-sotto"></span>`;
+  d.querySelector(".t-logo").style.setProperty("--logo", `url("grafica/${GIOCO}.svg")`);
+  d.querySelector(".t-logo").setAttribute("aria-label", TITOLI[GIOCO]);
+  testo.appendChild(d);
+  titolo = d;
+}
+
+function sottotitolo(s) {
+  const m = s.match(/^\s*[^:\n]*:\s*([^\n]+)\n+/);
+  if (titolo && m) {
+    titolo.querySelector(".t-sotto").textContent = m[1];
+    s = s.slice(m[0].length);
+  }
+  titolo = null;
+  return s;
+}
+
 // Testo con stili: pezzi [stile u8][lunghezza u32 LE][UTF-8] (vedi lt_output_styled).
 function stampaConStili(b) {
   const dv = new DataView(b.buffer);
   for (let i = 0; i < b.length;) {
     const st = b[i], n = dv.getUint32(i + 1, true);
-    const s = utf8out.decode(b.subarray(i + 5, i + 5 + n));
+    let s = utf8out.decode(b.subarray(i + 5, i + 5 + n));
     i += 5 + n;
+    if (st & 8 && TITOLI[GIOCO] && /#####/.test(s)) {
+      mostraTitolo();
+      continue;
+    }
+    if (titolo && s.trim()) s = sottotitolo(s);
     stampa(s, STILI.filter(([bit]) => st & bit).map(([, c]) => c).join(" "));
   }
 }

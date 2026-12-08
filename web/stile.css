@@ -28,7 +28,29 @@ body {
   display: flex; align-items: center; justify-content: space-between; gap: 1em;
   padding: .35em 1em; border-bottom: 1px solid var(--tenue); font-size: 14px;
 }
-.marchio { letter-spacing: .15em; text-transform: uppercase; font-weight: bold; }
+/* Il logo: la lanterna a colori e la scritta in pixel art, che prende il
+   colore del tema (è una maschera: web/grafica/genera.py). */
+.marchio { display: inline-flex; align-items: center; white-space: pre; }
+.m-lanterna { height: 28px; width: 21px; image-rendering: pixelated; margin-right: .7em; }
+.m-scritta {
+  display: inline-block; width: 198px; height: 14px; background: currentColor;
+  -webkit-mask: url("grafica/scritta.svg") center / contain no-repeat;
+  mask: url("grafica/scritta.svg") center / contain no-repeat;
+}
+
+/* Titolo del gioco in pixel art, al posto di quello fatto di # (stile 8). */
+.titolo-gioco { display: block; text-align: center; margin: .8em 0 1.6em; }
+.titolo-gioco .t-ombra { display: inline-block; filter: drop-shadow(5px 5px 0 var(--tenue)); }
+.titolo-gioco .t-logo {
+  display: block; width: 370px; max-width: 80vw; aspect-ratio: 74 / 14; background: var(--testo);
+  -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
+}
+.titolo-gioco .t-sotto { display: block; margin-top: .9em; letter-spacing: .08em; }
+/* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
+.tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
+.tema-fosforo .titolo-gioco .t-ombra, .tema-ambra .titolo-gioco .t-ombra {
+  filter: drop-shadow(5px 5px 0 var(--tenue)) drop-shadow(0 0 6px color-mix(in srgb, var(--testo) 40%, transparent));
+}
 nav { display: flex; gap: .5em; flex-wrap: wrap; }
 button, select {
   font: inherit; font-size: 13px; color: var(--testo); background: transparent;
@@ -131,7 +153,6 @@ select option { background: var(--sfondo); color: var(--testo); }
 .tema-c64 .marchio::after  { content: " ****"; }
 
 /* MS-DOS: il nome come un prompt e il cursore a trattino basso. */
-.tema-msdos .marchio { text-transform: none; letter-spacing: 0; }
 .tema-msdos .marchio::before { content: "C:\\> "; }
 .tema-msdos .marchio::after { content: "_"; animation: lampeggia 1s steps(1) infinite; }
 @keyframes lampeggia { 50% { opacity: 0; } }
