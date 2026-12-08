@@ -423,7 +423,7 @@ async function avvia() {
       const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
       if (Number.isInteger(info.here)) {
         globaleQui = info.here;
-        mappa = creaMappa($("mappa"), `lanterna:${GIOCO}:mappa`);
+        mappa = creaMappa($("mappa"), `lanterna:${GIOCO}:mappa`, info.stanze);
         $("b-mappa").hidden = false;
         if (localStorage.getItem(CHIAVE_MAPPA_APERTA) === "1") mostraMappa(true);
       }

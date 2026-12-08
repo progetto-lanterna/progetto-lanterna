@@ -10,6 +10,7 @@ set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
 GIOCHI="zork1"
+PY=$(command -v python || command -v python3)
 
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
@@ -31,7 +32,9 @@ for G in $GIOCHI; do
   # giocatore), contando le .GVAR nell'ordine in cui ZILF le dichiara.
   N=$(grep -E '^\s*\.GVAR ' "$DIR/${G}_data.zap" | grep -n -E '\.GVAR HERE=' | cut -d: -f1)
   [ -n "$N" ] || { echo "HERE non trovata in ${G}_data.zap"; exit 1; }
-  echo "{ \"here\": $((N - 1)) }" > "dist/giochi/$G.json"
+  # Le posizioni dei luoghi (web/mappe/<gioco>.txt, per nome ZIL) diventano
+  # numeri di oggetto: l'ordine delle .OBJECT nel file di dati di ZILF.
+  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1)) > "dist/giochi/$G.json"
 done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e

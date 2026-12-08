@@ -1,0 +1,114 @@
+# Progetto Lanterna: posizioni dei luoghi di Zork I sulla mappa.
+# NOME X Y  (griglia; X cresce verso est, Y verso sud).
+# Casa e foresta sono fatte a mano; il resto viene da web/mappe/disponi.py,
+# poi ritoccato. La mappa del sito mostra solo i luoghi già visitati.
+WEST-OF-HOUSE 1 3  # A ovest della casa
+STONE-BARROW 0 4  # Tumulo di pietra
+NORTH-OF-HOUSE 2 2  # A nord della casa
+SOUTH-OF-HOUSE 2 4  # A sud della casa
+EAST-OF-HOUSE 3 3  # Dietro la casa
+FOREST-1 0 3  # Foresta
+FOREST-2 4 2  # Foresta
+MOUNTAINS 5 2  # Foresta
+FOREST-3 4 4  # Foresta
+PATH 2 1  # Sentiero nella foresta
+UP-A-TREE 3 1  # Su un albero
+GRATING-CLEARING 2 0  # Radura
+CLEARING 4 3  # Radura
+KITCHEN 2 3  # Cucina
+ATTIC 3 2  # Soffitta
+LIVING-ROOM 1 2  # Soggiorno
+CELLAR 7 11  # Cantina
+TROLL-ROOM 7 10  # La stanza del troll
+EAST-OF-CHASM 7 12  # A est del baratro
+GALLERY 8 12  # Galleria
+STUDIO 8 11  # Studio
+MAZE-1 6 10  # Labirinto
+MAZE-2 6 11  # Labirinto
+MAZE-3 5 11  # Labirinto
+MAZE-4 5 10  # Labirinto
+DEAD-END-1 5 9  # Vicolo cieco
+MAZE-5 3 9  # Labirinto
+DEAD-END-2 4 9  # Vicolo cieco
+MAZE-6 2 10  # Labirinto
+MAZE-7 3 10  # Labirinto
+MAZE-8 4 10  # Labirinto
+DEAD-END-3 4 11  # Vicolo cieco
+MAZE-9 2 8  # Labirinto
+MAZE-10 3 8  # Labirinto
+MAZE-11 2 7  # Labirinto
+GRATING-ROOM 4 7  # Stanza della grata
+MAZE-12 1 8  # Labirinto
+DEAD-END-4 1 7  # Vicolo cieco
+MAZE-13 3 7  # Labirinto
+MAZE-14 2 11  # Labirinto
+MAZE-15 3 11  # Labirinto
+CYCLOPS-ROOM 4 12  # Stanza del ciclope
+STRANGE-PASSAGE 5 12  # Passaggio strano
+TREASURE-ROOM 3 12  # Stanza del tesoro
+RESERVOIR-SOUTH 10 8  # Bacino, lato sud
+RESERVOIR 10 7  # Bacino
+RESERVOIR-NORTH 10 6  # Bacino, lato nord
+STREAM-VIEW 9 8  # Vista sul torrente
+IN-STREAM 9 7  # Torrente
+MIRROR-ROOM-1 8 14  # Stanza dello specchio
+MIRROR-ROOM-2 10 13  # Stanza dello specchio
+SMALL-CAVE 9 14  # Grotta
+TINY-CAVE 10 14  # Grotta
+COLD-PASSAGE 8 13  # Passaggio freddo
+NARROW-PASSAGE 10 12  # Passaggio stretto
+WINDING-PASSAGE 9 13  # Passaggio tortuoso
+TWISTING-PASSAGE 8 15  # Passaggio sinuoso
+ATLANTIS-ROOM 10 5  # Stanza di Atlantide
+EW-PASSAGE 8 10  # Passaggio est-ovest
+ROUND-ROOM 10 11  # Stanza rotonda
+DEEP-CANYON 11 9  # Canyon profondo
+DAMP-CAVE 12 11  # Grotta umida
+LOUD-ROOM 11 11  # Stanza del frastuono
+NS-PASSAGE 10 10  # Passaggio nord-sud
+CHASM-ROOM 9 9  # Baratro
+ENTRANCE-TO-HADES 7 17  # Ingresso dell'Ade
+LAND-OF-LIVING-DEAD 7 18  # Terra dei morti
+ENGRAVINGS-CAVE 11 12  # Grotta delle incisioni
+EGYPT-ROOM 12 14  # Stanza egizia
+DOME-ROOM 12 12  # Stanza della cupola
+TORCH-ROOM 11 13  # Stanza della torcia
+NORTH-TEMPLE 11 14  # Tempio
+SOUTH-TEMPLE 11 15  # Altare
+DAM-ROOM 11 8  # Diga
+DAM-LOBBY 11 7  # Atrio della diga
+MAINTENANCE-ROOM 12 7  # Sala manutenzione
+DAM-BASE 12 8  # Base della diga
+RIVER-1 13 8  # Fiume Frigido
+RIVER-2 15 10  # Fiume Frigido
+RIVER-3 14 11  # Fiume Frigido
+WHITE-CLIFFS-NORTH 13 11  # Spiaggia delle Bianche Scogliere
+WHITE-CLIFFS-SOUTH 13 12  # Spiaggia delle Bianche Scogliere
+RIVER-4 14 12  # Fiume Frigido
+RIVER-5 14 13  # Fiume Frigido
+SHORE 15 13  # Riva
+SANDY-BEACH 15 12  # Spiaggia sabbiosa
+SANDY-CAVE 16 11  # Grotta sabbiosa
+ARAGAIN-FALLS 9 4  # Cascate Aragain
+ON-RAINBOW 8 4  # Sull'arcobaleno
+END-OF-RAINBOW 7 4  # Fine dell'arcobaleno
+CANYON-BOTTOM 7 5  # Fondo del canyon
+CLIFF-MIDDLE 6 4  # Sporgenza rocciosa
+CANYON-VIEW 5 4  # Vista sul canyon
+MINE-ENTRANCE 5 17  # Ingresso della miniera
+SQUEEKY-ROOM 4 17  # Stanza degli squittii
+BAT-ROOM 4 16  # Stanza dei pipistrelli
+SHAFT-ROOM 5 16  # Stanza del pozzo
+SMELLY-ROOM 5 15  # Stanza maleodorante
+GAS-ROOM 6 16  # Stanza del gas
+LADDER-TOP 9 18  # Cima della scala
+LADDER-BOTTOM 8 19  # Fondo della scala
+DEAD-END-5 8 20  # Vicolo cieco
+TIMBER-ROOM 7 19  # Stanza delle travi
+LOWER-SHAFT 6 19  # Stanza degli spifferi
+MACHINE-ROOM 6 20  # Sala macchine
+MINE-1 6 17  # Miniera di carbone
+MINE-2 7 16  # Miniera di carbone
+MINE-3 8 17  # Miniera di carbone
+MINE-4 8 18  # Miniera di carbone
+SLIDE-ROOM 7 13  # Stanza dello scivolo

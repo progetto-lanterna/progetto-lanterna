@@ -48,14 +48,25 @@ function direzione(cmd) {
   return DIREZIONI[c] || null;
 }
 
+// Lo spostamento sulla griglia per ogni direzione cardinale.
+const PASSO = {};
+for (const d of Object.values(DIREZIONI)) if (d.dx !== null) PASSO[d.sigla] = [d.dx, d.dy];
+
 const CELLA_X = 170, CELLA_Y = 84, BOX_W = 144, BOX_H = 52;
 
-function creaMappa(svg, chiave) {
+// fisse: posizioni decise per il gioco ({numero: [x, y]}, da web/mappe/);
+// i luoghi che non ci sono si piazzano da soli.
+function creaMappa(svg, chiave, fisse = {}) {
   let dati = JSON.parse(localStorage.getItem(chiave) || "null") || { stanze: {}, passaggi: [], qui: 0 };
+  // Le posizioni fisse valgono anche per le mappe salvate prima.
+  for (const [id, s] of Object.entries(dati.stanze)) if (fisse[id]) [s.x, s.y] = fisse[id];
   let comandoPrec = "";
 
   const salva = () => localStorage.setItem(chiave, JSON.stringify(dati));
-  const occupata = (x, y) => Object.values(dati.stanze).some((s) => s.x === x && s.y === y);
+  // Una casella è occupata anche se è il posto fisso di un luogo non ancora visto.
+  const postiFissi = new Set(Object.values(fisse).map(([x, y]) => x + "," + y));
+  const occupata = (x, y) => postiFissi.has(x + "," + y) ||
+    Object.values(dati.stanze).some((s) => s.x === x && s.y === y);
 
   // La casella libera più vicina a (x, y), cercando ad anelli.
   function libera(x, y) {
@@ -85,7 +96,9 @@ function creaMappa(svg, chiave) {
     if (!dati.stanze[a]) {
       let x = 0, y = 0;
       const p = dati.stanze[da];
-      if (p) {
+      if (fisse[a]) {
+        [x, y] = fisse[a];
+      } else if (p) {
         [x, y] = dir && dir.dx !== null ? libera(p.x + dir.dx, p.y + dir.dy) : libera(p.x + 1, p.y);
       } else if (Object.keys(dati.stanze).length) {
         const q = dati.stanze[dati.qui];
@@ -100,9 +113,10 @@ function creaMappa(svg, chiave) {
     const sequenza = /[.,]| poi | then /.test(c);
     if (da && da !== a && dati.stanze[da] && c && !META.test(c) && !sequenza) {
       const etichetta = dir ? dir.sigla : c.split(" ")[0];
-      const esiste = dati.passaggi.some((p) =>
-        (p.da === da && p.a === a) || (p.da === a && p.a === da));
-      if (!esiste) dati.passaggi.push({ da, a, dir: etichetta, cardinale: !!(dir && dir.dx !== null) });
+      // Si registra ogni verso: in Zork tornare indietro non sempre vuol dire
+      // andare nella direzione opposta.
+      const esiste = dati.passaggi.some((p) => p.da === da && p.a === a);
+      if (!esiste) dati.passaggi.push({ da, a, dir: etichetta });
     }
     dati.qui = a;
     salva();
@@ -145,19 +159,54 @@ function creaMappa(svg, chiave) {
     const cx = (s) => (s.x - minX) * CELLA_X + CELLA_X / 2;
     const cy = (s) => (s.y - minY) * CELLA_Y + CELLA_Y / 2;
 
+    // La linea fra due luoghi: dritta, oppure curva se passerebbe sotto un
+    // altro riquadro (si prova da una parte e dall'altra, sempre più larga).
+    const dentroUnAltro = (x, y, a, b) => stanze.some(([, s]) => s !== a && s !== b &&
+      Math.abs(x - cx(s)) < BOX_W / 2 + 4 && Math.abs(y - cy(s)) < BOX_H / 2 + 4);
+    function percorso(a, b) {
+      const x1 = cx(a), y1 = cy(a), x2 = cx(b), y2 = cy(b);
+      const lun = Math.hypot(x2 - x1, y2 - y1) || 1;
+      const nx = -(y2 - y1) / lun, ny = (x2 - x1) / lun;
+      for (const off of [0, 0.5, -0.5, 1, -1, 1.6, -1.6]) {
+        const qx = (x1 + x2) / 2 + nx * off * CELLA_Y, qy = (y1 + y2) / 2 + ny * off * CELLA_Y;
+        const punto = (t) => [(1 - t) ** 2 * x1 + 2 * (1 - t) * t * qx + t * t * x2,
+                              (1 - t) ** 2 * y1 + 2 * (1 - t) * t * qy + t * t * y2];
+        let libero = true;
+        for (let i = 1; i < 40 && libero; i++) libero = !dentroUnAltro(...punto(i / 40), a, b);
+        if (libero || off === -1.6) {
+          return { punto: libero ? punto : (t) => [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t],
+                   d: libero && off ? `M${x1} ${y1} Q${qx} ${qy} ${x2} ${y2}` : `M${x1} ${y1} L${x2} ${y2}` };
+        }
+      }
+    }
+
     const gl = el("g", { class: "m-passaggi" }, svg);
     const etichette = [];
+    // Un passaggio è «giusto» se il disegno corrisponde alla direzione presa:
+    // linea continua, senza etichetta. Altrimenti linea tratteggiata e la
+    // direzione scritta accanto al luogo di partenza, per ogni verso percorso.
+    const giusto = (p, a, b) => {
+      const d = PASSO[p.dir];
+      return !!d && b.x - a.x === d[0] && b.y - a.y === d[1];
+    };
+    const coppie = new Map();
     for (const p of dati.passaggi) {
-      const a = dati.stanze[p.da], b = dati.stanze[p.a];
-      if (!a || !b) continue;
-      const vicini = Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1;
-      const pieno = p.cardinale && vicini;
-      el("line", { x1: cx(a), y1: cy(a), x2: cx(b), y2: cy(b), class: pieno ? "" : "m-trat" }, gl);
-      if (!pieno) {
-        // Nello spazio subito fuori dal luogo di partenza: a metà linea, se
-        // il passaggio scavalca altre caselle, l'etichetta finirebbe su un riquadro.
-        const k = 0.5 / Math.max(1, Math.abs(a.x - b.x), Math.abs(a.y - b.y));
-        etichette.push([cx(a) + (cx(b) - cx(a)) * k, cy(a) + (cy(b) - cy(a)) * k + 4, p.dir]);
+      if (!dati.stanze[p.da] || !dati.stanze[p.a] || p.da === p.a) continue;
+      const k = Math.min(p.da, p.a) + "-" + Math.max(p.da, p.a);
+      if (!coppie.has(k)) coppie.set(k, []);
+      coppie.get(k).push(p);
+    }
+    for (const lista of coppie.values()) {
+      const a = dati.stanze[lista[0].da], b = dati.stanze[lista[0].a];
+      const tutti = lista.every((p) => p.da === lista[0].da ? giusto(p, a, b) : giusto(p, b, a));
+      const via = percorso(a, b);
+      el("path", { d: via.d, class: tutti ? "" : "m-trat" }, gl);
+      if (tutti) continue;
+      // L'etichetta appena fuori dal riquadro di partenza.
+      const t = 0.5 / Math.max(1, Math.abs(a.x - b.x), Math.abs(a.y - b.y));
+      for (const p of lista) {
+        const [x, y] = via.punto(p.da === lista[0].da ? t : 1 - t);
+        etichette.push([x, y + 4, p.dir]);
       }
     }
     for (const [id, s] of stanze) {
