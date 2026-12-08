@@ -33,12 +33,16 @@
   <a class="marchio" href="./" title="Torna alla pagina del progetto"><img class="m-lanterna" src="grafica/lanterna.svg" alt=""><span
     class="m-scritta" role="img" aria-label="Progetto Lanterna"></span></a>
   <nav>
-    <button id="b-mappa" title="Mostra o nascondi la mappa (si disegna mentre esplori)" hidden>Mappa</button>
-    <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta<span class="lungo"> salvataggio</span></button>
-    <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa<span class="lungo"> salvataggio</span></button>
-    <div class="menu-tema">
-      <button id="b-tema" type="button" title="Cambia i colori" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema">Tema</button>
-      <div id="menu-tema" role="menu" aria-label="Tema" hidden>
+    <div class="menu">
+      <button id="b-partita" type="button" title="Salvataggi in un file" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-partita">Partita</button>
+      <div id="menu-partita" role="menu" aria-label="Partita" hidden>
+      <button id="b-salva" type="button" role="menuitem" title="Scarica l'ultimo salvataggio come file">Esporta salvataggio<kbd>F5</kbd></button>
+      <button id="b-carica" type="button" role="menuitem" title="Carica un file di salvataggio (.qzl)">Importa salvataggio<kbd>F6</kbd></button>
+      </div>
+    </div>
+    <div class="menu">
+      <button id="b-tema" type="button" title="Cambia i colori" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema">Tema grafico</button>
+      <div id="menu-tema" role="menu" aria-label="Tema grafico" hidden>
       <button type="button" role="menuitemradio" data-tema="tema-fosforo">Fosforo</button>
       <button type="button" role="menuitemradio" data-tema="tema-ambra">Ambra</button>
       <button type="button" role="menuitemradio" data-tema="tema-carta">Carta</button>
@@ -49,6 +53,7 @@
       <button type="button" role="menuitemradio" data-tema="tema-spectrum">ZX Spectrum</button>
       </div>
     </div>
+    <button id="b-mappa" type="button" title="Mostra la mappa (si disegna mentre esplori)" aria-expanded="false" aria-controls="pannello-mappa" hidden>Mappa</button>
     <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
   </nav>
 </header>

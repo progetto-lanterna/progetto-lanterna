@@ -318,8 +318,6 @@ if (window.visualViewport) {
   adatta();
 }
 
-$("b-salva").addEventListener("click", esporta);
-$("b-carica").addEventListener("click", () => $("file-carica").click());
 $("file-carica").addEventListener("change", (e) => {
   if (e.target.files[0]) importa(e.target.files[0]);
   e.target.value = "";
@@ -328,6 +326,8 @@ $("file-carica").addEventListener("change", (e) => {
 const CHIAVE_MAPPA_APERTA = "lanterna:mappa-aperta";
 function mostraMappa(si) {
   $("pannello-mappa").hidden = !si;
+  $("b-mappa").setAttribute("aria-expanded", si);
+  $("b-mappa").title = si ? "Chiudi la mappa" : "Mostra la mappa (si disegna mentre esplori)";
   localStorage.setItem(CHIAVE_MAPPA_APERTA, si ? "1" : "0");
   if (si && mappa) mappa.disegna();
   comando.focus();
@@ -341,10 +341,45 @@ $("b-azzera").addEventListener("click", () => {
   mappa.mossa(null, 0, a, nomeOggetto(a));
 });
 
-// Il menu dei temi: un pulsante "Tema" che apre l'elenco (un <select> sul
-// telefono avrebbe l'aspetto nativo, arrotondato, diverso dagli altri pulsanti).
-const bTema = $("b-tema"), menuTema = $("menu-tema");
-const vociTema = [...menuTema.querySelectorAll("[data-tema]")];
+// Menu a discesa della testata (Partita, Tema): un pulsante che apre un elenco
+// squadrato come il resto (un <select> sul telefono avrebbe l'aspetto nativo).
+const menu = [];
+function creaMenu(bottone, elenco, scegli) {
+  const voci = [...elenco.querySelectorAll("[role^=menuitem]")];
+  const m = {
+    elenco,
+    apri(si) {
+      for (const altro of menu) if (si && altro !== m) altro.apri(false);
+      elenco.hidden = !si;
+      bottone.setAttribute("aria-expanded", si);
+      if (si) (voci.find((v) => v.getAttribute("aria-checked") === "true") || voci[0]).focus();
+    },
+  };
+  bottone.addEventListener("click", () => m.apri(elenco.hidden));
+  elenco.addEventListener("click", (e) => {
+    const v = e.target.closest("[role^=menuitem]");
+    if (!v) return;
+    m.apri(false);
+    comando.focus();
+    scegli(v);
+  });
+  elenco.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const i = voci.indexOf(document.activeElement), n = voci.length;
+    voci[(i + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus();
+  });
+  menu.push(m);
+}
+addEventListener("pointerdown", (e) => {
+  for (const m of menu) if (!m.elenco.hidden && !e.target.closest(".menu")) m.apri(false);
+});
+
+creaMenu($("b-partita"), $("menu-partita"), (v) => {
+  if (v.id === "b-salva") esporta(); else $("file-carica").click();
+});
+
+const vociTema = [...document.querySelectorAll("#menu-tema [data-tema]")];
 function applicaTema(t) {
   // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
   if (!vociTema.some((v) => v.dataset.tema === t)) t = "tema-fosforo";
@@ -352,32 +387,19 @@ function applicaTema(t) {
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
 }
-function menuAperto(si) {
-  menuTema.hidden = !si;
-  bTema.setAttribute("aria-expanded", si);
-  if (si) (vociTema.find((v) => v.getAttribute("aria-checked") === "true") || vociTema[0]).focus();
-}
-bTema.addEventListener("click", () => menuAperto(menuTema.hidden));
-menuTema.addEventListener("click", (e) => {
-  const v = e.target.closest("[data-tema]");
-  if (!v) return;
-  applicaTema(v.dataset.tema);
-  menuAperto(false);
-  comando.focus();
-});
-menuTema.addEventListener("keydown", (e) => {
-  const i = vociTema.indexOf(document.activeElement);
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault();
-    const n = vociTema.length;
-    vociTema[(i + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus();
-  }
-});
+creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));
+
+// Tastiera: Esc chiude i menu; F5 e F6 esportano e importano il salvataggio,
+// come i tasti dei salvataggi nelle avventure Lucas (qui F5 non ricarica).
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !menuTema.hidden) { menuAperto(false); bTema.focus(); }
-});
-addEventListener("pointerdown", (e) => {
-  if (!menuTema.hidden && !e.target.closest(".menu-tema")) menuAperto(false);
+  if (e.key === "Escape") {
+    const aperto = menu.find((m) => !m.elenco.hidden);
+    if (aperto) { aperto.apri(false); comando.focus(); }
+  } else if (e.key === "F5" && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault(); esporta();
+  } else if (e.key === "F6") {
+    e.preventDefault(); $("file-carica").click();
+  }
 });
 applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
 
