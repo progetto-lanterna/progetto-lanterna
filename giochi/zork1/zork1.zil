@@ -6,6 +6,10 @@
 
 <SETG ZORK-NUMBER 1>
 
+;"Versione dell'edizione italiana (comando VERSIONE): sale di uno a ogni
+  rilascio pubblicato. La v3 resta come l'originale ricompilato."
+<VERSION? (ZIP <>) (T <CONSTANT RELEASEID 1>)>
+
 <SET REDEFINE T>
 
 <OR <GASSIGNED? ZILCH>

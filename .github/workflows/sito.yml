@@ -1,0 +1,73 @@
+# Pubblica il sito su GitHub Pages (progettolanterna.com).
+#
+# A ogni push su main: compila l'interprete (Rust → WebAssembly) e i giochi
+# (ZILF), rigioca la soluzione completa di Zork I in italiano e in inglese
+# (test/verifica.sh) e, solo se è tutto a posto, pubblica dist/.
+name: Sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  ZILF_VERSIONE: "1.10"
+  ZILF_PACCHETTO: zilf-1.10.0-linux-x64
+
+jobs:
+  costruisci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: motore
+
+      # ZILF per Linux: binari autonomi, non serve .NET.
+      - name: ZILF
+        run: |
+          curl -sSfL -o zilf.tar.gz \
+            "https://github.com/taradinoc/zilf/releases/download/${ZILF_VERSIONE}/${ZILF_PACCHETTO}.tar.gz"
+          tar xzf zilf.tar.gz -C "$RUNNER_TEMP"
+          echo "ZILF=$RUNNER_TEMP/$ZILF_PACCHETTO/bin" >> "$GITHUB_ENV"
+
+      - name: Interprete da terminale (per i test)
+        run: cd motore && cargo build --release
+
+      - name: Test (soluzione completa di Zork I)
+        run: |
+          sh test/verifica.sh zork1 v5
+          sh test/verifica.sh zork1 v3
+
+      - name: Sito
+        run: sh web/costruisci.sh
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  pubblica:
+    needs: costruisci
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
