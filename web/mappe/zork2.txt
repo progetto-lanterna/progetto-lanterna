@@ -1,0 +1,91 @@
+# Progetto Lanterna: posizioni dei luoghi di Zork II sulla mappa.
+# NOME X Y  (griglia; X cresce verso est, Y verso sud).
+# BOZZA calcolata da web/mappe/disponi.py: il blocco principale è buono; i luoghi
+# raggiunti solo con routine speciali (stanza del magnete, palantir, gabbia, vault...)
+# sono finiti lontano e vanno sistemati a mano durante la traduzione.
+INSIDE-BARROW 13 1  # Inside the Barrow
+NARROW-TUNNEL 13 2  # Narrow Tunnel
+FOOT-BRIDGE 13 3  # Foot Bridge
+GREAT-CAVERN 12 4  # Great Cavern
+SHALLOW-FORD 12 5  # Shallow Ford
+DARK-TUNNEL 11 6  # Dark Tunnel
+GARDEN-NORTH 12 7  # North End of Garden
+GAZEBO-ROOM 13 7  # Gazebo
+FORMAL-GARDEN 11 7  # Formal Garden
+TOPIARY-ROOM 10 8  # Topiary
+STREAM-PATH 10 7  # Path Near Stream
+MARBLE-HALL 9 7  # Marble Hall
+DEEP-FORD 9 6  # Deep Ford
+RAVINE-LEDGE 10 5  # Ledge in Ravine
+LEDGE-TUNNEL 9 5  # End of Ledge
+DRAGON-ROOM 8 5  # Dragon Room
+DRAGON-LAIR 8 4  # Dragon's Lair
+FRESCO-ROOM 7 5  # Fresco Room
+STONE-BRIDGE 8 6  # Stone Bridge
+COOL-ROOM 8 7  # Cool Room
+GLACIER-ROOM 7 7  # Ice Room
+LAVA-TUBE 6 8  # Lava Tube
+COBWEBBY-CORRIDOR 6 9  # Cobwebby Corridor
+ROOM-8 8 8  # Room 8
+MENHIR-ROOM 9 9  # Menhir Room
+KENNEL 8 10  # Kennel
+STAIRWAY-TOP 9 10  # Stairway
+DIAMOND-1 10 10  # Oddly-angled Room
+DIAMOND-2 11 10  # Oddly-angled Room
+DIAMOND-3 12 10  # Oddly-angled Room
+DIAMOND-4 10 11  # Oddly-angled Room
+DIAMOND-5 11 11  # Oddly-angled Room
+DIAMOND-6 12 11  # Oddly-angled Room
+DIAMOND-7 10 12  # Oddly-angled Room
+DIAMOND-8 11 12  # Oddly-angled Room
+DIAMOND-9 12 12  # Oddly-angled Room
+CERBERUS-ROOM 14 11  # Cerberus Room
+CRYPT-ANTEROOM 15 11  # Crypt Anteroom
+CRYPT-ROOM 15 12  # Crypt
+ZORK3 15 13  # Landing
+GUARDIAN-ROOM 5 10  # Guarded Room
+WIZARDS-WORKSHOP 5 11  # Wizard's Workshop
+WORKBENCH-ROOM 4 11  # Wizard's Workroom
+TROPHY-ROOM 5 12  # Trophy Room
+PENTAGRAM-ROOM 4 12  # Pentagram Room
+AQUARIUM-ROOM 3 11  # Aquarium Room
+IN-AQUARIUM 2 11  # Murky Room
+WIZARDS-QUARTERS 3 12  # Wizard's Quarters
+CAROUSEL-ROOM 9 8  # Carousel Room
+RIDDLE-ROOM 10 9  # Riddle Room
+PEARL-ROOM 11 9  # Pearl Room
+VOLCANO-BOTTOM 7 13  # Volcano Bottom
+VAIR-1 11 0  # Volcano Core
+VAIR-2 10 14  # Volcano Near Small Ledge
+VAIR-3 0 4  # Volcano by Viewing Ledge
+VAIR-4 9 13  # Volcano Near Wide Ledge
+LEDGE-1 9 14  # Narrow Ledge
+LIBRARY 9 15  # Library
+VOLCANO-VIEW 5 8  # Volcano View
+LEDGE-2 8 13  # Wide Ledge
+SAFE-ROOM 8 14  # Dusty Room
+LAVA-ROOM 7 12  # Lava Room
+MAGNET-ROOM 43 51  # Low Room
+MACHINE-ROOM 44 50  # Machine Room
+CAGE-ROOM 44 51  # Dingy Closet
+IN-CAGE 23 16  # Cage
+WELL-TOP 43 52  # Top of Well
+WELL-BOTTOM 12 9  # Circular Room
+TEA-ROOM 44 52  # Tea Room
+POSTS-ROOM 62 28  # Posts Room
+POOL-ROOM 63 28  # Pool Room
+BANK-ENTRANCE 6 5  # Bank Entrance
+TELLER-WEST 5 4  # West Teller's Room
+TELLER-EAST 7 4  # East Teller's Room
+VIEWING-WEST 6 4  # West Viewing Room
+VIEWING-EAST 7 3  # East Viewing Room
+SMALL-ROOM 32 13  # Small Room
+VAULT 32 9  # Vault
+DEPOSITORY 4 4  # Safety Depository
+OFFICE 4 5  # Chairman's Office
+DREARY-ROOM 10 3  # Dreary Room
+TINY-ROOM 10 4  # Tiny Room
+DEAD-PALANTIR-1 29 21  # Room of Red Mist
+DEAD-PALANTIR-2 28 21  # Room of Blue Mist
+DEAD-PALANTIR-3 27 21  # Room of White Mist
+DEAD-PALANTIR-4 26 21  # Room of Black Mist

@@ -2,6 +2,36 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 8/12/2026 (sera): mappa, suggerimenti, primo lancio sui social
+
+- **Sito, pagina di gioco**: menu "Partita" (Esporta/Importa salvataggio, anche con
+  F5/F6), "Tema grafico", pulsante "Mappa" (apre e chiude), riga di stato allineata
+  alla colonna del testo. Testi della home e privacy rivisti (privacy al plurale,
+  link del piè di pagina senza sottolineato).
+- **Aiuto nel gioco** riscritto senza colonne: le direzioni sono comandi da
+  scrivere, non tasti (un amico l'aveva frainteso sul telefono).
+- **Mappa con posizioni fisse**: `web/mappe/zork1.txt` (nome ZIL → X Y). Casa e
+  foresta a mano, il resto da `web/mappe/disponi.py` (legge le uscite dal sorgente,
+  ottimizza la griglia; `!` = posizione bloccata, `^` = luogo all'aperto). La build
+  (`web/mappe/posizioni.py`) traduce i nomi in numeri di oggetto dal `_data.zap`.
+  Linea continua = la direzione torna col disegno; altrimenti tratteggiata con la
+  direzione di ogni verso percorso; le linee girano attorno ai riquadri.
+- **Suggerimenti**: `web/aiuti/zork1.txt` (32 domande, testi nostri; formato
+  `@ LUOGHI` / `? domanda` / `- indizio`). Pulsante "Suggerimenti" e comando
+  SUGGERIMENTO (intercettato dal sito, non arriva al gioco). Si vedono solo le domande
+  dei luoghi visitati; indizi uno alla volta, ricordati nel browser.
+- Zork I: aggiunto «coltellaccio» al vocabolario (la DESC c'era, la parola no).
+- **Salvataggi**: l'interprete controlla anche il checksum. Due build dello stesso
+  giorno hanno lo stesso serial: prima un salvataggio vecchio si caricava e
+  corrompeva la partita, ora viene rifiutato. Conseguenza: ogni release che cambia il
+  gioco invalida i salvataggi della precedente.
+- Cristian ha presentato il progetto su Facebook e LinkedIn.
+- **Prossima release (Zork II): non pubblicarla prima del 15/12/2026** (decisione di
+  Cristian: almeno una settimana dal lancio di Zork I). Si lavora in locale.
+- Da fare: tradurre Zork II, con mappa (`web/mappe/zork2.txt`) e suggerimenti
+  (`web/aiuti/zork2.txt`); aggiungerlo a `GIOCHI` in `web/costruisci.sh` solo al
+  momento di pubblicarlo.
+
 ## 8/12/2026 (pomeriggio): Zork II pronto da tradurre
 
 - Parser: "cos'è un grue?" e simili diventano ESAMINA (anche "what is a grue").
