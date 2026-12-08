@@ -1,5 +1,6 @@
 #!/bin/sh
-# Prepara il sito giocabile in dist/: interprete WebAssembly, pagina e giochi.
+# Prepara il sito in dist/: la home (index.html), la pagina di gioco
+# (gioca.html), l'interprete WebAssembly e i giochi.
 #
 #   web/costruisci.sh            (poi: cd dist && python -m http.server 8000)
 #
@@ -13,7 +14,7 @@ GIOCHI="zork1"
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
-cp web/index.html web/stile.css web/lanterna.js web/mappa.js dist/
+cp web/index.html web/gioca.html web/sito.css web/stile.css web/lanterna.js web/mappa.js dist/
 mkdir -p dist/grafica && cp web/grafica/*.svg dist/grafica/
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 

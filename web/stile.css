@@ -30,7 +30,7 @@ body {
 }
 /* Il logo: la lanterna a colori e la scritta in pixel art, che prende il
    colore del tema (è una maschera: web/grafica/genera.py). */
-.marchio { display: inline-flex; align-items: center; white-space: pre; }
+.marchio { display: inline-flex; align-items: center; white-space: pre; color: inherit; text-decoration: none; }
 .m-lanterna { height: 28px; width: 21px; image-rendering: pixelated; margin-right: .7em; }
 .m-scritta {
   display: inline-block; width: 198px; height: 14px; background: currentColor;

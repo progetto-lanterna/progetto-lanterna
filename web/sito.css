@@ -1,0 +1,94 @@
+/* Progetto Lanterna: la home del sito. Scura e calda, come la luce di una
+   lanterna; il gioco ha i suoi temi in stile.css. */
+
+:root {
+  --sfondo: #0e0b07;
+  --pannello: #18120a;
+  --testo: #e8dcc0;
+  --tenue: #9a8a68;
+  --oro: #ffb43c;
+  --oro-scuro: #8a5a14;
+  --carattere: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Menlo", monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--sfondo); color: var(--testo);
+  font-family: var(--carattere); font-size: 16px; line-height: 1.6;
+}
+a { color: var(--oro); }
+code { color: var(--oro); font-family: inherit; }
+
+/* ---- testata ---------------------------------------------------------------- */
+.eroe {
+  text-align: center; padding: 4em 1em 3em;
+  background: radial-gradient(ellipse at 50% 30%, #3a2608 0%, var(--sfondo) 60%);
+}
+.eroe-lanterna {
+  width: 96px; height: 128px; image-rendering: pixelated;
+  filter: drop-shadow(0 0 18px rgba(255, 180, 60, .45));
+  animation: fiamma 3s ease-in-out infinite;
+}
+@keyframes fiamma {
+  50% { filter: drop-shadow(0 0 26px rgba(255, 180, 60, .65)); }
+}
+h1 { margin: .8em 0 0; line-height: 0; }
+.scritta {
+  display: inline-block; width: 396px; max-width: 90vw; aspect-ratio: 99 / 7;
+  background: var(--testo);
+  -webkit-mask: url("grafica/scritta.svg") center / contain no-repeat;
+  mask: url("grafica/scritta.svg") center / contain no-repeat;
+}
+.motto { font-size: 1.2em; margin: 1.4em 0 1.8em; }
+.nota { color: var(--tenue); font-size: .85em; margin-top: 1em; }
+
+.pulsante {
+  display: inline-block; padding: .5em 1.4em; text-decoration: none;
+  color: var(--sfondo); background: var(--oro); border: 2px solid var(--oro);
+  font-weight: bold; letter-spacing: .05em;
+  box-shadow: 4px 4px 0 var(--oro-scuro);
+}
+.pulsante:hover { background: #ffd27a; }
+.pulsante:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--oro-scuro); }
+.pulsante.grande { font-size: 1.2em; }
+
+/* ---- sezioni ---------------------------------------------------------------- */
+main { max-width: 60em; margin: 0 auto; padding: 0 1.2em; }
+section { padding: 2.2em 0; border-top: 1px dashed #3a2f1e; }
+h2 { color: var(--oro); font-size: 1.25em; letter-spacing: .04em; margin-top: 0; }
+h2::before { content: "> "; color: var(--tenue); }
+
+.schede { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 1.4em; margin-top: 1.6em; }
+.scheda {
+  background: var(--pannello); border: 1px solid #3a2f1e; padding: 1.4em;
+  display: flex; flex-direction: column;
+}
+.copertina {
+  height: 3.4em; width: auto; max-width: 100%; object-fit: contain; object-position: left;
+  image-rendering: pixelated; margin-bottom: .8em;
+}
+.scheda h3 { margin: .2em 0 .4em; font-size: 1.05em; }
+.scheda p { margin: 0 0 1em; font-size: .92em; }
+.scheda .pulsante { align-self: flex-start; margin-top: auto; }
+.scheda.in-arrivo .copertina { filter: grayscale(.85) brightness(.75); }
+.stato { color: var(--tenue); font-size: .85em !important; text-transform: uppercase; letter-spacing: .1em; }
+.stato.pronto { color: #8fe08f; }
+
+.esempi { display: grid; gap: .4em; margin: 1.2em 0; }
+.esempi div { display: grid; grid-template-columns: 16em 1fr; gap: 1em; }
+.esempi span:not(.k) { color: var(--tenue); }
+.extra li, #licenze li { margin-bottom: .5em; }
+
+.piede {
+  text-align: center; color: var(--tenue); font-size: .85em; padding: 2em 1em 3em;
+  border-top: 1px dashed #3a2f1e;
+}
+.piede img { vertical-align: middle; image-rendering: pixelated; margin-right: .4em; }
+
+@media (max-width: 640px) {
+  .esempi div { grid-template-columns: 1fr; gap: 0; margin-bottom: .5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eroe-lanterna { animation: none; }
+}
