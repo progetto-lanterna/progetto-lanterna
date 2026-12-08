@@ -308,19 +308,12 @@
 ;"AIUTO: come si scrivono i comandi (nessun indizio sulla soluzione)."
 <ROUTINE V-AIUTO ()
 	<TELL CR
-"Come si gioca" CR
-"  Scrivi cosa vuoi fare, in italiano: APRI LA CASSETTA, PRENDI LA" CR
-"  LANTERNA, METTI LA SPADA NELLA TECA. Vanno bene anche i comandi in" CR
-"  inglese." CR CR
-"Muoversi    N S E O, NE NO SE SO, SU, GIÙ, ENTRA, ESCI (o VAI A NORD...)" CR
-"Guardarsi   GUARDA (L), ESAMINA (X) LA SPADA, LEGGI IL VOLANTINO," CR
-"            INVENTARIO (I)" CR
-"Oggetti     PRENDI, LASCIA, APRI, CHIUDI, METTI ... NEL/SUL, DAI ... A," CR
-"            ACCENDI, SPEGNI" CR
-"Azioni      ATTACCA IL TROLL CON LA SPADA, LEGA, SPINGI, GIRA, SALI," CR
-"            ASPETTA (Z)" CR
-"Più cose    PRENDI TUTTO, PRENDI TUTTO TRANNE LA CORDA," CR
-"            APRI LA PORTA E VAI A NORD" CR
-"Partita     SALVA, CARICA, RICOMINCIA, FINE, PUNTEGGIO, ANCORA (G)" CR>>
+"Come si gioca: scrivi cosa vuoi fare, in italiano, e premi Invio. Per esempio APRI LA CASSETTA, PRENDI LA LANTERNA, METTI LA SPADA NELLA TECA. Vanno bene anche i comandi in inglese." CR CR
+"Per muoverti scrivi la direzione: NORD, SUD, EST, OVEST (o solo N, S, E, O), NE, NO, SE, SO, SU, GIÙ, ENTRA, ESCI, oppure VAI A NORD." CR CR
+"Per guardarti intorno: GUARDA (o L), ESAMINA LA SPADA (o X SPADA), LEGGI IL VOLANTINO, INVENTARIO (o I)." CR CR
+"Con gli oggetti: PRENDI, LASCIA, APRI, CHIUDI, METTI ... NEL/SUL, DAI ... A, ACCENDI, SPEGNI." CR CR
+"Altre azioni: ATTACCA IL TROLL CON LA SPADA, LEGA, SPINGI, GIRA, SALI, ASPETTA (o Z)." CR CR
+"Più cose insieme: PRENDI TUTTO, PRENDI TUTTO TRANNE LA CORDA, APRI LA PORTA E VAI A NORD." CR CR
+"La partita: SALVA, CARICA, RICOMINCIA, FINE, PUNTEGGIO, ANCORA (o G) per ripetere l'ultimo comando." CR>>
 
 )>
