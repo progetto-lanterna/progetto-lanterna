@@ -102,10 +102,43 @@ COLORI_LANTERNA = {
 # Il titolo: font in grassetto, a pixel doppi.
 TITOLO_ZORK1 = ingrandisci(grassetto(scritta("ZORK I", 2)), 2)
 
+
+# ---- titoli «di piattaforma» ---------------------------------------------------
+# Ogni tema mostra il titolo come l'avrebbe potuto mostrare quella macchina:
+# terminali monocromatici e DOS solo con caratteri; C64, Amiga e Spectrum
+# usano zork1.svg (pixel a un colore) con ombre o fasce diverse nel CSS.
+
+def mezzi_blocchi(righe):
+    """Testo con ▀ ▄ █: ogni carattere copre due pixel in verticale."""
+    if len(righe) % 2:
+        righe = righe + ["0" * len(righe[0])]
+    out = []
+    for y in range(0, len(righe), 2):
+        a, b = righe[y], righe[y + 1]
+        out.append("".join(" ▀▄█"[(a[x] == "1") + 2 * (b[x] == "1")] for x in range(len(a))).rstrip())
+    return "\n".join(out) + "\n"
+
+
+def blocchi_dos(righe):
+    """Modo testo DOS: ogni pixel è «██», con l'ombra a retino «▒▒» in basso a destra."""
+    h, w = len(righe), len(righe[0])
+    on = lambda y, x: 0 <= y < h and 0 <= x < w and righe[y][x] == "1"
+    out = []
+    for y in range(h + 1):
+        r = ""
+        for x in range(w + 1):
+            r += "██" if on(y, x) else ("▒▒" if on(y - 1, x - 1) else "  ")
+        out.append(r.rstrip())
+    return "\n".join(out) + "\n"
+
+
 if __name__ == "__main__":
     (QUI / "lanterna.svg").write_text(svg(LANTERNA, COLORI_LANTERNA, scala=2), encoding="utf-8")
     (QUI / "scritta.svg").write_text(
         svg(scritta("PROGETTO LANTERNA"), {'1': "#000"}, scala=2), encoding="utf-8")
     # Il titolo; l'ombra la aggiunge il CSS, con un secondo livello spostato.
     (QUI / "zork1.svg").write_text(svg(TITOLO_ZORK1, {'1': "#000"}, scala=5), encoding="utf-8")
+    # Titoli di piattaforma.
+    (QUI / "zork1-blocchi.txt").write_text(mezzi_blocchi(grassetto(scritta("ZORK I", 2))), encoding="utf-8")
+    (QUI / "zork1-dos.txt").write_text(blocchi_dos(scritta("ZORK I", 2)), encoding="utf-8")
     print("ok")

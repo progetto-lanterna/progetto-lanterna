@@ -74,14 +74,31 @@ const STILI = [[1, "s-inv"], [2, "s-gr"], [4, "s-cor"], [8, "s-fisso"]];
 const TITOLI = { zork1: "ZORK I" };
 let titolo = null;   // il riquadro del titolo, in attesa del sottotitolo
 
-// Il titolo fatto di # (testo a spaziatura fissa, stile 8) diventa l'immagine;
-// la riga «ZORK I: sottotitolo» che lo segue va centrata sotto.
-function mostraTitolo() {
+// Il titolo fatto di # (testo a spaziatura fissa, stile 8) diventa un titolo
+// «di piattaforma»: ce n'è una versione per tipo di macchina e il CSS del tema
+// mostra quella giusta (vedi web/grafica/genera.py):
+//   t-v-pixel   grafica a un colore (C64, Amiga, Spectrum)
+//   t-v-blocchi caratteri ▀▄█ (terminali a fosfori)
+//   t-v-dos     blocchi con ombra a retino (modo testo DOS)
+//   t-v-hash    il titolo originale fatto di # (telescrivente, tema Carta)
+// La riga «ZORK I: sottotitolo» che lo segue va centrata sotto.
+function mostraTitolo(originale) {
   const d = document.createElement("div");
   d.className = "titolo-gioco";
-  d.innerHTML = `<span class="t-ombra"><span class="t-logo" role="img"></span></span><span class="t-sotto"></span>`;
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", TITOLI[GIOCO]);
+  // Tutto su una riga: #testo è pre-wrap e gli a capo si vedrebbero.
+  d.innerHTML = `<span class="t-v-pixel t-ombra"><span class="t-logo"></span></span>` +
+    `<pre class="t-v-blocchi"></pre><pre class="t-v-dos"></pre>` +
+    `<pre class="t-v-hash"></pre><span class="t-sotto"></span>`;
   d.querySelector(".t-logo").style.setProperty("--logo", `url("grafica/${GIOCO}.svg")`);
-  d.querySelector(".t-logo").setAttribute("aria-label", TITOLI[GIOCO]);
+  d.querySelector(".t-v-hash").textContent = originale.replace(/^\n+|\n+$/g, "");
+  const carica = (file, el, html) => fetch(`grafica/${file}`).then((r) => r.text()).then((t) => {
+    if (html) el.innerHTML = html(t); else el.textContent = t;
+  });
+  carica(`${GIOCO}-blocchi.txt`, d.querySelector(".t-v-blocchi"));
+  carica(`${GIOCO}-dos.txt`, d.querySelector(".t-v-dos"),
+    (t) => t.replace(/▒+/g, (m) => `<span class="retino">${m}</span>`));
   testo.appendChild(d);
   titolo = d;
 }
@@ -104,7 +121,7 @@ function stampaConStili(b) {
     let s = utf8out.decode(b.subarray(i + 5, i + 5 + n));
     i += 5 + n;
     if (st & 8 && TITOLI[GIOCO] && /#####/.test(s)) {
-      mostraTitolo();
+      mostraTitolo(s);
       continue;
     }
     if (titolo && s.trim()) s = sottotitolo(s);
@@ -286,7 +303,7 @@ function applicaTema(t) {
   localStorage.setItem(CHIAVE_TEMA, t);
 }
 tema.addEventListener("change", () => applicaTema(tema.value));
-applicaTema(localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
+applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
 
 // ---- avvio --------------------------------------------------------------------
 

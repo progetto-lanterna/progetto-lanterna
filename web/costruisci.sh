@@ -15,7 +15,7 @@ GIOCHI="zork1"
 
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
 cp web/index.html web/gioca.html web/sito.css web/stile.css web/lanterna.js web/mappa.js dist/
-mkdir -p dist/grafica && cp web/grafica/*.svg dist/grafica/
+mkdir -p dist/grafica && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do

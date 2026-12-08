@@ -84,7 +84,15 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   lo scrive in `giochi/zork1.json`). Collega i luoghi con le direzioni digitate
   (italiano e inglese), tratteggia su/giù/dentro/fuori e gli altri passaggi,
   mostra solo ciò che si è visto. Si salva nel localStorage; pulsante Azzera.
-  Da fare: pubblicazione su GitHub Pages, logo 8 bit, illustrazioni.
+- **Logo e sito** (8/12/2026): lanterna e scritta in pixel art
+  (`web/grafica/genera.py`), favicon. Il titolo ZORK I cambia con il tema, come
+  l'avrebbe mostrato quella macchina: blocchi ▀▄█ (Fosforo, Ambra), `#`
+  originale (Carta), ANSI con retino (MS-DOS), pixel con ombra (C64, Amiga),
+  fascia nera 8x8 (Spectrum). `?tema=` nell'indirizzo sceglie il tema.
+  Home del progetto in `web/index.html` (il gioco è in `gioca.html`), con le
+  copertine scolpite di `web/grafica/copertine.py`.
+  Da fare: nome dell'org GitHub (link nel sito) e pubblicazione su GitHub
+  Pages, rilettura dei testi del sito, illustrazioni.
 
 ## 7/12/2026: avvio (sessione nel cloud)
 

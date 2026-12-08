@@ -46,6 +46,27 @@ body {
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
 }
 .titolo-gioco .t-sotto { display: block; margin-top: .9em; letter-spacing: .08em; }
+
+/* Una versione del titolo per tipo di macchina: si vede solo quella del tema. */
+.titolo-gioco > .t-v-pixel, .titolo-gioco > pre { display: none; }
+.titolo-gioco pre { margin: 0 auto; width: max-content; max-width: 100%; text-align: left; overflow: hidden; }
+.t-v-blocchi { font-size: 22px; line-height: 1; }
+.t-v-dos { font-size: 9px; line-height: 1; color: #ffffff; }
+.t-v-dos .retino { color: #555555; }
+.t-v-hash { font-size: 14px; line-height: 1.15; }
+
+.tema-fosforo .titolo-gioco > .t-v-blocchi, .tema-ambra .titolo-gioco > .t-v-blocchi,
+.tema-msdos .titolo-gioco > .t-v-dos, .tema-carta .titolo-gioco > .t-v-hash { display: block; }
+.tema-c64 .titolo-gioco > .t-v-pixel, .tema-spectrum .titolo-gioco > .t-v-pixel,
+.tema-amiga .titolo-gioco > .t-v-pixel { display: inline-block; }
+.tema-fosforo .t-v-blocchi, .tema-ambra .t-v-blocchi {
+  text-shadow: 0 0 6px color-mix(in srgb, var(--testo) 55%, transparent);
+}
+/* Spectrum: due colori per quadretto 8x8, quindi niente ombre. Lettere bianche
+   su una fascia di carta nera allineata ai quadretti (un pixel = 5px; la fascia
+   è 12x4 quadretti, il titolo 74x14 pixel al centro). */
+.tema-spectrum .titolo-gioco .t-ombra { filter: none; background: #000; padding: 45px 55px; }
+.tema-spectrum .titolo-gioco .t-logo { background: #ffffff; }
 /* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
 .tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
 .tema-fosforo .titolo-gioco .t-ombra, .tema-ambra .titolo-gioco .t-ombra {
