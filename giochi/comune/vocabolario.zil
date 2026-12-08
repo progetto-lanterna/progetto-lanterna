@@ -24,6 +24,10 @@
 ;"Risposta alle domande sì/no (YES? in gverbs)."
 <BUZZ SI>
 
+;"Parole delle domande (cos'è il grue?): normalizza.zil le trasforma in
+  ESAMINA prima che le veda il parser."
+<BUZZ CHE COS\' COSA CHI SONO E\'>
+
 "Preposizioni"
 
 <SYNONYM WITH CON COL COI USANDO>

@@ -25,6 +25,11 @@ imparare una sintassi speciale. Esempi che devono funzionare:
 | `vai a nord`, `nord`, `n` | NORTH |
 | `scendi`, `giù`, `giu`, `vai giù` | DOWN |
 | `ESAMINA LA CASSETTA`, `esamina cassetta` | EXAMINE MAILBOX |
+| `cos'è un grue?`, `che cos'è il grue`, `chi è il ladro` | EXAMINE GRUE / THIEF |
+
+Le domande (`cos'è`, `cosa è`, `che cos'è`, `chi è`, `cosa sono` all'inizio
+della frase) diventano ESAMINA in `normalizza.zil`; `?` e `!` si ignorano.
+"Cose" senza apostrofo non vale: è anche il plurale di "cosa".
 
 Regole generali:
 - **Forme del verbo:** imperativo (`prendi`), infinito (`prendere`) e

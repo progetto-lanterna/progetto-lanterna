@@ -175,3 +175,16 @@ mettilo nella cassetta = put it in mailbox
 lascia tutto = drop all
 prendi tutto = take all
 prendi tutto tranne la cassetta = take all except mailbox
+
+# Domande: cos'è X diventa esamina X (in inglese: what is X)
+cos'è il grue = examine grue
+cos'è un grue? = examine grue
+cos'e' un grue = examine grue
+che cos'è un grue = examine grue
+cosa è il grue = examine grue
+cosa e il grue = examine grue
+chi è il grue = examine grue
+cos'è la cassetta? = examine mailbox
+what is a grue = examine grue
+what is the mailbox = examine mailbox
+apri la cassetta! = open mailbox

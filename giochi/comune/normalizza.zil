@@ -43,6 +43,9 @@
 			    <NOT <ZERO? <GETB ,NORM-ACCENTI <- .C 155>>>>>
 		       <SET C <GETB ,NORM-ACCENTI <- .C 155>>>
 		       <SET CAMBIATO T>)>
+		<COND (<EQUAL? .C 63 33>		;"? e !: spazio"
+		       <SET C 32>
+		       <SET CAMBIATO T>)>
 		<COND (<EQUAL? .C 45>			;"trattino: via"
 		       <SET CAMBIATO T>)
 		      (<L? .J ,NORM-MAX>
@@ -150,6 +153,8 @@
    aggettivi    dopo il nome passano prima (pulsante giallo -> giallo
                 pulsante); se sono anche nomi, solo quando il primo non può
                 essere un aggettivo (chiave scheletro -> scheletro chiave)
+ Domande all'inizio: cos'è X, cosa è X, che cos'è X, chi è X, cosa sono
+ X -> ESAMINA X (in inglese c'era già: what is X).
  E le parole di servizio: tutto -> ALL, tranne -> EXCEPT, poi -> THEN,
  ancora -> AGAIN, ops -> OOPS."
 
@@ -172,6 +177,16 @@
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?AGAIN>)
 		      (<EQUAL? .W ,W?OPS>
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?OOPS>)
+		      (<AND <ZERO? .K>
+			    <EQUAL? .W ,W?CHE>
+			    <EQUAL? .NW ,W?COS\' ,W?COSA>>
+		       <TOGLI-VOCE .LEX .K>			;"che cos'è -> cos'è"
+		       <SET K -1>)
+		      (<AND <ZERO? .K>
+			    <EQUAL? .W ,W?COS\' ,W?COSA ,W?CHI>
+			    <EQUAL? .NW ,W?E ,W?E\' ,W?SONO>>
+		       <PUT .LEX 1 ,W?ESAMINA>		;"cos'è X -> esamina X"
+		       <TOGLI-VOCE .LEX 1>)
 		      (<ZERO? .K>)
 		      (<AND <TIPO? .W ,PS?OBJECT>
 			    <TIPO? .NW ,PS?ADJECTIVE>
@@ -198,7 +213,7 @@
 		      (<AND <EQUAL? .W ,W?A>
 			    <NOT <TIPO? .PW ,PS?VERB>>
 			    <NOT <TIPO? .PW ,PS?PREPOSITION>>
-			    <NOT <EQUAL? .PW ,W?AND ,W?COMMA>>>
+			    <NOT <EQUAL? .PW ,W?AND ,W?COMMA ,W?IS>>>
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?TO>)
 		      (<AND <EQUAL? .W ,W?SU>
 			    <NOT <ZERO? .NW>>
