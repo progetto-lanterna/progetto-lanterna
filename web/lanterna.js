@@ -129,15 +129,30 @@ function stampaConStili(b) {
   }
 }
 
+function rigaStato(luogo, destra) {
+  barra.replaceChildren();
+  if (!luogo && !destra) return;
+  const sx = document.createElement("span"), dx = document.createElement("span");
+  sx.className = "s-luogo"; sx.textContent = luogo;
+  dx.className = "s-punti"; dx.textContent = destra;
+  barra.append(sx, dx);
+}
+
 function aggiornaSchermo() {
   if (w.lt_cleared()) testo.textContent = "";
   stampaConStili(leggiBuf(w.lt_output_styled()));
   const su = leggiTesto(w.lt_upper());
   if (w.lt_version() <= 3) {
     const [luogo, destra] = su.split("\t");
-    barra.textContent = su ? `${luogo}   ${destra || ""}` : "";
+    rigaStato(su ? luogo : "", destra || "");
   } else {
-    barra.textContent = su.replace(/\n+$/, "");
+    // In v5 la riga di stato la disegna il gioco, larga quanto lo schermo
+    // dichiarato (80 colonne): la si divide in luogo e punteggio, così su un
+    // telefono il punteggio non finisce fuori dallo schermo.
+    const righe = su.replace(/\n+$/, "").split("\n");
+    const m = righe.length === 1 && righe[0].match(/^\s*(.*?\S)\s{2,}(\S.*?)\s*$/);
+    if (m) rigaStato(m[1], m[2].replace(/\s{2,}/g, "  "));
+    else barra.textContent = righe.join("\n").trim() ? righe.join("\n") : "";
   }
   schermo.scrollTop = schermo.scrollHeight;
 }

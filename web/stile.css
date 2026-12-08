@@ -91,6 +91,17 @@ select option { background: var(--sfondo); color: var(--testo); }
   white-space: pre; overflow: hidden; padding: 0 1em; min-height: 0;
 }
 #stato:empty { display: none; }
+/* Luogo a sinistra, punti e mosse sempre visibili a destra: se lo schermo è
+   stretto si accorcia il nome del luogo, non il punteggio. */
+#stato { display: flex; gap: 1.5em; }
+#stato .s-luogo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#stato .s-punti { flex: none; }
+
+/* Tasto Indietro nell'app installata (lo aggiunge pwa.js). */
+#testata .indietro {
+  color: inherit; text-decoration: none; font-size: 13px; white-space: nowrap;
+  border: 1px solid var(--tenue); padding: .2em .6em;
+}
 
 #centro { flex: 1; display: flex; min-height: 0; }
 #schermo {
@@ -181,6 +192,7 @@ select option { background: var(--sfondo); color: var(--testo); }
   #comando { font-size: max(16px, 1em); }
   button, select { min-height: 36px; font-size: 14px; }
   .m-testata button { min-width: 36px; }
+  #testata .indietro { display: inline-flex; align-items: center; min-height: 36px; font-size: 14px; }
 }
 
 /* ---- Tocchi distintivi dei temi d'epoca (disegnati da noi, niente loghi ufficiali) ---- */

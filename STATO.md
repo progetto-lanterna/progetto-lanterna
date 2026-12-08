@@ -2,6 +2,26 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 8/12/2026 (pomeriggio): Zork II pronto da tradurre
+
+- Parser: "cos'è un grue?" e simili diventano ESAMINA (anche "what is a grue").
+- **Zork II in v5**: `zork2.zil` dichiara `XZIP` e include VOCABOLARIO, NORMALIZZA,
+  ITALIANO. Corretti i punti che in v5 si rompevano (stessi rimedi di Zork I):
+  uscite lette con `GET/B`/`,UEXIT` invece di `GETB`/`1` (la mongolfiera non
+  "atterrava" sul ledge e poi usciva dal vulcano), `OBJLIST-MEMQ` per il ponte,
+  parole troncate a 6 lettere (PLACEM, NORTHE, SOUTHE). L'acqua ha FEMBIT/MASSABIT.
+  La build v3 resta identica byte per byte a prima (sha256 `6ca732d4...`).
+- **Soluzione completa** `test/zork2-soluzione.txt`: 400/400 in 338 mosse, Master
+  Adventurer, in v5, in v3 e sull'originale Infocom. `verifica.sh` ora vale per
+  zork1 (350) e zork2 (400); il workflow del sito prova anche Zork II.
+  Attenzione: lo Stregone lancia incantesimi a caso (Fumble, Filch); la soluzione
+  li schiva con `--seed 1`, vedi `test/README.md`.
+- PWA (dopo la prova di Cristian sul telefono): nell'app installata c'è il tasto
+  "‹ Indietro" nella testata (lo aggiunge `pwa.js`, solo in modalità app e non in
+  home); la riga di stato v5 si divide in luogo e punti/mosse, così su un telefono
+  il punteggio resta visibile.
+- Da fare: tradurre Zork II; aiuti progressivi (bozza in corso); Zork III.
+
 ## 8/12/2026: il sito va online
 
 - **Online: https://progettolanterna.com** (GitHub Pages, org `progetto-lanterna`,
