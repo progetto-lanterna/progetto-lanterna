@@ -36,6 +36,25 @@ Note:
 - Quando il testo diventerà italiano, l'output atteso andrà rigenerato e i
   comandi della soluzione tradotti. Conviene tenere entrambe le versioni.
 
+## Zork II
+
+`zork2-soluzione.txt` è la soluzione completa di Zork II: 400 punti su 400 in
+338 mosse, fino alle scale per Zork III ("Master Adventurer"). Anche questa va
+giocata con `--seed 1`: lo Stregone compare a caso e lancia incantesimi
+(Fumble fa cadere oggetti, Filch li ruba appena li tocchi), e la soluzione è
+costruita per schivarli con questo seme. Per esempio le cinque `wait` nella
+banca aspettano che finisca l'effetto di Filch. Se si cambia un comando, gli
+incantesimi possono cadere altrove e la soluzione va ritoccata.
+
+```sh
+test/verifica.sh zork2              # v5
+test/verifica.sh zork2 v3           # v3, l'originale inglese ricompilato
+```
+
+Funziona anche sullo story file originale (`riferimento/zork2.z3`), con le
+stesse risposte a parte l'ordine di alcuni oggetti. Il controllo dei punti
+cerca 400 per Zork II, 350 per Zork I.
+
 ## Parser italiano
 
 ```sh

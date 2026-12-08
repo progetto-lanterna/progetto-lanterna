@@ -1,0 +1,347 @@
+# Soluzione completa di Zork II (400 punti), per i test di non regressione.
+# Va eseguita con un seme fisso: vedi test/README.md. Lo Stregone compare a
+# caso: con un altro seme, o cambiando anche un solo comando, i suoi
+# incantesimi cadono in altri momenti e la soluzione va ritoccata.
+
+# --- Il tumulo, il giardino e la teiera
+take all
+turn on lamp
+s
+s
+s
+sw
+s
+se
+in
+take teapot
+out
+n
+ne
+fill teapot with water
+s
+sw
+sw
+se
+
+# --- L'indovinello, la collana e il pozzo
+answer "well"
+e
+take necklace
+e
+get in bucket
+pour water in bucket
+get out of bucket
+e
+
+# --- La stanza del tè: le torte e le caramelle
+take blue cake
+take red cake
+eat green cake
+e
+throw red cake in pool
+take candy
+w
+eat blue cake
+
+# --- Il robot, la gabbia e la sfera rossa
+nw
+robot, go east
+e
+robot, push triangular button
+robot, go south
+s
+take sphere
+robot, lift cage
+take sphere
+n
+w
+se
+w
+se
+
+# --- Giù dal pozzo; la giostra è ferma: il violino
+w
+get in bucket
+take water
+get out of bucket
+w
+w
+nw
+open box
+take violin
+drop teapot
+drop violin
+drop necklace
+drop red sphere
+
+# --- Il drago e il ghiacciaio; il rubino
+n
+n
+n
+w
+n
+attack dragon with sword
+s
+attack dragon with sword
+s
+attack dragon with sword
+w
+w
+take ruby
+e
+e
+
+# --- La principessa, la statuetta e la chiave d'oro
+n
+n
+n
+open chest
+open chest
+take statuette
+s
+e
+e
+d
+s
+s
+drop statuette
+drop ruby
+drop candy
+ne
+e
+n
+in
+wait
+wait
+
+# --- La stanza minuscola e la sfera blu
+drop rose
+drop sword
+take all from table
+out
+s
+w
+sw
+n
+n
+n
+u
+put place mat under door
+open lid
+put letter opener in keyhole
+take place mat
+take iron key
+take letter opener
+unlock door with iron key
+open door
+n
+take blue sphere
+
+# --- Il mattone, la miccia e il vulcano
+drop letter opener
+drop iron key
+s
+d
+s
+s
+take brick
+s
+sw
+take string
+drop gold key
+drop blue sphere
+drop newspaper
+take string
+put string in brick
+take newspaper
+n
+d
+w
+s
+
+# --- In mongolfiera: la moneta, il francobollo e la corona
+get in balloon
+open receptacle
+put newspaper in receptacle
+light match
+light newspaper with match
+wait
+wait
+wait
+w
+tie wire to hook
+get out of basket
+take coin
+s
+look
+open purple book
+take stamp
+n
+get in basket
+untie wire
+wait
+wait
+wait
+w
+tie wire to hook
+get out of basket
+s
+put brick in hole
+light match
+light fuse with match
+n
+s
+take crown
+n
+get in basket
+close receptacle
+untie wire
+wait
+wait
+wait
+wait
+wait
+wait
+
+# --- La banca di Zork: il ritratto e le banconote
+get out of basket
+n
+e
+u
+s
+ne
+drop coin
+drop stamp
+drop crown
+drop matchbook
+nw
+n
+n
+w
+w
+ne
+e
+s
+take portrait
+n
+walk through curtain
+walk through south wall
+walk through north wall
+take bills
+walk through north wall
+drop bills
+drop portrait
+e
+e
+wait
+wait
+wait
+wait
+wait
+take bills
+take portrait
+walk through curtain
+s
+
+# --- Il guardiano, le sfere e il demone
+e
+e
+s
+s
+se
+take candy
+take red sphere
+sw
+take gold key
+take blue sphere
+sw
+give candy to lizard
+unlock door with gold key
+open door
+s
+w
+put red sphere on ruby stand
+put blue sphere on sapphire stand
+w
+throw portrait at aquarium
+take portrait
+take clear sphere
+e
+put clear sphere on diamond stand
+take black sphere
+s
+put black sphere in pentagram
+give bills to demon
+give portrait to demon
+give gold key to demon
+
+# --- Gli altri tesori al demone; la bacchetta
+n
+e
+n
+n
+ne
+take statuette
+take crown
+take violin
+take necklace
+take coin
+take stamp
+sw
+sw
+s
+w
+s
+give statuette to demon
+give crown to demon
+give violin to demon
+give necklace to demon
+give coin to demon
+give stamp to demon
+n
+e
+n
+n
+ne
+take ruby
+sw
+sw
+s
+w
+s
+give ruby to demon
+demon, give me the wand
+take wand
+n
+e
+n
+n
+ne
+s
+
+# --- Il menhir, il collare e la stanza dagli angoli strani
+wave wand at menhir
+say "float"
+sw
+take collar
+ne
+s
+d
+n
+n
+n
+se
+ne
+nw
+sw
+n
+d
+
+# --- Cerbero, la cripta e la fine
+put collar on dog
+e
+open door
+s
+turn off lamp
+open secret door
+s

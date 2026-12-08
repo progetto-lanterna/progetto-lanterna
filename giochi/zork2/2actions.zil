@@ -25,7 +25,7 @@
 				      <SET TX <GETPT ,HERE .P>>
 				      <SET L <PTSIZE .TX>>
 				      <COND (<EQUAL? .L ,UEXIT ,CEXIT ,DEXIT>
-					     <COND (<INFESTED? <GETB .TX 0>>
+					     <COND (<INFESTED? <GET/B .TX ,REXIT>>
 						    <SET NG 1>
 						    <RETURN>)>)>)>>)>
 		<COND (<EQUAL? .NG .G> <RFALSE>)
@@ -180,8 +180,8 @@ receptacle is fastened to the center of the basket">)>
 				     <TELL "You are tied to the ledge." CR>
 				     <RTRUE>)
 				    (T
-				     <AND <EQUAL? <PTSIZE .M> 1>
-					  <NOT <FSET? <SET R <GETB .M 0>>
+				     <AND <EQUAL? <PTSIZE .M> ,UEXIT>
+					  <NOT <FSET? <SET R <GET/B .M ,REXIT>>
 						      ,RMUNGBIT>>
 					  <SETG BLOC .R>>
 				     <ENABLE <QUEUE I-BALLOON 3>>
@@ -2069,7 +2069,8 @@ quietly swings open to reveal a passageway beyond." CR>
 				  <AND <VERB? WALK>
 				       <GETPT ,HERE ,P?DOWN>>>
 			      <SET V <GETPT ,HERE ,P?GLOBAL>>
-			      <COND (<ZMEMQB ,BRIDGE .V <PTSIZE .V>>
+			      <COND (%<VERSION? (ZIP '<ZMEMQB ,BRIDGE .V <PTSIZE .V>>)
+						 (T '<OBJLIST-MEMQ ,BRIDGE .V>)>
 				     <JIGS-UP
 "You find yourself drawn toward the edge of the bridge. You peer over
 the side. Oops, that was clumsy of you! You tripped on something and
@@ -2155,7 +2156,7 @@ Maybe it's after you! ">
 				   <AND <EQUAL? .L ,CEXIT>
 					<VALUE <GETB .TX ,CEXITFLAG>>>
 				   <AND <EQUAL? .L ,DEXIT>
-					<FSET? <GETB .TX ,DEXITOBJ> ,OPENBIT>>>
+					<FSET? <GET/B .TX ,DEXITOBJ> ,OPENBIT>>>
 			       <COND (<NOT .D> <SET D .P>)
 				     (<PROB 50> <SET D .P>)>)>)>>>
 
@@ -2462,7 +2463,7 @@ and sighs.">>
 			       <SET TX <GETPT ,HERE .P>>
 			       <SET L <PTSIZE .TX>>
 			       <COND (<EQUAL? .L ,UEXIT ,CEXIT ,DEXIT>
-				      <SET ROOM <GETB .TX 0>>
+				      <SET ROOM <GET/B .TX ,REXIT>>
 				      <COND (<IN? .TARGET .ROOM>
 					     <RETURN .ROOM>)>)>)>>)>>
 

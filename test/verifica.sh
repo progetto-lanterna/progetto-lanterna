@@ -47,11 +47,15 @@ if [ -n "$AGGIORNA" ]; then
   cp "$DIR/uscita.txt" "$ATTESO"
   echo "aggiornato $ATTESO"
 fi
-grep -q -e 'Your score is 350 (total of 350 points)'   -e 'Il tuo punteggio è 350 (su un totale di 350 punti)' "$DIR/uscita.txt" \
-  || { echo "ERRORE: la soluzione non arriva a 350 punti"; exit 1; }
+# Il punteggio massimo: 350 in Zork I, 400 in Zork II. Zork I lo scrive con
+# "is", Zork II (che chiude da solo la partita) con "would be".
+case "$GIOCO" in zork2) MAX=400 ;; *) MAX=350 ;; esac
+grep -q -e "Your score \(is\|would be\) $MAX (total of $MAX points)" \
+        -e "punteggio è $MAX (su un totale di $MAX punti)" "$DIR/uscita.txt" \
+  || { echo "ERRORE: la soluzione non arriva a $MAX punti"; exit 1; }
 diff -u "$ATTESO" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
-echo "ok: $GIOCO $VER ($STORY) arriva a 350 punti e l'output è quello atteso"
+echo "ok: $GIOCO $VER ($STORY) arriva a $MAX punti e l'output è quello atteso"
 
 # In v5 c'è anche la soluzione con i comandi in italiano: è la stessa partita,
 # quindi le risposte devono essere identiche a quelle in inglese.

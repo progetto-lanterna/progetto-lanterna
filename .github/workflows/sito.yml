@@ -1,7 +1,7 @@
 # Pubblica il sito su GitHub Pages (progettolanterna.com).
 #
 # A ogni push su main: compila l'interprete (Rust → WebAssembly) e i giochi
-# (ZILF), rigioca la soluzione completa di Zork I in italiano e in inglese
+# (ZILF), rigioca le soluzioni complete di Zork I e II, in v5 e in v3
 # (test/verifica.sh) e, solo se è tutto a posto, pubblica dist/.
 name: Sito
 
@@ -48,10 +48,12 @@ jobs:
       - name: Interprete da terminale (per i test)
         run: cd motore && cargo build --release
 
-      - name: Test (soluzione completa di Zork I)
+      - name: Test (soluzioni complete di Zork I e II)
         run: |
           sh test/verifica.sh zork1 v5
           sh test/verifica.sh zork1 v3
+          sh test/verifica.sh zork2 v5
+          sh test/verifica.sh zork2 v3
 
       - name: Sito
         run: sh web/costruisci.sh
