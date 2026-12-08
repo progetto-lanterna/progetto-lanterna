@@ -1,0 +1,198 @@
+# Progetto Lanterna: suggerimenti per Zork I.
+#
+# @ LUOGO LUOGO...  i luoghi (nomi ZIL) che fanno comparire le domande che
+#                   seguono: basta averne visitato uno. «@ *» = sempre.
+# ? domanda
+# - indizio         dal più vago alla soluzione; si scoprono uno alla volta.
+#
+# Testi originali del progetto. I comandi suggeriti sono quelli della
+# soluzione in test/zork1-soluzione-it.txt.
+
+@ *
+? Come si gioca? Cosa posso scrivere?
+- Scrivi cosa vuoi fare con frasi semplici, in italiano: APRI LA CASSETTA, PRENDI LA LANTERNA, VAI A NORD.
+- Per muoverti bastano le direzioni (NORD o N, SUD, EST, OVEST, SU, GIÙ...). AIUTO mostra l'elenco dei comandi.
+- SALVA e CARICA salvano la partita nel browser: salva spesso, specie prima delle situazioni pericolose.
+
+? Cosa devo fare, in generale?
+- Sei un avventuriero in cerca di ricchezze: lo scopo è trovare i tesori.
+- I tesori valgono punti quando li trovi, e altri ancora quando li metti al sicuro in un posto apposito, dentro la casa.
+- Il posto è la teca dei trofei nel soggiorno: METTI ... NELLA TECA. Con tutti i tesori al loro posto arrivi a 350 punti.
+
+@ WEST-OF-HOUSE NORTH-OF-HOUSE SOUTH-OF-HOUSE
+? Come entro nella casa bianca?
+- La porta d'ingresso è sbarrata. Hai fatto il giro della casa?
+- Dietro la casa c'è una finestra socchiusa.
+- Dietro la casa: APRI LA FINESTRA, poi ENTRA (o OVEST).
+
+@ FOREST-1 FOREST-2 FOREST-3 PATH CLEARING GRATING-CLEARING
+? Nella foresta mi perdo sempre.
+- Non è colpa tua: nella foresta le direzioni non sempre tornano indietro come ti aspetti.
+- Dalla casa: a nord parte il sentiero, a est (dietro la casa) c'è la radura che porta al canyon, a ovest la foresta.
+- Tieni aperta la Mappa: le linee tratteggiate con la lettera indicano le direzioni che non seguono il disegno.
+
+@ PATH UP-A-TREE
+? C'è qualcosa sull'albero?
+- Dal sentiero nella foresta si può salire: SU.
+- Nel nido c'è un uovo prezioso. Prendilo, ma non provare ad aprirlo: lo rovineresti.
+- Qualcuno più avanti nel gioco lo sa aprire senza danni: tienilo da parte.
+
+@ KITCHEN LIVING-ROOM
+? Cosa c'è di utile nella casa?
+- Guarda bene in cucina, nel soggiorno e su per le scale.
+- La lanterna e la spada del soggiorno ti serviranno presto. In soffitta ci sono una corda e un coltellaccio.
+- In Zork c'è un limite di peso: lascia nel soggiorno quello che non ti serve subito (LASCIA ...).
+
+@ LIVING-ROOM
+? Come si scende sotto la casa?
+- Nel soggiorno c'è qualcosa di grande sul pavimento.
+- Sotto il tappeto c'è una botola.
+- SPOSTA IL TAPPETO, APRI LA BOTOLA, poi GIÙ. Prima ACCENDI LA LANTERNA.
+
+@ CELLAR
+? È buio pesto e qualcosa mi divora!
+- Al buio si aggira un grue, e i grue mangiano gli avventurieri.
+- Non andare mai al buio senza luce: ACCENDI LA LANTERNA.
+- La lanterna non dura per sempre: quando sei all'aperto, SPEGNI LA LANTERNA.
+
+? La botola si è chiusa sopra di me!
+- Qualcuno l'ha sbarrata da sopra: per ora di lì non si torna.
+- Ci sono altre strade verso la superficie, più avanti.
+- Una passa dal labirinto e sbuca nella foresta, un'altra sale da un camino stretto. Una volta trovata, la botola non ti chiuderà più dentro.
+
+@ TROLL-ROOM
+? Il troll non mi lascia passare.
+- Con le buone non si ragiona: serve un'arma.
+- La spada del soggiorno è la più adatta.
+- ATTACCA IL TROLL CON LA SPADA, anche più volte. Se va male, SALVA prima e riprova.
+
+@ MAZE-1 MAZE-2 MAZE-3 MAZE-4 MAZE-5 MAZE-6 MAZE-7 MAZE-8 MAZE-9 MAZE-10 MAZE-11 MAZE-12 MAZE-13 MAZE-14 MAZE-15
+? Mi sono perso nel labirinto.
+- Il labirinto è fatto per confondere: tutte le stanze si somigliano e le uscite non tornano indietro.
+- Lascia un oggetto poco importante in ogni stanza, così le riconosci.
+- La Mappa registra le direzioni che prendi: seguendola puoi sempre tornare sui tuoi passi.
+
+? C'è qualcosa da trovare nel labirinto?
+- Sì: in una stanza giace quel che resta di un avventuriero sfortunato.
+- Accanto a lui ci sono delle monete e una chiave.
+- La chiave scheletro apre una grata che dal labirinto porta in superficie, nella foresta.
+
+@ GRATING-CLEARING GRATING-ROOM
+? A cosa serve la grata?
+- Nella radura le foglie nascondono qualcosa.
+- È una grata chiusa a chiave, che si apre solo da sotto.
+- Dal labirinto, con la chiave scheletro: APRI LA GRATA. Diventa una scorciatoia tra la foresta e il sotterraneo.
+
+@ CYCLOPS-ROOM
+? Il ciclope mi blocca la strada.
+- Combatterlo è una pessima idea.
+- Un ciclope... ti ricorda qualcuno delle leggende greche?
+- Scrivi il nome di chi lo ingannò: ULISSE, o il nome che gli diede: NESSUNO. Il ciclope scappa e apre un passaggio.
+
+@ ROUND-ROOM EW-PASSAGE TREASURE-ROOM
+? Il ladro mi ruba sempre le cose.
+- Il ladro porta i tuoi oggetti nel suo covo, e da qui puoi riprenderli.
+- Batterlo è difficile all'inizio: diventi più forte man mano che accumuli punti.
+- Prima regalagli l'uovo dell'albero (DAI L'UOVO AL LADRO): lui lo apre senza romperlo. Poi affrontalo con la spada: quando lo sconfiggi, ritrovi tutto.
+
+@ STUDIO GALLERY
+? Come torno in casa con il quadro?
+- Dallo studio un camino sale verso la casa.
+- Il camino è stretto: ci passi solo con pochissimi oggetti.
+- Porta solo la lanterna accesa e il quadro, poi SU.
+
+@ MAINTENANCE-ROOM DAM-ROOM DAM-LOBBY
+? Cosa faccio alla diga?
+- La diga si può aprire, ma il bullone non si muove a mani nude.
+- Nella sala manutenzione ci sono degli attrezzi e dei pulsanti colorati.
+- PREMI IL PULSANTE GIALLO, prendi la chiave inglese, poi alla diga GIRA IL BULLONE CON LA CHIAVE INGLESE. Il bacino si svuota.
+
+@ RESERVOIR-SOUTH RESERVOIR RESERVOIR-NORTH
+? Come attraverso il bacino?
+- Con l'acqua alta non si passa.
+- Svuotalo aprendo la diga.
+- Svuotato il bacino puoi camminarci sopra: c'è un baule, e più a nord una pompa e un tridente.
+
+@ LOUD-ROOM
+? Nella stanza del frastuono non sento niente.
+- Il rumore copre tutto: qualunque cosa tu dica, ti torna indietro.
+- Proprio così: qui c'è un'eco.
+- Scrivi ECO.
+
+@ DOME-ROOM TORCH-ROOM
+? Come scendo dalla cupola?
+- Saltare giù non è un'idea brillante.
+- Ti serve qualcosa a cui aggrapparti: la corda della soffitta.
+- LEGA LA CORDA ALLA RINGHIERA, poi GIÙ.
+
+@ ENTRANCE-TO-HADES
+? Gli spiriti mi sbarrano la strada.
+- Serve un esorcismo, come nei libri antichi.
+- Servono tre oggetti: una campanella, delle candele e un libro. Li trovi nei templi.
+- Qui: SUONA LA CAMPANELLA, riprendi le candele se cadono, ACCENDI UN FIAMMIFERO, ACCENDI LE CANDELE CON IL FIAMMIFERO, LEGGI IL LIBRO NERO.
+
+@ EGYPT-ROOM SOUTH-TEMPLE
+? La bara è troppo pesante da portare fuori.
+- Per le scale e i passaggi stretti non passa.
+- C'è un modo più... spirituale per uscire.
+- Porta la bara all'altare e PREGA: ti ritrovi all'aperto.
+
+@ DAM-BASE
+? Cos'è il mucchio di plastica?
+- È una barca, sgonfia.
+- La pompa è nel bacino, quando è svuotato.
+- GONFIA LA PLASTICA CON LA POMPA, SALI SULLA BARCA, VARA. Attento alle cascate più avanti: scendi a riva in tempo.
+
+@ SANDY-BEACH SANDY-CAVE
+? C'è qualcosa nella sabbia?
+- Una pala non è lì per caso.
+- Nella grotta sabbiosa si può scavare.
+- SCAVA NELLA SABBIA CON LA PALA, più volte.
+
+@ ARAGAIN-FALLS END-OF-RAINBOW ON-RAINBOW
+? Come si attraversa l'arcobaleno?
+- Un arcobaleno di solito non regge il peso di un avventuriero.
+- Lo scettro trovato nella bara ha un potere.
+- Alla fine dell'arcobaleno: AGITA LO SCETTRO. E in fondo a ogni arcobaleno c'è...
+
+@ MIRROR-ROOM-1 MIRROR-ROOM-2
+? A cosa serve lo specchio?
+- È uno specchio molto particolare.
+- Prova a toccarlo.
+- STROFINA LO SPECCHIO: ti porta nell'altra stanza dello specchio.
+
+@ BAT-ROOM
+? Il pipistrello mi porta via.
+- Ai pipistrelli, come ai vampiri, non piacciono certi odori.
+- Ricordi cosa c'era nel sacchetto in cucina?
+- Tieni con te l'aglio.
+
+@ GAS-ROOM SMELLY-ROOM
+? Nella stanza del gas salto in aria.
+- Gas e fiamme libere non vanno d'accordo.
+- Torce e candele accese sono fiamme; la lanterna no.
+- Entra solo con la lanterna. La torcia accesa falla passare in un altro modo...
+
+@ SHAFT-ROOM LOWER-SHAFT TIMBER-ROOM
+? Non riesco a passare con gli oggetti nella miniera.
+- Un passaggio è così stretto che ci passi solo a mani vuote.
+- Nella stanza del pozzo c'è un cesto appeso a una catena.
+- METTI gli oggetti NEL CESTO e ABBASSA IL CESTO; poi li riprendi in fondo. Funziona anche in salita (ALZA IL CESTO).
+
+@ MACHINE-ROOM
+? A cosa serve la macchina?
+- Ha un coperchio e un interruttore.
+- Trasforma il carbone in qualcosa di molto più prezioso.
+- APRI IL COPERCHIO, METTI IL CARBONE NELLA MACCHINA, CHIUDI IL COPERCHIO, GIRA L'INTERRUTTORE CON IL CACCIAVITE.
+
+@ TREASURE-ROOM
+? Nell'uovo c'è un canarino meccanico. E ora?
+- È un giocattolo a molla.
+- Gli uccelli cantano meglio all'aperto, tra gli alberi.
+- Nella foresta: CARICA IL CANARINO. Un uccellino ti porta un regalo.
+
+@ LIVING-ROOM
+? Ho messo tutti i tesori nella teca. E adesso?
+- Quando la teca è completa, succede qualcosa: guarda bene dentro.
+- Una mappa indica un luogo vicino alla casa.
+- Torna a ovest della casa, poi SUDOVEST ed ENTRA.

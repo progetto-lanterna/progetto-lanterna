@@ -136,7 +136,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 #stato { padding: 0 max(1em, calc((100% - 52em) / 2 + 1em)); }
 /* Con la mappa aperta il testo occupa la parte sinistra: la riga lo segue. */
 @media (min-width: 801px) {
-  body:has(#pannello-mappa:not([hidden])) #stato { padding: 0 calc(max(300px, 42%) + 1em) 0 1em; }
+  body:has(#pannello-mappa:not([hidden]), #pannello-aiuti:not([hidden])) #stato { padding: 0 calc(max(300px, 42%) + 1em) 0 1em; }
 }
 #stato .s-luogo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #stato .s-punti { flex: none; }
@@ -189,11 +189,11 @@ select option { background: var(--sfondo); color: var(--testo); }
 #piede b { color: var(--cmd, var(--testo)); font-weight: normal; }
 
 /* Mappa automatica. */
-#pannello-mappa {
+#pannello-mappa, #pannello-aiuti {
   width: 42%; min-width: 300px; display: flex; flex-direction: column;
   border-left: 1px solid var(--tenue); background: var(--sfondo);
 }
-#pannello-mappa[hidden] { display: none; }
+#pannello-mappa[hidden], #pannello-aiuti[hidden] { display: none; }
 .m-testata {
   display: flex; justify-content: space-between; align-items: center;
   padding: .3em .8em; font-size: 13px; border-bottom: 1px solid var(--tenue);
@@ -212,8 +212,19 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-qui text { fill: var(--barra-testo); font-weight: bold; }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
 
+/* Suggerimenti: una domanda per riga, gli indizi si scoprono uno alla volta. */
+#area-aiuti { flex: 1; overflow: auto; padding: .8em 1em; font-size: 14px; }
+.a-nota { color: var(--tenue); margin: 0 0 1em; }
+#elenco-aiuti details { border-bottom: 1px solid var(--tenue); padding: .5em 0; }
+#elenco-aiuti summary { cursor: pointer; color: var(--testo); }
+#elenco-aiuti summary::marker { content: "+ "; }
+#elenco-aiuti details[open] summary::marker { content: "- "; }
+#elenco-aiuti ol { margin: .6em 0 .3em; padding-left: 1.6em; }
+#elenco-aiuti li { margin-bottom: .4em; }
+#elenco-aiuti .a-altro { margin: .2em 0 .2em 1.6em; font-size: 13px; }
+
 @media (max-width: 800px) {
-  #pannello-mappa {
+  #pannello-mappa, #pannello-aiuti {
     position: fixed; inset: 0; bottom: auto; height: var(--alt, 100dvh); width: auto; min-width: 0;
     z-index: 10; border: none;
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);

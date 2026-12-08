@@ -229,5 +229,7 @@ function creaMappa(svg, chiave, fisse = {}) {
   }
 
   disegna();
-  return { mossa, azzera: () => { dati = { stanze: {}, passaggi: [], qui: 0 }; salva(); disegna(); }, disegna };
+  // I luoghi visti finora (numeri di oggetto), per i suggerimenti.
+  const visitati = () => new Set(Object.keys(dati.stanze).map(Number));
+  return { mossa, azzera: () => { dati = { stanze: {}, passaggi: [], qui: 0 }; salva(); disegna(); }, disegna, visitati };
 }

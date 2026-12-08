@@ -37,6 +37,7 @@ function aggiornaMappa() {
   const a = qui();
   mappa.mossa(ultimoComando, partenza, a, nomeOggetto(a));
   ultimoComando = null;
+  if (!$("pannello-aiuti").hidden) disegnaAiuti();
 }
 
 // ---- scambio di dati con il modulo -----------------------------------------
@@ -262,6 +263,13 @@ $("riga").addEventListener("submit", (e) => {
   comando.value = "";
   attesa = null;
   stampa(riga + "\n", "cmd");
+  // SUGGERIMENTO apre il pannello: non arriva al gioco, che resta in attesa.
+  if (aiuti.length && /^\s*(suggeriment[oi]|suggerisci|indizio|indizi|hints?)[.!?]*\s*$/i.test(riga)) {
+    mostraAiuti(true);
+    stampa("[I suggerimenti sono nel pannello" + (touch ? "" : " a destra") + ".]\n\n>", "cmd");
+    attesa = "riga";
+    return;
+  }
   ultimoComando = riga;
   partenza = qui();
   if (riga.trim() && storia[storia.length - 1] !== riga) {
@@ -324,13 +332,14 @@ $("file-carica").addEventListener("change", (e) => {
 });
 
 const CHIAVE_MAPPA_APERTA = "lanterna:mappa-aperta";
-function mostraMappa(si) {
+function mostraMappa(si, fuoco = true) {
+  if (si) mostraAiuti(false, false);
   $("pannello-mappa").hidden = !si;
   $("b-mappa").setAttribute("aria-expanded", si);
   $("b-mappa").title = si ? "Chiudi la mappa" : "Mostra la mappa (si disegna mentre esplori)";
   localStorage.setItem(CHIAVE_MAPPA_APERTA, si ? "1" : "0");
   if (si && mappa) mappa.disegna();
-  comando.focus();
+  if (fuoco) comando.focus();
 }
 $("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
 $("b-chiudi").addEventListener("click", () => mostraMappa(false));
@@ -340,6 +349,67 @@ $("b-azzera").addEventListener("click", () => {
   const a = qui();
   mappa.mossa(null, 0, a, nomeOggetto(a));
 });
+
+// ---- suggerimenti ----------------------------------------------------------
+// Le domande vengono da web/aiuti/<gioco>.txt (nel JSON del gioco). Si vedono
+// solo quelle dei luoghi già visitati (li conosce la mappa); gli indizi si
+// scoprono uno alla volta e il browser si ricorda quanti ne hai visti.
+let aiuti = [];
+const CHIAVE_AIUTI = `lanterna:${GIOCO}:aiuti`;
+const indiziVisti = JSON.parse(localStorage.getItem(CHIAVE_AIUTI) || "{}");
+const domandeAperte = new Set();
+
+function disegnaAiuti() {
+  const visti = mappa ? mappa.visitati() : new Set();
+  const elenco = $("elenco-aiuti");
+  elenco.textContent = "";
+  for (const a of aiuti) {
+    if (!a.luoghi.some((l) => l === 0 || visti.has(l))) continue;
+    const d = document.createElement("details");
+    d.open = domandeAperte.has(a.domanda);
+    d.addEventListener("toggle", () => {
+      if (d.open) domandeAperte.add(a.domanda); else domandeAperte.delete(a.domanda);
+    });
+    const s = document.createElement("summary");
+    s.textContent = a.domanda;
+    d.append(s);
+    const n = Math.min(indiziVisti[a.domanda] || 0, a.indizi.length);
+    if (n) {
+      const ol = document.createElement("ol");
+      for (const t of a.indizi.slice(0, n)) {
+        const li = document.createElement("li");
+        li.textContent = t;
+        ol.append(li);
+      }
+      d.append(ol);
+    }
+    if (n < a.indizi.length) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "a-altro";
+      b.textContent = n === 0 ? "Mostra il primo indizio"
+        : n === a.indizi.length - 1 ? "Mostra la soluzione" : "Mostra un altro indizio";
+      b.addEventListener("click", () => {
+        indiziVisti[a.domanda] = n + 1;
+        localStorage.setItem(CHIAVE_AIUTI, JSON.stringify(indiziVisti));
+        disegnaAiuti();
+      });
+      d.append(b);
+    }
+    elenco.append(d);
+  }
+}
+
+function mostraAiuti(si, fuoco = true) {
+  if (si) mostraMappa(false, false);
+  $("pannello-aiuti").hidden = !si;
+  $("b-aiuti").setAttribute("aria-expanded", si);
+  if (si) disegnaAiuti();
+  // Sul telefono il pannello copre lo schermo: niente tastiera sopra.
+  if (fuoco && (!si || !touch)) comando.focus();
+}
+$("b-aiuti").addEventListener("click", () => mostraAiuti($("pannello-aiuti").hidden));
+$("b-chiudi-aiuti").addEventListener("click", () => mostraAiuti(false));
 
 // Menu a discesa della testata (Partita, Tema): un pulsante che apre un elenco
 // squadrato come il resto (un <select> sul telefono avrebbe l'aspetto nativo).
@@ -425,6 +495,8 @@ async function avvia() {
         globaleQui = info.here;
         mappa = creaMappa($("mappa"), `lanterna:${GIOCO}:mappa`, info.stanze);
         $("b-mappa").hidden = false;
+        aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
+        $("b-aiuti").hidden = !aiuti.length;
         if (localStorage.getItem(CHIAVE_MAPPA_APERTA) === "1") mostraMappa(true);
       }
     } catch { /* senza dati, niente mappa */ }

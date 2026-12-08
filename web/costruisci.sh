@@ -32,9 +32,10 @@ for G in $GIOCHI; do
   # giocatore), contando le .GVAR nell'ordine in cui ZILF le dichiara.
   N=$(grep -E '^\s*\.GVAR ' "$DIR/${G}_data.zap" | grep -n -E '\.GVAR HERE=' | cut -d: -f1)
   [ -n "$N" ] || { echo "HERE non trovata in ${G}_data.zap"; exit 1; }
-  # Le posizioni dei luoghi (web/mappe/<gioco>.txt, per nome ZIL) diventano
-  # numeri di oggetto: l'ordine delle .OBJECT nel file di dati di ZILF.
-  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1)) > "dist/giochi/$G.json"
+  # Le posizioni dei luoghi (web/mappe/<gioco>.txt) e i suggerimenti
+  # (web/aiuti/<gioco>.txt) indicano i luoghi per nome ZIL: diventano numeri di
+  # oggetto, cioè l'ordine delle .OBJECT nel file di dati di ZILF.
+  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" > "dist/giochi/$G.json"
 done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e

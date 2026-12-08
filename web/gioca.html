@@ -54,6 +54,7 @@
       </div>
     </div>
     <button id="b-mappa" type="button" title="Mostra la mappa (si disegna mentre esplori)" aria-expanded="false" aria-controls="pannello-mappa" hidden>Mappa</button>
+    <button id="b-aiuti" type="button" title="Suggerimenti sui luoghi che hai visitato (anche: scrivi SUGGERIMENTO)" aria-expanded="false" aria-controls="pannello-aiuti" hidden>Suggerimenti</button>
     <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
   </nav>
 </header>
@@ -76,6 +77,17 @@
     </span>
   </div>
   <div id="area-mappa"><svg id="mappa" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</aside>
+<aside id="pannello-aiuti" hidden>
+  <div class="m-testata">
+    <span>Suggerimenti</span>
+    <span><button id="b-chiudi-aiuti" title="Chiudi i suggerimenti">&times;</button></span>
+  </div>
+  <div id="area-aiuti">
+    <p class="a-nota">Qui trovi le domande sui luoghi che hai già visitato. Ogni
+    indizio dice un po' di più del precedente: scoprine uno alla volta.</p>
+    <div id="elenco-aiuti"></div>
+  </div>
 </aside>
 </div>
 <footer id="piede">
