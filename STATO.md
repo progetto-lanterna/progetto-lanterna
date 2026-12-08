@@ -2,6 +2,40 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 8/12/2026: il sito va online
+
+- **Online: https://progettolanterna.com** (GitHub Pages, org `progetto-lanterna`,
+  repo pubblico `progetto-lanterna/progetto-lanterna`). Il workflow `.github/workflows/sito.yml`
+  a ogni push su `main` compila (Rust → wasm, ZILF 1.10 Linux: binari autonomi, niente
+  .NET), rigioca `test/verifica.sh zork1 v5` e `v3` e pubblica `dist/` solo se passano.
+- Domini: `progettolanterna.com` principale (Cloudflare, DNS only verso GitHub, HTTPS
+  forzato, dominio verificato nella org). `www` → 301. `progetto-lanterna.it` su
+  Cloudflare con Redirect Rule 301 verso il .com. Posta: `info@progettolanterna.com`
+  inoltrata a Gmail (Cloudflare Email Routing).
+- Org e repo: 2FA obbligatorio, solo gli owner creano repo, Actions consentite solo di
+  GitHub + `dtolnay/rust-toolchain` e `Swatinem/rust-cache` (se se ne aggiunge una, va
+  messa in Impostazioni org → Actions), secret scanning e push protection, avvisi
+  Dependabot (non le PR automatiche: Cristian vuole essere l'unico contributor),
+  segnalazione privata delle vulnerabilità, ruleset "Proteggi main" (no force push,
+  no cancellazione).
+- **PWA**: manifest, `web/sw.js` (elenco file e versione li scrive `costruisci.sh`),
+  `pwa.js` (link "Installa l'app"), icone da `web/grafica/icone.py`. Gioco offline.
+  Telefono/tablet: pagina sopra la tastiera, "Tocca per continuare" per i tasti singoli.
+- Pagine: home, `zork1.html`, `come-si-gioca.html`, `domande.html`, `diario.html`
+  (nuove voci in cima), `contatti.html`, `privacy.html`, `404.html` (lanterna spenta).
+  Piede comune con condivisione (link semplici, `condividi.js`). Testi riscritti con
+  Cristian: tono di racconto, niente frasi "da AI".
+- Cookie banner: CookieConsent v3 in `web/vendor/` (offline), GA4 `G-76D0GY8TNY` caricato
+  solo dopo il consenso e solo su progettolanterna.com (`consenso.js`). Search Console
+  verificata (proprietà Dominio). SEO: canonical, Open Graph (`grafica/icone/anteprima.png`),
+  JSON-LD VideoGame su zork1, `sitemap.xml`, `robots.txt`.
+- Zork I: nomi propri dal manuale italiano già noto ai giocatori (Testapiatta, Stoltonio...;
+  tabella in GLOSSARIO.md; dal manuale solo i nomi, il testo è Infocom/Activision).
+  VERSIONE mostra i crediti di Cristian e "Versione 1" (`RELEASEID 1` solo in v5).
+  Il numero sale di uno a ogni rilascio pubblicato.
+- Da fare: parser che capisca "cos'è un grue"; aiuti progressivi per gli enigmi (nostri,
+  non gli Invisiclues); prova su un telefono vero; Zork II.
+
 ## 7/12/2026: prima sessione sul PC di casa
 
 - Rust 1.99.1 già installato: build e test ok; Zork I gira, salva/carica ok.
