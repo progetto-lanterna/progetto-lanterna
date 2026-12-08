@@ -102,7 +102,12 @@ pub fn restore(m: &mut Machine, data: &[u8]) -> Result<(), String> {
         pos = end + (len & 1);
     }
     let ifhd = ifhd.ok_or("manca IFhd")?;
-    if ifhd.len() < 13 || ifhd[0..2] != m.mem[2..4] || ifhd[2..8] != m.mem[0x12..0x18] {
+    // Release e numero di serie (la data) non bastano: due build dello stesso
+    // giorno hanno lo stesso serial ma memoria e indirizzi diversi. Si guarda
+    // anche il checksum, se il gioco ne ha uno.
+    let checksum_diverso = ifhd.len() >= 10 && m.mem[0x1C..0x1E] != [0, 0]
+        && ifhd[8..10] != m.mem[0x1C..0x1E];
+    if ifhd.len() < 13 || ifhd[0..2] != m.mem[2..4] || ifhd[2..8] != m.mem[0x12..0x18] || checksum_diverso {
         return Err("il salvataggio è di un altro gioco o di un'altra versione".into());
     }
     let pc = (usize::from(ifhd[10]) << 16) | (usize::from(ifhd[11]) << 8) | usize::from(ifhd[12]);

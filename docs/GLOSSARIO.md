@@ -257,7 +257,7 @@ stampa (DESC) si decide con la traduzione dei testi, passo 6.
 | hand-held air pump | pompa | piccola, mano, aria |
 | huge diamond | diamante, tesoro | enorme |
 | jade figurine | statuetta, figurina, tesoro | squisita, giada |
-| nasty knife | coltello, coltelli, lama | cattivo, affilato |
+| nasty knife | coltello, coltelli, coltellaccio, lama | cattivo, affilato |
 | skeleton | ossa, scheletro, corpo |  |
 | burned-out lantern | lanterna, lampada | arrugginita, bruciata, esaurita, inutile |
 | leather bag of coins | borsa, sacchetto, monete, tesoro | vecchia, cuoio |
