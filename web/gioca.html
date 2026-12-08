@@ -36,16 +36,19 @@
     <button id="b-mappa" title="Mostra o nascondi la mappa (si disegna mentre esplori)" hidden>Mappa</button>
     <button id="b-salva" title="Scarica l'ultimo salvataggio come file">Esporta<span class="lungo"> salvataggio</span></button>
     <button id="b-carica" title="Carica un file di salvataggio (.qzl)">Importa<span class="lungo"> salvataggio</span></button>
-    <select id="tema" title="Colori">
-      <option value="tema-fosforo">Fosforo</option>
-      <option value="tema-ambra">Ambra</option>
-      <option value="tema-carta">Carta</option>
-      <option disabled>──────────</option>
-      <option value="tema-amiga">Amiga</option>
-      <option value="tema-c64">Commodore 64</option>
-      <option value="tema-msdos">MS-DOS</option>
-      <option value="tema-spectrum">ZX Spectrum</option>
-    </select>
+    <div class="menu-tema">
+      <button id="b-tema" type="button" title="Cambia i colori" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema">Tema</button>
+      <div id="menu-tema" role="menu" aria-label="Tema" hidden>
+      <button type="button" role="menuitemradio" data-tema="tema-fosforo">Fosforo</button>
+      <button type="button" role="menuitemradio" data-tema="tema-ambra">Ambra</button>
+      <button type="button" role="menuitemradio" data-tema="tema-carta">Carta</button>
+      <hr>
+      <button type="button" role="menuitemradio" data-tema="tema-amiga">Amiga</button>
+      <button type="button" role="menuitemradio" data-tema="tema-c64">Commodore 64</button>
+      <button type="button" role="menuitemradio" data-tema="tema-msdos">MS-DOS</button>
+      <button type="button" role="menuitemradio" data-tema="tema-spectrum">ZX Spectrum</button>
+      </div>
+    </div>
     <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
   </nav>
 </header>

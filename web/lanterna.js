@@ -341,15 +341,44 @@ $("b-azzera").addEventListener("click", () => {
   mappa.mossa(null, 0, a, nomeOggetto(a));
 });
 
-const tema = $("tema");
+// Il menu dei temi: un pulsante "Tema" che apre l'elenco (un <select> sul
+// telefono avrebbe l'aspetto nativo, arrotondato, diverso dagli altri pulsanti).
+const bTema = $("b-tema"), menuTema = $("menu-tema");
+const vociTema = [...menuTema.querySelectorAll("[data-tema]")];
 function applicaTema(t) {
   // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
-  if (![...tema.options].some((o) => o.value === t)) t = "tema-fosforo";
+  if (!vociTema.some((v) => v.dataset.tema === t)) t = "tema-fosforo";
   document.body.className = t;
-  tema.value = t;
+  for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
 }
-tema.addEventListener("change", () => applicaTema(tema.value));
+function menuAperto(si) {
+  menuTema.hidden = !si;
+  bTema.setAttribute("aria-expanded", si);
+  if (si) (vociTema.find((v) => v.getAttribute("aria-checked") === "true") || vociTema[0]).focus();
+}
+bTema.addEventListener("click", () => menuAperto(menuTema.hidden));
+menuTema.addEventListener("click", (e) => {
+  const v = e.target.closest("[data-tema]");
+  if (!v) return;
+  applicaTema(v.dataset.tema);
+  menuAperto(false);
+  comando.focus();
+});
+menuTema.addEventListener("keydown", (e) => {
+  const i = vociTema.indexOf(document.activeElement);
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const n = vociTema.length;
+    vociTema[(i + (e.key === "ArrowDown" ? 1 : n - 1)) % n].focus();
+  }
+});
+addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !menuTema.hidden) { menuAperto(false); bTema.focus(); }
+});
+addEventListener("pointerdown", (e) => {
+  if (!menuTema.hidden && !e.target.closest(".menu-tema")) menuAperto(false);
+});
 applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
 
 // ---- avvio --------------------------------------------------------------------
