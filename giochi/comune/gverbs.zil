@@ -102,14 +102,17 @@ game position, or end this session of the game?|
 	%<COND (<AND <==? ,ZORK-NUMBER 1> <N==? <TRAD 1 0> 0>>
 		'<TELL "ZORK I: Il Grande Impero Sotterraneo|
 Un'avventura fantasy interattiva di Infocom|
+Traduzione italiana di Cristian Castellari per il Progetto Lanterna|
 Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986">)
 	       (<AND <==? ,ZORK-NUMBER 2> <N==? <TRAD 1 0> 0>>
 		'<TELL "ZORK II: Lo Stregone di Frobozz|
 Un'avventura fantasy interattiva di Infocom|
+Traduzione italiana di Cristian Castellari per il Progetto Lanterna|
 Copyright (c) 1981, 1982, 1983, 1986">)
 	       (<AND <==? ,ZORK-NUMBER 3> <N==? <TRAD 1 0> 0>>
 		'<TELL "ZORK III: Il Signore del Sotterraneo|
 Un'avventura fantasy interattiva di Infocom|
+Traduzione italiana di Cristian Castellari per il Progetto Lanterna|
 Copyright 1982, 1983, 1984, 1986">)
 	       (<==? ,ZORK-NUMBER 1>
 		'<TELL "ZORK I: The Great Underground Empire|
@@ -125,8 +128,8 @@ Infocom interactive fiction - a fantasy story|
 Copyright 1982, 1983, 1984, 1986">)>
 	<TELL %<TRAD " Infocom, Inc. Tutti i diritti riservati." " Infocom, Inc. All rights reserved."> CR>
 	<TELL %<TRAD "ZORK è un marchio registrato di Infocom, Inc.|
-Traduzione amatoriale non ufficiale del Progetto Lanterna.|
-Release " "ZORK is a registered trademark of Infocom, Inc.|
+Traduzione amatoriale non ufficiale.|
+Versione " "ZORK is a registered trademark of Infocom, Inc.|
 Release ">>
 	<PRINTN <BAND <GET 0 1> *3777*>>
 	<TELL %<TRAD " / Numero di serie " " / Serial number ">>

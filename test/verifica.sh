@@ -40,7 +40,7 @@ STORY=$(ls "$DIR/$GIOCO".z[0-9])
 # riga di stato, che in v3 la scrive l'interprete e in v5 il gioco.
 "$LANTERNA" "$STORY" --script "test/$GIOCO-soluzione.txt" --seed $SEME \
   --save-dir "$DIR" > "$DIR/uscita-completa.txt"
-grep -v -e '^Release ' -e '^\[.*\(Punti\|Score\):' "$DIR/uscita-completa.txt" \
+grep -v -e '^Release ' -e '^Versione [0-9]' -e '^\[.*\(Punti\|Score\):' "$DIR/uscita-completa.txt" \
   > "$DIR/uscita.txt" || true
 
 if [ -n "$AGGIORNA" ]; then
@@ -71,7 +71,7 @@ OGG="test/attesi/$GIOCO-oggetti.txt"
 if [ "$VER" = v5 ]; then
   printf '$oggetti
 ' > "$DIR/oggetti-script.txt"
-  "$LANTERNA" "$STORY" --script "$DIR/oggetti-script.txt" | grep ' / '     | grep -v '^Release ' > "$DIR/oggetti.txt" || true
+  "$LANTERNA" "$STORY" --script "$DIR/oggetti-script.txt" | grep ' / '     | grep -v -e '^Release ' -e '^Versione [0-9]' > "$DIR/oggetti.txt" || true
   [ -n "$AGGIORNA" ] && cp "$DIR/oggetti.txt" "$OGG" && echo "aggiornato $OGG"
   diff -u "$OGG" "$DIR/oggetti.txt" > "$DIR/differenze-oggetti.txt"     || { echo "ERRORE: nomi o articoli cambiati, vedi $DIR/differenze-oggetti.txt"; exit 1; }
   echo "ok: $GIOCO $VER, nomi e articoli degli oggetti come attesi"

@@ -72,7 +72,7 @@
 	(IN MOUNTAINS)
 	(DESC %<TRAD "catena montuosa" "mountain range">)
 	(SYNONYM MOUNTAIN RANGE %<ITA MONTAGNE MONTAGNA MONTI CATENA>)
-	(ADJECTIVE IMPASSABLE FLATHEAD %<ITA INVALICABILE INVALICABILI>)
+	(ADJECTIVE IMPASSABLE FLATHEAD %<ITA INVALICABILE INVALICABILI TESTAPIATTA>)
 	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT>)
 	(ACTION MOUNTAIN-RANGE-F)>
 
@@ -1072,7 +1072,7 @@ desk.">)
 La DC#3 fu costruita nell'anno 783 del Grande Impero Sotterraneo per
 imbrigliare il possente Fiume Frigido. L'opera fu finanziata con un
 contributo di 37 milioni di zorkmid dal vostro onnipotente tiranno locale,
-Lord Dimwit Flathead l'Eccessivo. Questa imponente struttura è composta da
+Lord Stoltonio Testapiatta l'Eccessivo. Questa imponente struttura è composta da
 370.000 piedi cubi di calcestruzzo, è alta 256 piedi al centro e larga 193
 piedi in cima. Il lago creato dietro la diga ha un volume di 1,7 miliardi di
 piedi cubi, una superficie di 12 milioni di piedi quadrati e una linea di
@@ -2565,7 +2565,7 @@ climbable.">)
 %<TRAD "Sei in cima al Grande Canyon, sulla sua parete ovest. Da qui c'è una vista
 meravigliosa sul canyon e su parte del Fiume Frigido, a monte. Dall'altra
 parte del canyon, le pareti delle Bianche Scogliere si uniscono ai possenti
-bastioni dei Monti Flathead, a est. Seguendo il canyon verso nord, a monte,
+bastioni dei Monti Testapiatta, a est. Seguendo il canyon verso nord, a monte,
 si vedono le Cascate Aragain, arcobaleno compreso. Il possente Fiume Frigido
 sgorga da una grande caverna buia. A ovest e a sud si vede un'immensa
 foresta, che si estende per miglia e miglia. Un sentiero va verso nord-ovest.

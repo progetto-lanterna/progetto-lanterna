@@ -6,7 +6,10 @@
 - Tono: ironico e asciutto come quello di Infocom. Le battute vanno adattate,
   non tradotte alla lettera: se un gioco di parole non funziona in italiano, se ne
   inventa uno equivalente e si annota qui sotto.
-- Nomi propri inventati (Frobozz, Flathead, zorkmid, grue...) restano invariati.
+- Nomi propri inventati: si usano quelli del manuale italiano di Zork I già noto
+  ai giocatori italiani (vedi «Nomi propri» qui sotto), così chi l'ha letto
+  ritrova gli stessi nomi. Quelli che non vi compaiono (Frobozz, zorkmid, grue...)
+  restano invariati.
 - Il genere grammaticale di ogni oggetto va deciso nel sorgente (proprietà di
   genere/numero), perché il parser e i messaggi devono concordare
   ("la lanterna è accesa" / "il sacco è aperto").
@@ -149,8 +152,30 @@
 | Slide Room | Stanza dello scivolo |
 
 Altri nomi: Fiume Frigido (Frigid River), Bianche Scogliere (White Cliffs),
-Monti Flathead, Grande Canyon, Cascate Aragain, Diga di Contenimento n. 3 (DC#3),
+Monti Testapiatta, Grande Canyon, Cascate Aragain, Diga di Contenimento n. 3 (DC#3),
 Terra dei Morti Viventi, Tumulo di pietra. Comando per la Stanza del frastuono: ECO (o ECHO).
+
+## Nomi propri
+
+Dal manuale italiano di Zork I. Il manuale stesso non va copiato (è materiale
+Infocom/Activision): da lì prendiamo solo i nomi.
+
+| Inglese | Italiano | Note |
+|---------|----------|------|
+| Flathead (dinastia) | Testapiatta | |
+| Lord Dimwit Flathead the Excessive | Lord Stoltonio Testapiatta l'Eccessivo | Zork I, guida della diga |
+| Flathead Mountains | Monti Testapiatta | |
+| Flathead Ocean | Oceano Testapiatta | Zork II/III |
+| Flatheadia | Testapiattopoli | |
+| Great Sea | Grande Mare | |
+| Duncanthrax the Bellicose | Duncanthrax il Bellicoso | |
+| Belwit the Flat / Frobwit the Flatter | Belwit il Piatto / Frobwit il Piattissimo | |
+| Loowit Flathead / Idwit Flathead | Scemonio Testapiatta / Idiotonio Testapiatta | |
+| Entharion the Wise | Entharion il Saggio | |
+| Double Fanucci | Doppio Fanucci | gioco di carte |
+| Royal Museum / Royal Treasury | Museo Reale / Tesoreria Reale | |
+| GUE (anni) | GIS | "nel 783 GIS" |
+| Quendor, Egreth, Antharia, Mithicus, Frobozz, FrobozzCo, zorkmid, bloit | invariati | |
 
 ## Imprecazioni
 

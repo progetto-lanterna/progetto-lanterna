@@ -7,9 +7,10 @@
 
 ZORK I: Il Grande Impero Sotterraneo
 Un'avventura fantasy interattiva di Infocom
+Traduzione italiana di Cristian Castellari per il Progetto Lanterna
 Copyright (c) 1981, 1982, 1983, 1984, 1985, 1986 Infocom, Inc. Tutti i diritti riservati.
 ZORK è un marchio registrato di Infocom, Inc.
-Traduzione amatoriale non ufficiale del Progetto Lanterna.
+Traduzione amatoriale non ufficiale.
 
 A ovest della casa
 Sei in un campo aperto a ovest di una casa bianca, con la porta d'ingresso sbarrata da assi.
@@ -704,7 +705,7 @@ Sei in una piccola radura, lungo un sentiero ben tracciato che attraversa la for
 
 >e
 Vista sul canyon
-Sei in cima al Grande Canyon, sulla sua parete ovest. Da qui c'è una vista meravigliosa sul canyon e su parte del Fiume Frigido, a monte. Dall'altra parte del canyon, le pareti delle Bianche Scogliere si uniscono ai possenti bastioni dei Monti Flathead, a est. Seguendo il canyon verso nord, a monte, si vedono le Cascate Aragain, arcobaleno compreso. Il possente Fiume Frigido sgorga da una grande caverna buia. A ovest e a sud si vede un'immensa foresta, che si estende per miglia e miglia. Un sentiero va verso nord-ovest. Da qui è possibile scendere nel canyon.
+Sei in cima al Grande Canyon, sulla sua parete ovest. Da qui c'è una vista meravigliosa sul canyon e su parte del Fiume Frigido, a monte. Dall'altra parte del canyon, le pareti delle Bianche Scogliere si uniscono ai possenti bastioni dei Monti Testapiatta, a est. Seguendo il canyon verso nord, a monte, si vedono le Cascate Aragain, arcobaleno compreso. Il possente Fiume Frigido sgorga da una grande caverna buia. A ovest e a sud si vede un'immensa foresta, che si estende per miglia e miglia. Un sentiero va verso nord-ovest. Da qui è possibile scendere nel canyon.
 
 >d
 Sporgenza rocciosa
