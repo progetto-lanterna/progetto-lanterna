@@ -39,7 +39,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing` (Gemini).
 
 ### [x] `living-room`: Soggiorno
 
@@ -65,7 +65,7 @@ Prossimo luogo: grating-clearing. Segui le regole di BRIEF.md. Stile pixel art a
 Una piccola radura chiusa da ogni lato da una foresta fitta e scura, che sembra impenetrabile. Il terreno è coperto di foglie secche e muschio. Un solo sentiero esce dalla radura verso chi guarda. Luce del giorno che scende dall'alto al centro della radura, circondata dall'ombra degli alberi.
 ```
 
-### [ ] `clearing`: Radura (a est)
+### [x] `clearing`: Radura (a est)
 
 ```
 Prossimo luogo: clearing. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
