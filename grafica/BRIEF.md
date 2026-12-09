@@ -39,7 +39,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree` (Gemini).
 
 ### [x] `living-room`: Soggiorno
 
@@ -49,7 +49,7 @@ Prossimo luogo: living-room. Segui le regole di BRIEF.md. Stile pixel art anni '
 Il soggiorno di una vecchia casa di campagna di legno, arredato in stile antico. Al centro del pavimento c'è un grande tappeto orientale. Contro la parete di fondo una teca dei trofei in legno e vetro, vuota. Sulla parete di sinistra una vecchia porta di legno inchiodata, con sopra una fascia di strani segni in stile gotico, solo decorativi, nessuna lettera leggibile. Sulla destra un'apertura senza porta verso la cucina, da cui entra un po' di luce: attraverso l'apertura si intravede una cucina rustica, tutta in legno, con un tavolo di legno, senza nessun elemento moderno (niente lavello, piastrelle o pensili). Atmosfera silenziosa, polvere nell'aria.
 ```
 
-### [ ] `up-a-tree`: Su un albero
+### [x] `up-a-tree`: Su un albero
 
 ```
 Prossimo luogo: up-a-tree. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
