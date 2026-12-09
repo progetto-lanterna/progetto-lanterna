@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic`, `cellar`, `troll-room`, `east-of-chasm`, `gallery`, `studio`, `ew-passage`, `round-room`, `loud-room`, `ns-passage`, `chasm-room`, `deep-canyon`, `engravings-cave`, `dome-room`, `torch-room`, `north-temple`, `south-temple`, `egypt-room`, `mirror-room-1`, `tiny-cave`, `cold-passage` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic`, `cellar`, `troll-room`, `east-of-chasm`, `gallery`, `studio`, `ew-passage`, `round-room`, `loud-room`, `ns-passage`, `chasm-room`, `deep-canyon`, `engravings-cave`, `dome-room`, `torch-room`, `north-temple`, `south-temple`, `egypt-room`, `mirror-room-1`, `tiny-cave`, `cold-passage`, `dam-room` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -299,9 +299,66 @@ Prossimo luogo: cold-passage. Segui le regole di BRIEF.md. Stile pixel art anni 
 Un corridoio di roccia freddo e umido: acqua che gocciola, pareti lucide di umidità, qualche goccia di brina. Il passaggio arriva da destra e piega verso chi guarda, diventando un sentiero che scende. Luce fredda, toni più azzurri delle altre grotte. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-Gli alias (`mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`) si aggiungono a
-`web/illustrazioni/alias.txt` quando l'immagine c'è. Gruppi da fare più avanti con una
-o due immagini: labirinto e vicoli ciechi, fiume in barca, miniera, bacino, scogliere bianche.
+### [x] `dam-room`: Diga
+
+```
+Prossimo luogo: dam-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+La sommità di una grande diga di cemento in una caverna sotterranea immensa, illuminata da lampade industriali vecchio stile. Chi guarda sta sulla passerella in cima alla diga. A sinistra un grande bacino d'acqua scura e calma; a destra, molto più in basso, il letto del fiume. Sulla passerella un pannello di controllo di metallo con un grosso bullone e sopra una piccola bolla di plastica verde. Sentieri che partono dalla diga. Atmosfera da vecchia attrazione turistica abbandonata.
+```
+
+### [ ] `dam-lobby`: Atrio della diga
+
+```
+Prossimo luogo: dam-lobby. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+La vecchia sala d'attesa per i visitatori di una diga, scavata nella roccia: panche di legno, un bancone vuoto, vecchi manifesti sbiaditi alle pareti (senza scritte leggibili). Due porte aperte, una sul fondo e una a destra, con sopra un cartello "privato" (cartello vuoto, nessuna scritta leggibile). A sinistra un'apertura da cui parte un sentiero verso la cima della diga. Nessun oggetto sul bancone. Luce di lampade elettriche vecchio stile.
+```
+
+### [ ] `maintenance-room`: Sala manutenzione (buio: lanterna)
+
+```
+Prossimo luogo: maintenance-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+La sala manutenzione di una vecchia diga, saccheggiata: scaffali di metallo vuoti, armadietti aperti e vuoti, tubi lungo il soffitto. Sulla parete di fondo una fila di quattro grandi pulsanti colorati: blu, giallo, marrone e rosso. Una porta a sinistra e una alle spalle di chi guarda. Nessun attrezzo in giro. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `dam-base`: Base della diga
+
+```
+Prossimo luogo: dam-base. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Ai piedi di una grande diga di cemento che incombe sullo sfondo, in alto. Davanti a chi guarda scorre un fiume freddo e scuro che si allontana verso destra. Lungo il fiume si alzano alte scogliere bianche, come pareti gigantesche ai due lati della valle. Una piccola riva di sassi in primo piano. Luce fredda e diffusa che viene dall'alto.
+```
+
+### [ ] `reservoir-south`: Bacino (vale anche per `reservoir` e `reservoir-north`)
+
+```
+Prossimo luogo: reservoir. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una grande caverna sotterranea con un lago scuro e calmo, troppo largo e profondo per attraversarlo a nuoto. Chi guarda è su una riva di roccia in primo piano; dall'altra parte del lago, lontana, si intravede la riva opposta. Sulla destra, in lontananza, la sagoma della diga che chiude il lago. Riflessi della luce della lanterna sull'acqua. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `stream-view`: Vista sul torrente (buio: lanterna; vale anche per `in-stream`)
+
+```
+Prossimo luogo: stream-view. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un sentiero di roccia accanto a un torrente sotterraneo che scorre placido da sinistra a destra, fra pareti di roccia tortuose. Acqua limpida e scura, qualche sasso. Una piccola spiaggia stretta di sabbia sulla riva. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `atlantis-room`: Stanza di Atlantide (buio: lanterna)
+
+```
+Prossimo luogo: atlantis-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza antica rimasta a lungo sott'acqua: colonne e pareti di pietra lavorata, coperte di alghe secche, conchiglie e incrostazioni, pozze d'acqua sul pavimento. Sul fondo un'uscita ad arco; a destra una scala di pietra che sale. Nessun oggetto, nessun tridente. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+Gli alias si aggiungono a `web/illustrazioni/alias.txt` quando l'immagine c'è (già fatti:
+`mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`; da fare: `reservoir` e
+`reservoir-north` → `reservoir-south`, `in-stream` → `stream-view`). Gruppi da fare più
+avanti con una o due immagini: labirinto e vicoli ciechi, fiume in barca, miniera, scogliere bianche.
 
 Luoghi bui: il prompt chiede la luce della lanterna e il convertitore scurisce i bordi
 da solo. Se Gemini li ha già scuriti molto, l'effetto doppio nasconde mezza scena: in
