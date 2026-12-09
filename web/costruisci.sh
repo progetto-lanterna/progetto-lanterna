@@ -59,6 +59,7 @@ for G in $GIOCHI; do
       -e "s#href=\"manifest.webmanifest\"#href=\"$G/manifest.webmanifest\"#" \
       -e "s#gioca.html?gioco=zork1#$G/#g" \
       -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
+      -e "s#grafica/icone/apple-touch-icon.png#grafica/icone/$G-apple-touch-icon.png#" \
       web/gioca.html > "dist/$G/index.html"
   sed -e "s/__GIOCO__/$G/g" -e "s/__NOME__/$NOME/g" -e "s/__BREVE__/$BREVE/g" \
       web/gioco.webmanifest > "dist/$G/manifest.webmanifest"
