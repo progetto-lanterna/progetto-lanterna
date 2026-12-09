@@ -364,18 +364,19 @@ function aggiornaIllustrazione() {
   const fig = $("illustrazione"), img = $("img-luogo");
   const attiva = illustrazioni && grafica() && w;
   const a = attiva ? qui() : 0;
-  // Al buio un riquadro nero; un luogo senza illustrazione chiude il riquadro.
+  // Al buio pesto l'immagine _buio (nero, due occhi); un luogo senza
+  // illustrazione chiude il riquadro.
   const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
   const nome = attiva && !buio ? illustrazioni[a] : null;
   fig.hidden = !(buio || nome);
   fig.classList.toggle("buio", !!buio);
   ridimensionaIllustrazione();
-  if (!nome) { img.removeAttribute("src"); img.alt = ""; return; }
+  if (!buio && !nome) { img.removeAttribute("src"); img.alt = ""; return; }
   const mono = TEMI_MONO.includes(document.body.className);
   img.classList.toggle("mono", mono);
-  const src = `illustrazioni/${nome}-${mono ? "mono" : "colore"}.webp`;
+  const src = `illustrazioni/${buio ? "_buio" : nome}-${mono ? "mono" : "colore"}.webp`;
   if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-  img.alt = `Illustrazione: ${nomeOggetto(a)}`;
+  img.alt = buio ? "Buio pesto: due occhi ti fissano" : `Illustrazione: ${nomeOggetto(a)}`;
 }
 function mostraGrafica(si) {
   localStorage.setItem(CHIAVE_GRAFICA, si ? "1" : "0");

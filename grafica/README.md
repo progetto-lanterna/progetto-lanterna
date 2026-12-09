@@ -106,6 +106,7 @@ python web/grafica/pixelizza.py ingresso.png uscita.webp [opzioni]
 | `--saturazione` | `1.0` | aumenta i colori prima della conversione (serve con EGA) |
 | `--contrasto` | `1.0` | aumenta il contrasto prima della conversione |
 | `--aspetto` | `16:9` | formato dell'immagine (es. `4:3`) |
+| `--lanterna` | `0` | effetto lanterna per i luoghi bui (0..1): bordi che sfumano nel nero. Con `--tutto` vale 1 da solo per i luoghi senza ONBIT (`--zil`), salvo `lanterna=0` in `parametri.txt` |
 | `--ritaglio` | `0.5` | centro del ritaglio, da 0 (sinistra) a 1 (destra); `X,Y` per il verticale |
 | `--scala` | `1` | ingrandimento a pixel netti, solo per anteprime. Sul sito ingrandisce il browser (`image-rendering: pixelated`) |
 

@@ -64,6 +64,8 @@ cartella = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 if cartella and cartella.is_dir():
     ill = {}
     for f in sorted(cartella.glob("*-colore.webp")):
+        if f.name.startswith("_"):   # immagini speciali (es. _buio), non luoghi
+            continue
         nome = f.name[: -len("-colore.webp")]
         if nome.upper() not in numeri:
             sys.exit(f"{f}: luogo sconosciuto {nome.upper()}")
