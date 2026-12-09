@@ -1,5 +1,6 @@
 # Correzioni per singola immagine, usate da: python web/grafica/pixelizza.py --tutto
 # Formato: <luogo> chiave=valore ...   («mono.chiave=valore» vale solo per la versione mono)
-# ritaglio=X[,Y]: centro del ritaglio 4:3, da 0 (sinistra/alto) a 1 (destra/basso).
+# ritaglio=X[,Y]: centro del ritaglio, da 0 (sinistra/alto) a 1 (destra/basso).
 
-west-of-house ritaglio=0.9   # la casa è a destra: il ritaglio centrale tagliava il comignolo
+west-of-house ritaglio=0.5,0.3   # il comignolo è in alto: si taglia più sotto che sopra
+east-of-house ritaglio=0.5,0.1   # anche qui il comignolo è in alto

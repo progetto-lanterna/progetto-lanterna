@@ -8,7 +8,7 @@ casa, Sentiero nella foresta, Dietro la casa).
 1. **Schizzo con un generatore AI** (per ora Copilot Designer), tutto nella stessa chat
    per tenere lo stile coerente. Copilot da solo non fa vera pixel art (colori sfumati,
    pixel di misure diverse), ma va benissimo come base.
-2. **Conversione in vera grafica 8-bit** con `web/grafica/pixelizza.py`: ritaglio 4:3,
+2. **Conversione in vera grafica 8-bit** con `web/grafica/pixelizza.py`: ritaglio 16:9 (320x180),
    risoluzione fissa, palette fissa e dithering. È questo passaggio che dà uno stile
    uguale a tutte le stanze.
 3. **Ritocchi a mano** dove serve (PhotoCraft o Aseprite).
@@ -23,14 +23,23 @@ Nei prompt non vanno mai citati Zork, Infocom o le loro confezioni.
 
 ```
 Per le prossime immagini usa sempre questo stile: illustrazione di un'avventura grafica
-per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x240, pixel
+per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x180, pixel
 grandi e ben visibili), palette limitata di 16 colori, contorni neri un po' abbozzati
-come uno schizzo, dithering per le sfumature, nessun anti-aliasing. Formato 4:3. Nessun
+come uno schizzo, dithering per le sfumature, nessun anti-aliasing. Formato orizzontale largo, 16:9. Nessun
 personaggio, nessuna scritta, nessun logo, nessuna cornice. Atmosfera misteriosa ma non cupa.
 ```
 
 Per ogni luogo si descrive la scena partendo dal testo italiano del gioco, e si aggiungono
 i dettagli che servono alla coerenza ("è la stessa casa a due piani della prima immagine").
+
+## Formato: 16:9 (deciso il 9/12)
+
+Le prime prove erano 4:3 (320x240). Nel gioco, sopra la mappa, l'immagine toglieva
+troppo spazio alla mappa, che per giocare conta di più. Si è passati a 16:9 (320x180),
+come le strisce larghe sopra il testo delle avventure Magnetic Scrolls. Dai sorgenti 3:2
+di Copilot si taglia solo un po' sopra e sotto. Nel gioco l'immagine usa al massimo il
+40% dell'altezza della colonna quando sotto c'è la mappa: 2x o più se ci sta, altrimenti
+la scala che riempie lo spazio.
 
 ## I 7 temi e le immagini
 
@@ -49,13 +58,13 @@ valutare una versione a colori dedicata per C64 o Spectrum, con le loro palette
 
 ## Peso (misurato il 9/12 sulle tre prove)
 
-- Immagine a colori 320x240: circa 19 KB in WebP lossless (28 KB in PNG indicizzato).
-- Immagine mono 320x240: circa 12 KB in WebP lossless (16 KB in PNG).
+- Immagine a colori 320x180: circa 15 KB in WebP lossless (a 320x240 erano 19 KB).
+- Immagine mono 320x180: circa 9 KB in WebP lossless (a 320x240 erano 12 KB).
 - Quindi circa 31 KB per luogo. Zork I ha 110 luoghi (circa 3,4 MB), Zork II 86, Zork III 35:
   tutta la trilogia sta intorno ai 7 MB.
 - L'interprete in WebAssembly pesa 124 KB (45 KB compresso con gzip).
 
-Le immagini vanno salvate alla risoluzione reale (320x240) e ingrandite dal browser con
+Le immagini vanno salvate alla risoluzione reale (320x180) e ingrandite dal browser con
 `image-rendering: pixelated`, mai ingrandite nel file. Nella PWA il service worker **non**
 deve precaricarle tutte: le scarica quando si entra nel luogo e poi le tiene in cache.
 Così l'installazione resta leggera e il gioco funziona offline nei luoghi già visitati.
@@ -64,7 +73,7 @@ In alternativa si può offrire un pulsante "Scarica tutte le illustrazioni per g
 ## Da fare
 
 - Fatto il 9/12: `pixelizza.py --tutto` converte tutta la cartella nelle versioni
-  `colore` e `mono` in WebP senza perdita a 320x240, con correzioni per singola
+  `colore` e `mono` in WebP senza perdita a 320x180, con correzioni per singola
   immagine in `grafica/sorgenti/parametri.txt` (vedi `grafica/README.md`).
 - Pannello illustrazione nella UI (su desktop: sopra la mappa), con scambio di palette
   per i temi mono e opzione per spegnerlo. Prima una prova con le tre immagini, per

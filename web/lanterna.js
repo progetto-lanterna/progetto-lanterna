@@ -340,6 +340,7 @@ function mostraMappa(si, fuoco = true) {
   $("b-mappa").title = si ? "Chiudi la mappa" : "Mostra la mappa (si disegna mentre esplori)";
   localStorage.setItem(CHIAVE_MAPPA_APERTA, si ? "1" : "0");
   if (si && mappa) mappa.disegna();
+  ridimensionaIllustrazione();
   if (fuoco) comando.focus();
 }
 $("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
@@ -368,6 +369,7 @@ function aggiornaIllustrazione() {
   const nome = attiva && !buio ? illustrazioni[a] : null;
   fig.hidden = !(buio || nome);
   fig.classList.toggle("buio", !!buio);
+  ridimensionaIllustrazione();
   if (!nome) { img.removeAttribute("src"); img.alt = ""; return; }
   const mono = TEMI_MONO.includes(document.body.className);
   img.classList.toggle("mono", mono);
@@ -382,13 +384,19 @@ function mostraGrafica(si) {
   comando.focus();
 }
 $("b-grafica").addEventListener("click", () => mostraGrafica(!grafica()));
-// Pixel netti: l'immagine si ingrandisce di un multiplo intero di 320x240 se
-// ci sta (lasciando almeno metà colonna alla mappa), altrimenti riempie la larghezza.
-new ResizeObserver(() => {
-  const col = $("colonna"), img = $("img-luogo");
-  const k = Math.min(Math.floor((col.clientWidth - 28) / 320), Math.floor((col.clientHeight * 0.55) / 240));
-  img.style.width = k >= 1 ? `${320 * k}px` : "100%";
-}).observe($("colonna"));
+// Dimensione: un multiplo intero di 320x180 (pixel tutti uguali) quando ci
+// sta almeno il 2x; altrimenti la scala che riempie lo spazio, anche non intera.
+// Se sotto c'è la mappa o i suggerimenti, l'immagine ne usa al massimo il 40%
+// dell'altezza: la mappa conta di più. Da sola, tutta la colonna.
+const ILL_L = 320, ILL_A = 180;
+function ridimensionaIllustrazione() {
+  const col = $("colonna"), fig = $("illustrazione"), img = $("img-luogo");
+  if (fig.hidden || !col.clientWidth) return;
+  const sotto = !$("pannello-mappa").hidden || !$("pannello-aiuti").hidden;
+  const s = Math.min((col.clientWidth - 28) / ILL_L, (col.clientHeight * (sotto ? 0.4 : 1) - 28) / ILL_A);
+  img.style.width = `${Math.max(1, s >= 2 ? Math.floor(s) * ILL_L : Math.floor(s * ILL_L))}px`;
+}
+new ResizeObserver(ridimensionaIllustrazione).observe($("colonna"));
 
 // ---- suggerimenti ----------------------------------------------------------
 // Le domande vengono da web/aiuti/<gioco>.txt (nel JSON del gioco). Si vedono
@@ -445,6 +453,7 @@ function mostraAiuti(si, fuoco = true) {
   $("pannello-aiuti").hidden = !si;
   $("b-aiuti").setAttribute("aria-expanded", si);
   if (si) disegnaAiuti();
+  ridimensionaIllustrazione();
   // Sul telefono il pannello copre lo schermo: niente tastiera sopra.
   if (fuoco && (!si || !touch)) comando.focus();
 }
