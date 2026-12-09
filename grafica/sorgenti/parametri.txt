@@ -22,3 +22,6 @@ round-room colore.saturazione=1.2 colore.contrasto=1.2   # pietra
 loud-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; con l'effetto pieno la scala spariva
 ns-passage colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
 chasm-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+deep-canyon colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+engravings-cave colore.saturazione=0.9 colore.contrasto=1.5 lanterna=0.4   # più contrasto, se no le incisioni spariscono nel dithering
+dome-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; sorgente già scuro ai bordi
