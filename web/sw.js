@@ -1,7 +1,9 @@
 // Progetto Lanterna: service worker (PWA, gioco offline).
 //
-// web/costruisci.sh sostituisce VERSIONE (un'impronta dei file del sito) e FILE
-// (l'elenco di tutto quello che c'è in dist/). A ogni build con file cambiati la
+// web/costruisci.sh sostituisce VERSIONE (un'impronta dei file del sito), FILE
+// (l'elenco di tutto quello che c'è in dist/, con percorsi assoluti) e AMBITO:
+// "sito" per /sw.js, il nome del gioco per /zork1/sw.js e simili. Ogni gioco è
+// un'app installabile a sé, con la sua cache. A ogni build con file cambiati la
 // versione cambia: il nuovo service worker scarica tutto e butta la cache vecchia.
 //
 // Strategia: prima la cache, poi la rete. Così il gioco parte subito e anche
@@ -10,8 +12,9 @@
 "use strict";
 
 const VERSIONE = "__VERSIONE__";
+const AMBITO = "__AMBITO__";
 const FILE = __FILE__;
-const CACHE = `lanterna-${VERSIONE}`;
+const CACHE = `lanterna-${AMBITO}-${VERSIONE}`;
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -24,7 +27,10 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((chiavi) => Promise.all(chiavi.filter((k) => k.startsWith("lanterna-") && k !== CACHE).map((k) => caches.delete(k))))
+      // Si buttano solo le cache vecchie di questo ambito (il sito toglie anche
+      // quelle di prima delle app per gioco, senza ambito nel nome).
+      .then((chiavi) => Promise.all(chiavi.filter((k) => k !== CACHE && (k.startsWith(`lanterna-${AMBITO}-`) ||
+        (AMBITO === "sito" && /^lanterna-[0-9a-f]{12}$/.test(k)))).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });

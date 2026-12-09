@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<!-- Diventa dist/gioca.html: i vecchi link gioca.html?gioco=zork1 (già
+     condivisi) portano alla pagina del gioco, /zork1/. -->
+<title>Progetto Lanterna</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://progettolanterna.com/zork1/">
+<meta http-equiv="refresh" content="0; url=zork1/">
+<script>
+  location.replace((new URLSearchParams(location.search).get("gioco") || "zork1")
+    .replace(/[^a-z0-9]/g, "") + "/" + location.hash);
+</script>
+</head>
+<body>
+<p><a href="zork1/">Vai al gioco</a></p>
+</body>
+</html>
