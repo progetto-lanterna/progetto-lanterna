@@ -14,8 +14,16 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   tolti. Prime tre immagini: `west-of-house`, `path`, `east-of-house`.
 - I commit non portano la riga `Co-Authored-By` di Claude (il commit `b18f4c1` la ha
   ancora: `main` è protetto dal force push).
-- Prossimo passo: pannello illustrazione nella pagina di gioco (sopra la mappa) per
-  vedere come rende, poi decidere stile, Carta, mobile.
+- **Pannello illustrazione** (prova, non ancora online): colonna a destra con
+  l'immagine sopra la mappa; pulsante "Grafica"; ingrandimento a multipli interi;
+  temi Fosforo/Ambra/Carta con la versione mono ricolorata da filtri SVG; luogo senza
+  immagine = riquadro chiuso, buio (`LIT` = 0) = riquadro nero. Sul telefono niente
+  grafica. `posizioni.py` scrive nel JSON l'elenco luogo → illustrazione e il numero
+  di `LIT`; il service worker non precarica le illustrazioni ma le tiene in cache
+  quando servono. Giudizio di Cristian sulla prova: "90% soddisfatto".
+- Mappa aperta di default su desktop (si chiude col pulsante e la scelta resta).
+- Da decidere/fare: dimensione (1x o 2x), versioni dedicate C64/Spectrum, stile dei
+  prossimi luoghi, mobile; poi le immagini degli altri luoghi.
 
 ## 8/12/2026 (pomeriggio): Zork II pronto da tradurre
 
