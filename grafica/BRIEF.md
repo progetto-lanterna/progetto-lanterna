@@ -39,9 +39,9 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen` (Gemini).
+`south-of-house`, `kitchen`, `living-room` (Gemini).
 
-### [ ] `living-room`: Soggiorno
+### [x] `living-room`: Soggiorno
 
 ```
 Prossimo luogo: living-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
