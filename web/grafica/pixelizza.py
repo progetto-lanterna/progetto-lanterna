@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Converte un'immagine in vera grafica 8-bit: bassa risoluzione, palette fissa, dithering.
+
+Una sola immagine:
+  pixelizza.py ingresso.png uscita.webp [--palette ega|c64|zx|mono|ambra|fosforo|carta]
+               [--larghezza 320] [--dither floyd|bayer|nessuno] [--forza 0.8]
+               [--saturazione 1.0] [--contrasto 1.0] [--ritaglio 0.5[,0.5]] [--scala 1]
+
+Tutta la cartella dei sorgenti (le due versioni per il sito, «colore» e «mono»):
+  pixelizza.py --tutto [--sorgenti grafica/sorgenti] [--uscita web/illustrazioni]
+
+L'uscita è a palette: WebP senza perdita (.webp) o PNG indicizzato (.png).
+La versione «mono» ha 4 livelli di grigio: il sito la ricolora con i colori del
+tema (fosforo, ambra, carta) senza rifare il dithering.
+"""
+import argparse
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image, ImageEnhance
+
+PALETTE = {
+    # Commodore 64 (Pepto)
+    "c64": ["000000", "FFFFFF", "68372B", "70A4B2", "6F3D86", "588D43", "352879", "B8C76F",
+            "6F4F25", "433900", "9A6759", "444444", "6C6C6C", "9AD284", "6C5EB5", "959595"],
+    # IBM EGA, 16 colori
+    "ega": ["000000", "0000AA", "00AA00", "00AAAA", "AA0000", "AA00AA", "AA5500", "AAAAAA",
+            "555555", "5555FF", "55FF55", "55FFFF", "FF5555", "FF55FF", "FFFF55", "FFFFFF"],
+    # ZX Spectrum (normale + brillante)
+    "zx": ["000000", "0000D7", "D70000", "D700D7", "00D700", "00D7D7", "D7D700", "D7D7D7",
+           "0000FF", "FF0000", "FF00FF", "00FF00", "00FFFF", "FFFF00", "FFFFFF"],
+    # 4 livelli di grigio: la base che il sito ricolora per i temi monocromatici
+    "mono": ["000000", "555555", "AAAAAA", "FFFFFF"],
+    # Monitor monocromatici già colorati (per prove e anteprime)
+    "ambra": ["1A0F00", "6B3F00", "C27400", "FFB000"],
+    "fosforo": ["001A05", "0B5A1E", "21A83C", "66FF66"],
+    "carta": ["2B2118", "6E5B45", "B8A48A", "F2E8D5"],
+}
+MONO = ("mono", "ambra", "fosforo", "carta")
+
+# Le due versioni per il sito (vedi docs/GRAFICA.md).
+VERSIONI = {
+    "colore": dict(palette="ega", saturazione=1.8, contrasto=1.15),
+    "mono": dict(palette="mono", contrasto=1.15),
+}
+COMUNI = dict(larghezza=320, dither="floyd", forza=0.8)
+
+BAYER8 = np.array([
+    [0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
+    [12, 44, 4, 36, 14, 46, 6, 38], [60, 28, 52, 20, 62, 30, 54, 22],
+    [3, 35, 11, 43, 1, 33, 9, 41], [51, 19, 59, 27, 49, 17, 57, 25],
+    [15, 47, 7, 39, 13, 45, 5, 37], [63, 31, 55, 23, 61, 29, 53, 21]]) / 64.0 - 0.5
+
+PESI = np.array([0.30, 0.59, 0.11])  # distanza pesata sulla percezione (più peso al verde)
+
+
+def colori(nome):
+    return np.array([[int(h[i:i + 2], 16) for i in (0, 2, 4)] for h in PALETTE[nome]], float)
+
+
+def vicino(px, pal):
+    d = (((px[..., None, :] - pal[None, None, :, :]) ** 2) * PESI).sum(-1)
+    return d.argmin(-1)
+
+
+def floyd(img, pal, forza):
+    """Floyd-Steinberg in Python puro (con numpy pixel per pixel è molto più lento)."""
+    alt, larg = img.shape[:2]
+    buf = img.tolist()
+    pl = pal.tolist()
+    wr, wg, wb = PESI
+    idx = np.zeros((alt, larg), np.uint8)
+    for y in range(alt):
+        riga, sotto = buf[y], buf[y + 1] if y + 1 < alt else None
+        for x in range(larg):
+            r, g, b = riga[x]
+            best, bd = 0, 1e18
+            for i, (pr, pg, pb) in enumerate(pl):
+                d = wr * (r - pr) ** 2 + wg * (g - pg) ** 2 + wb * (b - pb) ** 2
+                if d < bd:
+                    best, bd = i, d
+            idx[y, x] = best
+            pr, pg, pb = pl[best]
+            er, eg, eb = (r - pr) * forza, (g - pg) * forza, (b - pb) * forza
+            for (dx, k, dst) in ((1, 7 / 16, riga), (-1, 3 / 16, sotto), (0, 5 / 16, sotto), (1, 1 / 16, sotto)):
+                if dst is None or not 0 <= x + dx < larg:
+                    continue
+                c = dst[x + dx]
+                c[0] += er * k; c[1] += eg * k; c[2] += eb * k
+    return idx
+
+
+def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, saturazione=1.0,
+             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3):
+    """Restituisce un'immagine a palette («P») alla risoluzione reale."""
+    img = img.convert("RGB")
+    img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(saturazione)).enhance(contrasto)
+    w, h = img.size
+    # ritaglio al formato richiesto; ritaglio = centro della finestra (0 = sinistra/alto, 1 = destra/basso)
+    if w / h > aspetto:
+        nw = int(h * aspetto)
+        x0 = int((w - nw) * ritaglio[0])
+        img = img.crop((x0, 0, x0 + nw, h))
+    else:
+        nh = int(w / aspetto)
+        y0 = int((h - nh) * ritaglio[1])
+        img = img.crop((0, y0, w, y0 + nh))
+    altezza = round(larghezza / aspetto)
+    small = np.asarray(img.resize((larghezza, altezza), Image.LANCZOS), float)
+    pal = colori(palette)
+    if palette in MONO:
+        # monocromatico: lavora sulla luminosità, stirata su tutta la gamma
+        lum = small @ PESI
+        lum = (lum - lum.min()) / max(1, lum.max() - lum.min()) * 255
+        small = np.repeat(lum[..., None], 3, -1)
+        pal_l = pal @ PESI
+        pal_cmp = np.repeat(((pal_l - pal_l.min()) / (pal_l.max() - pal_l.min()) * 255)[:, None], 3, -1)
+    else:
+        pal_cmp = pal
+    if dither == "floyd":
+        idx = floyd(small, pal_cmp, forza)
+    elif dither == "bayer":
+        passo = 255 / (len(pal) ** (1 / 3) if len(pal) > 4 else len(pal) - 1)
+        t = np.tile(BAYER8, (altezza // 8 + 1, larghezza // 8 + 1))[:altezza, :larghezza]
+        idx = vicino(np.clip(small + (t * passo * forza)[..., None], 0, 255), pal_cmp)
+    else:
+        idx = vicino(small, pal_cmp)
+    out = Image.fromarray(idx.astype(np.uint8), "P")
+    out.putpalette(pal.astype(np.uint8).flatten().tolist())
+    return out
+
+
+def salva(img, percorso, scala=1):
+    if scala > 1:
+        img = img.resize((img.width * scala, img.height * scala), Image.NEAREST)
+    percorso = pathlib.Path(percorso)
+    if percorso.suffix.lower() == ".webp":
+        # method=6 risparmia appena 1 KB ma è cento volte più lento (4-7 s per immagine)
+        img.save(percorso, lossless=True, quality=100, method=4)
+    else:
+        img.save(percorso, optimize=True)
+
+
+def leggi_ritaglio(testo):
+    v = [float(x) for x in str(testo).split(",")]
+    return (v[0], v[1] if len(v) > 1 else 0.5)
+
+
+def leggi_parametri(cartella):
+    """parametri.txt: «<luogo> chiave=valore ...» per correggere una sola immagine.
+    Esempio: «west-of-house ritaglio=0.8». Le righe con # sono commenti."""
+    f = pathlib.Path(cartella) / "parametri.txt"
+    par = {}
+    if f.exists():
+        for riga in f.read_text(encoding="utf-8").splitlines():
+            riga = riga.split("#", 1)[0].split()
+            if riga:
+                par[riga[0]] = dict(kv.split("=", 1) for kv in riga[1:])
+    return par
+
+
+def tutto(sorgenti, uscita, formato):
+    sorgenti, uscita = pathlib.Path(sorgenti), pathlib.Path(uscita)
+    uscita.mkdir(parents=True, exist_ok=True)
+    par = leggi_parametri(sorgenti)
+    file = sorted(p for p in sorgenti.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+    for p in file:
+        extra = par.get(p.stem, {})
+        img = Image.open(p)
+        for versione, base in VERSIONI.items():
+            opz = {**COMUNI, **base}
+            for k, v in extra.items():
+                # «mono.contrasto=1.3» vale solo per quella versione, «contrasto=1.3» per tutte
+                if "." in k:
+                    ver, k = k.split(".", 1)
+                    if ver != versione:
+                        continue
+                opz[k] = leggi_ritaglio(v) if k == "ritaglio" else (v if k in ("palette", "dither") else float(v))
+            opz["larghezza"] = int(opz["larghezza"])
+            dest = uscita / f"{p.stem}-{versione}.{formato}"
+            salva(converti(img, **opz), dest)
+            print(f"{dest}  {dest.stat().st_size // 1024} KB")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("ingresso", nargs="?"); p.add_argument("uscita", nargs="?")
+    p.add_argument("--tutto", action="store_true", help="converte tutta la cartella dei sorgenti")
+    p.add_argument("--sorgenti", default="grafica/sorgenti")
+    p.add_argument("--formato", default="webp", choices=["webp", "png"], help="con --tutto")
+    p.add_argument("--palette", default="ega", choices=PALETTE)
+    p.add_argument("--larghezza", type=int, default=320)
+    p.add_argument("--dither", default="floyd", choices=["bayer", "floyd", "nessuno"])
+    p.add_argument("--forza", type=float, default=0.8)
+    p.add_argument("--saturazione", type=float, default=1.0)
+    p.add_argument("--contrasto", type=float, default=1.0)
+    p.add_argument("--ritaglio", default="0.5", help="centro del ritaglio 4:3: X oppure X,Y (0..1)")
+    p.add_argument("--scala", type=int, default=1, help="ingrandimento a pixel netti (solo anteprime)")
+    a = p.parse_args()
+    if a.tutto:
+        tutto(a.sorgenti, a.uscita or "web/illustrazioni", a.formato)
+    elif a.ingresso and a.uscita:
+        img = converti(Image.open(a.ingresso), a.palette, a.larghezza, a.dither, a.forza,
+                       a.saturazione, a.contrasto, leggi_ritaglio(a.ritaglio))
+        salva(img, a.uscita, a.scala)
+    else:
+        p.print_help(); sys.exit(1)
