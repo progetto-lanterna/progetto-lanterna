@@ -11,3 +11,4 @@ cliff-middle colore.saturazione=1.2 colore.contrasto=1.2   # roccia beige: con 1
 canyon-view colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon di cliff-middle
 canyon-bottom colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
 end-of-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
+attic colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno
