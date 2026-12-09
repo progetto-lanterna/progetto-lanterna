@@ -39,7 +39,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle` (Gemini).
 
 ### [x] `living-room`: Soggiorno
 
@@ -89,7 +89,7 @@ Prossimo luogo: canyon-view. Segui le regole di BRIEF.md. Stile pixel art anni '
 Vista dal bordo ovest di un grande canyon. Sotto, un fiume impetuoso scorre in fondo alla gola. Dall'altra parte del canyon alte scogliere bianche, e dietro di loro grandi montagne dalla cima piatta. Lontano a sinistra, risalendo il canyon, una grande cascata con un arcobaleno; il fiume esce da una grande caverna buia. Alle spalle di chi guarda la foresta. Luce del giorno, vista ampia e spettacolare.
 ```
 
-### [ ] `cliff-middle`: Sporgenza rocciosa
+### [x] `cliff-middle`: Sporgenza rocciosa
 
 ```
 Prossimo luogo: cliff-middle. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
