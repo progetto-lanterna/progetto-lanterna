@@ -10,13 +10,19 @@ set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
 GIOCHI="zork1"
-PY=$(command -v python || command -v python3)
+# Su Windows il primo "python" può essere l'alias del Microsoft Store, che non
+# funziona: si prende il primo che parte davvero.
+PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/dev/null && { command -v "$p"; break; }; done)
+[ -n "$PY" ] || { echo "costruisci.sh: serve Python"; exit 1; }
 
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
 cp web/*.html web/*.css web/*.js web/manifest.webmanifest web/robots.txt web/sitemap.xml dist/
 rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
+# gioca.html è il modello delle pagine dei giochi (/zork1/, sotto): al suo posto
+# resta un rimando, per i vecchi link gioca.html?gioco=zork1.
+mv dist/rimanda.html dist/gioca.html
 cp -r web/vendor dist/
 mkdir -p dist/grafica/icone && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
 cp web/grafica/icone/*.png dist/grafica/icone/
@@ -38,14 +44,37 @@ for G in $GIOCHI; do
   # (web/aiuti/<gioco>.txt) indicano i luoghi per nome ZIL: diventano numeri di
   # oggetto, cioè l'ordine delle .OBJECT nel file di dati di ZILF.
   "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" web/illustrazioni > "dist/giochi/$G.json"
+
+  # Ogni gioco è un'app installabile a sé, che si apre sul gioco: /zork1/ con la
+  # pagina (da gioca.html, con <base> alla radice così i percorsi restano quelli),
+  # il manifest (da gioco.webmanifest) e il service worker (più sotto).
+  case $G in
+    zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
+    *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
+  esac
+  mkdir -p "dist/$G"
+  # (Per ora il titolo e la descrizione in gioca.html sono quelli di Zork I.)
+  sed -e "s#^<html lang=\"it\"#& data-gioco=\"$G\" data-sw=\"$G/sw.js\"#" \
+      -e 's#^<meta charset="utf-8">#&\n<base href="../">#' \
+      -e "s#href=\"manifest.webmanifest\"#href=\"$G/manifest.webmanifest\"#" \
+      -e "s#gioca.html?gioco=zork1#$G/#g" \
+      -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
+      web/gioca.html > "dist/$G/index.html"
+  sed -e "s/__GIOCO__/$G/g" -e "s/__NOME__/$NOME/g" -e "s/__BREVE__/$BREVE/g" \
+      web/gioco.webmanifest > "dist/$G/manifest.webmanifest"
 done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e
 # una versione che cambia quando cambia qualunque file. Le illustrazioni no:
 # sono tante, il service worker le tiene man mano che si visitano i luoghi.
+# Un service worker per il sito (/sw.js) e uno per ogni gioco (/zork1/sw.js),
+# con lo stesso elenco (percorsi assoluti) e cache separate.
 FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v '^illustrazioni/' | sort)
 VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
-ELENCO=$(echo "$FILE" | sed 's/.*/"&"/' | paste -sd, -)
-sed -e "s/__VERSIONE__/$VERSIONE/" -e "s#__FILE__#[$ELENCO]#" web/sw.js > dist/sw.js
+ELENCO=$( { echo "$FILE"; for G in $GIOCHI; do echo "$G/"; done; } | sed 's#.*#"/&"#' | paste -sd, -)
+for A in sito $GIOCHI; do
+  if [ "$A" = sito ]; then SW=dist/sw.js; else SW="dist/$A/sw.js"; fi
+  sed -e "s/__VERSIONE__/$VERSIONE/" -e "s/__AMBITO__/$A/" -e "s#__FILE__#[$ELENCO]#" web/sw.js > "$SW"
+done
 echo "service worker: versione $VERSIONE, $(echo "$FILE" | wc -l) file"
 ls -l dist dist/giochi
