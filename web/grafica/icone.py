@@ -59,6 +59,80 @@ icona(500, 20).save(QUI / "avatar-org.png")
 print("icone generate")
 
 
+# ---- icone dei giochi (ogni gioco è un'app installabile a sé) ----------------
+# «ZORK» in alto nel font 5x7 di genera.py, la lanterna in basso a sinistra e il
+# numero romano a destra, alto il doppio. Tutto nel giallo della fiamma, con un
+# bordo del colore dello sfondo. Il disegno sta in 28x28 quadretti.
+FIAMMA = "#ffd23c"
+FONT = {  # da genera.py
+    'I': ["111", "010", "010", "010", "010", "010", "111"],
+    'K': ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
+    'O': ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
+    'R': ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    'Z': ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
+}
+GIOCHI = {"zork1": "I"}   # zork2 «II», zork3 «III»: da disegnare, a 13 quadretti non ci stanno
+
+
+def punti(testo, x0, y0, k=1):
+    """I quadretti accesi di un testo nel font 5x7, ingrandito k volte."""
+    out, x = [], x0
+    for c in testo:
+        righe = FONT[c]
+        for j, r in enumerate(righe):
+            for i, b in enumerate(r):
+                if b == "1":
+                    out += [(x + i * k + a, y0 + j * k + b2) for a in range(k) for b2 in range(k)]
+        x += (len(righe[0]) + 1) * k
+    return out
+
+
+def icona_gioco(lato, quadretti, numero):
+    """Icona di un gioco, lato x lato su quadretti x quadretti (almeno 28)."""
+    g = {}
+    m = (quadretti - 28) // 2          # il disegno 28x28 al centro
+    ox, oy = m + 3, m + 11             # la lanterna (12x16)
+    cx, cy = ox + 6, oy + 9            # la fiamma
+    for y in range(quadretti):
+        for x in range(quadretti):
+            r = ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2) ** .5
+            colore = next((c for raggio, c in ALONE if r < raggio), None)
+            if colore:
+                g[x, y] = colore
+    for x, y, w, h, f in RETTANGOLI:
+        for j in range(h):
+            for i in range(w):
+                g[ox + x + i, oy + y + j] = f
+    testo = punti("ZORK", m + 3, m + 2) + punti(numero, m + 18, m + 13, k=2)
+    if max(x for x, _ in testo) > m + 26:
+        raise SystemExit(f"icone.py: il numero «{numero}» non ci sta")
+    for x, y in testo:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                g[x + dx, y + dy] = SFONDO
+    for p in testo:
+        g[p] = FIAMMA
+    s = lato // quadretti
+    margine = (lato - quadretti * s) // 2
+    img = Image.new("RGB", (lato, lato), SFONDO)
+    d = ImageDraw.Draw(img)
+    for (x, y), colore in g.items():
+        if 0 <= x < quadretti and 0 <= y < quadretti:
+            x0, y0 = margine + x * s, margine + y * s
+            d.rectangle([x0, y0, x0 + s - 1, y0 + s - 1], fill=colore)
+    return img
+
+
+# La «maskable» ha più margine: Android la ritaglia a cerchio (zona sicura: il
+# cerchio di diametro 80%) e gli angoli di «ZORK» devono restarci dentro.
+for gioco, numero in GIOCHI.items():
+    icona_gioco(192, 32, numero).save(QUI / f"icone/{gioco}-192.png")
+    icona_gioco(512, 32, numero).save(QUI / f"icone/{gioco}-512.png")
+    icona_gioco(512, 42, numero).save(QUI / f"icone/{gioco}-mask-512.png")
+    icona_gioco(180, 32, numero).save(QUI / f"icone/{gioco}-apple-touch-icon.png")
+print("icone dei giochi generate")
+
+
 def anteprima():
     """Immagine 1200x630 per le anteprime sui social (Open Graph): lanterna con
     l'alone a sinistra, la scritta «PROGETTO LANTERNA» a destra."""
