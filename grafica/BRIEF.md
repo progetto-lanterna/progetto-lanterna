@@ -34,12 +34,24 @@ Rispondi a ogni mia richiesta con una sola immagine.
 
 ## Luoghi da fare
 
+Regola: niente oggetti che si possono prendere (il sacchetto e la bottiglia in cucina,
+lampada e spada in soggiorno, il nido sull'albero…). Se il giocatore li raccoglie,
+l'immagine li mostrerebbe ancora: gli oggetti li racconta il testo.
+
 Ogni prompt è completo: si copia e si incolla così com'è, nella chat del notebook
 (che ha già BRIEF.md e le immagini di riferimento). Spunta `[x]` quando l'immagine
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
 `south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle` (Gemini).
+
+### [ ] `kitchen`: Cucina (da rifare: la canna fumaria deve scendere)
+
+```
+Prossimo luogo: kitchen. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+La cucina di una vecchia casa di campagna di legno. Al centro un tavolo di legno usato di recente per preparare da mangiare (qualche briciola, un tagliere), senza altri oggetti sopra. Sulla parete di destra una piccola finestra aperta, da cui entra la luce del giorno. Sulla parete di sinistra un passaggio senza porta verso un'altra stanza. In un angolo una scala di legno stretta che sale e sparisce nel buio. In un altro angolo l'apertura buia di una vecchia canna fumaria in mattoni anneriti, che scende verso il basso nel pavimento, come un pozzo stretto. Luce calda, interni in penombra.
+```
 
 ### [x] `living-room`: Soggiorno
 
