@@ -1,0 +1,19 @@
+{
+  "name": "__NOME__",
+  "short_name": "__BREVE__",
+  "description": "__NOME__, traduzione amatoriale in italiano. Si gioca anche offline.",
+  "lang": "it",
+  "id": "/__GIOCO__/",
+  "start_url": "/__GIOCO__/",
+  "scope": "/__GIOCO__/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/grafica/icone/icona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/grafica/icone/icona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/grafica/icone/icona-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

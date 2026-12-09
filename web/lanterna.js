@@ -14,7 +14,9 @@
 
 const STATO = { RUNNING: 0, NEED_LINE: 1, NEED_CHAR: 2, NEED_SAVE: 3, NEED_RESTORE: 4, QUIT: 5, ERROR: 6 };
 const params = new URLSearchParams(location.search);
-const GIOCO = (params.get("gioco") || "zork1").replace(/[^a-z0-9]/g, "");
+// La pagina di ogni gioco (/zork1/, generata da costruisci.sh) lo dichiara in
+// <html data-gioco>; ?gioco= resta per le prove (web/gioca.html aperto a mano).
+const GIOCO = (document.documentElement.dataset.gioco || params.get("gioco") || "zork1").replace(/[^a-z0-9]/g, "");
 const CHIAVE_SALVA = `lanterna:${GIOCO}:salvataggio`;
 const CHIAVE_STORIA = `lanterna:${GIOCO}:storia`;
 const CHIAVE_TEMA = "lanterna:tema";

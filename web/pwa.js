@@ -2,8 +2,11 @@
 // c'è il link #installa, offre di installare il sito come app.
 "use strict";
 
+// Ogni gioco è un'app a sé (/zork1/ con il suo manifest): la sua pagina
+// dichiara il proprio service worker in <html data-sw>.
 if ("serviceWorker" in navigator) {
-  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  const sw = document.documentElement.dataset.sw || "sw.js";
+  addEventListener("load", () => navigator.serviceWorker.register(sw).catch(() => {}));
 }
 
 // Aperto come app installata non c'è la barra del browser, quindi nemmeno il
@@ -12,7 +15,10 @@ if ("serviceWorker" in navigator) {
 (() => {
   const app = matchMedia("(display-mode: standalone)").matches ||
     matchMedia("(display-mode: fullscreen)").matches || navigator.standalone;
-  const home = location.pathname === "/" || location.pathname.endsWith("/index.html");
+  const daQui = document.referrer && new URL(document.referrer).origin === location.origin;
+  // L'app di un gioco parte dal gioco: lì è la sua home, se non si arriva dal sito.
+  const home = location.pathname === "/" || location.pathname.endsWith("/index.html") ||
+    (document.documentElement.dataset.gioco && !daQui);
   const testata = document.querySelector("header.barra, #testata");
   if (!app || home || !testata) return;
   const a = document.createElement("a");
@@ -21,7 +27,6 @@ if ("serviceWorker" in navigator) {
   a.textContent = "‹ Indietro";
   a.title = "Torna alla pagina precedente";
   a.addEventListener("click", (e) => {
-    const daQui = document.referrer && new URL(document.referrer).origin === location.origin;
     if (daQui && history.length > 1) { e.preventDefault(); history.back(); }
   });
   testata.prepend(a);
