@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -125,12 +125,12 @@ Prossimo luogo: end-of-rainbow. Segui le regole di BRIEF.md. Stile pixel art ann
 Una piccola spiaggia rocciosa lungo un fiume, poco a valle di una grande cascata. La spiaggia è stretta perché chiusa da alte scogliere bianche. Qui il canyon si apre e dall'alto entra la luce del sole. Sopra la cascata, a destra, un arcobaleno ampio e luminoso. Un sentiero stretto si allontana verso sinistra, tra le rocce.
 ```
 
-### [ ] `attic`: Soffitta (buio: lanterna)
+### [x] `attic`: Soffitta (buio: lanterna)
 
 ```
 Prossimo luogo: attic. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
 
-La soffitta della vecchia casa di legno: travi del tetto inclinate e basse, polvere, ragnatele, vecchie assi del pavimento. Nessuna finestra. L'unica uscita è una scala di legno che scende, con l'apertura nel pavimento in primo piano. La stanza è vuota. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+La soffitta della vecchia casa di legno: travi del tetto inclinate e basse, polvere, ragnatele, vecchie assi del pavimento. Nessuna finestra. L'unica uscita è una scala di legno che scende, con l'apertura nel pavimento in primo piano. Contro una parete un vecchio tavolo di legno, vuoto. Nessun altro oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
 ### [ ] `cellar`: Cantina (buio: lanterna)
