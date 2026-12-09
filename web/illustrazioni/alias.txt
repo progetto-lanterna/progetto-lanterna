@@ -2,3 +2,5 @@
 # Formato: <luogo> <luogo-con-immagine>   (nomi ZIL in minuscolo)
 forest-2 forest-1
 forest-3 forest-1
+mirror-room-2 mirror-room-1
+small-cave tiny-cave
