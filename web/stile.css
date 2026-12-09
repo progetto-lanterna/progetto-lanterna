@@ -136,7 +136,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 #stato { padding: 0 max(1em, calc((100% - 52em) / 2 + 1em)); }
 /* Con la mappa aperta il testo occupa la parte sinistra: la riga lo segue. */
 @media (min-width: 801px) {
-  body:has(#pannello-mappa:not([hidden]), #pannello-aiuti:not([hidden])) #stato { padding: 0 calc(max(300px, 42%) + 1em) 0 1em; }
+  body:has(#colonna > :not([hidden])) #stato { padding: 0 calc(max(300px, 42%) + 1em) 0 1em; }
 }
 #stato .s-luogo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #stato .s-punti { flex: none; }
@@ -188,10 +188,35 @@ select option { background: var(--sfondo); color: var(--testo); }
 }
 #piede b { color: var(--cmd, var(--testo)); font-weight: normal; }
 
-/* Mappa automatica. */
-#pannello-mappa, #pannello-aiuti {
+/* Colonna di destra: l'illustrazione del luogo in alto, sotto la mappa o i
+   suggerimenti. Sparisce quando è tutto chiuso. */
+#colonna {
   width: 42%; min-width: 300px; display: flex; flex-direction: column;
   border-left: 1px solid var(--tenue); background: var(--sfondo);
+}
+#colonna:not(:has(> :not([hidden]))) { display: none; }
+
+/* Illustrazione: 320x240 reali, ingrandita a pixel netti (lanterna.js sceglie
+   un multiplo intero quando ci sta). */
+#illustrazione {
+  flex: none; margin: 0; padding: .8em; display: flex; justify-content: center;
+  border-bottom: 1px solid var(--tenue);
+}
+#illustrazione[hidden] { display: none; }
+#illustrazione:has(~ [hidden] ~ [hidden]) { border-bottom: none; }  /* sotto non c'è nulla */
+#img-luogo {
+  display: block; max-width: 100%; height: auto; aspect-ratio: 4 / 3;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  background: var(--barra);
+}
+#illustrazione.buio #img-luogo { background: #000000; }
+.tema-fosforo #img-luogo.mono { filter: url(#f-fosforo); }
+.tema-ambra   #img-luogo.mono { filter: url(#f-ambra); }
+.tema-carta   #img-luogo.mono { filter: url(#f-carta); }
+
+/* Mappa automatica. */
+#pannello-mappa, #pannello-aiuti {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--sfondo);
 }
 #pannello-mappa[hidden], #pannello-aiuti[hidden] { display: none; }
 .m-testata {
@@ -224,6 +249,9 @@ select option { background: var(--sfondo); color: var(--testo); }
 #elenco-aiuti .a-altro { margin: .2em 0 .2em 1.6em; font-size: 13px; }
 
 @media (max-width: 800px) {
+  /* Sul telefono niente illustrazioni (per ora): i pannelli coprono lo schermo. */
+  #colonna { display: contents; }
+  #illustrazione, #b-grafica { display: none !important; }
   #pannello-mappa, #pannello-aiuti {
     position: fixed; inset: 0; bottom: auto; height: var(--alt, 100dvh); width: auto; min-width: 0;
     z-index: 10; border: none;

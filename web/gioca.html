@@ -53,6 +53,7 @@
       <button type="button" role="menuitemradio" data-tema="tema-spectrum">ZX Spectrum</button>
       </div>
     </div>
+    <button id="b-grafica" type="button" title="Mostra o nascondi le illustrazioni dei luoghi" aria-pressed="false" aria-controls="illustrazione" hidden>Grafica</button>
     <button id="b-mappa" type="button" title="Mostra la mappa (si disegna mentre esplori)" aria-expanded="false" aria-controls="pannello-mappa" hidden>Mappa</button>
     <button id="b-aiuti" type="button" title="Suggerimenti sui luoghi che hai visitato (anche: scrivi SUGGERIMENTO)" aria-expanded="false" aria-controls="pannello-aiuti" hidden>Suggerimenti</button>
     <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
@@ -68,6 +69,10 @@
   </form>
   <button id="b-avanti" type="button" hidden>Tocca per continuare</button>
 </main>
+<div id="colonna">
+<figure id="illustrazione" hidden>
+  <img id="img-luogo" alt="" width="320" height="240">
+</figure>
 <aside id="pannello-mappa" hidden>
   <div class="m-testata">
     <span>Mappa</span>
@@ -90,6 +95,26 @@
   </div>
 </aside>
 </div>
+</div>
+<!-- Le illustrazioni «mono» hanno 4 livelli di grigio: questi filtri li
+     ricolorano con i colori dei temi monocromatici. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="f-fosforo" color-interpolation-filters="sRGB"><feComponentTransfer>
+    <feFuncR type="discrete" tableValues="0.043 0.114 0.247 0.490"/>
+    <feFuncG type="discrete" tableValues="0.071 0.353 0.659 1.000"/>
+    <feFuncB type="discrete" tableValues="0.043 0.149 0.298 0.541"/>
+  </feComponentTransfer></filter>
+  <filter id="f-ambra" color-interpolation-filters="sRGB"><feComponentTransfer>
+    <feFuncR type="discrete" tableValues="0.071 0.420 0.761 1.000"/>
+    <feFuncG type="discrete" tableValues="0.047 0.247 0.455 0.706"/>
+    <feFuncB type="discrete" tableValues="0.016 0.000 0.000 0.235"/>
+  </feComponentTransfer></filter>
+  <filter id="f-carta" color-interpolation-filters="sRGB"><feComponentTransfer>
+    <feFuncR type="discrete" tableValues="0.169 0.431 0.722 0.957"/>
+    <feFuncG type="discrete" tableValues="0.149 0.357 0.643 0.937"/>
+    <feFuncB type="discrete" tableValues="0.125 0.271 0.541 0.886"/>
+  </feComponentTransfer></filter>
+</svg>
 <footer id="piede">
   Traduzione amatoriale non ufficiale.<span class="lungo"> Sorgenti originali di Infocom,
   pubblicati da Microsoft con licenza MIT.</span> Scrivi <b>aiuto</b> per i comandi.

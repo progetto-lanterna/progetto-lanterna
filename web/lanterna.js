@@ -218,6 +218,7 @@ function gira() {
         return;
       case STATO.NEED_LINE:
         aggiornaMappa();
+        aggiornaIllustrazione();
         attesa = "riga";
         comando.disabled = false;
         comando.focus();
@@ -350,6 +351,45 @@ $("b-azzera").addEventListener("click", () => {
   mappa.mossa(null, 0, a, nomeOggetto(a));
 });
 
+// ---- illustrazioni ---------------------------------------------------------
+// Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco), in due
+// versioni: «colore» e «mono» (4 grigi, ricolorata dai filtri SVG di gioca.html
+// per i temi monocromatici). Al buio (variabile LIT a zero) niente immagine.
+const CHIAVE_GRAFICA = "lanterna:grafica";
+let illustrazioni = null, globaleLuce = -1;
+const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
+const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
+function aggiornaIllustrazione() {
+  const fig = $("illustrazione"), img = $("img-luogo");
+  const attiva = illustrazioni && grafica() && w;
+  const a = attiva ? qui() : 0;
+  // Al buio un riquadro nero; un luogo senza illustrazione chiude il riquadro.
+  const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
+  const nome = attiva && !buio ? illustrazioni[a] : null;
+  fig.hidden = !(buio || nome);
+  fig.classList.toggle("buio", !!buio);
+  if (!nome) { img.removeAttribute("src"); img.alt = ""; return; }
+  const mono = TEMI_MONO.includes(document.body.className);
+  img.classList.toggle("mono", mono);
+  const src = `illustrazioni/${nome}-${mono ? "mono" : "colore"}.webp`;
+  if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+  img.alt = `Illustrazione: ${nomeOggetto(a)}`;
+}
+function mostraGrafica(si) {
+  localStorage.setItem(CHIAVE_GRAFICA, si ? "1" : "0");
+  $("b-grafica").setAttribute("aria-pressed", si);
+  aggiornaIllustrazione();
+  comando.focus();
+}
+$("b-grafica").addEventListener("click", () => mostraGrafica(!grafica()));
+// Pixel netti: l'immagine si ingrandisce di un multiplo intero di 320x240 se
+// ci sta (lasciando almeno metà colonna alla mappa), altrimenti riempie la larghezza.
+new ResizeObserver(() => {
+  const col = $("colonna"), img = $("img-luogo");
+  const k = Math.min(Math.floor((col.clientWidth - 28) / 320), Math.floor((col.clientHeight * 0.55) / 240));
+  img.style.width = k >= 1 ? `${320 * k}px` : "100%";
+}).observe($("colonna"));
+
 // ---- suggerimenti ----------------------------------------------------------
 // Le domande vengono da web/aiuti/<gioco>.txt (nel JSON del gioco). Si vedono
 // solo quelle dei luoghi già visitati (li conosce la mappa); gli indizi si
@@ -456,6 +496,7 @@ function applicaTema(t) {
   document.body.className = t;
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
+  aggiornaIllustrazione();
 }
 creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));
 
@@ -497,7 +538,16 @@ async function avvia() {
         $("b-mappa").hidden = false;
         aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
         $("b-aiuti").hidden = !aiuti.length;
-        if (localStorage.getItem(CHIAVE_MAPPA_APERTA) === "1") mostraMappa(true);
+        // Su desktop la mappa parte aperta, finché non la si chiude; sul
+        // telefono copre lo schermo, quindi solo se l'ultima volta era aperta.
+        const aperta = localStorage.getItem(CHIAVE_MAPPA_APERTA);
+        if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
+        if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
+          illustrazioni = info.illustrazioni;
+          if (Number.isInteger(info.lit)) globaleLuce = info.lit;
+          $("b-grafica").hidden = false;
+          $("b-grafica").setAttribute("aria-pressed", grafica());
+        }
       }
     } catch { /* senza dati, niente mappa */ }
     const seme = crypto.getRandomValues(new Uint32Array(1))[0];

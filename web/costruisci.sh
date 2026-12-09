@@ -20,6 +20,8 @@ rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
 cp -r web/vendor dist/
 mkdir -p dist/grafica/icone && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
 cp web/grafica/icone/*.png dist/grafica/icone/
+# Illustrazioni dei luoghi: si scaricano solo quando servono (vedi sw.js).
+mkdir -p dist/illustrazioni && cp web/illustrazioni/*.webp dist/illustrazioni/
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do
@@ -35,12 +37,13 @@ for G in $GIOCHI; do
   # Le posizioni dei luoghi (web/mappe/<gioco>.txt) e i suggerimenti
   # (web/aiuti/<gioco>.txt) indicano i luoghi per nome ZIL: diventano numeri di
   # oggetto, cioè l'ordine delle .OBJECT nel file di dati di ZILF.
-  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" > "dist/giochi/$G.json"
+  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" web/illustrazioni > "dist/giochi/$G.json"
 done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e
-# una versione che cambia quando cambia qualunque file.
-FILE=$(cd dist && find . -type f | sed 's#^\./##' | sort)
+# una versione che cambia quando cambia qualunque file. Le illustrazioni no:
+# sono tante, il service worker le tiene man mano che si visitano i luoghi.
+FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v '^illustrazioni/' | sort)
 VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
 ELENCO=$(echo "$FILE" | sed 's/.*/"&"/' | paste -sd, -)
 sed -e "s/__VERSIONE__/$VERSIONE/" -e "s#__FILE__#[$ELENCO]#" web/sw.js > dist/sw.js
