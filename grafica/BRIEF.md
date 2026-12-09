@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -109,7 +109,7 @@ Prossimo luogo: cliff-middle. Segui le regole di BRIEF.md. Stile pixel art anni 
 Una stretta sporgenza di roccia a metà della parete di un canyon. Sotto, molto in basso, il fondo del canyon con il fiume. Sopra, la parete di roccia continua e sembra scalabile. In lontananza il flusso principale di una grande cascata si infila in una gola stretta e inaccessibile. Vertigine, luce del giorno.
 ```
 
-### [ ] `canyon-bottom`: Fondo del canyon
+### [x] `canyon-bottom`: Fondo del canyon
 
 ```
 Prossimo luogo: canyon-bottom. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
