@@ -25,3 +25,10 @@ chasm-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; 
 deep-canyon colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
 engravings-cave colore.saturazione=0.9 colore.contrasto=1.5 lanterna=0.4   # più contrasto, se no le incisioni spariscono nel dithering
 dome-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; sorgente già scuro ai bordi
+torch-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; sorgente già scuro ai bordi
+north-temple colore.saturazione=1.2 colore.contrasto=1.2   # pietra
+south-temple colore.saturazione=1.2 colore.contrasto=1.2   # pietra, come north-temple
+egypt-room lanterna=0.4   # saturazione piena: le pitture egizie restano colorate
+mirror-room-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; vale anche per mirror-room-2 (alias)
+tiny-cave colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; vale anche per small-cave (alias)
+cold-passage lanterna=0.4   # saturazione piena: i toni azzurri del freddo restano

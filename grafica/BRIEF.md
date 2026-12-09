@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic`, `cellar`, `troll-room`, `east-of-chasm`, `gallery`, `studio`, `ew-passage`, `round-room`, `loud-room`, `ns-passage`, `chasm-room`, `deep-canyon`, `engravings-cave`, `dome-room` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic`, `cellar`, `troll-room`, `east-of-chasm`, `gallery`, `studio`, `ew-passage`, `round-room`, `loud-room`, `ns-passage`, `chasm-room`, `deep-canyon`, `engravings-cave`, `dome-room`, `torch-room`, `north-temple`, `south-temple`, `egypt-room`, `mirror-room-1`, `tiny-cave`, `cold-passage` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -242,6 +242,66 @@ Prossimo luogo: dome-room. Segui le regole di BRIEF.md. Stile pixel art anni '80
 
 Il bordo di una grande cupola di pietra vista dall'interno, in alto: chi guarda è su una stretta passerella che gira tutto intorno alla cupola, protetta da una ringhiera di legno. Al centro la cupola si apre sul vuoto: molto più in basso, nel buio, si intravede il pavimento di un'altra stanza. Nessuna corda. Vertigine. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
+
+### [x] `torch-room`: Stanza della torcia (buio: lanterna)
+
+```
+Prossimo luogo: torch-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. È la stanza sotto la cupola di dome-room, vista dal basso.
+
+Una grande stanza di pietra. In alto una grande cupola, e lassù, lungo il bordo della cupola, una ringhiera di legno. Al centro della stanza un piedistallo di marmo bianco, vuoto. Sul fondo una porta ben visibile che dà su una scala che scende. Nessuna corda, nessuna torcia. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `north-temple`: Tempio
+
+```
+Prossimo luogo: north-temple. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+L'estremità nord di un grande tempio antico e sotterraneo, solenne. Sulla parete di destra un'antica iscrizione incisa nella pietra, in caratteri di una lingua dimenticata (simboli, nessuna lettera leggibile); sotto l'iscrizione una scala che scende. La parete di sinistra è di granito compatto. In fondo, verso chi guarda, enormi colonne di marmo. Luce fioca e calda che sembra venire dal tempio stesso. Nessun oggetto sul pavimento.
+```
+
+### [x] `south-temple`: Altare
+
+```
+Prossimo luogo: south-temple. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Stesso tempio di north-temple, luogo illuminato.
+
+L'estremità sud del grande tempio sotterraneo. Davanti a chi guarda un altare di pietra, vuoto: niente candele, niente libri. In un angolo del pavimento un piccolo buco scuro che scende nel buio. Colonne e pareti di pietra come in north-temple, luce fioca e calda, atmosfera sacra e silenziosa.
+```
+
+### [x] `egypt-room`: Stanza egizia (buio: lanterna)
+
+```
+Prossimo luogo: egypt-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza di pietra che sembra una tomba egizia: pareti di blocchi squadrati dipinte con figure in stile egizio e geroglifici (solo decorativi, nessuna scritta leggibile), colori sbiaditi ocra, turchese e rosso. Sulla sinistra una scala che sale. Nessun sarcofago e nessun oggetto: la tomba è vuota. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `mirror-room-1`: Stanza dello specchio (buio: lanterna; vale anche per `mirror-room-2`)
+
+```
+Prossimo luogo: mirror-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una grande stanza quadrata di pietra con il soffitto alto. Tutta la parete di fondo è occupata da un enorme specchio antico con una cornice di pietra, che riflette la stanza e la luce della lanterna (ma nessuna persona: il riflesso mostra solo la stanza vuota). Passaggi bui a sinistra, a destra e alle spalle di chi guarda. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `tiny-cave`: Grotta (buio: lanterna; vale anche per `small-cave`)
+
+```
+Prossimo luogo: tiny-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9, inquadratura diversa dalle grotte precedenti.
+
+Una grotta minuscola, di roccia, con due ingressi: uno a sinistra e uno sul fondo. In primo piano, nel pavimento, l'imbocco di una scala di pietra stretta che scende in un buio fitto e minaccioso. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `cold-passage`: Passaggio freddo (buio: lanterna)
+
+```
+Prossimo luogo: cold-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9, inquadratura diversa dai passaggi precedenti.
+
+Un corridoio di roccia freddo e umido: acqua che gocciola, pareti lucide di umidità, qualche goccia di brina. Il passaggio arriva da destra e piega verso chi guarda, diventando un sentiero che scende. Luce fredda, toni più azzurri delle altre grotte. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+Gli alias (`mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`) si aggiungono a
+`web/illustrazioni/alias.txt` quando l'immagine c'è. Gruppi da fare più avanti con una
+o due immagini: labirinto e vicoli ciechi, fiume in barca, miniera, bacino, scogliere bianche.
 
 Luoghi bui: il prompt chiede la luce della lanterna e il convertitore scurisce i bordi
 da solo. Se Gemini li ha già scuriti molto, l'effetto doppio nasconde mezza scena: in
