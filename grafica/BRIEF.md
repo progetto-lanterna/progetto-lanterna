@@ -125,7 +125,72 @@ Prossimo luogo: end-of-rainbow. Segui le regole di BRIEF.md. Stile pixel art ann
 Una piccola spiaggia rocciosa lungo un fiume, poco a valle di una grande cascata. La spiaggia è stretta perché chiusa da alte scogliere bianche. Qui il canyon si apre e dall'alto entra la luce del sole. Sopra la cascata, a destra, un arcobaleno ampio e luminoso. Un sentiero stretto si allontana verso sinistra, tra le rocce.
 ```
 
-Poi: la soffitta (`attic`) è il primo luogo buio, da decidere come trattarlo. `forest-2` e
+### [ ] `attic`: Soffitta (buio: lanterna)
+
+```
+Prossimo luogo: attic. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+La soffitta della vecchia casa di legno: travi del tetto inclinate e basse, polvere, ragnatele, vecchie assi del pavimento. Nessuna finestra. L'unica uscita è una scala di legno che scende, con l'apertura nel pavimento in primo piano. La stanza è vuota. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `cellar`: Cantina (buio: lanterna)
+
+```
+Prossimo luogo: cellar. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una cantina buia e umida, con pareti di pietra grezza e pavimento di terra battuta. Sulla sinistra il fondo di una ripida rampa di metallo liscio che scende dall'alto, impossibile da risalire. Sul fondo un passaggio stretto che si allontana nel buio; sulla destra l'imbocco basso di un cunicolo. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `troll-room`: La stanza del troll (buio: lanterna)
+
+```
+Prossimo luogo: troll-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza scavata nella roccia, con un passaggio sul fondo e uno sulla destra, e sulla sinistra un buco irregolare nella parete, dall'aria minacciosa. Le pareti sono sfregiate da graffi profondi, come colpi d'ascia, e da macchie scure. Nessun personaggio e nessuna arma: la stanza è vuota ma inquietante. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `east-of-chasm`: A est del baratro (buio: lanterna)
+
+```
+Prossimo luogo: east-of-chasm. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Il bordo di un baratro profondissimo nella roccia, di cui non si vede il fondo: solo nero. Chi guarda è sul bordo est; un sentiero di roccia corre lungo il bordo verso destra, e sulla sinistra si apre un passaggio stretto nella parete. Senso di vertigine. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `gallery`: Galleria
+
+```
+Prossimo luogo: gallery. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una galleria d'arte sotterranea, con pareti di pietra intonacate e un pavimento di legno. Alle pareti molte cornici dorate vuote e i segni chiari dove erano appesi i quadri: tutti rubati. Due uscite: un'arcata sul fondo e una porta sulla sinistra. Luce soffusa, come di lampade antiche alle pareti. Nessun quadro.
+```
+
+### [ ] `studio`: Studio (buio: lanterna)
+
+```
+Prossimo luogo: studio. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Lo studio abbandonato di un artista, sotto terra. Pareti e pavimento sono schizzati di vernice di tantissimi colori diversi. Alle pareti niente di appeso. Sul fondo una porta aperta, anch'essa coperta di schizzi di vernice. Sulla destra un vecchio camino da cui sale una canna fumaria buia e stretta. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `ew-passage`: Passaggio est-ovest (buio: lanterna)
+
+```
+Prossimo luogo: ew-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un passaggio stretto nella roccia che corre da sinistra a destra davanti a chi guarda. Sulla parete di fondo, al centro, l'imbocco di una scala stretta di pietra che scende nel buio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `round-room`: Stanza rotonda (buio: lanterna)
+
+```
+Prossimo luogo: round-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una grande stanza circolare di pietra, con aperture ad arco tutto intorno, in ogni direzione. Parecchie aperture sono bloccate da crolli di massi e detriti; alcune restano libere e buie. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+Luoghi bui: il prompt chiede la luce della lanterna e il convertitore scurisce i bordi
+da solo. `forest-2` e
 `forest-3` usano l'immagine di `forest-1` (vedi `web/illustrazioni/alias.txt`).
 
 ## Correzioni utili
