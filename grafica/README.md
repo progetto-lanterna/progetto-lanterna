@@ -8,7 +8,7 @@ Qui ci sono gli strumenti pratici.
 - `grafica/sorgenti/<luogo>.png`: immagine originale del generatore AI (1536x1024).
   Il nome è quello ZIL del luogo, in minuscolo (WEST-OF-HOUSE → `west-of-house`).
 - `grafica/sorgenti/parametri.txt`: correzioni per singola immagine (es. il ritaglio).
-- `web/illustrazioni/<luogo>-<versione>.webp`: le conversioni 320x240 usate dal sito,
+- `web/illustrazioni/<luogo>-<versione>.webp`: le conversioni 320x180 (16:9) usate dal sito,
   in WebP senza perdita. Versioni: `colore` (EGA, 16 colori) e `mono` (4 livelli di
   grigio, che il sito ricolora con i colori del tema).
 
@@ -21,7 +21,7 @@ il prompt in inglese.
 ### Stile (da incollare per primo)
 
 ```
-Per le prossime immagini usa sempre questo stile: illustrazione di un'avventura grafica per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x240, pixel grandi e ben visibili), palette limitata di 16 colori, contorni neri un po' abbozzati come uno schizzo, dithering per le sfumature, nessun anti-aliasing. Formato 4:3. Nessun personaggio, nessuna scritta, nessun logo, nessuna cornice. Atmosfera misteriosa ma non cupa.
+Per le prossime immagini usa sempre questo stile: illustrazione di un'avventura grafica per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x180, pixel grandi e ben visibili), palette limitata di 16 colori, contorni neri un po' abbozzati come uno schizzo, dithering per le sfumature, nessun anti-aliasing. Formato orizzontale largo, 16:9. Nessun personaggio, nessuna scritta, nessun logo, nessuna cornice. Atmosfera misteriosa ma non cupa. Lascia un po' di spazio sopra e sotto il soggetto principale.
 ```
 
 ### west-of-house: A ovest della casa
@@ -79,7 +79,7 @@ Circa 2 secondi per luogo. Le correzioni per una sola immagine vanno in
 `grafica/sorgenti/parametri.txt`, una riga per luogo:
 
 ```
-west-of-house ritaglio=0.9          # sposta il ritaglio verso destra
+west-of-house ritaglio=0.5,0.3      # taglia più sotto che sopra (il comignolo è in alto)
 path mono.contrasto=1.3             # solo per la versione mono
 ```
 
@@ -92,19 +92,20 @@ python web/grafica/pixelizza.py ingresso.png uscita.webp [opzioni]
 | Opzione | Default | Cosa fa |
 |---------|---------|---------|
 | `--palette` | `ega` | `ega`, `c64`, `zx` (16/15 colori), `mono` (4 grigi), `ambra`, `fosforo`, `carta` (4 livelli già colorati, per anteprime) |
-| `--larghezza` | `320` | larghezza in pixel reali. L'altezza segue il formato 4:3 (320 → 240) |
+| `--larghezza` | `320` | larghezza in pixel reali. L'altezza segue `--aspetto` (320 → 180) |
 | `--dither` | `floyd` | `floyd` (Floyd-Steinberg, più naturale), `bayer` (retino regolare), `nessuno` |
 | `--forza` | `0.8` | intensità del dithering (0 = nessuno, 1 = pieno) |
 | `--saturazione` | `1.0` | aumenta i colori prima della conversione (serve con EGA) |
 | `--contrasto` | `1.0` | aumenta il contrasto prima della conversione |
-| `--ritaglio` | `0.5` | centro del ritaglio 4:3, da 0 (sinistra) a 1 (destra); `X,Y` per il verticale |
+| `--aspetto` | `16:9` | formato dell'immagine (es. `4:3`) |
+| `--ritaglio` | `0.5` | centro del ritaglio, da 0 (sinistra) a 1 (destra); `X,Y` per il verticale |
 | `--scala` | `1` | ingrandimento a pixel netti, solo per anteprime. Sul sito ingrandisce il browser (`image-rendering: pixelated`) |
 
 L'uscita è sempre a palette: `.webp` senza perdita oppure `.png` indicizzato.
 
 Cosa fa, in ordine:
 1. Regola saturazione e contrasto.
-2. Ritaglia in formato 4:3 (le immagini di Copilot sono 3:2), nel punto scelto con `--ritaglio`.
+2. Ritaglia nel formato scelto, 16:9 di default (le immagini di Copilot sono 3:2), nel punto scelto con `--ritaglio`.
 3. Riduce alla risoluzione scelta (Lanczos).
 4. Per le palette mono passa alla luminosità e la normalizza su tutta la gamma.
 5. Sceglie per ogni pixel il colore più vicino della palette (distanza pesata sulla

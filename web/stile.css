@@ -196,7 +196,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 }
 #colonna:not(:has(> :not([hidden]))) { display: none; }
 
-/* Illustrazione: 320x240 reali, ingrandita a pixel netti (lanterna.js sceglie
+/* Illustrazione: 320x180 reali (16:9), ingrandita a pixel netti (lanterna.js sceglie
    un multiplo intero quando ci sta). */
 #illustrazione {
   flex: none; margin: 0; padding: .8em; display: flex; justify-content: center;
@@ -205,7 +205,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 #illustrazione[hidden] { display: none; }
 #illustrazione:has(~ [hidden] ~ [hidden]) { border-bottom: none; }  /* sotto non c'è nulla */
 #img-luogo {
-  display: block; max-width: 100%; height: auto; aspect-ratio: 4 / 3;
+  display: block; max-width: 100%; height: auto; aspect-ratio: 16 / 9;
   image-rendering: pixelated; image-rendering: crisp-edges;
   background: var(--barra);
 }

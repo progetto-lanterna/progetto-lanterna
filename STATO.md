@@ -22,8 +22,13 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   di `LIT`; il service worker non precarica le illustrazioni ma le tiene in cache
   quando servono. Giudizio di Cristian sulla prova: "90% soddisfatto".
 - Mappa aperta di default su desktop (si chiude col pulsante e la scelta resta).
-- Da decidere/fare: dimensione (1x o 2x), versioni dedicate C64/Spectrum, stile dei
-  prossimi luoghi, mobile; poi le immagini degli altri luoghi.
+- **Formato 16:9 (320x180)** invece di 4:3: sopra la mappa l'immagine toglieva troppo
+  spazio. Al massimo il 40% dell'altezza della colonna con la mappa aperta; 2x o più se
+  ci sta, altrimenti scala che riempie. Prompt di stile aggiornato (16:9).
+- Prompt pronti per sei nuovi luoghi (north/south-of-house, kitchen, living-room,
+  up-a-tree, grating-clearing): Cristian li passa a Copilot.
+- Da decidere/fare: versioni dedicate C64/Spectrum, stile dei prossimi luoghi, mobile,
+  proposte per i luoghi bui (quando ci si arriva); poi le immagini degli altri luoghi.
 
 ## 8/12/2026 (pomeriggio): Zork II pronto da tradurre
 
