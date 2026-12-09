@@ -4,6 +4,9 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 9/12/2026: inizia la grafica (PC dell'ufficio)
 
+- **Il lavoro sulla grafica è nel ramo `grafica`** (non ancora online: il sito si
+  pubblica solo da `main`). Per riprenderlo: `git fetch && git switch grafica`.
+
 - Ambiente di sviluppo anche sul PC dell'ufficio: ZILF 1.10 (zip Windows dalle release
   GitHub `taradinoc/zilf`) in `%LOCALAPPDATA%\Programs\zilf-1.10.0`; Rust con target
   wasm e Python c'erano già. `sh web/costruisci.sh` e server su `dist/` alla porta 8000.
