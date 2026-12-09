@@ -13,3 +13,12 @@ canyon-bottom colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
 end-of-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
 attic colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno
 cellar colore.saturazione=1.2 colore.contrasto=1.2   # pietra: come la roccia del canyon
+troll-room colore.saturazione=1.2 colore.contrasto=1.2   # pietra, come cellar
+east-of-chasm colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; il sorgente è già scuro ai bordi
+gallery colore.saturazione=1.0 colore.contrasto=1.25   # pavimento in legno e intonaco, come kitchen
+studio colore.saturazione=1.2 colore.contrasto=1.2   # pietra; gli schizzi di vernice restano colorati
+ew-passage colore.saturazione=1.2 colore.contrasto=1.2   # roccia, come troll-room
+round-room colore.saturazione=1.2 colore.contrasto=1.2   # pietra
+loud-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; con l'effetto pieno la scala spariva
+ns-passage colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+chasm-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
