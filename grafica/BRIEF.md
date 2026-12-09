@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow`, `attic`, `cellar` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -133,7 +133,7 @@ Prossimo luogo: attic. Segui le regole di BRIEF.md. Stile pixel art anni '80 com
 La soffitta della vecchia casa di legno: travi del tetto inclinate e basse, polvere, ragnatele, vecchie assi del pavimento. Nessuna finestra. L'unica uscita è una scala di legno che scende, con l'apertura nel pavimento in primo piano. Contro una parete un vecchio tavolo di legno, vuoto. Nessun altro oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `cellar`: Cantina (buio: lanterna)
+### [x] `cellar`: Cantina (buio: lanterna)
 
 ```
 Prossimo luogo: cellar. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
