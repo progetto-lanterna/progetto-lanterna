@@ -452,7 +452,7 @@ creaMenu($("b-partita"), $("menu-partita"), (v) => {
 const vociTema = [...document.querySelectorAll("#menu-tema [data-tema]")];
 function applicaTema(t) {
   // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
-  if (!vociTema.some((v) => v.dataset.tema === t)) t = "tema-fosforo";
+  if (!vociTema.some((v) => v.dataset.tema === t)) t = "tema-msdos";
   document.body.className = t;
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
@@ -471,7 +471,7 @@ addEventListener("keydown", (e) => {
     e.preventDefault(); $("file-carica").click();
   }
 });
-applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-fosforo");
+applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-msdos");
 
 // ---- avvio --------------------------------------------------------------------
 
