@@ -2,6 +2,31 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
+
+- **Un'app installabile per ogni gioco** (online su `main`): `/zork1/` è la pagina di
+  gioco con manifest e service worker propri (scope `/zork1/`), generata dalla build da
+  `gioca.html` con `<base href="../">` e da `web/gioco.webmanifest`. Si apre sul gioco.
+  `gioca.html?gioco=zork1` è diventata un rimando (`web/rimanda.html`) per i link già
+  condivisi. Cache separate per ambito (`lanterna-sito-…`, `lanterna-zork1-…`).
+  Salvataggi e preferenze restano condivisi (stessa origine). Per un nuovo gioco: nome
+  nel `case` di `costruisci.sh`, numero romano in `GIOCHI` di `web/grafica/icone.py`.
+- **Icona di Zork I**: «ZORK» nel font 5x7, lanterna e «I» grande, giallo fiamma
+  (`icone.py`, file `icone/zork1-*.png`). «II» e «III» non ci stanno così: da disegnare.
+- **Diario**: date delle prime voci anticipate (si comincia il 1/12, parser 3/12,
+  Zork I in italiano 6/12, sito 8/12). Git e `STATO.md` restano con le date vere.
+- `costruisci.sh` salta l'alias di Python del Microsoft Store. Su questo PC serviva
+  anche `pip install numpy` per `pixelizza.py`.
+- **Illustrazioni** (ramo `grafica`): 20 nuove (37 in tutto), 41 luoghi coperti su 110 (con gli alias
+  delle foreste, `mirror-room-2`, `small-cave`). Regole emerse: se Gemini scurisce già i bordi,
+  `lanterna=0.4` in `parametri.txt`; per pitture e colori forti (egypt-room,
+  cold-passage) saturazione predefinita; incisioni: saturazione 0.9, contrasto 1.5.
+  Gemini nella stessa chat tende a ricopiare le inquadrature precedenti (troll-room,
+  east-of-chasm): si chiede esplicitamente un'inquadratura diversa.
+- **Prossimo**: i prompt pronti in `grafica/BRIEF.md` (dam-lobby, maintenance-room,
+  dam-base, reservoir, stream-view, atlantis-room); poi i gruppi con alias (labirinto,
+  fiume, miniera, scogliere). Circa 50 immagini in tutto ancora da fare.
+
 ## 9/12/2026: inizia la grafica (PC dell'ufficio)
 
 - **Il lavoro sulla grafica è nel ramo `grafica`** (non ancora online: il sito si

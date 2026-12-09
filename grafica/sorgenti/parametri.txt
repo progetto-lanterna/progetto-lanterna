@@ -32,3 +32,4 @@ egypt-room lanterna=0.4   # saturazione piena: le pitture egizie restano colorat
 mirror-room-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; vale anche per mirror-room-2 (alias)
 tiny-cave colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; vale anche per small-cave (alias)
 cold-passage lanterna=0.4   # saturazione piena: i toni azzurri del freddo restano
+dam-room colore.saturazione=1.2 colore.contrasto=1.2   # cemento e roccia
