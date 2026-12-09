@@ -39,7 +39,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing` (Gemini).
 
 ### [x] `living-room`: Soggiorno
 
@@ -57,7 +57,7 @@ Prossimo luogo: up-a-tree. Segui le regole di BRIEF.md. Stile pixel art anni '80
 Vista da un grande albero antico, a circa tre metri da terra, come se chi guarda fosse seduto fra i rami. In primo piano grossi rami nodosi e foglie; più in alto un ramo fuori portata. Sotto, fra le foglie, si vede un sentiero di terra battuta che passa ai piedi dell'albero, nella foresta. Luce del sole filtrata dalle foglie. Nessun nido e nessun uccello.
 ```
 
-### [ ] `grating-clearing`: Radura (a nord)
+### [x] `grating-clearing`: Radura (a nord)
 
 ```
 Prossimo luogo: grating-clearing. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
