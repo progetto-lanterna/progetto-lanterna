@@ -2,6 +2,21 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 9/12/2026: inizia la grafica (PC dell'ufficio)
+
+- Ambiente di sviluppo anche sul PC dell'ufficio: ZILF 1.10 (zip Windows dalle release
+  GitHub `taradinoc/zilf`) in `%LOCALAPPDATA%\Programs\zilf-1.10.0`; Rust con target
+  wasm e Python c'erano già. `sh web/costruisci.sh` e server su `dist/` alla porta 8000.
+- Tema predefinito del gioco: MS-DOS (prima Fosforo). Chi ha già scelto un tema lo tiene.
+- **Illustrazioni dei luoghi**: metodo e decisioni in `docs/GRAFICA.md`, strumenti e prompt
+  in `grafica/README.md`. `pixelizza.py --tutto` produce per ogni luogo `colore` (EGA) e
+  `mono` (4 grigi, da ricolorare nel browser) in WebP; i vecchi PNG per tema sono stati
+  tolti. Prime tre immagini: `west-of-house`, `path`, `east-of-house`.
+- I commit non portano la riga `Co-Authored-By` di Claude (il commit `b18f4c1` la ha
+  ancora: `main` è protetto dal force push).
+- Prossimo passo: pannello illustrazione nella pagina di gioco (sopra la mappa) per
+  vedere come rende, poi decidere stile, Carta, mobile.
+
 ## 8/12/2026 (pomeriggio): Zork II pronto da tradurre
 
 - Parser: "cos'è un grue?" e simili diventano ESAMINA (anche "what is a grue").

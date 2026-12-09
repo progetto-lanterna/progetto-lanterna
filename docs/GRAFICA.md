@@ -23,7 +23,7 @@ Nei prompt non vanno mai citati Zork, Infocom o le loro confezioni.
 
 ```
 Per le prossime immagini usa sempre questo stile: illustrazione di un'avventura grafica
-per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x200, pixel
+per home computer degli anni '80, pixel art a bassa risoluzione (circa 320x240, pixel
 grandi e ben visibili), palette limitata di 16 colori, contorni neri un po' abbozzati
 come uno schizzo, dithering per le sfumature, nessun anti-aliasing. Formato 4:3. Nessun
 personaggio, nessuna scritta, nessun logo, nessuna cornice. Atmosfera misteriosa ma non cupa.
@@ -40,7 +40,7 @@ Per non moltiplicare le immagini si usano **due file per luogo**:
 | File | Come si genera | Temi |
 |------|----------------|------|
 | `<luogo>-colore` | `--palette ega --larghezza 320 --dither floyd --forza 0.8 --saturazione 1.8 --contrasto 1.15` | MS-DOS, C64, Amiga, Spectrum, Carta |
-| `<luogo>-mono` | 4 livelli di grigio, 320x240, dither floyd | Fosforo, Ambra |
+| `<luogo>-mono` | `--palette mono --larghezza 320 --dither floyd --forza 0.8 --contrasto 1.15` | Fosforo, Ambra (forse Carta) |
 
 L'immagine mono ha solo 4 livelli, quindi il browser la colora con la palette del
 tema (scambio di palette): verde o ambra, senza rifare il dithering. Più avanti si può
@@ -63,8 +63,13 @@ In alternativa si può offrire un pulsante "Scarica tutte le illustrazioni per g
 
 ## Da fare
 
-- Aggiungere a `pixelizza.py` l'uscita mono (4 livelli) e il salvataggio in WebP a
-  risoluzione reale. Generazione in blocco di tutta la cartella sorgenti.
-- Cartella degli originali AI (`grafica/sorgenti/`, fuori dal sito) e delle uscite (`web/illustrazioni/`).
-- Pannello illustrazione nella UI, con scambio di palette per i temi mono e opzione per spegnerlo.
+- Fatto il 9/12: `pixelizza.py --tutto` converte tutta la cartella nelle versioni
+  `colore` e `mono` in WebP senza perdita a 320x240, con correzioni per singola
+  immagine in `grafica/sorgenti/parametri.txt` (vedi `grafica/README.md`).
+- Pannello illustrazione nella UI (su desktop: sopra la mappa), con scambio di palette
+  per i temi mono e opzione per spegnerlo. Prima una prova con le tre immagini, per
+  decidere come rende.
+- Decidere se Carta usa `colore` o `mono` ricolorata in seppia (si vede nella prova).
+- Mobile: da ragionare a parte; in alternativa grafica spenta di default.
+- Immagini per i luoghi al buio e per gli oggetti che cambiano stato (la finestra aperta).
 - Lista dei luoghi con il prompt di ciascuno (generata dai sorgenti ZIL).
