@@ -12,3 +12,4 @@ canyon-view colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon di cli
 canyon-bottom colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
 end-of-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
 attic colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno
+cellar colore.saturazione=1.2 colore.contrasto=1.2   # pietra: come la roccia del canyon

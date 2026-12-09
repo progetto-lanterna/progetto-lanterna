@@ -36,6 +36,16 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   (foreste); parametri EGA a saturazione ridotta per interni in legno e roccia.
 - **Luoghi bui**: effetto lanterna automatico (`pixelizza.py`, luoghi senza ONBIT) e
   immagine `_buio` con due occhi al buio pesto (`web/grafica/buio.py`).
+- **Fine giornata (9/12)**: 17 immagini, 19 luoghi coperti (con gli alias delle foreste):
+  la casa dentro e fuori, soffitta, cantina, foresta, radure, albero, canyon. Prossimi
+  prompt pronti in `grafica/BRIEF.md`: `troll-room`, `east-of-chasm`, `gallery`, `studio`,
+  `ew-passage`, `round-room`.
+- **Per riprendere da casa**: `git fetch && git switch grafica`, poi
+  `sh web/costruisci.sh` e `cd dist && python -m http.server 8000`. Per una nuova
+  immagine: salvarla in `grafica/sorgenti/<luogo>.png` (o incollarla a Claude col nome),
+  `python web/grafica/pixelizza.py --tutto`, rifare la build. Interni in legno e roccia:
+  saturazione ridotta in `parametri.txt` (vedi le righe già presenti). Dopo ogni
+  conversione serve rifare la build, se no il gioco non vede l'immagine nuova.
 - Da decidere/fare: versioni dedicate C64/Spectrum, stile dei prossimi luoghi, mobile,
   proposte per i luoghi bui (quando ci si arriva); poi le immagini degli altri luoghi.
 
