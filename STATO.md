@@ -30,6 +30,12 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   ci sta, altrimenti scala che riempie. Prompt di stile aggiornato (16:9).
 - Prompt pronti per sei nuovi luoghi (north/south-of-house, kitchen, living-room,
   up-a-tree, grating-clearing): Cristian li passa a Copilot.
+- Pomeriggio: si passa a **Gemini** (notebook con `grafica/BRIEF.md` e due immagini di
+  riferimento; promo 1,29 €/mese). `BRIEF.md` ha i prompt completi da incollare. Fatti 17
+  luoghi (casa, foresta, canyon); `alias.txt` per i luoghi che condividono un'immagine
+  (foreste); parametri EGA a saturazione ridotta per interni in legno e roccia.
+- **Luoghi bui**: effetto lanterna automatico (`pixelizza.py`, luoghi senza ONBIT) e
+  immagine `_buio` con due occhi al buio pesto (`web/grafica/buio.py`).
 - Da decidere/fare: versioni dedicate C64/Spectrum, stile dei prossimi luoghi, mobile,
   proposte per i luoghi bui (quando ci si arriva); poi le immagini degli altri luoghi.
 

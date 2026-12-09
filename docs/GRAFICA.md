@@ -41,6 +41,18 @@ di Copilot si taglia solo un po' sopra e sotto. Nel gioco l'immagine usa al mass
 40% dell'altezza della colonna quando sotto c'è la mappa: 2x o più se ci sta, altrimenti
 la scala che riempie lo spazio.
 
+## Luoghi bui (deciso il 9/12)
+
+In Zork I 76 luoghi su 110 sono bui (senza ONBIT): il sottosuolo e la soffitta.
+- **Con la lampada** (`LIT` = 1) si vede l'illustrazione del luogo, ma "alla luce della
+  lanterna": il prompt chiede la scena illuminata solo dalla lanterna di chi guarda, e
+  `pixelizza.py --tutto` scurisce i bordi in modo uniforme (opzione `lanterna`), da solo
+  per i luoghi senza ONBIT (li legge da `giochi/zork1/1dungeon.zil`).
+- **Al buio pesto** (`LIT` = 0) un'unica immagine, `_buio`: nero e due occhi inclinati che
+  brillano. Disegnata a pixel da `web/grafica/buio.py`, niente AI. Il grue non viene
+  mai mostrato, solo suggerito.
+- Labirinto, vicoli ciechi e passaggi quasi uguali condividono le immagini (`alias.txt`).
+
 ## I 7 temi e le immagini
 
 I temi del sito sono 7: Fosforo, Ambra, Carta, MS-DOS, C64, Amiga, Spectrum.
