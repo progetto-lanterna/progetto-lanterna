@@ -8,3 +8,4 @@ north-of-house ritaglio=0.5,0.2   # comignolo in alto
 kitchen colore.saturazione=1.0 colore.contrasto=1.25   # tutta legno: con 1.8 in EGA veniva arancione
 living-room colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno, come kitchen
 cliff-middle colore.saturazione=1.2 colore.contrasto=1.2   # roccia beige: con 1.8 veniva arancione
+canyon-view colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon di cliff-middle

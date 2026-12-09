@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -93,7 +93,7 @@ Prossimo luogo: forest-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 
 Una foresta fitta di latifoglie e abeti, con alberi in tutte le direzioni e nessun sentiero visibile. Sul lato destro, fra i tronchi, si vede in lontananza la luce del sole. Sottobosco di felci e radici. Atmosfera un po' disorientante, ma non cupa.
 ```
 
-### [ ] `canyon-view`: Vista sul canyon
+### [x] `canyon-view`: Vista sul canyon
 
 ```
 Prossimo luogo: canyon-view. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
