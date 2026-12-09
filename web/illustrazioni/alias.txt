@@ -1,0 +1,4 @@
+# Luoghi che usano l'illustrazione di un altro luogo (letto da web/mappe/posizioni.py).
+# Formato: <luogo> <luogo-con-immagine>   (nomi ZIL in minuscolo)
+forest-2 forest-1
+forest-3 forest-1

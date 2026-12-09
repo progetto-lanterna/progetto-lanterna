@@ -8,6 +8,8 @@ Qui ci sono gli strumenti pratici.
 - `grafica/sorgenti/<luogo>.png`: immagine originale del generatore AI (1536x1024).
   Il nome è quello ZIL del luogo, in minuscolo (WEST-OF-HOUSE → `west-of-house`).
 - `grafica/sorgenti/parametri.txt`: correzioni per singola immagine (es. il ritaglio).
+- `web/illustrazioni/alias.txt`: luoghi quasi uguali che usano l'immagine di un altro
+  (es. `forest-2 forest-1`).
 - `web/illustrazioni/<luogo>-<versione>.webp`: le conversioni 320x180 (16:9) usate dal sito,
   in WebP senza perdita. Versioni: `colore` (EGA, 16 colori) e `mono` (4 livelli di
   grigio, che il sito ricolora con i colori del tema).

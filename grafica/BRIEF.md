@@ -39,7 +39,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1` (Gemini).
 
 ### [x] `living-room`: Soggiorno
 
@@ -73,7 +73,7 @@ Prossimo luogo: clearing. Segui le regole di BRIEF.md. Stile pixel art anni '80 
 Una piccola radura luminosa lungo un sentiero ben tracciato che attraversa la foresta da sinistra a destra. Intorno, alberi di latifoglie e qualche abete. Nessun albero adatto per arrampicarsi, solo tronchi alti e lisci. Luce del giorno, cielo leggermente velato.
 ```
 
-### [ ] `forest-1`: Foresta
+### [x] `forest-1`: Foresta
 
 ```
 Prossimo luogo: forest-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -113,8 +113,8 @@ Prossimo luogo: end-of-rainbow. Segui le regole di BRIEF.md. Stile pixel art ann
 Una piccola spiaggia rocciosa lungo un fiume, poco a valle di una grande cascata. La spiaggia è stretta perché chiusa da alte scogliere bianche. Qui il canyon si apre e dall'alto entra la luce del sole. Sopra la cascata, a destra, un arcobaleno ampio e luminoso. Un sentiero stretto si allontana verso sinistra, tra le rocce.
 ```
 
-Poi: la soffitta (`attic`) è il primo luogo buio, da decidere come trattarlo. Le
-foreste simili (`forest-2`, `forest-3`) probabilmente usano l'immagine di `forest-1`.
+Poi: la soffitta (`attic`) è il primo luogo buio, da decidere come trattarlo. `forest-2` e
+`forest-3` usano l'immagine di `forest-1` (vedi `web/illustrazioni/alias.txt`).
 
 ## Correzioni utili
 
