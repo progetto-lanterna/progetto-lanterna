@@ -36,9 +36,8 @@ Rispondi a ogni mia richiesta con una sola immagine.
 
 Spunta `[x]` quando l'immagine è in `grafica/sorgenti/`.
 
-- [x] `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot), `south-of-house` (Gemini)
+- [x] `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot), `south-of-house` (Gemini), `kitchen` (Gemini)
 
-- [ ] `kitchen`: L'interno della cucina della casa, una vecchia cucina di campagna in legno. Al centro un tavolo di legno usato di recente per preparare da mangiare (briciole, un tagliere), ma senza oggetti sopra. Sulla parete di destra una piccola finestra aperta, da cui entra la luce del giorno. Sul fondo, un passaggio verso un'altra stanza; in un angolo una scala di legno stretta che sale nel buio, e la bocca annerita di una vecchia canna fumaria. Luce calda, interni in penombra.
 - [ ] `living-room`: Il soggiorno della casa, arredato in stile antico. Al centro del pavimento c'è un grande tappeto orientale. Contro una parete una teca dei trofei in legno e vetro, vuota. Sulla parete di sinistra una vecchia porta di legno inchiodata, con sopra una fascia di strani segni in stile gotico (solo decorativi, nessuna lettera leggibile). Sulla destra un'apertura verso la cucina, da cui entra un po' di luce. Atmosfera silenziosa, polvere nell'aria.
 - [ ] `up-a-tree`: Vista dall'alto di un grande albero antico, a circa tre metri da terra, come se chi guarda fosse seduto fra i rami. In primo piano grossi rami nodosi e foglie; più in alto un ramo fuori portata. Sotto, fra le foglie, si vede il sentiero della foresta che passa ai piedi dell'albero. Luce del sole filtrata dalle foglie.
 - [ ] `grating-clearing`: Una piccola radura chiusa da ogni lato da una foresta fitta e scura, che sembra impenetrabile. Il terreno è coperto di foglie secche e muschio. Un solo sentiero esce dalla radura verso chi guarda. Luce del giorno che scende dall'alto, al centro della radura, circondata dall'ombra degli alberi.
