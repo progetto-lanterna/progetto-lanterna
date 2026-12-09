@@ -10,3 +10,4 @@ living-room colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno, c
 cliff-middle colore.saturazione=1.2 colore.contrasto=1.2   # roccia beige: con 1.8 veniva arancione
 canyon-view colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon di cliff-middle
 canyon-bottom colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
+end-of-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon

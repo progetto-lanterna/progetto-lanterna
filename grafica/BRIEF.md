@@ -43,7 +43,7 @@ Ogni prompt è completo: si copia e si incolla così com'è, nella chat del note
 è in `grafica/sorgenti/`.
 
 Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
-`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom` (Gemini).
+`south-of-house`, `kitchen`, `living-room`, `up-a-tree`, `grating-clearing`, `clearing`, `forest-1`, `cliff-middle`, `canyon-view`, `canyon-bottom`, `end-of-rainbow` (Gemini).
 
 ### [x] `kitchen`: Cucina (rifatta il 9/12; la canna fumaria resta un camino: Gemini non la fa scendere)
 
@@ -117,7 +117,7 @@ Prossimo luogo: canyon-bottom. Segui le regole di BRIEF.md. Stile pixel art anni
 Il fondo di un canyon di roccia, ai piedi di pareti alte che forse si possono scalare. Più in basso scorre un ramo minore di una grande cascata, con acqua spumeggiante. Un sentiero stretto parte verso il fondo dell'immagine, lungo il fiume. Luce del giorno che arriva dall'alto, ombre fresche.
 ```
 
-### [ ] `end-of-rainbow`: Fine dell'arcobaleno
+### [x] `end-of-rainbow`: Fine dell'arcobaleno
 
 ```
 Prossimo luogo: end-of-rainbow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
