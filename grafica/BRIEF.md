@@ -34,17 +34,87 @@ Rispondi a ogni mia richiesta con una sola immagine.
 
 ## Luoghi da fare
 
-Spunta `[x]` quando l'immagine è in `grafica/sorgenti/`.
+Ogni prompt è completo: si copia e si incolla così com'è, nella chat del notebook
+(che ha già BRIEF.md e le immagini di riferimento). Spunta `[x]` quando l'immagine
+è in `grafica/sorgenti/`.
 
-- [x] `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot), `south-of-house` (Gemini), `kitchen` (Gemini)
+Fatti: `west-of-house`, `path`, `east-of-house`, `north-of-house` (Copilot);
+`south-of-house`, `kitchen` (Gemini).
 
-- [ ] `living-room`: Il soggiorno della casa, arredato in stile antico. Al centro del pavimento c'è un grande tappeto orientale. Contro una parete una teca dei trofei in legno e vetro, vuota. Sulla parete di sinistra una vecchia porta di legno inchiodata, con sopra una fascia di strani segni in stile gotico (solo decorativi, nessuna lettera leggibile). Sulla destra un'apertura verso la cucina, da cui entra un po' di luce. Atmosfera silenziosa, polvere nell'aria.
-- [ ] `up-a-tree`: Vista dall'alto di un grande albero antico, a circa tre metri da terra, come se chi guarda fosse seduto fra i rami. In primo piano grossi rami nodosi e foglie; più in alto un ramo fuori portata. Sotto, fra le foglie, si vede il sentiero della foresta che passa ai piedi dell'albero. Luce del sole filtrata dalle foglie.
-- [ ] `grating-clearing`: Una piccola radura chiusa da ogni lato da una foresta fitta e scura, che sembra impenetrabile. Il terreno è coperto di foglie secche e muschio. Un solo sentiero esce dalla radura verso chi guarda. Luce del giorno che scende dall'alto, al centro della radura, circondata dall'ombra degli alberi.
+### [ ] `living-room`: Soggiorno
 
-Poi (prompt da scrivere): radura a est (`clearing`), foresta (`forest-1`, forse una sola
-immagine per le foreste simili), canyon (`canyon-view`, `cliff-middle`, `canyon-bottom`,
-`end-of-rainbow`). Primo luogo buio: la soffitta (`attic`), da decidere come trattarlo.
+```
+Prossimo luogo: living-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Il soggiorno di una vecchia casa di campagna di legno, arredato in stile antico. Al centro del pavimento c'è un grande tappeto orientale. Contro la parete di fondo una teca dei trofei in legno e vetro, vuota. Sulla parete di sinistra una vecchia porta di legno inchiodata, con sopra una fascia di strani segni in stile gotico, solo decorativi, nessuna lettera leggibile. Sulla destra un'apertura senza porta verso la cucina, da cui entra un po' di luce: attraverso l'apertura si intravede una cucina rustica, tutta in legno, con un tavolo di legno, senza nessun elemento moderno (niente lavello, piastrelle o pensili). Atmosfera silenziosa, polvere nell'aria.
+```
+
+### [ ] `up-a-tree`: Su un albero
+
+```
+Prossimo luogo: up-a-tree. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Vista da un grande albero antico, a circa tre metri da terra, come se chi guarda fosse seduto fra i rami. In primo piano grossi rami nodosi e foglie; più in alto un ramo fuori portata. Sotto, fra le foglie, si vede un sentiero di terra battuta che passa ai piedi dell'albero, nella foresta. Luce del sole filtrata dalle foglie. Nessun nido e nessun uccello.
+```
+
+### [ ] `grating-clearing`: Radura (a nord)
+
+```
+Prossimo luogo: grating-clearing. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola radura chiusa da ogni lato da una foresta fitta e scura, che sembra impenetrabile. Il terreno è coperto di foglie secche e muschio. Un solo sentiero esce dalla radura verso chi guarda. Luce del giorno che scende dall'alto al centro della radura, circondata dall'ombra degli alberi.
+```
+
+### [ ] `clearing`: Radura (a est)
+
+```
+Prossimo luogo: clearing. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola radura luminosa lungo un sentiero ben tracciato che attraversa la foresta da sinistra a destra. Intorno, alberi di latifoglie e qualche abete. Nessun albero adatto per arrampicarsi, solo tronchi alti e lisci. Luce del giorno, cielo leggermente velato.
+```
+
+### [ ] `forest-1`: Foresta
+
+```
+Prossimo luogo: forest-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una foresta fitta di latifoglie e abeti, con alberi in tutte le direzioni e nessun sentiero visibile. Sul lato destro, fra i tronchi, si vede in lontananza la luce del sole. Sottobosco di felci e radici. Atmosfera un po' disorientante, ma non cupa.
+```
+
+### [ ] `canyon-view`: Vista sul canyon
+
+```
+Prossimo luogo: canyon-view. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Vista dal bordo ovest di un grande canyon. Sotto, un fiume impetuoso scorre in fondo alla gola. Dall'altra parte del canyon alte scogliere bianche, e dietro di loro grandi montagne dalla cima piatta. Lontano a sinistra, risalendo il canyon, una grande cascata con un arcobaleno; il fiume esce da una grande caverna buia. Alle spalle di chi guarda la foresta. Luce del giorno, vista ampia e spettacolare.
+```
+
+### [ ] `cliff-middle`: Sporgenza rocciosa
+
+```
+Prossimo luogo: cliff-middle. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stretta sporgenza di roccia a metà della parete di un canyon. Sotto, molto in basso, il fondo del canyon con il fiume. Sopra, la parete di roccia continua e sembra scalabile. In lontananza il flusso principale di una grande cascata si infila in una gola stretta e inaccessibile. Vertigine, luce del giorno.
+```
+
+### [ ] `canyon-bottom`: Fondo del canyon
+
+```
+Prossimo luogo: canyon-bottom. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Il fondo di un canyon di roccia, ai piedi di pareti alte che forse si possono scalare. Più in basso scorre un ramo minore di una grande cascata, con acqua spumeggiante. Un sentiero stretto parte verso il fondo dell'immagine, lungo il fiume. Luce del giorno che arriva dall'alto, ombre fresche.
+```
+
+### [ ] `end-of-rainbow`: Fine dell'arcobaleno
+
+```
+Prossimo luogo: end-of-rainbow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola spiaggia rocciosa lungo un fiume, poco a valle di una grande cascata. La spiaggia è stretta perché chiusa da alte scogliere bianche. Qui il canyon si apre e dall'alto entra la luce del sole. Sopra la cascata, a destra, un arcobaleno ampio e luminoso. Un sentiero stretto si allontana verso sinistra, tra le rocce.
+```
+
+Poi: la soffitta (`attic`) è il primo luogo buio, da decidere come trattarlo. Le
+foreste simili (`forest-2`, `forest-3`) probabilmente usano l'immagine di `forest-1`.
 
 ## Correzioni utili
 
