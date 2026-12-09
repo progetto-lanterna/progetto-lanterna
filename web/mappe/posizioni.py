@@ -68,5 +68,17 @@ if cartella and cartella.is_dir():
         if nome.upper() not in numeri:
             sys.exit(f"{f}: luogo sconosciuto {nome.upper()}")
         ill[numeri[nome.upper()]] = nome
+    # alias.txt: «<luogo> <luogo-con-immagine>», per i luoghi quasi uguali.
+    alias = cartella / "alias.txt"
+    if alias.exists():
+        for n, riga in enumerate(alias.read_text(encoding="utf-8").splitlines(), 1):
+            p = riga.split("#")[0].split()
+            if not p:
+                continue
+            if len(p) != 2 or p[0].upper() not in numeri or p[1].upper() not in numeri:
+                sys.exit(f"{alias}:{n}: riga non valida")
+            if not (cartella / f"{p[1]}-colore.webp").exists():
+                sys.exit(f"{alias}:{n}: manca l'immagine di {p[1]}")
+            ill[numeri[p[0].upper()]] = p[1]
     dati["illustrazioni"] = ill
 print(json.dumps(dati, separators=(",", ":")))
