@@ -4,7 +4,7 @@
 Una sola immagine:
   pixelizza.py ingresso.png uscita.webp [--palette ega|c64|zx|mono|ambra|fosforo|carta]
                [--larghezza 320] [--dither floyd|bayer|nessuno] [--forza 0.8]
-               [--saturazione 1.0] [--contrasto 1.0] [--aspetto 16:9] [--ritaglio 0.5[,0.5]] [--scala 1]
+               [--saturazione 1.0] [--contrasto 1.0] [--luminosita 1.0] [--aspetto 16:9] [--ritaglio 0.5[,0.5]] [--scala 1]
 
 Tutta la cartella dei sorgenti (le due versioni per il sito, «colore» e «mono»):
   pixelizza.py --tutto [--sorgenti grafica/sorgenti] [--uscita web/illustrazioni]
@@ -111,9 +111,12 @@ def luoghi_bui(zil):
 
 
 def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, saturazione=1.0,
-             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0):
+             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0):
     """Restituisce un'immagine a palette («P») alla risoluzione reale."""
     img = img.convert("RGB")
+    if luminosita != 1.0:
+        # gamma: sopra 1 schiarisce le ombre senza bruciare le luci (immagini già molto scure)
+        img = img.point([round(255 * (v / 255) ** (1 / luminosita)) for v in range(256)] * 3)
     img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(saturazione)).enhance(contrasto)
     w, h = img.size
     # ritaglio al formato richiesto; ritaglio = centro della finestra (0 = sinistra/alto, 1 = destra/basso)
@@ -226,6 +229,7 @@ if __name__ == "__main__":
     p.add_argument("--forza", type=float, default=0.8)
     p.add_argument("--saturazione", type=float, default=1.0)
     p.add_argument("--contrasto", type=float, default=1.0)
+    p.add_argument("--luminosita", type=float, default=1.0, help="gamma: sopra 1 schiarisce le ombre")
     p.add_argument("--aspetto", default="16:9", help="formato dell'immagine, es. 16:9 o 4:3")
     p.add_argument("--ritaglio", default="0.5", help="centro del ritaglio: X oppure X,Y (0..1)")
     p.add_argument("--scala", type=int, default=1, help="ingrandimento a pixel netti (solo anteprime)")
@@ -235,7 +239,7 @@ if __name__ == "__main__":
     elif a.ingresso and a.uscita:
         img = converti(Image.open(a.ingresso), a.palette, a.larghezza, a.dither, a.forza,
                        a.saturazione, a.contrasto, leggi_ritaglio(a.ritaglio), leggi_aspetto(a.aspetto),
-                       a.lanterna)
+                       a.lanterna, a.luminosita)
         salva(img, a.uscita, a.scala)
     else:
         p.print_help(); sys.exit(1)

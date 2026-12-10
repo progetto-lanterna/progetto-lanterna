@@ -335,7 +335,7 @@ Ai piedi della stessa grande diga di cemento dell'immagine dam-room, vista dal b
 Importante: tutto è sottoterra, dentro una caverna immensa. Niente cielo, niente vegetazione, niente luce del giorno: sopra le scogliere c'è solo la volta di roccia che si perde nel buio. La luce viene dalle lampade della diga e si riflette sull'acqua.
 ```
 
-### [ ] `reservoir-south`: Bacino (vale anche per `reservoir` e `reservoir-north`)
+### [x] `reservoir-south`: Bacino (vale anche per `reservoir` e `reservoir-north`)
 
 ```
 Prossimo luogo: reservoir. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -343,7 +343,7 @@ Prossimo luogo: reservoir. Segui le regole di BRIEF.md. Stile pixel art anni '80
 Una grande caverna sotterranea con un lago scuro e calmo, troppo largo e profondo per attraversarlo a nuoto. Chi guarda è su una riva di roccia in primo piano; dall'altra parte del lago, lontana, si intravede la riva opposta. Sulla destra, in lontananza, la sagoma della diga che chiude il lago. Riflessi della luce della lanterna sull'acqua. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `stream-view`: Vista sul torrente (buio: lanterna; vale anche per `in-stream`)
+### [x] `stream-view`: Vista sul torrente (buio: lanterna; vale anche per `in-stream`)
 
 ```
 Prossimo luogo: stream-view. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -351,7 +351,7 @@ Prossimo luogo: stream-view. Segui le regole di BRIEF.md. Stile pixel art anni '
 Un sentiero di roccia accanto a un torrente sotterraneo che scorre placido da sinistra a destra, fra pareti di roccia tortuose. Acqua limpida e scura, qualche sasso. Una piccola spiaggia stretta di sabbia sulla riva. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `atlantis-room`: Stanza di Atlantide (buio: lanterna)
+### [x] `atlantis-room`: Stanza di Atlantide (buio: lanterna)
 
 ```
 Prossimo luogo: atlantis-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -360,7 +360,7 @@ Una stanza antica rimasta a lungo sott'acqua: colonne e pareti di pietra lavorat
 ```
 
 Gli alias si aggiungono a `web/illustrazioni/alias.txt` quando l'immagine c'è (già fatti:
-`mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`; da fare: `reservoir` e
+`mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`; `reservoir` e
 `reservoir-north` → `reservoir-south`, `in-stream` → `stream-view`). Gruppi da fare più
 avanti con una o due immagini: labirinto e vicoli ciechi, fiume in barca, miniera, scogliere bianche.
 
