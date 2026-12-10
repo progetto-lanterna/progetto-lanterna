@@ -359,10 +359,81 @@ Prossimo luogo: atlantis-room. Segui le regole di BRIEF.md. Stile pixel art anni
 Una stanza antica rimasta a lungo sott'acqua: colonne e pareti di pietra lavorata, coperte di alghe secche, conchiglie e incrostazioni, pozze d'acqua sul pavimento. Sul fondo un'uscita ad arco; a destra una scala di pietra che sale. Nessun oggetto, nessun tridente. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
+## Gruppi: un'immagine per più luoghi
+
+Dopo ogni immagine si aggiungono gli alias in `web/illustrazioni/alias.txt` (es.
+`maze-2 maze-1`). Il fiume si fa in barca: la prua della barca resta in basso, sempre uguale.
+La diga, il fiume e le Bianche Scogliere sono sottoterra; la luce del giorno compare solo
+in `river-5`, verso le cascate.
+
+### [ ] `maze-1`: Labirinto (buio: lanterna; vale per `maze-1`…`maze-15` tranne `grating-room`)
+
+```
+Prossimo luogo: maze-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un piccolo incrocio dentro un labirinto di passaggi stretti e tortuosi nella roccia, tutti uguali: tre o quattro cunicoli bassi partono in direzioni diverse e dopo pochi passi curvano e spariscono nel buio. Pareti di roccia grigia senza segni particolari, pavimento di terra battuta. Nessun oggetto, nessuno scheletro. Inquadratura diversa dalla troll-room: non una stanza, ma un nodo di cunicoli che dà un senso di disorientamento. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `dead-end-1`: Vicolo cieco del labirinto (buio: lanterna; vale per `dead-end-1`…`dead-end-4`)
+
+```
+Prossimo luogo: dead-end-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un cunicolo stretto e basso nella roccia, uguale a quelli del labirinto dell'immagine maze-1, che dopo pochi passi finisce contro una parete di roccia compatta. Nessuna uscita se non alle spalle di chi guarda. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `grating-room`: Stanza della grata (buio: lanterna)
+
+```
+Prossimo luogo: grating-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza di roccia ai margini del labirinto dell'immagine maze-1, con passaggi stretti che partono verso il buio. Nel soffitto, al centro, una grata di ferro quadrata e robusta, chiusa, da cui filtra un filo sottile di luce del giorno che cade sul pavimento coperto di foglie secche. Nessun oggetto, nessuna chiave. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `river-1`: Fiume Frigido vicino alla diga (in barca)
+
+```
+Prossimo luogo: river-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Chi guarda è seduto in una piccola barca gonfiabile, di cui si vede solo la prua in basso, al centro. La barca è sul Fiume Frigido, un fiume sotterraneo largo e calmo che scorre dentro una caverna immensa, come nelle immagini dam-room e dam-base. Alle spalle, fuori dall'inquadratura, c'è la diga: la sua luce calda, da lampade industriali vecchio stile, si riflette sull'acqua scura. Sulla riva sinistra un piccolo approdo di pietra. Il fiume si allontana verso il buio davanti a chi guarda. Niente cielo, niente vegetazione.
+```
+
+### [ ] `river-2`: Fiume Frigido (in barca; buio: lanterna; vale anche per `river-3` e `river-4`)
+
+```
+Prossimo luogo: river-2. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Chi guarda è seduto nella stessa piccola barca gonfiabile dell'immagine river-1, di cui si vede solo la prua in basso. Il fiume sotterraneo scorre più veloce e fa una curva dentro la caverna. Sulla riva destra si alzano altissime scogliere bianche, come pareti gigantesche che si perdono nel buio in alto; sulla riva sinistra grossi massi impediscono di approdare. Sotto le scogliere, più avanti, una spiaggia stretta. Niente cielo. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `river-5`: Fiume Frigido prima delle cascate (in barca)
+
+```
+Prossimo luogo: river-5. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Chi guarda è seduto nella stessa piccola barca gonfiabile dell'immagine river-1, di cui si vede solo la prua in basso. Il fiume corre veloce e agitato, con spruzzi e schiuma bianca, verso una grande apertura della caverna da cui entra la luce del giorno: là, poco più avanti, l'acqua sparisce oltre il bordo di un'enorme cascata, e si alza una nebbia di goccioline. Sulla riva destra un ampio approdo di sassi. Sensazione di pericolo imminente e di rombo assordante.
+```
+
+### [ ] `white-cliffs-north`: Bianche Scogliere (buio: lanterna; vale anche per `white-cliffs-south`)
+
+```
+Prossimo luogo: white-cliffs-north. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stretta striscia di spiaggia di sabbia e sassi ai piedi di altissime scogliere bianche, le stesse dell'immagine river-2, dentro una caverna immensa. A sinistra scorre il fiume scuro. Un sentiero stretto corre lungo la base delle scogliere e si allontana verso il fondo dell'immagine. Nella parete delle scogliere, a destra, un passaggio angusto e buio entra nella roccia. Niente cielo, niente barca. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `mine-1`: Miniera di carbone (buio: lanterna; vale per `mine-1`…`mine-4` e `dead-end-5`)
+
+```
+Prossimo luogo: mine-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un tratto qualunque di una vecchia miniera di carbone abbandonata: una galleria bassa sostenuta da vecchie travi di legno, pareti nere con venature di carbone lucido, polvere scura sul pavimento. Più avanti la galleria si divide in due o tre cunicoli uguali che spariscono nel buio. Nessun binario, nessun carrello, nessun attrezzo. Inquadratura diversa dal labirinto dell'immagine maze-1: qui si vede il legno delle armature e il nero del carbone. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
 Gli alias si aggiungono a `web/illustrazioni/alias.txt` quando l'immagine c'è (già fatti:
 `mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`; `reservoir` e
-`reservoir-north` → `reservoir-south`, `in-stream` → `stream-view`). Gruppi da fare più
-avanti con una o due immagini: labirinto e vicoli ciechi, fiume in barca, miniera, scogliere bianche.
+`reservoir-north` → `reservoir-south`, `in-stream` → `stream-view`). I prompt dei gruppi
+(labirinto, fiume in barca, scogliere bianche, miniera) sono qui sopra.
 
 Luoghi bui: il prompt chiede la luce della lanterna e il convertitore scurisce i bordi
 da solo. Se Gemini li ha già scuriti molto, l'effetto doppio nasconde mezza scena: in

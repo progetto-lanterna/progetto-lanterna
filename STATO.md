@@ -23,8 +23,10 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - **Regola emersa**: se Gemini fa un luogo buio già molto scuro, il lanternino del
   convertitore non basta a salvarlo: `luminosita` 1.3-1.6 in `parametri.txt` (oltre 1.6
   l'acqua e la roccia diventano dello stesso grigio).
-- **Prossimo**: i gruppi con alias (labirinto, fiume in barca, miniera, scogliere
-  bianche); prompt ancora da scrivere in `grafica/BRIEF.md`.
+- **Prossimo**: i gruppi con alias, prompt pronti in `grafica/BRIEF.md` (8 immagini per 31
+  luoghi: labirinto, vicoli ciechi, stanza della grata, fiume in barca, Bianche Scogliere,
+  miniera). Restano poi 29 luoghi singoli ancora senza prompt (es. stone-barrow, ciclope,
+  stanza del tesoro, Ade, cascate, arcobaleno, stanze della miniera).
 
 ## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
 
