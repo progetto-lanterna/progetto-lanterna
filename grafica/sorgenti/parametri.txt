@@ -36,3 +36,6 @@ dam-room colore.saturazione=1.2 colore.contrasto=1.2   # cemento e roccia
 dam-lobby colore.saturazione=1.2 colore.contrasto=1.2   # roccia e legno
 maintenance-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # cemento; Gemini scurisce già i bordi
 dam-base colore.saturazione=1.0 colore.contrasto=1.2   # scogliere bianche: con 1.2 si riempiono di puntini gialli
+reservoir-south luminosita=1.6 lanterna=0.4   # Gemini la fa già molto buia: senza schiarire il lago sparisce; vale anche per reservoir e reservoir-north (alias)
+stream-view luminosita=1.3 lanterna=0.4   # buia; con 1.6 l'acqua diventa grigia come la roccia; vale anche per in-stream (alias)
+atlantis-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; con saturazione piena diventa tutta arancione

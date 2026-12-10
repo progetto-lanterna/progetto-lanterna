@@ -11,8 +11,20 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   `dam-base` erano all'aperto: prompt corretti nel BRIEF; entrambe rigenerate.
 - `maintenance-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (bordi già scuri).
 - `dam-base` (Gemini, rigenerata sottoterra): saturazione 1.0 (con 1.2 puntini gialli sulle scogliere bianche), contrasto 1.2.
-- **Prossimo**: reservoir, stream-view, atlantis-room (prompt in
-  `grafica/BRIEF.md`).
+- `reservoir-south` (Gemini), anche per `reservoir` e `reservoir-north` (alias): molto buia,
+  il lago spariva nel nero. Nuova opzione `luminosita` di `pixelizza.py` (gamma, schiarisce
+  le ombre): qui 1.6 con `lanterna=0.4`; 2.0 appiattisce tutto in grigio.
+- `stream-view` (Gemini), anche per `in-stream` (alias): `luminosita=1.3`, `lanterna=0.4`
+  (con 1.6 l'acqua diventa grigia come la roccia).
+- `atlantis-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (con saturazione
+  piena diventa tutta arancione).
+- Bilancio: 6 immagini nuove e 2 rifatte oggi (43 sorgenti), 50 luoghi coperti su 110 con gli alias
+  (`reservoir`, `reservoir-north`, `in-stream`). Zona della diga completa.
+- **Regola emersa**: se Gemini fa un luogo buio già molto scuro, il lanternino del
+  convertitore non basta a salvarlo: `luminosita` 1.3-1.6 in `parametri.txt` (oltre 1.6
+  l'acqua e la roccia diventano dello stesso grigio).
+- **Prossimo**: i gruppi con alias (labirinto, fiume in barca, miniera, scogliere
+  bianche); prompt ancora da scrivere in `grafica/BRIEF.md`.
 
 ## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
 
