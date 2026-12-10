@@ -35,3 +35,4 @@ cold-passage lanterna=0.4   # saturazione piena: i toni azzurri del freddo resta
 dam-room colore.saturazione=1.2 colore.contrasto=1.2   # cemento e roccia
 dam-lobby colore.saturazione=1.2 colore.contrasto=1.2   # roccia e legno
 maintenance-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # cemento; Gemini scurisce già i bordi
+dam-base colore.saturazione=1.0 colore.contrasto=1.2   # scogliere bianche: con 1.2 si riempiono di puntini gialli
