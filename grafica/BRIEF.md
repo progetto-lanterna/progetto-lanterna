@@ -307,7 +307,7 @@ Prossimo luogo: dam-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 
 La sommità di una grande diga di cemento in una caverna sotterranea immensa, illuminata da lampade industriali vecchio stile. Chi guarda sta sulla passerella in cima alla diga. A sinistra un grande bacino d'acqua scura e calma; a destra, molto più in basso, il letto del fiume. Sulla passerella un pannello di controllo di metallo con un grosso bullone e sopra una piccola bolla di plastica verde. Sentieri che partono dalla diga. Atmosfera da vecchia attrazione turistica abbandonata.
 ```
 
-### [ ] `dam-lobby`: Atrio della diga
+### [x] `dam-lobby`: Atrio della diga
 
 ```
 Prossimo luogo: dam-lobby. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -315,7 +315,7 @@ Prossimo luogo: dam-lobby. Segui le regole di BRIEF.md. Stile pixel art anni '80
 La vecchia sala d'attesa per i visitatori di una diga, scavata nella roccia: panche di legno, un bancone vuoto, vecchi manifesti sbiaditi alle pareti (senza scritte leggibili). Due porte aperte, una sul fondo e una a destra, con sopra un cartello "privato" (cartello vuoto, nessuna scritta leggibile). A sinistra un'apertura da cui parte un sentiero verso la cima della diga. Nessun oggetto sul bancone. Luce di lampade elettriche vecchio stile.
 ```
 
-### [ ] `maintenance-room`: Sala manutenzione (buio: lanterna)
+### [x] `maintenance-room`: Sala manutenzione (buio: lanterna)
 
 ```
 Prossimo luogo: maintenance-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.

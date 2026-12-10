@@ -2,6 +2,15 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 10/12/2026: illustrazioni della diga
+
+- `dam-lobby` (Gemini): saturazione e contrasto 1.2 come `dam-room`. Nota: dall'apertura
+  a sinistra si vede la diga all'aperto con cielo e alberi, mentre `dam-room` la mette in
+  una caverna: incoerenza da valutare (eventuale rigenerazione).
+- `maintenance-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (bordi già scuri).
+- **Prossimo**: dam-base, reservoir, stream-view, atlantis-room (prompt in
+  `grafica/BRIEF.md`).
+
 ## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
 
 - **Un'app installabile per ogni gioco** (online su `main`): `/zork1/` è la pagina di
