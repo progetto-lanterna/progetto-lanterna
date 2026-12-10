@@ -307,12 +307,14 @@ Prossimo luogo: dam-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 
 La sommità di una grande diga di cemento in una caverna sotterranea immensa, illuminata da lampade industriali vecchio stile. Chi guarda sta sulla passerella in cima alla diga. A sinistra un grande bacino d'acqua scura e calma; a destra, molto più in basso, il letto del fiume. Sulla passerella un pannello di controllo di metallo con un grosso bullone e sopra una piccola bolla di plastica verde. Sentieri che partono dalla diga. Atmosfera da vecchia attrazione turistica abbandonata.
 ```
 
-### [x] `dam-lobby`: Atrio della diga
+### [x] `dam-lobby`: Atrio della diga (rigenerata: la prima versione mostrava la diga all'aperto)
 
 ```
 Prossimo luogo: dam-lobby. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
 
 La vecchia sala d'attesa per i visitatori di una diga, scavata nella roccia: panche di legno, un bancone vuoto, vecchi manifesti sbiaditi alle pareti (senza scritte leggibili). Due porte aperte, una sul fondo e una a destra, con sopra un cartello "privato" (cartello vuoto, nessuna scritta leggibile). A sinistra un'apertura da cui parte un sentiero verso la cima della diga. Nessun oggetto sul bancone. Luce di lampade elettriche vecchio stile.
+
+Importante: tutto è sottoterra, come nell'immagine dam-room di questa chat. Dall'apertura a sinistra non si vedono cielo, alberi né luce del giorno: si vede l'interno di un'enorme caverna buia, con la sommità della diga di cemento illuminata da lampade industriali vecchio stile.
 ```
 
 ### [x] `maintenance-room`: Sala manutenzione (buio: lanterna)
@@ -323,12 +325,14 @@ Prossimo luogo: maintenance-room. Segui le regole di BRIEF.md. Stile pixel art a
 La sala manutenzione di una vecchia diga, saccheggiata: scaffali di metallo vuoti, armadietti aperti e vuoti, tubi lungo il soffitto. Sulla parete di fondo una fila di quattro grandi pulsanti colorati: blu, giallo, marrone e rosso. Una porta a sinistra e una alle spalle di chi guarda. Nessun attrezzo in giro. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `dam-base`: Base della diga
+### [x] `dam-base`: Base della diga (rigenerata: la prima versione era all'aperto)
 
 ```
-Prossimo luogo: dam-base. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+Prossimo luogo: dam-base. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna. Inquadratura diversa dall'immagine dam-room.
 
-Ai piedi di una grande diga di cemento che incombe sullo sfondo, in alto. Davanti a chi guarda scorre un fiume freddo e scuro che si allontana verso destra. Lungo il fiume si alzano alte scogliere bianche, come pareti gigantesche ai due lati della valle. Una piccola riva di sassi in primo piano. Luce fredda e diffusa che viene dall'alto.
+Ai piedi della stessa grande diga di cemento dell'immagine dam-room, vista dal basso: incombe sullo sfondo, in alto, e sulla sommità si vedono le lampade industriali vecchio stile. Davanti a chi guarda scorre un fiume freddo e scuro che si allontana verso destra. Lungo il fiume si alzano alte scogliere bianche, come pareti gigantesche ai due lati. Una piccola riva di sassi in primo piano.
+
+Importante: tutto è sottoterra, dentro una caverna immensa. Niente cielo, niente vegetazione, niente luce del giorno: sopra le scogliere c'è solo la volta di roccia che si perde nel buio. La luce viene dalle lampade della diga e si riflette sull'acqua.
 ```
 
 ### [ ] `reservoir-south`: Bacino (vale anche per `reservoir` e `reservoir-north`)

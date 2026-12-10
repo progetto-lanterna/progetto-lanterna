@@ -4,11 +4,14 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 10/12/2026: illustrazioni della diga
 
-- `dam-lobby` (Gemini): saturazione e contrasto 1.2 come `dam-room`. Nota: dall'apertura
-  a sinistra si vede la diga all'aperto con cielo e alberi, mentre `dam-room` la mette in
-  una caverna: incoerenza da valutare (eventuale rigenerazione).
+- `dam-lobby` (Gemini, rigenerata sottoterra): saturazione e contrasto 1.2 come `dam-room`.
+- **Decisione: la diga è sottoterra**, in una caverna immensa illuminata da lampade (come
+  `dam-room`): bacino, deep-canyon e torrente sono bui (niente ONBIT) e il bacino nel BRIEF
+  è già in caverna; il cielo compare solo più a valle (canyon, cascate). `dam-lobby` e
+  `dam-base` erano all'aperto: prompt corretti nel BRIEF; entrambe rigenerate.
 - `maintenance-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (bordi già scuri).
-- **Prossimo**: dam-base, reservoir, stream-view, atlantis-room (prompt in
+- `dam-base` (Gemini, rigenerata sottoterra): saturazione 1.0 (con 1.2 puntini gialli sulle scogliere bianche), contrasto 1.2.
+- **Prossimo**: reservoir, stream-view, atlantis-room (prompt in
   `grafica/BRIEF.md`).
 
 ## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
