@@ -18,7 +18,6 @@
 <link rel="stylesheet" href="vendor/cookieconsent/cookieconsent.css">
 <link rel="stylesheet" href="consenso.css">
 <link rel="icon" type="image/svg+xml" href="grafica/lanterna.svg">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="grafica/icone/apple-touch-icon.png">
 <meta name="theme-color" content="#0e0b07">
 <script src="pwa.js" defer></script>
@@ -29,12 +28,12 @@
 
 <header class="barra">
   <a class="marchio" href="./"><img src="grafica/lanterna.svg" alt=""><span role="img" aria-label="Progetto Lanterna"></span></a>
-  <nav>
-    <a href="zork1/">Gioca</a>
+  <nav aria-label="Menu principale">
+    <a href="./">Home</a>
+    <a href="progetto.html">Il progetto</a>
     <a href="come-si-gioca.html" aria-current="page">Come si gioca</a>
-    <a href="domande.html">Domande</a>
     <a href="diario.html">Diario</a>
-    <a href="contatti.html">Contatti</a>
+    <a href="domande.html">Domande</a>
   </nav>
 </header>
 
@@ -111,9 +110,27 @@ Il resto lo fa la curiosità.</p>
 <section>
   <h2>Su telefono e tablet</h2>
   <p>Si gioca anche lì, con la tastiera del telefono. Quando il gioco aspetta che
-  premi un tasto, compare il pulsante <b>Tocca per continuare</b>. Puoi anche
-  installarlo come app: si apre a schermo intero e funziona senza connessione.
-  Su iPhone e iPad tocca Condividi e poi «Aggiungi alla schermata Home».</p>
+  premi un tasto, compare il pulsante <b>Tocca per continuare</b>. E se vuoi,
+  puoi <a href="#app">installarlo come app</a>.</p>
+</section>
+
+<section id="app">
+  <h2>Installa il gioco come app</h2>
+  <p>Ogni gioco si può installare come un'app a sé, con la sua icona: si apre
+  direttamente sul gioco, a schermo intero, e funziona anche senza connessione.
+  Si installa dalla <b>pagina di gioco</b>, non dalla home del sito: per Zork I
+  apri <a href="zork1/">progettolanterna.com/zork1/</a>, poi:</p>
+  <ul class="extra">
+    <li><b>Android</b> (Chrome, Edge, Samsung Internet, Firefox): apri il menu del
+    browser (⋮) e scegli «Installa app» o «Aggiungi a schermata Home».</li>
+    <li><b>iPhone e iPad</b> (Safari): tocca Condividi, il quadrato con la freccia
+    verso l'alto, poi «Aggiungi alla schermata Home».</li>
+    <li><b>Computer</b> (Chrome, Edge): clicca l'icona di installazione in fondo
+    alla barra degli indirizzi, oppure cerca «Installa» nel menu del browser.
+    Firefox e Safari su computer non installano app: lì si gioca nel browser.</li>
+  </ul>
+  <p>Su iPhone e iPad l'app installata ha i suoi salvataggi, separati da quelli di
+  Safari: per passarli da una parte all'altra usa <b>Esporta</b> e <b>Importa</b>.</p>
   <p><a class="pulsante" href="zork1/">Gioca a Zork I</a></p>
 </section>
 </main>
@@ -132,10 +149,7 @@ Il resto lo fa la curiosità.</p>
       <button type="button" data-copia>Copia link</button>
     </div>
   </div>
-  <nav class="link-piede">
-    <a href="come-si-gioca.html">Come si gioca</a> ·
-    <a href="domande.html">Domande</a> ·
-    <a href="diario.html">Diario</a> ·
+  <nav class="link-piede" aria-label="Informazioni">
     <a href="contatti.html">Contatti</a> ·
     <a href="privacy.html">Privacy</a> ·
     <a href="#" data-cc="show-preferencesModal">Preferenze cookie</a>

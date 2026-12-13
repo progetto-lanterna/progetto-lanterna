@@ -58,9 +58,7 @@ button.link {
   text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
 }
 button.link:hover { color: #ffd27a; }
-#installa { margin-top: 1.6em; }
-#installa .link { font-size: .95em; }
-#installa-nota { margin-top: .4em; }
+#app { margin-top: 1.6em; }
 
 /* ---- sezioni ---------------------------------------------------------------- */
 main { max-width: 60em; margin: 0 auto; padding: 0 1.2em; }
@@ -162,3 +160,8 @@ h2::before { content: "> "; color: var(--tenue); }
 .diario article { padding: 1.8em 0; border-top: 1px dashed #3a2f1e; }
 .diario article h2 { margin-bottom: .2em; }
 .diario .data { color: var(--tenue); font-size: .85em; margin: 0 0 1em; }
+
+/* ---- link del piè di pagina: Contatti, Privacy, Preferenze cookie ----------- */
+.piede .link-piede { font-size: 1.1em; margin: 1.2em auto; }
+.piede .link-piede a { color: var(--testo); padding: .2em .3em; }
+.piede .link-piede a:hover { color: var(--oro); }
