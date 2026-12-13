@@ -554,7 +554,7 @@ Prossimo luogo: narrow-passage. Segui le regole di BRIEF.md. Stile pixel art ann
 Una fenditura nella roccia alta e strettissima, larga poco più di una persona: due pareti verticali di roccia scura e umida, quasi parallele, salgono ai due lati dell'inquadratura fino a perdersi nel buio in alto, e chi guarda sta proprio in mezzo, con la roccia a portata di mano a destra e a sinistra. Il corridoio corre dritto davanti, in prospettiva, sempre stretto come un vicolo, e in fondo per un tratto le pareti si toccano quasi, tanto che bisogna passare di lato. Pavimento ridotto a una striscia sottile. Niente grotta tondeggiante: le linee dominanti sono verticali. Inquadratura diversa da squeeky-room. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `winding-passage`: Passaggio tortuoso (vale anche per `twisting-passage`) (buio: lanterna)
+### [x] `winding-passage`: Passaggio tortuoso (vale anche per `twisting-passage`) (buio: lanterna)
 
 ```
 Prossimo luogo: winding-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -562,7 +562,7 @@ Prossimo luogo: winding-passage. Segui le regole di BRIEF.md. Stile pixel art an
 Un cunicolo di roccia basso e serpeggiante, visto dall'interno: subito davanti a chi guarda il passaggio piega bruscamente a sinistra, e la parete di destra, curva e convessa, occupa metà dell'inquadratura nascondendo il seguito; oltre la curva si intravede appena la parete che ripiega di nuovo a destra, come una S. Il pavimento segue la curva. Soffitto basso, pareti levigate dall'acqua con strati ondulati di roccia di colori diversi, ocra e grigio. Un'apertura laterale bassa sulla destra. Niente grotta tondeggiante vista di fronte: conta la curva che impedisce di vedere avanti. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `damp-cave`: Grotta umida (buio: lanterna)
+### [x] `damp-cave`: Grotta umida (buio: lanterna)
 
 ```
 Prossimo luogo: damp-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -570,7 +570,7 @@ Prossimo luogo: damp-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80
 Una grotta di roccia con la terra del pavimento fradicia e fangosa, piccole pozze d'acqua che luccicano. Due aperture ai lati, una a sinistra e una a destra. Sul fondo la grotta si restringe fino a diventare una fessura stretta e buia. Gocce che cadono dal soffitto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `sandy-beach`: Spiaggia sabbiosa (buio: lanterna)
+### [x] `sandy-beach`: Spiaggia sabbiosa (buio: lanterna)
 
 ```
 Prossimo luogo: sandy-beach. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -578,7 +578,7 @@ Prossimo luogo: sandy-beach. Segui le regole di BRIEF.md. Stile pixel art anni '
 Un'ampia spiaggia di sabbia chiara sulla riva di un fiume sotterraneo che scorre veloce, dentro una caverna immensa, come nelle immagini river-2 e white-cliffs-north. A sinistra il fiume scuro. Un sentiero costeggia l'acqua e si allontana. A destra, in una parete di roccia, un passaggio in parte sepolto dalla sabbia. Niente barca, niente cielo. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `sandy-cave`: Grotta sabbiosa (buio: lanterna)
+### [x] `sandy-cave`: Grotta sabbiosa (buio: lanterna)
 
 ```
 Prossimo luogo: sandy-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -586,7 +586,7 @@ Prossimo luogo: sandy-cave. Segui le regole di BRIEF.md. Stile pixel art anni '8
 Una piccola grotta di roccia, col pavimento coperto da uno spesso strato di sabbia fine, con piccole dune e qualche impronta di scavo. Una sola uscita, alle spalle di chi guarda, da cui filtra un po' di sabbia. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `shore`: Riva
+### [x] `shore`: Riva
 
 ```
 Prossimo luogo: shore. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -594,7 +594,7 @@ Prossimo luogo: shore. Segui le regole di BRIEF.md. Stile pixel art anni '80 com
 La riva rocciosa di un fiume sotterraneo, vicino all'uscita della caverna: da destra entra la luce del giorno. L'acqua qui è agitata e infida, con mulinelli e schiuma. Un sentiero di sassi corre lungo la riva e, più avanti, gira subito dietro una curva stretta della roccia. In lontananza si sente il rombo di una cascata.
 ```
 
-### [ ] `aragain-falls`: Cascate Aragain
+### [x] `aragain-falls`: Cascate Aragain
 
 ```
 Prossimo luogo: aragain-falls. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -602,7 +602,7 @@ Prossimo luogo: aragain-falls. Segui le regole di BRIEF.md. Stile pixel art anni
 In cima a un'enorme cascata alta centinaia di metri: chi guarda è sul bordo di roccia, all'aperto, e vede il fiume precipitare nel vuoto in una nuvola di spruzzi. Sotto, molto in basso, un canyon profondo. Sopra le cascate, verso sinistra, un bellissimo arcobaleno attraversa il cielo. Stessa luce e stessa palette di canyon-view.
 ```
 
-### [ ] `on-rainbow`: Sull'arcobaleno
+### [x] `on-rainbow`: Sull'arcobaleno
 
 ```
 Prossimo luogo: on-rainbow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
