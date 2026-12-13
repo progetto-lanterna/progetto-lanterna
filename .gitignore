@@ -21,3 +21,6 @@ Thumbs.db
 
 # Python
 __pycache__/
+
+# Report del SEO Monitor (locale, rigenerato ogni settimana)
+SEO-REPORT.md
