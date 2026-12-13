@@ -45,3 +45,4 @@ grating-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia
 river-1 luminosita=1.4   # già molto buia: schiarita come reservoir-south; con 1.7 l'acqua diventa grigia
 river-2 colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come dam-base; Gemini scurisce già i bordi; vale per river-3 e river-4 (alias)
 white-cliffs-north colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come river-2; vale anche per white-cliffs-south (alias)
+mine-1 colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # carbone e travi; Gemini scurisce già i bordi; vale per mine-2…mine-4 e dead-end-5 (alias)

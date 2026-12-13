@@ -422,7 +422,7 @@ Prossimo luogo: white-cliffs-north. Segui le regole di BRIEF.md. Stile pixel art
 Una stretta striscia di spiaggia di sabbia e sassi ai piedi di altissime scogliere bianche, le stesse dell'immagine river-2, dentro una caverna immensa. A sinistra scorre il fiume scuro. Un sentiero stretto corre lungo la base delle scogliere e si allontana verso il fondo dell'immagine. Nella parete delle scogliere, a destra, un passaggio angusto e buio entra nella roccia. Niente cielo, niente barca. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `mine-1`: Miniera di carbone (buio: lanterna; vale per `mine-1`…`mine-4` e `dead-end-5`)
+### [x] `mine-1`: Miniera di carbone (buio: lanterna; vale per `mine-1`…`mine-4` e `dead-end-5`)
 
 ```
 Prossimo luogo: mine-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
