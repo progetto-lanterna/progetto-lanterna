@@ -2,6 +2,33 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 13/12/2026: Zork I tutto illustrato, Facebook, mappa per partita
+
+- **Illustrazioni complete**: 78 immagini per i 110 luoghi di Zork I (gli altri con
+  `web/illustrazioni/alias.txt`). Seconda serie di prompt in `grafica/BRIEF.md`, tutte
+  spuntate. Online su `main`.
+- **Il ramo `grafica` non c'è più**: unito in `main` e cancellato (anche su GitHub).
+  Per Zork II (non prima del 15/12) si apre un ramo nuovo, es. `zork2`.
+- Regole emerse sulle immagini:
+  - Figure chiare su sfondo chiaro (fantasmi, pipistrelli) spariscono nella conversione:
+    si chiede a Gemini sfondo scuro e figure ben staccate, oppure si scuriscono nel
+    sorgente con una maschera (fatto per `bat-room`).
+  - Sabbia chiara al buio: `luminosita=1.05` (con 1.3 si brucia).
+  - Gemini a volte aggiunge bande nere sopra e sotto: vanno tagliate (`treasure-room`).
+- **Pagina Facebook** (facebook.com/progettolanterna): link nel footer di tutte le pagine,
+  in Contatti e nel JSON-LD della home. Primi due post pubblicati. Materiale in
+  `grafica/social/`.
+- **Diario**: voci del 9/12 (inizia la grafica), 13/12 (Facebook) e 13/12 (Zork I illustrato).
+- **Mappa**:
+  - I passaggi fra luoghi lontani sulla griglia (la botola soggiorno-cantina) diventano
+    due monconi con etichetta invece di una lunga diagonale.
+  - La mappa vale per la partita: parte vuota, si salva dentro il salvataggio (blocco
+    Quetzal `LMAP`, ignorato dagli altri interpreti) e torna con CARICA, si svuota con
+    RICOMINCIA. La vecchia chiave `lanterna:<gioco>:mappa` viene cancellata.
+  - Pulsante Ricentra al posto di Azzera.
+- Interprete: `take_restarted()` / `lt_restarted()`; `complete_restore` restituisce se
+  la partita è stata ripresa (`lt_complete_restore` → 1/0).
+
 ## 10/12/2026: illustrazioni della diga
 
 - `dam-lobby` (Gemini, rigenerata sottoterra): saturazione e contrasto 1.2 come `dam-room`.
