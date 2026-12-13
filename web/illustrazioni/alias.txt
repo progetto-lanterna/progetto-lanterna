@@ -27,3 +27,7 @@ dead-end-4 dead-end-1
 river-3 river-2
 river-4 river-2
 white-cliffs-south white-cliffs-north
+mine-2 mine-1
+mine-3 mine-1
+mine-4 mine-1
+dead-end-5 mine-1
