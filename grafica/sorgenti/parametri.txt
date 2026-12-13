@@ -68,3 +68,4 @@ sandy-cave colore.saturazione=1.1 colore.contrasto=1.1 luminosita=1.05 lanterna=
 shore colore.saturazione=1.3 colore.contrasto=1.15 luminosita=1.2 # illuminato ma scuro
 aragain-falls colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view
 on-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view e aragain-falls
+entrance-to-hades colore.saturazione=1.4 colore.contrasto=1.2 luminosita=1.2 # scena scura e poco satura
