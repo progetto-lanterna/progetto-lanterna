@@ -72,6 +72,8 @@ pub struct Machine {
     /// 4 corsivo, 8 spaziatura fissa).
     style: u8,
     cleared: bool,
+    /// La partita è ricominciata (istruzione restart) dall'ultima chiamata.
+    restarted: bool,
     upper: Vec<Vec<char>>,
     upper_style: Vec<Vec<u8>>,
     upper_height: usize,
@@ -120,6 +122,7 @@ impl Machine {
             output_styles: Vec::new(),
             style: 0,
             cleared: false,
+            restarted: false,
             upper: Vec::new(),
             upper_style: Vec::new(),
             upper_height: 0,
@@ -266,6 +269,11 @@ impl Machine {
         std::mem::take(&mut self.cleared)
     }
 
+    /// Vero se la partita è ricominciata (RICOMINCIA) dall'ultima chiamata.
+    pub fn take_restarted(&mut self) -> bool {
+        std::mem::take(&mut self.restarted)
+    }
+
     pub fn status_line(&self) -> Option<&StatusLine> {
         self.status.as_ref()
     }
@@ -335,9 +343,10 @@ impl Machine {
     }
 
     /// `data` = None se l'utente ha annullato o il file non c'è.
-    pub fn complete_restore(&mut self, data: Option<&[u8]>) {
+    /// Restituisce vero se la partita è stata ripresa.
+    pub fn complete_restore(&mut self, data: Option<&[u8]>) -> bool {
         if !matches!(self.pending, Some(Pending::Restore)) {
-            return;
+            return false;
         }
         self.pending = None;
         self.state = RunState::Running;
@@ -351,12 +360,17 @@ impl Machine {
                 } else {
                     self.store(2);
                 }
+                true
             }
             Some(Err(e)) => {
                 self.print_str(&format!("[Impossibile caricare il salvataggio: {e}]\n"));
                 self.fail_restore();
+                false
             }
-            None => self.fail_restore(),
+            None => {
+                self.fail_restore();
+                false
+            }
         }
     }
 
@@ -1201,7 +1215,10 @@ impl Machine {
             4 => {}
             5 => self.begin_save()?,
             6 => self.begin_restore()?,
-            7 => self.reset(),
+            7 => {
+                self.reset();
+                self.restarted = true;
+            }
             8 => {
                 let v = self.pop()?;
                 self.ret(v);

@@ -8,7 +8,9 @@
 // (entra nella finestra, prega...) il luogo va nella casella libera più
 // vicina, con il collegamento tratteggiato e un'etichetta.
 //
-// La mappa mostra solo ciò che si è visto: niente anticipazioni.
+// La mappa mostra solo ciò che si è visto: niente anticipazioni. Vale per la
+// partita in corso: parte vuota, e si salva e si riprende insieme alla partita
+// (il frontend la mette nel salvataggio, vedi esporta/importa).
 
 "use strict";
 
@@ -56,13 +58,10 @@ const CELLA_X = 170, CELLA_Y = 84, BOX_W = 144, BOX_H = 52;
 
 // fisse: posizioni decise per il gioco ({numero: [x, y]}, da web/mappe/);
 // i luoghi che non ci sono si piazzano da soli.
-function creaMappa(svg, chiave, fisse = {}) {
-  let dati = JSON.parse(localStorage.getItem(chiave) || "null") || { stanze: {}, passaggi: [], qui: 0 };
-  // Le posizioni fisse valgono anche per le mappe salvate prima.
-  for (const [id, s] of Object.entries(dati.stanze)) if (fisse[id]) [s.x, s.y] = fisse[id];
+function creaMappa(svg, fisse = {}) {
+  const vuota = () => ({ stanze: {}, passaggi: [], qui: 0 });
+  let dati = vuota();
   let comandoPrec = "";
-
-  const salva = () => localStorage.setItem(chiave, JSON.stringify(dati));
   // Una casella è occupata anche se è il posto fisso di un luogo non ancora visto.
   const postiFissi = new Set(Object.values(fisse).map(([x, y]) => x + "," + y));
   const occupata = (x, y) => postiFissi.has(x + "," + y) ||
@@ -119,7 +118,6 @@ function creaMappa(svg, chiave, fisse = {}) {
       if (!esiste) dati.passaggi.push({ da, a, dir: etichetta });
     }
     dati.qui = a;
-    salva();
     disegna();
   }
 
@@ -241,16 +239,33 @@ function creaMappa(svg, chiave, fisse = {}) {
     }
     // Le etichette dei passaggi sopra i riquadri, per non esserne coperte.
     for (const [x, y, s] of etichette) el("text", { x, y, class: "m-etich" }, svg).textContent = s;
-    // Il luogo attuale al centro della vista.
-    const q = dati.stanze[dati.qui];
-    const box = svg.parentElement;
-    if (q && box) {
-      box.scrollTo({ left: cx(q) - box.clientWidth / 2, top: cy(q) - box.clientHeight / 2, behavior: "smooth" });
-    }
+    ricentra();
+  }
+
+  // Il luogo attuale al centro della vista.
+  function ricentra() {
+    const s = dati.stanze[dati.qui], box = svg.parentElement;
+    if (!s || !box) return;
+    const xs = Object.values(dati.stanze).map((t) => t.x), ys = Object.values(dati.stanze).map((t) => t.y);
+    const x = (s.x - Math.min(...xs)) * CELLA_X + CELLA_X / 2, y = (s.y - Math.min(...ys)) * CELLA_Y + CELLA_Y / 2;
+    box.scrollTo({ left: x - box.clientWidth / 2, top: y - box.clientHeight / 2, behavior: "smooth" });
+  }
+
+  // La mappa come testo, da mettere nel salvataggio, e di ritorno.
+  const esporta = () => JSON.stringify(dati);
+  function importa(testo) {
+    let d = null;
+    try { d = JSON.parse(testo); } catch { /* mappa illeggibile: si riparte vuoti */ }
+    dati = d && d.stanze && Array.isArray(d.passaggi) ? d : vuota();
+    // Le posizioni fisse valgono anche per le mappe salvate con una versione precedente.
+    for (const [id, s] of Object.entries(dati.stanze)) if (fisse[id]) [s.x, s.y] = fisse[id];
+    comandoPrec = "";
+    disegna();
   }
 
   disegna();
   // I luoghi visti finora (numeri di oggetto), per i suggerimenti.
   const visitati = () => new Set(Object.keys(dati.stanze).map(Number));
-  return { mossa, azzera: () => { dati = { stanze: {}, passaggi: [], qui: 0 }; salva(); disegna(); }, disegna, visitati };
+  const azzera = () => { dati = vuota(); comandoPrec = ""; disegna(); };
+  return { mossa, azzera, disegna, ricentra, visitati, esporta, importa };
 }

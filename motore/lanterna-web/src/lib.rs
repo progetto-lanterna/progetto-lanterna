@@ -212,6 +212,12 @@ pub extern "C" fn lt_cleared() -> i32 {
     S.with(|s| s.borrow_mut().m.as_mut().map_or(0, |m| i32::from(m.take_cleared())))
 }
 
+/// 1 se la partita è ricominciata (RICOMINCIA) dall'ultima chiamata.
+#[no_mangle]
+pub extern "C" fn lt_restarted() -> i32 {
+    S.with(|s| s.borrow_mut().m.as_mut().map_or(0, |m| i32::from(m.take_restarted())))
+}
+
 /// Finestra superiore: le righe separate da `\n`. In v3 la riga di stato
 /// dell'interprete, come «luogo\tdestra».
 #[no_mangle]
@@ -283,12 +289,11 @@ pub extern "C" fn lt_complete_save(ok: i32) {
 ///
 /// # Safety
 /// `ptr`/`len` da `lt_alloc` (o nullo); il buffer passa a Rust.
+/// Restituisce 1 se la partita è stata ripresa.
 #[no_mangle]
-pub unsafe extern "C" fn lt_complete_restore(ptr: *mut u8, len: usize) {
+pub unsafe extern "C" fn lt_complete_restore(ptr: *mut u8, len: usize) -> i32 {
     let dati = (!ptr.is_null()).then(|| riprendi(ptr, len));
     S.with(|s| {
-        if let Some(m) = s.borrow_mut().m.as_mut() {
-            m.complete_restore(dati.as_deref());
-        }
+        s.borrow_mut().m.as_mut().map_or(0, |m| i32::from(m.complete_restore(dati.as_deref())))
     })
 }

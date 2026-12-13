@@ -165,6 +165,32 @@ function aggiornaSchermo() {
 const aBase64 = (b) => btoa(Array.from(b, (c) => String.fromCharCode(c)).join(""));
 const daBase64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
+// La mappa viaggia dentro il salvataggio, in un blocco «LMAP» aggiunto al file
+// Quetzal: gli interpreti ignorano i blocchi che non conoscono, quindi il file
+// resta valido anche per Frotz e simili.
+function conMappa(dati) {
+  if (!mappa) return dati;
+  const m = new TextEncoder().encode(mappa.esporta());
+  const pad = m.length & 1;
+  const out = new Uint8Array(dati.length + 8 + m.length + pad);
+  out.set(dati);
+  const v = new DataView(out.buffer);
+  out.set(new TextEncoder().encode("LMAP"), dati.length);
+  v.setUint32(dati.length + 4, m.length);
+  out.set(m, dati.length + 8);
+  v.setUint32(4, out.length - 8);   // nuova lunghezza del FORM
+  return out;
+}
+function mappaDa(dati) {
+  const v = new DataView(dati.buffer, dati.byteOffset, dati.byteLength);
+  for (let p = 12; p + 8 <= dati.length;) {
+    const len = v.getUint32(p + 4);
+    if (utf8out.decode(dati.slice(p, p + 4)) === "LMAP") return utf8out.decode(dati.slice(p + 8, p + 8 + len));
+    p += 8 + len + (len & 1);
+  }
+  return null;
+}
+
 function salvataggio() {
   const s = localStorage.getItem(CHIAVE_SALVA);
   return s ? daBase64(s) : null;
@@ -201,7 +227,7 @@ function gira() {
   for (;;) {
     const st = w.lt_run(5_000_000);
     if (st === STATO.NEED_SAVE) {
-      const dati = leggiBuf(w.lt_save_len());
+      const dati = conMappa(leggiBuf(w.lt_save_len()));
       let ok = true;
       try { localStorage.setItem(CHIAVE_SALVA, aBase64(dati)); } catch { ok = false; }
       w.lt_complete_save(ok ? 1 : 0);
@@ -209,9 +235,14 @@ function gira() {
     }
     if (st === STATO.NEED_RESTORE) {
       const dati = salvataggio();
-      if (dati) w.lt_complete_restore(...scrivi(dati));
-      else w.lt_complete_restore(0, 0);
+      const ripresa = dati ? w.lt_complete_restore(...scrivi(dati)) : w.lt_complete_restore(0, 0);
+      // La mappa di quel salvataggio (vuota se è stato fatto senza mappa).
+      if (ripresa && mappa) mappa.importa(mappaDa(dati));
       continue;
+    }
+    if (w.lt_restarted() && mappa) {
+      mappa.azzera();
+      partenza = 0;
     }
     aggiornaSchermo();
     switch (st) {
@@ -347,12 +378,7 @@ function mostraMappa(si, fuoco = true) {
 }
 $("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
 $("b-chiudi").addEventListener("click", () => mostraMappa(false));
-$("b-azzera").addEventListener("click", () => {
-  if (!mappa || !confirm("Cancellare la mappa disegnata finora?")) return;
-  mappa.azzera();
-  const a = qui();
-  mappa.mossa(null, 0, a, nomeOggetto(a));
-});
+$("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); comando.focus(); });
 
 // ---- illustrazioni ---------------------------------------------------------
 // Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco), in due
@@ -546,7 +572,10 @@ async function avvia() {
       const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
       if (Number.isInteger(info.here)) {
         globaleQui = info.here;
-        mappa = creaMappa($("mappa"), `lanterna:${GIOCO}:mappa`, info.stanze);
+        mappa = creaMappa($("mappa"), info.stanze);
+        // Prima la mappa restava nel browser fra una visita e l'altra: ora
+        // vale per la partita, e quella vecchia non serve più.
+        localStorage.removeItem(`lanterna:${GIOCO}:mappa`);
         $("b-mappa").hidden = false;
         aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
         $("b-aiuti").hidden = !aiuti.length;
