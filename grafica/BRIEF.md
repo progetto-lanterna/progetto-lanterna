@@ -522,7 +522,7 @@ Prossimo luogo: slide-room. Segui le regole di BRIEF.md. Stile pixel art anni '8
 Una piccola camera scavata nella roccia, che sembra far parte di una vecchia miniera di carbone. Sulla parete di fondo alcune parole incise nella roccia, consumate e illeggibili. In mezzo al pavimento si apre uno scivolo di pietra liscia e ripida che scende nel buio come un tubo inclinato. Travi di legno sul soffitto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `cyclops-room`: Stanza del ciclope (buio: lanterna)
+### [x] `cyclops-room`: Stanza del ciclope (buio: lanterna)
 
 ```
 Prossimo luogo: cyclops-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -530,7 +530,7 @@ Prossimo luogo: cyclops-room. Segui le regole di BRIEF.md. Stile pixel art anni 
 Una stanza di pietra grezza dall'aria minacciosa. Sul fondo una larga scala di pietra sale verso l'alto. Sulle pareti qualche vecchia macchia scura, ma niente di macabro. A sinistra un'uscita. La parete di destra è compatta. Ossa spolpate di grossi animali sparse in un angolo fanno capire che qui vive qualcosa di enorme, ma la stanza è vuota: nessun personaggio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `strange-passage`: Passaggio strano (buio: lanterna)
+### [x] `strange-passage`: Passaggio strano (buio: lanterna)
 
 ```
 Prossimo luogo: strange-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -538,20 +538,20 @@ Prossimo luogo: strange-passage. Segui le regole di BRIEF.md. Stile pixel art an
 Un lungo passaggio di pietra. In fondo, a destra, una vecchia porta di legno massiccio è sfondata: al centro ha un enorme buco frastagliato, alto quasi quanto la porta, come se qualcosa di gigantesco ci fosse passato attraverso. Schegge di legno sul pavimento. Dal lato opposto un ingresso buio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `treasure-room`: Covo del ladro
+### [x] `treasure-room`: Covo del ladro
 
 ```
 Prossimo luogo: treasure-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
 
-Una grande stanza di pietra, il covo segreto di un ladro. La parete di destra è di granito compatto. Sul pavimento qualche vecchio sacco di tela abbandonato, consunto e strappato. In fondo una scala di pietra scende. Luce fioca da una lampada a olio appesa a un gancio nella roccia. Nessun personaggio, nessun tesoro in vista.
+Una grande sala dal soffitto alto, il covo segreto di un ladro. Tutta la parete di destra è un'unica lastra di granito grigio, liscia e compatta, senza aperture, molto diversa dalla roccia grezza del resto della sala. Sul pavimento di pietra qualche vecchio sacco di tela abbandonato, consunto e strappato, e una vecchia stuoia. Sul fondo a sinistra, nel pavimento, l'apertura di una scala di pietra che scende verso il basso (non che sale). Luce calda e fioca da una lampada a olio appesa a un gancio nella roccia, e qualche candela consumata su una sporgenza. Atmosfera da nascondiglio abitato. Nessun personaggio, nessun tesoro in vista. Inquadratura diversa dalla stanza del ciclope: qui la sala è ampia e la parete di granito domina la destra.
 ```
 
-### [ ] `narrow-passage`: Passaggio stretto (buio: lanterna)
+### [x] `narrow-passage`: Passaggio stretto (buio: lanterna)
 
 ```
 Prossimo luogo: narrow-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
 
-Un corridoio di roccia lungo e stretto che corre davanti a chi guarda; per un breve tratto le pareti si avvicinano tanto che bisogna passare di lato, poi il corridoio torna più largo e sparisce nel buio. Roccia scura e umida. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+Una fenditura nella roccia alta e strettissima, larga poco più di una persona: due pareti verticali di roccia scura e umida, quasi parallele, salgono ai due lati dell'inquadratura fino a perdersi nel buio in alto, e chi guarda sta proprio in mezzo, con la roccia a portata di mano a destra e a sinistra. Il corridoio corre dritto davanti, in prospettiva, sempre stretto come un vicolo, e in fondo per un tratto le pareti si toccano quasi, tanto che bisogna passare di lato. Pavimento ridotto a una striscia sottile. Niente grotta tondeggiante: le linee dominanti sono verticali. Inquadratura diversa da squeeky-room. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
 ### [ ] `winding-passage`: Passaggio tortuoso (vale anche per `twisting-passage`) (buio: lanterna)
@@ -559,7 +559,7 @@ Un corridoio di roccia lungo e stretto che corre davanti a chi guarda; per un br
 ```
 Prossimo luogo: winding-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
 
-Un passaggio di roccia che si attorciglia su sé stesso: curva a destra, poi a sinistra, e dopo pochi passi non si vede più dove porta. Pareti irregolari, soffitto basso. Un'apertura laterale sulla destra. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+Un cunicolo di roccia basso e serpeggiante, visto dall'interno: subito davanti a chi guarda il passaggio piega bruscamente a sinistra, e la parete di destra, curva e convessa, occupa metà dell'inquadratura nascondendo il seguito; oltre la curva si intravede appena la parete che ripiega di nuovo a destra, come una S. Il pavimento segue la curva. Soffitto basso, pareti levigate dall'acqua con strati ondulati di roccia di colori diversi, ocra e grigio. Un'apertura laterale bassa sulla destra. Niente grotta tondeggiante vista di fronte: conta la curva che impedisce di vedere avanti. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
 ### [ ] `damp-cave`: Grotta umida (buio: lanterna)
