@@ -18,7 +18,7 @@ PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/
 ( cd motore && cargo build --release -p lanterna-web --target wasm32-unknown-unknown )
 
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
-cp web/*.html web/*.css web/*.js web/manifest.webmanifest web/robots.txt web/sitemap.xml dist/
+cp web/*.html web/*.css web/*.js web/robots.txt web/sitemap.xml dist/
 rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
 # gioca.html è il modello delle pagine dei giochi (/zork1/, sotto): al suo posto
 # resta un rimando, per i vecchi link gioca.html?gioco=zork1.
