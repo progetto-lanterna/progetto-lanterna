@@ -15,6 +15,9 @@ const VERSIONE = "__VERSIONE__";
 const AMBITO = "__AMBITO__";
 const FILE = __FILE__;
 const CACHE = `lanterna-${AMBITO}-${VERSIONE}`;
+// Le illustrazioni dei luoghi non si precaricano: entrano in questa cache la
+// prima volta che servono e ci restano tra una versione e l'altra del sito.
+const CACHE_ILL = "illustrazioni";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -38,6 +41,18 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
+  if (new URL(r.url).pathname.includes("/illustrazioni/")) {
+    // Subito la copia in cache, se c'è; intanto la si aggiorna dalla rete.
+    e.respondWith(caches.open(CACHE_ILL).then((c) => c.match(r).then((trovato) => {
+      const rete = fetch(r).then((risp) => {
+        if (risp.ok) c.put(r, risp.clone());
+        return risp;
+      });
+      if (trovato) { e.waitUntil(rete.catch(() => {})); return trovato; }
+      return rete;
+    })));
+    return;
+  }
   // ignoreSearch: gioca.html?gioco=zork1 usa la copia di gioca.html.
   e.respondWith(
     caches.open(CACHE).then((c) => c.match(r, { ignoreSearch: true }).then((trovato) => trovato || fetch(r))),

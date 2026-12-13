@@ -2,7 +2,61 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 10/12/2026: illustrazioni della diga
+
+- `dam-lobby` (Gemini, rigenerata sottoterra): saturazione e contrasto 1.2 come `dam-room`.
+- **Decisione: la diga è sottoterra**, in una caverna immensa illuminata da lampade (come
+  `dam-room`): bacino, deep-canyon e torrente sono bui (niente ONBIT) e il bacino nel BRIEF
+  è già in caverna; il cielo compare solo più a valle (canyon, cascate). `dam-lobby` e
+  `dam-base` erano all'aperto: prompt corretti nel BRIEF; entrambe rigenerate.
+- `maintenance-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (bordi già scuri).
+- `dam-base` (Gemini, rigenerata sottoterra): saturazione 1.0 (con 1.2 puntini gialli sulle scogliere bianche), contrasto 1.2.
+- `reservoir-south` (Gemini), anche per `reservoir` e `reservoir-north` (alias): molto buia,
+  il lago spariva nel nero. Nuova opzione `luminosita` di `pixelizza.py` (gamma, schiarisce
+  le ombre): qui 1.6 con `lanterna=0.4`; 2.0 appiattisce tutto in grigio.
+- `stream-view` (Gemini), anche per `in-stream` (alias): `luminosita=1.3`, `lanterna=0.4`
+  (con 1.6 l'acqua diventa grigia come la roccia).
+- `atlantis-room` (Gemini): saturazione e contrasto 1.2, `lanterna=0.4` (con saturazione
+  piena diventa tutta arancione).
+- Bilancio: 6 immagini nuove e 2 rifatte oggi (43 sorgenti), 50 luoghi coperti su 110 con gli alias
+  (`reservoir`, `reservoir-north`, `in-stream`). Zona della diga completa.
+- **Regola emersa**: se Gemini fa un luogo buio già molto scuro, il lanternino del
+  convertitore non basta a salvarlo: `luminosita` 1.3-1.6 in `parametri.txt` (oltre 1.6
+  l'acqua e la roccia diventano dello stesso grigio).
+- **Prossimo**: i gruppi con alias, prompt pronti in `grafica/BRIEF.md` (8 immagini per 31
+  luoghi: labirinto, vicoli ciechi, stanza della grata, fiume in barca, Bianche Scogliere,
+  miniera). Restano poi 29 luoghi singoli ancora senza prompt (es. stone-barrow, ciclope,
+  stanza del tesoro, Ade, cascate, arcobaleno, stanze della miniera).
+
+## 9/12/2026 (sera, PC di casa): app per gioco, 20 illustrazioni nuove
+
+- **Un'app installabile per ogni gioco** (online su `main`): `/zork1/` è la pagina di
+  gioco con manifest e service worker propri (scope `/zork1/`), generata dalla build da
+  `gioca.html` con `<base href="../">` e da `web/gioco.webmanifest`. Si apre sul gioco.
+  `gioca.html?gioco=zork1` è diventata un rimando (`web/rimanda.html`) per i link già
+  condivisi. Cache separate per ambito (`lanterna-sito-…`, `lanterna-zork1-…`).
+  Salvataggi e preferenze restano condivisi (stessa origine). Per un nuovo gioco: nome
+  nel `case` di `costruisci.sh`, numero romano in `GIOCHI` di `web/grafica/icone.py`.
+- **Icona di Zork I**: «ZORK» nel font 5x7, lanterna e «I» grande, giallo fiamma
+  (`icone.py`, file `icone/zork1-*.png`). «II» e «III» non ci stanno così: da disegnare.
+- **Diario**: date delle prime voci anticipate (si comincia il 1/12, parser 3/12,
+  Zork I in italiano 6/12, sito 8/12). Git e `STATO.md` restano con le date vere.
+- `costruisci.sh` salta l'alias di Python del Microsoft Store. Su questo PC serviva
+  anche `pip install numpy` per `pixelizza.py`.
+- **Illustrazioni** (ramo `grafica`): 20 nuove (37 in tutto), 41 luoghi coperti su 110 (con gli alias
+  delle foreste, `mirror-room-2`, `small-cave`). Regole emerse: se Gemini scurisce già i bordi,
+  `lanterna=0.4` in `parametri.txt`; per pitture e colori forti (egypt-room,
+  cold-passage) saturazione predefinita; incisioni: saturazione 0.9, contrasto 1.5.
+  Gemini nella stessa chat tende a ricopiare le inquadrature precedenti (troll-room,
+  east-of-chasm): si chiede esplicitamente un'inquadratura diversa.
+- **Prossimo**: i prompt pronti in `grafica/BRIEF.md` (dam-lobby, maintenance-room,
+  dam-base, reservoir, stream-view, atlantis-room); poi i gruppi con alias (labirinto,
+  fiume, miniera, scogliere). Circa 50 immagini in tutto ancora da fare.
+
 ## 9/12/2026: inizia la grafica (PC dell'ufficio)
+
+- **Il lavoro sulla grafica è nel ramo `grafica`** (non ancora online: il sito si
+  pubblica solo da `main`). Per riprenderlo: `git fetch && git switch grafica`.
 
 - Ambiente di sviluppo anche sul PC dell'ufficio: ZILF 1.10 (zip Windows dalle release
   GitHub `taradinoc/zilf`) in `%LOCALAPPDATA%\Programs\zilf-1.10.0`; Rust con target
@@ -14,8 +68,37 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   tolti. Prime tre immagini: `west-of-house`, `path`, `east-of-house`.
 - I commit non portano la riga `Co-Authored-By` di Claude (il commit `b18f4c1` la ha
   ancora: `main` è protetto dal force push).
-- Prossimo passo: pannello illustrazione nella pagina di gioco (sopra la mappa) per
-  vedere come rende, poi decidere stile, Carta, mobile.
+- **Pannello illustrazione** (prova, non ancora online): colonna a destra con
+  l'immagine sopra la mappa; pulsante "Grafica"; ingrandimento a multipli interi;
+  temi Fosforo/Ambra/Carta con la versione mono ricolorata da filtri SVG; luogo senza
+  immagine = riquadro chiuso, buio (`LIT` = 0) = riquadro nero. Sul telefono niente
+  grafica. `posizioni.py` scrive nel JSON l'elenco luogo → illustrazione e il numero
+  di `LIT`; il service worker non precarica le illustrazioni ma le tiene in cache
+  quando servono. Giudizio di Cristian sulla prova: "90% soddisfatto".
+- Mappa aperta di default su desktop (si chiude col pulsante e la scelta resta).
+- **Formato 16:9 (320x180)** invece di 4:3: sopra la mappa l'immagine toglieva troppo
+  spazio. Al massimo il 40% dell'altezza della colonna con la mappa aperta; 2x o più se
+  ci sta, altrimenti scala che riempie. Prompt di stile aggiornato (16:9).
+- Prompt pronti per sei nuovi luoghi (north/south-of-house, kitchen, living-room,
+  up-a-tree, grating-clearing): Cristian li passa a Copilot.
+- Pomeriggio: si passa a **Gemini** (notebook con `grafica/BRIEF.md` e due immagini di
+  riferimento; promo 1,29 €/mese). `BRIEF.md` ha i prompt completi da incollare. Fatti 17
+  luoghi (casa, foresta, canyon); `alias.txt` per i luoghi che condividono un'immagine
+  (foreste); parametri EGA a saturazione ridotta per interni in legno e roccia.
+- **Luoghi bui**: effetto lanterna automatico (`pixelizza.py`, luoghi senza ONBIT) e
+  immagine `_buio` con due occhi al buio pesto (`web/grafica/buio.py`).
+- **Fine giornata (9/12)**: 17 immagini, 19 luoghi coperti (con gli alias delle foreste):
+  la casa dentro e fuori, soffitta, cantina, foresta, radure, albero, canyon. Prossimi
+  prompt pronti in `grafica/BRIEF.md`: `troll-room`, `east-of-chasm`, `gallery`, `studio`,
+  `ew-passage`, `round-room`.
+- **Per riprendere da casa**: `git fetch && git switch grafica`, poi
+  `sh web/costruisci.sh` e `cd dist && python -m http.server 8000`. Per una nuova
+  immagine: salvarla in `grafica/sorgenti/<luogo>.png` (o incollarla a Claude col nome),
+  `python web/grafica/pixelizza.py --tutto`, rifare la build. Interni in legno e roccia:
+  saturazione ridotta in `parametri.txt` (vedi le righe già presenti). Dopo ogni
+  conversione serve rifare la build, se no il gioco non vede l'immagine nuova.
+- Da decidere/fare: versioni dedicate C64/Spectrum, stile dei prossimi luoghi, mobile,
+  proposte per i luoghi bui (quando ci si arriva); poi le immagini degli altri luoghi.
 
 ## 8/12/2026 (sera): mappa, suggerimenti, primo lancio sui social
 

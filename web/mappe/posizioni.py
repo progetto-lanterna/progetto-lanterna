@@ -1,10 +1,11 @@
 """Progetto Lanterna: dati della mappa per il sito.
 
-    python web/mappe/posizioni.py GIOCO_data.zap web/mappe/GIOCO.txt HERE [web/aiuti/GIOCO.txt]
+    python web/mappe/posizioni.py GIOCO_data.zap web/mappe/GIOCO.txt HERE [web/aiuti/GIOCO.txt [web/illustrazioni]]
 
 Scrive il JSON letto da lanterna.js: il numero della variabile HERE e, se i
-file ci sono, la posizione di ogni luogo e i suggerimenti, con i luoghi
-indicati per numero di oggetto.
+file ci sono, la posizione di ogni luogo, i suggerimenti e le illustrazioni,
+con i luoghi indicati per numero di oggetto. Se il gioco ha la variabile LIT
+(il luogo è illuminato), scrive anche il suo numero: al buio niente illustrazione.
 """
 import json
 import re
@@ -12,12 +13,17 @@ import sys
 from pathlib import Path
 
 zap, txt, here = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
-numeri = {}
+numeri, globali = {}, []
 for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines():
     m = re.match(r"\s*\.OBJECT ([A-Z0-9?-]+),", riga)
     if m:
         numeri[m.group(1)] = len(numeri) + 1
+    m = re.match(r"\s*\.GVAR ([A-Z0-9?-]+)=", riga)
+    if m:
+        globali.append(m.group(1))
 dati = {"here": here}
+if "LIT" in globali:
+    dati["lit"] = globali.index("LIT")
 if txt.exists():
     stanze = {}
     for riga in txt.read_text(encoding="utf-8").splitlines():
@@ -53,4 +59,28 @@ if aiuti and aiuti.exists():
         else:
             sys.exit(f"{aiuti}:{n}: riga non valida")
     dati["aiuti"] = elenco
+# Illustrazioni: web/illustrazioni/<luogo>-colore.webp (nome ZIL in minuscolo).
+cartella = Path(sys.argv[5]) if len(sys.argv) > 5 else None
+if cartella and cartella.is_dir():
+    ill = {}
+    for f in sorted(cartella.glob("*-colore.webp")):
+        if f.name.startswith("_"):   # immagini speciali (es. _buio), non luoghi
+            continue
+        nome = f.name[: -len("-colore.webp")]
+        if nome.upper() not in numeri:
+            sys.exit(f"{f}: luogo sconosciuto {nome.upper()}")
+        ill[numeri[nome.upper()]] = nome
+    # alias.txt: «<luogo> <luogo-con-immagine>», per i luoghi quasi uguali.
+    alias = cartella / "alias.txt"
+    if alias.exists():
+        for n, riga in enumerate(alias.read_text(encoding="utf-8").splitlines(), 1):
+            p = riga.split("#")[0].split()
+            if not p:
+                continue
+            if len(p) != 2 or p[0].upper() not in numeri or p[1].upper() not in numeri:
+                sys.exit(f"{alias}:{n}: riga non valida")
+            if not (cartella / f"{p[1]}-colore.webp").exists():
+                sys.exit(f"{alias}:{n}: manca l'immagine di {p[1]}")
+            ill[numeri[p[0].upper()]] = p[1]
+    dati["illustrazioni"] = ill
 print(json.dumps(dati, separators=(",", ":")))

@@ -1,5 +1,71 @@
 # Correzioni per singola immagine, usate da: python web/grafica/pixelizza.py --tutto
 # Formato: <luogo> chiave=valore ...   («mono.chiave=valore» vale solo per la versione mono)
-# ritaglio=X[,Y]: centro del ritaglio 4:3, da 0 (sinistra/alto) a 1 (destra/basso).
+# ritaglio=X[,Y]: centro del ritaglio, da 0 (sinistra/alto) a 1 (destra/basso).
 
-west-of-house ritaglio=0.9   # la casa è a destra: il ritaglio centrale tagliava il comignolo
+west-of-house ritaglio=0.5,0.3   # il comignolo è in alto: si taglia più sotto che sopra
+east-of-house ritaglio=0.5,0.1   # anche qui il comignolo è in alto
+north-of-house ritaglio=0.5,0.2   # comignolo in alto
+kitchen colore.saturazione=1.0 colore.contrasto=1.25   # tutta legno: con 1.8 in EGA veniva arancione
+living-room colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno, come kitchen
+cliff-middle colore.saturazione=1.2 colore.contrasto=1.2   # roccia beige: con 1.8 veniva arancione
+canyon-view colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon di cliff-middle
+canyon-bottom colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
+end-of-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # stesso canyon
+attic colore.saturazione=1.0 colore.contrasto=1.25   # interno in legno
+cellar colore.saturazione=1.2 colore.contrasto=1.2   # pietra: come la roccia del canyon
+troll-room colore.saturazione=1.2 colore.contrasto=1.2   # pietra, come cellar
+east-of-chasm colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; il sorgente è già scuro ai bordi
+gallery colore.saturazione=1.0 colore.contrasto=1.25   # pavimento in legno e intonaco, come kitchen
+studio colore.saturazione=1.2 colore.contrasto=1.2   # pietra; gli schizzi di vernice restano colorati
+ew-passage colore.saturazione=1.2 colore.contrasto=1.2   # roccia, come troll-room
+round-room colore.saturazione=1.2 colore.contrasto=1.2   # pietra
+loud-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; con l'effetto pieno la scala spariva
+ns-passage colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+chasm-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+deep-canyon colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; sorgente già scuro ai bordi
+engravings-cave colore.saturazione=0.9 colore.contrasto=1.5 lanterna=0.4   # più contrasto, se no le incisioni spariscono nel dithering
+dome-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; sorgente già scuro ai bordi
+torch-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; sorgente già scuro ai bordi
+north-temple colore.saturazione=1.2 colore.contrasto=1.2   # pietra
+south-temple colore.saturazione=1.2 colore.contrasto=1.2   # pietra, come north-temple
+egypt-room lanterna=0.4   # saturazione piena: le pitture egizie restano colorate
+mirror-room-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; vale anche per mirror-room-2 (alias)
+tiny-cave colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; vale anche per small-cave (alias)
+cold-passage lanterna=0.4   # saturazione piena: i toni azzurri del freddo restano
+dam-room colore.saturazione=1.2 colore.contrasto=1.2   # cemento e roccia
+dam-lobby colore.saturazione=1.2 colore.contrasto=1.2   # roccia e legno
+maintenance-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # cemento; Gemini scurisce già i bordi
+dam-base colore.saturazione=1.0 colore.contrasto=1.2   # scogliere bianche: con 1.2 si riempiono di puntini gialli
+reservoir-south luminosita=1.6 lanterna=0.4   # Gemini la fa già molto buia: senza schiarire il lago sparisce; vale anche per reservoir e reservoir-north (alias)
+stream-view luminosita=1.3 lanterna=0.4   # buia; con 1.6 l'acqua diventa grigia come la roccia; vale anche per in-stream (alias)
+atlantis-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; con saturazione piena diventa tutta arancione
+maze-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; Gemini scurisce già i bordi; vale per maze-2…maze-15 (alias)
+dead-end-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia, come maze-1; vale per dead-end-2…dead-end-4 (alias)
+grating-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia, come maze-1
+river-1 luminosita=1.4   # già molto buia: schiarita come reservoir-south; con 1.7 l'acqua diventa grigia
+river-2 colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come dam-base; Gemini scurisce già i bordi; vale per river-3 e river-4 (alias)
+white-cliffs-north colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come river-2; vale anche per white-cliffs-south (alias)
+mine-1 colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # carbone e travi; Gemini scurisce già i bordi; vale per mine-2…mine-4 e dead-end-5 (alias)
+mine-entrance colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+squeeky-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+shaft-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+bat-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1; nel sorgente i pipistrelli (grigi) sono stati scuriti al 30%, se no a 16 colori si fondono con la roccia
+smelly-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+gas-room colore.contrasto=1.2 luminosita=1.2 lanterna=0.4   # gas verde: saturazione normale, se no il verde diventa fosforescente
+ladder-top colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1; vale anche per ladder-bottom (alias)
+timber-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+lower-shaft colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+machine-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+slide-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+cyclops-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+strange-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+treasure-room colore.saturazione=1.4 colore.contrasto=1.2   # illuminato; il sorgente aveva bande nere sopra e sotto, tagliate
+narrow-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+winding-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4 # come mine-1
+damp-cave colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4 # come mine-1
+sandy-beach colore.saturazione=1.1 colore.contrasto=1.1 luminosita=1.05 lanterna=0.4 # sabbia chiara: meno luce di mine-1
+sandy-cave colore.saturazione=1.1 colore.contrasto=1.1 luminosita=1.05 lanterna=0.4 # sabbia chiara: come sandy-beach
+shore colore.saturazione=1.3 colore.contrasto=1.15 luminosita=1.2 # illuminato ma scuro
+aragain-falls colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view
+on-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view e aragain-falls
+entrance-to-hades colore.saturazione=1.4 colore.contrasto=1.2 luminosita=1.2 # scena scura e poco satura
