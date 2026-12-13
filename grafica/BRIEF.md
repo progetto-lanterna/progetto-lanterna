@@ -610,7 +610,7 @@ Prossimo luogo: on-rainbow. Segui le regole di BRIEF.md. Stile pixel art anni '8
 Chi guarda cammina sopra un arcobaleno solido, come un ponte di luce a fasce di colore, sospeso sopra le Cascate Aragain e il canyon profondo. Vista magnifica: la cascata che precipita, gli spruzzi, il canyon e la foresta in lontananza. L'arcobaleno si allunga davanti a chi guarda verso l'altra sponda. Atmosfera fiabesca, cielo leggermente velato come nelle altre scene all'aperto.
 ```
 
-### [ ] `mountains`: Montagne
+### [x] `mountains`: Montagne
 
 ```
 Prossimo luogo: mountains. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -618,7 +618,7 @@ Prossimo luogo: mountains. Segui le regole di BRIEF.md. Stile pixel art anni '80
 La foresta di latifoglie e abeti si dirada e, dietro gli ultimi alberi, si alzano montagne altissime e invalicabili, ripide pareti di roccia grigia con la cima nella foschia. Nessun sentiero verso le montagne. Stessa foresta e stessa luce delle immagini forest-1 e clearing.
 ```
 
-### [ ] `entrance-to-hades`: Ingresso degli Inferi
+### [x] `entrance-to-hades`: Ingresso degli Inferi
 
 ```
 Prossimo luogo: entrance-to-hades. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -626,15 +626,15 @@ Prossimo luogo: entrance-to-hades. Segui le regole di BRIEF.md. Stile pixel art 
 Un enorme portale di pietra scura, scavato nella roccia di una grande caverna, con un'iscrizione incisa sopra l'arco, consumata e illeggibile. Il cancello di ferro è aperto. Oltre il cancello una desolazione grigia, illuminata da una luce spettrale verdastra, e ombre indistinte e trasparenti di spiriti che si agitano. Inquietante e solenne, ma non macabro: niente corpi in vista.
 ```
 
-### [ ] `land-of-living-dead`: Terra dei Morti Viventi
+### [x] `land-of-living-dead`: Terra dei Morti Viventi
 
 ```
 Prossimo luogo: land-of-living-dead. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
 
-Una vasta caverna desolata immersa in una luce spettrale verdastra, la stessa dell'immagine entrance-to-hades. Ombre trasparenti di anime perdute fluttuano nell'aria. In un angolo un mucchio di vecchi elmi, scudi rotti e ossa ingiallite, senza dettagli macabri. In fondo un passaggio esce verso l'oscurità.
+Una vasta caverna desolata immersa in una luce spettrale verdastra, la stessa dell'immagine entrance-to-hades. Sfondo scuro e cupo, verde quasi nero; le anime perdute sono figure bianche luminose, ben contornate e staccate dallo sfondo, che fluttuano nell'aria. In un angolo un mucchio di vecchi elmi, scudi rotti e ossa ingiallite, senza dettagli macabri. In fondo un passaggio esce verso l'oscurità.
 ```
 
-### [ ] `stone-barrow`: Tumulo di pietra
+### [x] `stone-barrow`: Tumulo di pietra
 
 ```
 Prossimo luogo: stone-barrow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
