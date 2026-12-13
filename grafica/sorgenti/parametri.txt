@@ -61,3 +61,10 @@ cyclops-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna
 strange-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
 treasure-room colore.saturazione=1.4 colore.contrasto=1.2   # illuminato; il sorgente aveva bande nere sopra e sotto, tagliate
 narrow-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+winding-passage colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4 # come mine-1
+damp-cave colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4 # come mine-1
+sandy-beach colore.saturazione=1.1 colore.contrasto=1.1 luminosita=1.05 lanterna=0.4 # sabbia chiara: meno luce di mine-1
+sandy-cave colore.saturazione=1.1 colore.contrasto=1.1 luminosita=1.05 lanterna=0.4 # sabbia chiara: come sandy-beach
+shore colore.saturazione=1.3 colore.contrasto=1.15 luminosita=1.2 # illuminato ma scuro
+aragain-falls colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view
+on-rainbow colore.saturazione=1.2 colore.contrasto=1.2   # come canyon-view e aragain-falls
