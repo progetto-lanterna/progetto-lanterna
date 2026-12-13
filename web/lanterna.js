@@ -220,6 +220,7 @@ function gira() {
         return;
       case STATO.NEED_LINE:
         aggiornaMappa();
+        aggiornaIllustrazione();
         attesa = "riga";
         comando.disabled = false;
         comando.focus();
@@ -341,6 +342,7 @@ function mostraMappa(si, fuoco = true) {
   $("b-mappa").title = si ? "Chiudi la mappa" : "Mostra la mappa (si disegna mentre esplori)";
   localStorage.setItem(CHIAVE_MAPPA_APERTA, si ? "1" : "0");
   if (si && mappa) mappa.disegna();
+  ridimensionaIllustrazione();
   if (fuoco) comando.focus();
 }
 $("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
@@ -351,6 +353,53 @@ $("b-azzera").addEventListener("click", () => {
   const a = qui();
   mappa.mossa(null, 0, a, nomeOggetto(a));
 });
+
+// ---- illustrazioni ---------------------------------------------------------
+// Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco), in due
+// versioni: «colore» e «mono» (4 grigi, ricolorata dai filtri SVG di gioca.html
+// per i temi monocromatici). Al buio (variabile LIT a zero) niente immagine.
+const CHIAVE_GRAFICA = "lanterna:grafica";
+let illustrazioni = null, globaleLuce = -1;
+const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
+const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
+function aggiornaIllustrazione() {
+  const fig = $("illustrazione"), img = $("img-luogo");
+  const attiva = illustrazioni && grafica() && w;
+  const a = attiva ? qui() : 0;
+  // Al buio pesto l'immagine _buio (nero, due occhi); un luogo senza
+  // illustrazione chiude il riquadro.
+  const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
+  const nome = attiva && !buio ? illustrazioni[a] : null;
+  fig.hidden = !(buio || nome);
+  fig.classList.toggle("buio", !!buio);
+  ridimensionaIllustrazione();
+  if (!buio && !nome) { img.removeAttribute("src"); img.alt = ""; return; }
+  const mono = TEMI_MONO.includes(document.body.className);
+  img.classList.toggle("mono", mono);
+  const src = `illustrazioni/${buio ? "_buio" : nome}-${mono ? "mono" : "colore"}.webp`;
+  if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+  img.alt = buio ? "Buio pesto: due occhi ti fissano" : `Illustrazione: ${nomeOggetto(a)}`;
+}
+function mostraGrafica(si) {
+  localStorage.setItem(CHIAVE_GRAFICA, si ? "1" : "0");
+  $("b-grafica").setAttribute("aria-pressed", si);
+  aggiornaIllustrazione();
+  comando.focus();
+}
+$("b-grafica").addEventListener("click", () => mostraGrafica(!grafica()));
+// Dimensione: un multiplo intero di 320x180 (pixel tutti uguali) quando ci
+// sta almeno il 2x; altrimenti la scala che riempie lo spazio, anche non intera.
+// Se sotto c'è la mappa o i suggerimenti, l'immagine ne usa al massimo il 40%
+// dell'altezza: la mappa conta di più. Da sola, tutta la colonna.
+const ILL_L = 320, ILL_A = 180;
+function ridimensionaIllustrazione() {
+  const col = $("colonna"), fig = $("illustrazione"), img = $("img-luogo");
+  if (fig.hidden || !col.clientWidth) return;
+  const sotto = !$("pannello-mappa").hidden || !$("pannello-aiuti").hidden;
+  const s = Math.min((col.clientWidth - 28) / ILL_L, (col.clientHeight * (sotto ? 0.4 : 1) - 28) / ILL_A);
+  img.style.width = `${Math.max(1, s >= 2 ? Math.floor(s) * ILL_L : Math.floor(s * ILL_L))}px`;
+}
+new ResizeObserver(ridimensionaIllustrazione).observe($("colonna"));
 
 // ---- suggerimenti ----------------------------------------------------------
 // Le domande vengono da web/aiuti/<gioco>.txt (nel JSON del gioco). Si vedono
@@ -407,6 +456,7 @@ function mostraAiuti(si, fuoco = true) {
   $("pannello-aiuti").hidden = !si;
   $("b-aiuti").setAttribute("aria-expanded", si);
   if (si) disegnaAiuti();
+  ridimensionaIllustrazione();
   // Sul telefono il pannello copre lo schermo: niente tastiera sopra.
   if (fuoco && (!si || !touch)) comando.focus();
 }
@@ -458,6 +508,7 @@ function applicaTema(t) {
   document.body.className = t;
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
+  aggiornaIllustrazione();
 }
 creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));
 
@@ -499,7 +550,16 @@ async function avvia() {
         $("b-mappa").hidden = false;
         aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
         $("b-aiuti").hidden = !aiuti.length;
-        if (localStorage.getItem(CHIAVE_MAPPA_APERTA) === "1") mostraMappa(true);
+        // Su desktop la mappa parte aperta, finché non la si chiude; sul
+        // telefono copre lo schermo, quindi solo se l'ultima volta era aperta.
+        const aperta = localStorage.getItem(CHIAVE_MAPPA_APERTA);
+        if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
+        if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
+          illustrazioni = info.illustrazioni;
+          if (Number.isInteger(info.lit)) globaleLuce = info.lit;
+          $("b-grafica").hidden = false;
+          $("b-grafica").setAttribute("aria-pressed", grafica());
+        }
       }
     } catch { /* senza dati, niente mappa */ }
     const seme = crypto.getRandomValues(new Uint32Array(1))[0];

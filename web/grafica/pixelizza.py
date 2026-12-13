@@ -4,7 +4,7 @@
 Una sola immagine:
   pixelizza.py ingresso.png uscita.webp [--palette ega|c64|zx|mono|ambra|fosforo|carta]
                [--larghezza 320] [--dither floyd|bayer|nessuno] [--forza 0.8]
-               [--saturazione 1.0] [--contrasto 1.0] [--ritaglio 0.5[,0.5]] [--scala 1]
+               [--saturazione 1.0] [--contrasto 1.0] [--luminosita 1.0] [--aspetto 16:9] [--ritaglio 0.5[,0.5]] [--scala 1]
 
 Tutta la cartella dei sorgenti (le due versioni per il sito, «colore» e «mono»):
   pixelizza.py --tutto [--sorgenti grafica/sorgenti] [--uscita web/illustrazioni]
@@ -44,7 +44,7 @@ VERSIONI = {
     "colore": dict(palette="ega", saturazione=1.8, contrasto=1.15),
     "mono": dict(palette="mono", contrasto=1.15),
 }
-COMUNI = dict(larghezza=320, dither="floyd", forza=0.8)
+COMUNI = dict(larghezza=320, dither="floyd", forza=0.8, aspetto=16 / 9)  # 320x180
 
 BAYER8 = np.array([
     [0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
@@ -91,10 +91,32 @@ def floyd(img, pal, forza):
     return idx
 
 
+def maschera_lanterna(larghezza, altezza, forza):
+    """Luogo buio visto alla luce di una lanterna: piena luce al centro (un po' in
+    basso, dove c'è la lanterna), poi i bordi sfumano nel nero."""
+    y, x = np.mgrid[0:altezza, 0:larghezza]
+    dx = (x + 0.5) / larghezza * 2 - 1
+    dy = ((y + 0.5) / altezza - 0.55) * 2
+    r = np.sqrt(dx ** 2 + dy ** 2)
+    t = np.clip((r - 0.45) / (1.25 - 0.45), 0, 1)
+    return 1 - forza * 0.92 * t * t * (3 - 2 * t)
+
+
+def luoghi_bui(zil):
+    """I luoghi senza ONBIT nei sorgenti ZIL (nomi in minuscolo): al buio senza lampada."""
+    import re
+    testo = pathlib.Path(zil).read_text(encoding="utf-8")
+    return {n.lower() for n, corpo in re.findall(r"<ROOM ([A-Z0-9-]+)(.*?)>\s*\n\s*\n", testo, re.S)
+            if "ONBIT" not in corpo}
+
+
 def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, saturazione=1.0,
-             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3):
+             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0):
     """Restituisce un'immagine a palette («P») alla risoluzione reale."""
     img = img.convert("RGB")
+    if luminosita != 1.0:
+        # gamma: sopra 1 schiarisce le ombre senza bruciare le luci (immagini già molto scure)
+        img = img.point([round(255 * (v / 255) ** (1 / luminosita)) for v in range(256)] * 3)
     img = ImageEnhance.Contrast(ImageEnhance.Color(img).enhance(saturazione)).enhance(contrasto)
     w, h = img.size
     # ritaglio al formato richiesto; ritaglio = centro della finestra (0 = sinistra/alto, 1 = destra/basso)
@@ -108,6 +130,8 @@ def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, satur
         img = img.crop((0, y0, w, y0 + nh))
     altezza = round(larghezza / aspetto)
     small = np.asarray(img.resize((larghezza, altezza), Image.LANCZOS), float)
+    if lanterna:
+        small = small * maschera_lanterna(larghezza, altezza, lanterna)[..., None]
     pal = colori(palette)
     if palette in MONO:
         # monocromatico: lavora sulla luminosità, stirata su tutta la gamma
@@ -147,6 +171,11 @@ def leggi_ritaglio(testo):
     return (v[0], v[1] if len(v) > 1 else 0.5)
 
 
+def leggi_aspetto(testo):
+    a, _, b = str(testo).partition(":")
+    return float(a) / float(b) if b else float(a)
+
+
 def leggi_parametri(cartella):
     """parametri.txt: «<luogo> chiave=valore ...» per correggere una sola immagine.
     Esempio: «west-of-house ritaglio=0.8». Le righe con # sono commenti."""
@@ -160,23 +189,26 @@ def leggi_parametri(cartella):
     return par
 
 
-def tutto(sorgenti, uscita, formato):
+def tutto(sorgenti, uscita, formato, zil=None):
     sorgenti, uscita = pathlib.Path(sorgenti), pathlib.Path(uscita)
     uscita.mkdir(parents=True, exist_ok=True)
     par = leggi_parametri(sorgenti)
+    # I luoghi bui (senza ONBIT) hanno l'effetto lanterna, salvo «lanterna=0» in parametri.txt.
+    bui = luoghi_bui(zil) if zil and pathlib.Path(zil).exists() else set()
     file = sorted(p for p in sorgenti.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     for p in file:
         extra = par.get(p.stem, {})
         img = Image.open(p)
         for versione, base in VERSIONI.items():
-            opz = {**COMUNI, **base}
+            opz = {**COMUNI, **base, "lanterna": 1.0 if p.stem in bui else 0.0}
             for k, v in extra.items():
                 # «mono.contrasto=1.3» vale solo per quella versione, «contrasto=1.3» per tutte
                 if "." in k:
                     ver, k = k.split(".", 1)
                     if ver != versione:
                         continue
-                opz[k] = leggi_ritaglio(v) if k == "ritaglio" else (v if k in ("palette", "dither") else float(v))
+                opz[k] = (leggi_ritaglio(v) if k == "ritaglio" else leggi_aspetto(v) if k == "aspetto"
+                          else v if k in ("palette", "dither") else float(v))
             opz["larghezza"] = int(opz["larghezza"])
             dest = uscita / f"{p.stem}-{versione}.{formato}"
             salva(converti(img, **opz), dest)
@@ -189,20 +221,25 @@ if __name__ == "__main__":
     p.add_argument("--tutto", action="store_true", help="converte tutta la cartella dei sorgenti")
     p.add_argument("--sorgenti", default="grafica/sorgenti")
     p.add_argument("--formato", default="webp", choices=["webp", "png"], help="con --tutto")
+    p.add_argument("--zil", default="giochi/zork1/1dungeon.zil", help="con --tutto: da qui i luoghi bui")
+    p.add_argument("--lanterna", type=float, default=0.0, help="effetto lanterna (0..1), per i luoghi bui")
     p.add_argument("--palette", default="ega", choices=PALETTE)
     p.add_argument("--larghezza", type=int, default=320)
     p.add_argument("--dither", default="floyd", choices=["bayer", "floyd", "nessuno"])
     p.add_argument("--forza", type=float, default=0.8)
     p.add_argument("--saturazione", type=float, default=1.0)
     p.add_argument("--contrasto", type=float, default=1.0)
-    p.add_argument("--ritaglio", default="0.5", help="centro del ritaglio 4:3: X oppure X,Y (0..1)")
+    p.add_argument("--luminosita", type=float, default=1.0, help="gamma: sopra 1 schiarisce le ombre")
+    p.add_argument("--aspetto", default="16:9", help="formato dell'immagine, es. 16:9 o 4:3")
+    p.add_argument("--ritaglio", default="0.5", help="centro del ritaglio: X oppure X,Y (0..1)")
     p.add_argument("--scala", type=int, default=1, help="ingrandimento a pixel netti (solo anteprime)")
     a = p.parse_args()
     if a.tutto:
-        tutto(a.sorgenti, a.uscita or "web/illustrazioni", a.formato)
+        tutto(a.sorgenti, a.uscita or "web/illustrazioni", a.formato, a.zil)
     elif a.ingresso and a.uscita:
         img = converti(Image.open(a.ingresso), a.palette, a.larghezza, a.dither, a.forza,
-                       a.saturazione, a.contrasto, leggi_ritaglio(a.ritaglio))
+                       a.saturazione, a.contrasto, leggi_ritaglio(a.ritaglio), leggi_aspetto(a.aspetto),
+                       a.lanterna, a.luminosita)
         salva(img, a.uscita, a.scala)
     else:
         p.print_help(); sys.exit(1)

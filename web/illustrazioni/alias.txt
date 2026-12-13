@@ -1,0 +1,35 @@
+# Luoghi che usano l'illustrazione di un altro luogo (letto da web/mappe/posizioni.py).
+# Formato: <luogo> <luogo-con-immagine>   (nomi ZIL in minuscolo)
+forest-2 forest-1
+forest-3 forest-1
+mirror-room-2 mirror-room-1
+small-cave tiny-cave
+reservoir reservoir-south
+reservoir-north reservoir-south
+in-stream stream-view
+maze-2 maze-1
+maze-3 maze-1
+maze-4 maze-1
+maze-5 maze-1
+maze-6 maze-1
+maze-7 maze-1
+maze-8 maze-1
+maze-9 maze-1
+maze-10 maze-1
+maze-11 maze-1
+maze-12 maze-1
+maze-13 maze-1
+maze-14 maze-1
+maze-15 maze-1
+dead-end-2 dead-end-1
+dead-end-3 dead-end-1
+dead-end-4 dead-end-1
+river-3 river-2
+river-4 river-2
+white-cliffs-south white-cliffs-north
+mine-2 mine-1
+mine-3 mine-1
+mine-4 mine-1
+dead-end-5 mine-1
+ladder-bottom ladder-top
+twisting-passage winding-passage
