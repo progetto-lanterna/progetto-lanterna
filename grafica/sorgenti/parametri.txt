@@ -39,3 +39,8 @@ dam-base colore.saturazione=1.0 colore.contrasto=1.2   # scogliere bianche: con 
 reservoir-south luminosita=1.6 lanterna=0.4   # Gemini la fa già molto buia: senza schiarire il lago sparisce; vale anche per reservoir e reservoir-north (alias)
 stream-view luminosita=1.3 lanterna=0.4   # buia; con 1.6 l'acqua diventa grigia come la roccia; vale anche per in-stream (alias)
 atlantis-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # pietra; con saturazione piena diventa tutta arancione
+maze-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia; Gemini scurisce già i bordi; vale per maze-2…maze-15 (alias)
+dead-end-1 colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia, come maze-1; vale per dead-end-2…dead-end-4 (alias)
+grating-room colore.saturazione=1.2 colore.contrasto=1.2 lanterna=0.4   # roccia, come maze-1
+river-1 luminosita=1.4   # già molto buia: schiarita come reservoir-south; con 1.7 l'acqua diventa grigia
+river-2 colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come dam-base; Gemini scurisce già i bordi; vale per river-3 e river-4 (alias)

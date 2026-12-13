@@ -366,7 +366,7 @@ Dopo ogni immagine si aggiungono gli alias in `web/illustrazioni/alias.txt` (es.
 La diga, il fiume e le Bianche Scogliere sono sottoterra; la luce del giorno compare solo
 in `river-5`, verso le cascate.
 
-### [ ] `maze-1`: Labirinto (buio: lanterna; vale per `maze-1`…`maze-15` tranne `grating-room`)
+### [x] `maze-1`: Labirinto (buio: lanterna; vale per `maze-1`…`maze-15` tranne `grating-room`)
 
 ```
 Prossimo luogo: maze-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -374,7 +374,7 @@ Prossimo luogo: maze-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 co
 Un piccolo incrocio dentro un labirinto di passaggi stretti e tortuosi nella roccia, tutti uguali: tre o quattro cunicoli bassi partono in direzioni diverse e dopo pochi passi curvano e spariscono nel buio. Pareti di roccia grigia senza segni particolari, pavimento di terra battuta. Nessun oggetto, nessuno scheletro. Inquadratura diversa dalla troll-room: non una stanza, ma un nodo di cunicoli che dà un senso di disorientamento. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `dead-end-1`: Vicolo cieco del labirinto (buio: lanterna; vale per `dead-end-1`…`dead-end-4`)
+### [x] `dead-end-1`: Vicolo cieco del labirinto (buio: lanterna; vale per `dead-end-1`…`dead-end-4`)
 
 ```
 Prossimo luogo: dead-end-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -382,7 +382,7 @@ Prossimo luogo: dead-end-1. Segui le regole di BRIEF.md. Stile pixel art anni '8
 Un cunicolo stretto e basso nella roccia, uguale a quelli del labirinto dell'immagine maze-1, che dopo pochi passi finisce contro una parete di roccia compatta. Nessuna uscita se non alle spalle di chi guarda. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `grating-room`: Stanza della grata (buio: lanterna)
+### [x] `grating-room`: Stanza della grata (buio: lanterna)
 
 ```
 Prossimo luogo: grating-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -390,7 +390,7 @@ Prossimo luogo: grating-room. Segui le regole di BRIEF.md. Stile pixel art anni 
 Una piccola stanza di roccia ai margini del labirinto dell'immagine maze-1, con passaggi stretti che partono verso il buio. Nel soffitto, al centro, una grata di ferro quadrata e robusta, chiusa, da cui filtra un filo sottile di luce del giorno che cade sul pavimento coperto di foglie secche. Nessun oggetto, nessuna chiave. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `river-1`: Fiume Frigido vicino alla diga (in barca)
+### [x] `river-1`: Fiume Frigido vicino alla diga (in barca)
 
 ```
 Prossimo luogo: river-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
@@ -398,7 +398,7 @@ Prossimo luogo: river-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 c
 Chi guarda è seduto in una piccola barca gonfiabile, di cui si vede solo la prua in basso, al centro. La barca è sul Fiume Frigido, un fiume sotterraneo largo e calmo che scorre dentro una caverna immensa, come nelle immagini dam-room e dam-base. Alle spalle, fuori dall'inquadratura, c'è la diga: la sua luce calda, da lampade industriali vecchio stile, si riflette sull'acqua scura. Sulla riva sinistra un piccolo approdo di pietra. Il fiume si allontana verso il buio davanti a chi guarda. Niente cielo, niente vegetazione.
 ```
 
-### [ ] `river-2`: Fiume Frigido (in barca; buio: lanterna; vale anche per `river-3` e `river-4`)
+### [x] `river-2`: Fiume Frigido (in barca; buio: lanterna; vale anche per `river-3` e `river-4`)
 
 ```
 Prossimo luogo: river-2. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
@@ -406,7 +406,7 @@ Prossimo luogo: river-2. Segui le regole di BRIEF.md. Stile pixel art anni '80 c
 Chi guarda è seduto nella stessa piccola barca gonfiabile dell'immagine river-1, di cui si vede solo la prua in basso. Il fiume sotterraneo scorre più veloce e fa una curva dentro la caverna. Sulla riva destra si alzano altissime scogliere bianche, come pareti gigantesche che si perdono nel buio in alto; sulla riva sinistra grossi massi impediscono di approdare. Sotto le scogliere, più avanti, una spiaggia stretta. Niente cielo. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
-### [ ] `river-5`: Fiume Frigido prima delle cascate (in barca)
+### [x] `river-5`: Fiume Frigido prima delle cascate (in barca)
 
 ```
 Prossimo luogo: river-5. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
