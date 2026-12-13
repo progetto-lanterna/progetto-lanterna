@@ -50,12 +50,18 @@ for G in $GIOCHI; do
     zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
     *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
   esac
+  # Titolo e descrizione della pagina di gioco: dicono che lì si gioca, per
+  # distinguerla dalla presentazione (/zork1.html). Niente "&" o "#" nei testi:
+  # finiscono in un'espressione di sed.
+  TITOLO="Gioca a $BREVE in italiano nel browser · Progetto Lanterna"
+  DESCRIZIONE="Gioca gratis a $NOME in italiano, nel browser o come app, con mappa e salvataggi. Traduzione amatoriale non ufficiale."
   mkdir -p "dist/$G"
-  # (Per ora il titolo e la descrizione in gioca.html sono quelli di Zork I.)
   sed -e "s#^<html lang=\"it\"#& data-gioco=\"$G\" data-sw=\"$G/sw.js\"#" \
       -e 's#^<meta charset="utf-8">#&\n<base href="../">#' \
       -e "s#href=\"manifest.webmanifest\"#href=\"$G/manifest.webmanifest\"#" \
       -e "s#gioca.html?gioco=zork1#$G/#g" \
+      -e "s#^<title>.*</title>#<title>$TITOLO</title>#" \
+      -e "s#^<meta name=\"description\" content=\"[^\"]*\">#<meta name=\"description\" content=\"$DESCRIZIONE\">#" \
       -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
       -e "s#grafica/icone/apple-touch-icon.png#grafica/icone/$G-apple-touch-icon.png#" \
       web/gioca.html > "dist/$G/index.html"
