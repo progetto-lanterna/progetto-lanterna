@@ -26,3 +26,4 @@ dead-end-3 dead-end-1
 dead-end-4 dead-end-1
 river-3 river-2
 river-4 river-2
+white-cliffs-south white-cliffs-north
