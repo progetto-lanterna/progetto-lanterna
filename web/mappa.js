@@ -196,9 +196,30 @@ function creaMappa(svg, chiave, fisse = {}) {
       if (!coppie.has(k)) coppie.set(k, []);
       coppie.get(k).push(p);
     }
+    // Un moncone di linea che esce dal riquadro di s verso (tx, ty), con
+    // l'etichetta in fondo: per i passaggi fra luoghi lontani sulla mappa
+    // (la botola fra soggiorno e cantina), invece di una lunga diagonale.
+    function moncone(s, tx, ty, testo) {
+      const x0 = cx(s), y0 = cy(s);
+      const lun = Math.hypot(tx - x0, ty - y0) || 1;
+      const ux = (tx - x0) / lun, uy = (ty - y0) / lun;
+      const bordo = Math.min(ux ? BOX_W / 2 / Math.abs(ux) : Infinity, uy ? BOX_H / 2 / Math.abs(uy) : Infinity);
+      const x1 = x0 + ux * bordo, y1 = y0 + uy * bordo;
+      const x2 = x0 + ux * (bordo + 22), y2 = y0 + uy * (bordo + 22);
+      el("path", { d: `M${x1} ${y1} L${x2} ${y2}`, class: "m-trat" }, gl);
+      etichette.push([x0 + ux * (bordo + 34), y0 + uy * (bordo + 34) + 4, testo]);
+    }
+    const breve = (n) => (n || "?").length > 16 ? n.slice(0, 15) + "…" : (n || "?");
     for (const lista of coppie.values()) {
       const a = dati.stanze[lista[0].da], b = dati.stanze[lista[0].a];
       const tutti = lista.every((p) => p.da === lista[0].da ? giusto(p, a, b) : giusto(p, b, a));
+      if (!tutti && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > 2) {
+        const dir = (da) => lista.filter((p) => dati.stanze[p.da] === da).map((p) => p.dir).join("/");
+        const da = dir(a), db = dir(b);
+        moncone(a, cx(b), cy(b), (da ? da + ": " : "") + breve(b.nome));
+        moncone(b, cx(a), cy(a), (db ? db + ": " : "") + breve(a.nome));
+        continue;
+      }
       const via = percorso(a, b);
       el("path", { d: via.d, class: tutti ? "" : "m-trat" }, gl);
       if (tutti) continue;
