@@ -414,7 +414,7 @@ Prossimo luogo: river-5. Segui le regole di BRIEF.md. Stile pixel art anni '80 c
 Chi guarda è seduto nella stessa piccola barca gonfiabile dell'immagine river-1, di cui si vede solo la prua in basso. Il fiume corre veloce e agitato, con spruzzi e schiuma bianca, verso una grande apertura della caverna da cui entra la luce del giorno: là, poco più avanti, l'acqua sparisce oltre il bordo di un'enorme cascata, e si alza una nebbia di goccioline. Sulla riva destra un ampio approdo di sassi. Sensazione di pericolo imminente e di rombo assordante.
 ```
 
-### [ ] `white-cliffs-north`: Bianche Scogliere (buio: lanterna; vale anche per `white-cliffs-south`)
+### [x] `white-cliffs-north`: Bianche Scogliere (buio: lanterna; vale anche per `white-cliffs-south`)
 
 ```
 Prossimo luogo: white-cliffs-north. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
