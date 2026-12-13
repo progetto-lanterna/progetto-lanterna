@@ -31,3 +31,4 @@ mine-2 mine-1
 mine-3 mine-1
 mine-4 mine-1
 dead-end-5 mine-1
+ladder-bottom ladder-top

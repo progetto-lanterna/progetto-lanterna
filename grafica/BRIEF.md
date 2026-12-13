@@ -430,6 +430,218 @@ Prossimo luogo: mine-1. Segui le regole di BRIEF.md. Stile pixel art anni '80 co
 Un tratto qualunque di una vecchia miniera di carbone abbandonata: una galleria bassa sostenuta da vecchie travi di legno, pareti nere con venature di carbone lucido, polvere scura sul pavimento. Più avanti la galleria si divide in due o tre cunicoli uguali che spariscono nel buio. Nessun binario, nessun carrello, nessun attrezzo. Inquadratura diversa dal labirinto dell'immagine maze-1: qui si vede il legno delle armature e il nero del carbone. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
 ```
 
+## Seconda serie (13/12/2026)
+
+I luoghi rimasti fuori dalla prima serie. Si parte dalla miniera, che continua mine-1.
+
+### [x] `mine-entrance`: Ingresso della miniera (buio: lanterna)
+
+```
+Prossimo luogo: mine-entrance. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+L'ingresso di una vecchia miniera di carbone abbandonata, dentro la roccia. Sulla parete di sinistra si apre l'imbocco del pozzo della miniera, incorniciato da grosse travi di legno annerite, che entra nella parete e sparisce nel buio. In fondo alla stanza, a destra, un'altra apertura più bassa. Pavimento di terra battuta e polvere di carbone. Stesso legno e stesso carbone dell'immagine mine-1, ma qui la stanza è più ampia e si vede bene l'imbocco. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `squeeky-room`: Stanza degli squittii (buio: lanterna)
+
+```
+Prossimo luogo: squeeky-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza scavata nella roccia scura. Sul fondo, a nord, l'imbocco di un passaggio stretto e completamente buio, da cui sembra provenire qualcosa di inquietante: qualche piccola ombra in movimento appena accennata vicino al soffitto del passaggio, niente di riconoscibile. Sulla destra un'altra apertura bassa. Sensazione di disagio, come se qualcosa ti osservasse dal buio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `bat-room`: Stanza dei pipistrelli (buio: lanterna)
+
+```
+Prossimo luogo: bat-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza di roccia stretta ma altissima, come un camino naturale: l'inquadratura guarda verso l'alto, verso una volta irregolare che si perde nel buio, piena di crepe e stalattiti. Dalla volta pendono a testa in giù 8-10 pipistrelli addormentati, grandi e ben riconoscibili, con le ali chiuse e le orecchie a punta; uno o due in primo piano, quasi sopra la testa di chi guarda. I pipistrelli sono quasi neri, con contorno nero netto, e la roccia della volta dietro di loro è più chiara, color ocra illuminata dalla lanterna: le sagome scure devono staccarsi bene dalla roccia anche nell'immagine rimpicciolita. Sul pavimento, in basso, macchie bianche di guano. Due sole aperture: una a destra e una di fronte a chi guarda. Inquadratura e forma della stanza diverse da squeeky-room: qui conta l'altezza e il soffitto pieno di pipistrelli. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `shaft-room`: Stanza del pozzo (buio: lanterna)
+
+```
+Prossimo luogo: shaft-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una grande stanza nella roccia. In mezzo al pavimento si apre un piccolo pozzo quadrato che scende nel buio. Sopra il pozzo è montata una vecchia impalcatura di metallo arrugginito, a cui è fissata una pesante catena di ferro che pende e sparisce giù nel pozzo. Niente appeso alla catena. Due uscite: una sulla parete di sinistra e una sul fondo. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `smelly-room`: Stanza maleodorante (buio: lanterna)
+
+```
+Prossimo luogo: smelly-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza anonima nella roccia. In un angolo una scaletta stretta di pietra scende verso il basso; dal fondo della scaletta sale un vapore giallastro appena visibile che fa capire che c'è un odore nauseabondo. Sull'altro lato l'imbocco di un tunnel stretto. Nient'altro. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `gas-room`: Stanza del gas (buio: lanterna)
+
+```
+Prossimo luogo: gas-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza bassa nella roccia nera della miniera, vista dal basso: al centro, di fronte a chi guarda, una breve scala di pietra sale ripida verso un'apertura in alto. Tutta la parte bassa della stanza è invasa da uno spesso strato di gas di carbone verde acido, denso come nebbia, con volute e riccioli ben disegnati, che copre il pavimento e i primi gradini; sopra il gas la roccia ha riflessi verdastri. Sul lato destro l'imbocco di un tunnel stretto, mezzo sommerso dal gas. Inquadratura e colori diversi da smelly-room: qui domina il verde del gas, ben visibile. Atmosfera opprimente e pericolosa. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `ladder-top`: Cima della scala (vale anche per `ladder-bottom`) (buio: lanterna)
+
+```
+Prossimo luogo: ladder-top. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza molto piccola scavata nella roccia della miniera. In un angolo, il bordo di un buco nel pavimento da cui spunta la cima di una vecchia scala a pioli di legno, traballante e consumata, che scende nel buio. Sul lato opposto una scala di pietra sale verso l'alto. Travi di legno vecchie sostengono il soffitto basso. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `timber-room`: Stanza delle travi (buio: lanterna)
+
+```
+Prossimo luogo: timber-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un passaggio lungo e stretto della miniera, ingombro di travi di legno spezzate e crollate, ammucchiate di traverso lungo le pareti e sul pavimento. Il passaggio arriva largo da destra e, in fondo a sinistra, si restringe in una fessura strettissima da cui passa a malapena una persona. Polvere e frammenti di legno a terra. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `lower-shaft`: Stanza degli spifferi (buio: lanterna)
+
+```
+Prossimo luogo: lower-shaft. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola stanza di roccia, in fondo a un pozzo lungo e verticale che scende dall'alto: si vede la bocca del pozzo nel soffitto e, appesa al suo interno, la stessa pesante catena di ferro dell'immagine shaft-room, che arriva quasi al pavimento. Niente appeso alla catena. Un passaggio sul fondo e una fessura strettissima sulla destra. Polvere sollevata dalla corrente d'aria. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `machine-room`: Sala macchine (buio: lanterna)
+
+```
+Prossimo luogo: machine-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza grande e fredda nella roccia, con una sola uscita alle spalle di chi guarda. In un angolo una strana macchina metallica, grande come un'asciugatrice da lavanderia, con un coperchio sul davanti e un interruttore, senza scritte leggibili. La macchina ha un'aria antica e misteriosa, a metà tra un forno e un macchinario industriale. Pareti di roccia nuda. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [x] `slide-room`: Scivolo (buio: lanterna)
+
+```
+Prossimo luogo: slide-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola camera scavata nella roccia, che sembra far parte di una vecchia miniera di carbone. Sulla parete di fondo alcune parole incise nella roccia, consumate e illeggibili. In mezzo al pavimento si apre uno scivolo di pietra liscia e ripida che scende nel buio come un tubo inclinato. Travi di legno sul soffitto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `cyclops-room`: Stanza del ciclope (buio: lanterna)
+
+```
+Prossimo luogo: cyclops-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una stanza di pietra grezza dall'aria minacciosa. Sul fondo una larga scala di pietra sale verso l'alto. Sulle pareti qualche vecchia macchia scura, ma niente di macabro. A sinistra un'uscita. La parete di destra è compatta. Ossa spolpate di grossi animali sparse in un angolo fanno capire che qui vive qualcosa di enorme, ma la stanza è vuota: nessun personaggio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `strange-passage`: Passaggio strano (buio: lanterna)
+
+```
+Prossimo luogo: strange-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un lungo passaggio di pietra. In fondo, a destra, una vecchia porta di legno massiccio è sfondata: al centro ha un enorme buco frastagliato, alto quasi quanto la porta, come se qualcosa di gigantesco ci fosse passato attraverso. Schegge di legno sul pavimento. Dal lato opposto un ingresso buio. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `treasure-room`: Covo del ladro
+
+```
+Prossimo luogo: treasure-room. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Una grande stanza di pietra, il covo segreto di un ladro. La parete di destra è di granito compatto. Sul pavimento qualche vecchio sacco di tela abbandonato, consunto e strappato. In fondo una scala di pietra scende. Luce fioca da una lampada a olio appesa a un gancio nella roccia. Nessun personaggio, nessun tesoro in vista.
+```
+
+### [ ] `narrow-passage`: Passaggio stretto (buio: lanterna)
+
+```
+Prossimo luogo: narrow-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un corridoio di roccia lungo e stretto che corre davanti a chi guarda; per un breve tratto le pareti si avvicinano tanto che bisogna passare di lato, poi il corridoio torna più largo e sparisce nel buio. Roccia scura e umida. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `winding-passage`: Passaggio tortuoso (vale anche per `twisting-passage`) (buio: lanterna)
+
+```
+Prossimo luogo: winding-passage. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un passaggio di roccia che si attorciglia su sé stesso: curva a destra, poi a sinistra, e dopo pochi passi non si vede più dove porta. Pareti irregolari, soffitto basso. Un'apertura laterale sulla destra. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `damp-cave`: Grotta umida (buio: lanterna)
+
+```
+Prossimo luogo: damp-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una grotta di roccia con la terra del pavimento fradicia e fangosa, piccole pozze d'acqua che luccicano. Due aperture ai lati, una a sinistra e una a destra. Sul fondo la grotta si restringe fino a diventare una fessura stretta e buia. Gocce che cadono dal soffitto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `sandy-beach`: Spiaggia sabbiosa (buio: lanterna)
+
+```
+Prossimo luogo: sandy-beach. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Un'ampia spiaggia di sabbia chiara sulla riva di un fiume sotterraneo che scorre veloce, dentro una caverna immensa, come nelle immagini river-2 e white-cliffs-north. A sinistra il fiume scuro. Un sentiero costeggia l'acqua e si allontana. A destra, in una parete di roccia, un passaggio in parte sepolto dalla sabbia. Niente barca, niente cielo. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `sandy-cave`: Grotta sabbiosa (buio: lanterna)
+
+```
+Prossimo luogo: sandy-cave. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9.
+
+Una piccola grotta di roccia, col pavimento coperto da uno spesso strato di sabbia fine, con piccole dune e qualche impronta di scavo. Una sola uscita, alle spalle di chi guarda, da cui filtra un po' di sabbia. Nessun oggetto. Il luogo è buio: è illuminato solo dalla luce calda di una lanterna tenuta da chi guarda, e i bordi della scena sfumano nell'oscurità.
+```
+
+### [ ] `shore`: Riva
+
+```
+Prossimo luogo: shore. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+La riva rocciosa di un fiume sotterraneo, vicino all'uscita della caverna: da destra entra la luce del giorno. L'acqua qui è agitata e infida, con mulinelli e schiuma. Un sentiero di sassi corre lungo la riva e, più avanti, gira subito dietro una curva stretta della roccia. In lontananza si sente il rombo di una cascata.
+```
+
+### [ ] `aragain-falls`: Cascate Aragain
+
+```
+Prossimo luogo: aragain-falls. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+In cima a un'enorme cascata alta centinaia di metri: chi guarda è sul bordo di roccia, all'aperto, e vede il fiume precipitare nel vuoto in una nuvola di spruzzi. Sotto, molto in basso, un canyon profondo. Sopra le cascate, verso sinistra, un bellissimo arcobaleno attraversa il cielo. Stessa luce e stessa palette di canyon-view.
+```
+
+### [ ] `on-rainbow`: Sull'arcobaleno
+
+```
+Prossimo luogo: on-rainbow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Chi guarda cammina sopra un arcobaleno solido, come un ponte di luce a fasce di colore, sospeso sopra le Cascate Aragain e il canyon profondo. Vista magnifica: la cascata che precipita, gli spruzzi, il canyon e la foresta in lontananza. L'arcobaleno si allunga davanti a chi guarda verso l'altra sponda. Atmosfera fiabesca, cielo leggermente velato come nelle altre scene all'aperto.
+```
+
+### [ ] `mountains`: Montagne
+
+```
+Prossimo luogo: mountains. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+La foresta di latifoglie e abeti si dirada e, dietro gli ultimi alberi, si alzano montagne altissime e invalicabili, ripide pareti di roccia grigia con la cima nella foschia. Nessun sentiero verso le montagne. Stessa foresta e stessa luce delle immagini forest-1 e clearing.
+```
+
+### [ ] `entrance-to-hades`: Ingresso degli Inferi
+
+```
+Prossimo luogo: entrance-to-hades. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Un enorme portale di pietra scura, scavato nella roccia di una grande caverna, con un'iscrizione incisa sopra l'arco, consumata e illeggibile. Il cancello di ferro è aperto. Oltre il cancello una desolazione grigia, illuminata da una luce spettrale verdastra, e ombre indistinte e trasparenti di spiriti che si agitano. Inquietante e solenne, ma non macabro: niente corpi in vista.
+```
+
+### [ ] `land-of-living-dead`: Terra dei Morti Viventi
+
+```
+Prossimo luogo: land-of-living-dead. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+Una vasta caverna desolata immersa in una luce spettrale verdastra, la stessa dell'immagine entrance-to-hades. Ombre trasparenti di anime perdute fluttuano nell'aria. In un angolo un mucchio di vecchi elmi, scudi rotti e ossa ingiallite, senza dettagli macabri. In fondo un passaggio esce verso l'oscurità.
+```
+
+### [ ] `stone-barrow`: Tumulo di pietra
+
+```
+Prossimo luogo: stone-barrow. Segui le regole di BRIEF.md. Stile pixel art anni '80 come l'immagine south-of-house di questa chat: pixel grandi e visibili, 16 colori, dithering, contorni neri. Non un'illustrazione dipinta. Formato 16:9. Luogo illuminato, non serve la lanterna.
+
+All'aperto, ai margini della foresta: un massiccio tumulo di pietre antiche, come una tomba preistorica coperta d'erba. Sul lato frontale un'enorme porta di pietra, aperta, e dentro solo buio profondo. Atmosfera solenne, di arrivo alla fine di un lungo viaggio. Stessa foresta e stessa luce di west-of-house.
+```
+
 Gli alias si aggiungono a `web/illustrazioni/alias.txt` quando l'immagine c'è (già fatti:
 `mirror-room-2` → `mirror-room-1`, `small-cave` → `tiny-cave`; `reservoir` e
 `reservoir-north` → `reservoir-south`, `in-stream` → `stream-view`). I prompt dei gruppi

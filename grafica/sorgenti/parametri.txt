@@ -46,3 +46,14 @@ river-1 luminosita=1.4   # già molto buia: schiarita come reservoir-south; con 
 river-2 colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come dam-base; Gemini scurisce già i bordi; vale per river-3 e river-4 (alias)
 white-cliffs-north colore.saturazione=1.0 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # scogliere bianche come river-2; vale anche per white-cliffs-south (alias)
 mine-1 colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # carbone e travi; Gemini scurisce già i bordi; vale per mine-2…mine-4 e dead-end-5 (alias)
+mine-entrance colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+squeeky-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+shaft-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+bat-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1; nel sorgente i pipistrelli (grigi) sono stati scuriti al 30%, se no a 16 colori si fondono con la roccia
+smelly-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+gas-room colore.contrasto=1.2 luminosita=1.2 lanterna=0.4   # gas verde: saturazione normale, se no il verde diventa fosforescente
+ladder-top colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1; vale anche per ladder-bottom (alias)
+timber-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+lower-shaft colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+machine-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
+slide-room colore.saturazione=1.2 colore.contrasto=1.2 luminosita=1.3 lanterna=0.4   # come mine-1
