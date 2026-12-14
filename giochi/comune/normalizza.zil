@@ -71,9 +71,10 @@
 
 "Pronomi attaccati: per ogni parola sconosciuta che finisce in -lo -la -li
  -le -ne, se il resto è un verbo (o un infinito senza la 'e' finale) si
- divide in verbo + IT."
+ divide in verbo + IT; con -mi in verbo + ME (dammi -> dai me)."
 
 <GLOBAL NORM-VERBO <>>
+<GLOBAL NORM-PRONOME <>>	;"IT (-lo -la...) o ME (-mi)"
 
 <ROUTINE ENCLITICHE (BUF LEX "AUX" (K 0) N PTR)
 	<REPEAT ()
@@ -93,10 +94,13 @@
 	<COND (<L? .SLEN 2> <RFALSE>)>
 	<SET C1 <GETB .BUF <+ .POS .SLEN>>>
 	<SET C2 <GETB .BUF <+ .POS .SLEN 1>>>
-	<COND (<NOT <OR <AND <EQUAL? .C1 108>			;"l"
+	<COND (<AND <EQUAL? .C1 109> <EQUAL? .C2 105>>		;"mi"
+	       <SETG NORM-PRONOME ,W?ME>)
+	      (<NOT <OR <AND <EQUAL? .C1 108>			;"l"
 			     <EQUAL? .C2 111 97 105 101>>	;"o a i e"
 			<AND <EQUAL? .C1 110> <EQUAL? .C2 101>>>>	;"ne"
-	       <RFALSE>)>
+	       <RFALSE>)
+	      (T <SETG NORM-PRONOME ,W?IT>)>
 	<REPEAT ()
 		<COND (<NOT <L? .I .SLEN>> <RETURN>)>
 		<PUTB ,NORM-BUF <+ .I 2> <GETB .BUF <+ .POS .I>>>
@@ -104,7 +108,12 @@
 	<COND (<CERCA-VERBO .SLEN> <RTRUE>)
 	      (<EQUAL? <GETB ,NORM-BUF <+ .SLEN 1>> 114>	;"...r: infinito"
 	       <PUTB ,NORM-BUF <+ .SLEN 2> 101>		;"+ e"
-	       <CERCA-VERBO <+ .SLEN 1>>)>>
+	       <CERCA-VERBO <+ .SLEN 1>>)
+	      (<AND <EQUAL? .SLEN 3>
+		    <EQUAL? <GETB ,NORM-BUF 4> .C1>>
+	       ;"consonante doppia dei monosillabi: dammi -> dai + me, dallo -> dai + it"
+	       <PUTB ,NORM-BUF 4 105>				;"i"
+	       <CERCA-VERBO 3>)>>
 
 <ROUTINE CERCA-VERBO (LEN "AUX" W)
 	<PUTB ,NORM-BUF 0 ,NORM-MAX>
@@ -134,7 +143,7 @@
 	<SET POS <GETB .SRC 3>>
 	<PUT .SRC 0 ,NORM-VERBO>
 	<PUTB .SRC 2 <- .LEN 2>>
-	<PUT .DST 0 ,W?IT>
+	<PUT .DST 0 ,NORM-PRONOME>
 	<PUTB .DST 2 2>
 	<PUTB .DST 3 <+ .POS <- .LEN 2>>>
 	<PUTB .LEX 1 <+ .N 1>>>
@@ -221,9 +230,24 @@
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?ON>)
 		      (<AND <DI? .W>
 			    <NOT <ZERO? .NW>>
+			    <TIPO? .PW ,PS?OBJECT>
+			    <EQUAL? <AZIONE-PRIMA .LEX .K> ,ACT?FILL>>
+		       <PUT .LEX <+ 1 <* .K 2>> ,W?WITH>)	;"riempi X d'acqua"
+		      (<AND <DI? .W>
+			    <NOT <ZERO? .NW>>
 			    <TIPO? .PW ,PS?OBJECT>>
 		       <SCAMBIA-DI .LEX .K>)>
 		<SET K <+ .K 1>>>>
+
+;"L'azione del verbo più vicino prima della voce K (0 se non c'è)."
+<ROUTINE AZIONE-PRIMA (LEX K "AUX" W)
+	<REPEAT ()
+		<SET K <- .K 1>>
+		<COND (<L? .K 0> <RFALSE>)>
+		<SET W <GET .LEX <+ 1 <* .K 2>>>>
+		<COND (<EQUAL? .W ,W?COMMA> <RFALSE>)
+		      (<TIPO? .W ,PS?VERB>
+		       <RETURN <WT? .W ,PS?VERB ,P1?VERB>>)>>>
 
 <ROUTINE TIPO? (W PS)
 	<COND (<ZERO? .W> <RFALSE>)

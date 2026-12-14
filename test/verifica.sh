@@ -51,7 +51,7 @@ fi
 # "is", Zork II (che chiude da solo la partita) con "would be".
 case "$GIOCO" in zork2) MAX=400 ;; *) MAX=350 ;; esac
 grep -q -e "Your score \(is\|would be\) $MAX (total of $MAX points)" \
-        -e "punteggio è $MAX (su un totale di $MAX punti)" "$DIR/uscita.txt" \
+        -e "punteggio \(è\|sarebbe\) $MAX (su un totale di $MAX punti)" "$DIR/uscita.txt" \
   || { echo "ERRORE: la soluzione non arriva a $MAX punti"; exit 1; }
 diff -u "$ATTESO" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
