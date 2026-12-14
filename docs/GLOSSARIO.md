@@ -55,6 +55,9 @@
 | zorkmid | zorkmid | moneta, invariato |
 | Flood Control Dam #3 | Diga di Contenimento n. 3 | |
 | Wizard of Frobozz | Stregone di Frobozz | |
+| Volcano Gnome / Gnome of Zurich | Gnomo del Vulcano / Gnomo di Zurigo | "lo Gnomo" |
+| crystal sphere (palantir) | palantir (m.) | Zork II: il nome si tiene (rimanda al Signore degli Anelli); "il palantir rosso" |
+| Frobozz Magic Grue Repellent | Repellente Magico per Grue Frobozz | |
 | Dungeon Master | Signore del Sotterraneo | provvisorio |
 | It is pitch black. | È buio pesto. | |
 | Time passes... | Il tempo passa... | |
@@ -155,6 +158,110 @@ Altri nomi: Fiume Frigido (Frigid River), Bianche Scogliere (White Cliffs),
 Monti Testapiatta, Grande Canyon, Cascate Aragain, Diga di Contenimento n. 3 (DC#3),
 Terra dei Morti Viventi, Tumulo di pietra. Comando per la Stanza del frastuono: ECO (o ECHO).
 
+## Stanze di Zork II
+
+| Inglese | Italiano |
+|---------|----------|
+| Inside the Barrow | Dentro il tumulo |
+| Narrow Tunnel | Galleria stretta |
+| Foot Bridge | Passerella |
+| Great Cavern | Grande caverna |
+| Shallow Ford | Guado basso |
+| Dark Tunnel | Galleria buia |
+| North End of Garden | Giardino, lato nord |
+| Gazebo | Gazebo |
+| Formal Garden | Giardino all'italiana |
+| Topiary | Siepi scolpite |
+| Path Near Stream | Sentiero lungo il torrente |
+| Marble Hall | Salone di marmo |
+| Deep Ford | Guado profondo |
+| Ledge in Ravine | Sporgenza nella gola |
+| End of Ledge | Fine della sporgenza |
+| Dragon Room | Stanza del drago |
+| Dragon's Lair | Tana del drago |
+| Fresco Room | Stanza degli affreschi |
+| Stone Bridge | Ponte di pietra |
+| Cool Room | Stanza fresca |
+| Ice Room | Stanza del ghiaccio |
+| Lava Tube | Condotto lavico |
+| Cobwebby Corridor | Corridoio delle ragnatele |
+| Room 8 | Stanza 8 |
+| Menhir Room | Stanza del menhir |
+| Kennel | Canile |
+| Stairway | Scalinata |
+| Oddly-angled Room | Stanza dagli angoli strani |
+| Cerberus Room | Stanza di Cerbero |
+| Crypt Anteroom | Anticamera della cripta |
+| Crypt | Cripta |
+| Landing | Pianerottolo |
+| Guarded Room | Stanza sorvegliata |
+| Wizard's Workshop | Laboratorio dello Stregone |
+| Wizard's Workroom | Stanza di lavoro dello Stregone |
+| Trophy Room | Sala dei trofei |
+| Pentagram Room | Stanza del pentacolo |
+| Aquarium Room | Stanza dell'acquario |
+| Murky Room | Stanza torbida |
+| Wizard's Quarters | Alloggi dello Stregone |
+| Carousel Room | Stanza della giostra |
+| Riddle Room | Stanza dell'indovinello |
+| Pearl Room | Stanza della perla |
+| Volcano Bottom | Fondo del vulcano |
+| Volcano Core | Cuore del vulcano |
+| Volcano Near Small Ledge | Vulcano presso la sporgenza piccola |
+| Volcano by Viewing Ledge | Vulcano presso il belvedere |
+| Volcano Near Wide Ledge | Vulcano presso la sporgenza larga |
+| Narrow Ledge | Sporgenza stretta |
+| Library | Biblioteca |
+| Volcano View | Vista sul vulcano |
+| Wide Ledge | Sporgenza larga |
+| Dusty Room | Stanza polverosa |
+| Lava Room | Stanza della lava |
+| Low Room | Stanza bassa |
+| Machine Room | Sala macchine |
+| Dingy Closet | Sgabuzzino sudicio |
+| Cage | Gabbia |
+| Top of Well | Cima del pozzo |
+| Circular Room | Stanza circolare |
+| Tea Room | Sala da tè |
+| Posts Room | Stanza dei pali |
+| Pool Room | Stanza della pozza |
+| Bank Entrance | Ingresso della banca |
+| West Teller's Room | Sportello ovest |
+| East Teller's Room | Sportello est |
+| West Viewing Room | Sala consultazione ovest |
+| East Viewing Room | Sala consultazione est |
+| Small Room | Stanzetta |
+| Vault | Caveau |
+| Safety Depository | Deposito di sicurezza |
+| Chairman's Office | Ufficio del presidente |
+| Dreary Room | Stanza tetra |
+| Tiny Room | Stanzino |
+| Room of Red Mist | Stanza della nebbia rossa |
+| Room of Blue Mist | Stanza della nebbia blu |
+| Room of White Mist | Stanza della nebbia bianca |
+| Room of Black Mist | Stanza della nebbia nera |
+
+## Incantesimi dello Stregone (Zork II)
+
+Sempre con la F iniziale, come nell'originale. Sono anche parole che il giocatore
+dice (di' "fluttua").
+
+| Inglese | Effetto | Italiano |
+|---|---|---|
+| Feeble | debolezza | Fiacca |
+| Fumble | ti cadono le cose | Frolla (mani di pastafrolla) |
+| Fear | paura | Fifa |
+| Filch | furto | Frega |
+| Freeze | paralisi | Fermo |
+| Fall | cadute | Frana |
+| Ferment | ubriachezza | Fiasco |
+| Fierce | furia | Feroce |
+| Float | levitazione | Fluttua |
+| Fireproof | immunità al fuoco | Fiammifugo |
+| Fence | recinto invisibile | Fossato |
+| Fantasize | visioni | Fantastica |
+| Fry / Fluoresce / Fudge | esclamazioni | Friggi / Fluoresci / Fondente |
+
 ## Nomi propri
 
 Dal manuale italiano di Zork I. Il manuale stesso non va copiato (è materiale
@@ -167,6 +274,7 @@ Infocom/Activision): da lì prendiamo solo i nomi.
 | Flathead Mountains | Monti Testapiatta | |
 | Flathead Ocean | Oceano Testapiatta | Zork II/III |
 | Flatheadia | Testapiattopoli | |
+| J. Pierpont Flathead | J. Pierpont Testapiatta | Zork II, il ritratto |
 | Great Sea | Grande Mare | |
 | Duncanthrax the Bellicose | Duncanthrax il Bellicoso | |
 | Belwit the Flat / Frobwit the Flatter | Belwit il Piatto / Frobwit il Piattissimo | |
@@ -331,3 +439,144 @@ stampa (DESC) si decide con la traduzione dei testi, passo 6.
 | you | stesso |  |
 | cretin | avventuriero |  |
 | passage | sentiero, passaggio, pista | foresta, stretto, lungo, tortuoso |
+
+## Oggetti di Zork II: parole per il parser
+
+In `2dungeon.zil`, come per Zork I. La DESC italiana è quella che il gioco stampa;
+i messaggi intorno sono ancora in inglese fino alla traduzione dei testi.
+
+| Oggetto (DESC originale) | DESC italiana | Nomi | Aggettivi |
+|--------------------------|---------------|------|-----------|
+| stream | torrente | torrente, ruscello | piccolo |
+| chasm | baratro | baratro, abisso, burrone | profondo |
+| mosses | muschi | muschio, muschi | luminoso, luminosi, fosforescente, fosforescenti |
+| roses | rose | rose, roseto, cespuglio, pergolato |  |
+| bridge | ponte | ponte | pietra, legno, traballante |
+| tunnel | tunnel | galleria, cunicolo, passaggio | buio, buia, fumoso, fumosa |
+| east wall | parete est | muro, parete | est, orientale |
+| south wall | parete sud | muro, parete | sud, meridionale |
+| west wall | parete ovest | muro, parete | ovest, occidentale |
+| north wall | parete nord | muro, parete | nord, settentrionale |
+| wish | desiderio | desiderio, benedizione |  |
+| well | pozzo | pozzo | magico |
+| unicorn | unicorno | unicorno | bello, bianco |
+| unicorn | unicorno | unicorno, animale | bello, bianco |
+| hedge | siepe | siepe, siepi |  |
+| rotten wooden chest | baule di legno marcio | baule, cassa, forziere | legno, vecchio, marcio |
+| golden dragon statuette | statuetta di drago d'oro | statuetta, drago, tesoro | oro |
+| huge red dragon | enorme drago rosso | drago | rosso, enorme |
+| huge dead dragon | enorme drago morto | drago, carcassa | rosso, enorme, morto |
+| beautiful princess | bella principessa | principessa, donna, dama, ragazza | bella, giovane |
+| door partly covered in cobwebs | porta coperta di ragnatele | porta | ragnatele, quercia, legno |
+| enormous menhir | enorme menhir | menhir, masso, pietra, roccia, monolite | enorme, pesante, gigantesco |
+| gigantic dog collar | gigantesco collare da cane | collare, tesoro | enorme, gigante, gigantesco, cane |
+| wooden club | clava di legno | clava, mazza, bastone | legno, baseball |
+| diamond shaped window | finestra a forma di diamante | finestra | luminosa, diamante, rombo |
+| three-headed dog | cane a tre teste | cerbero, cane, mastino, mostro | enorme, gigante, tre, tricefalo |
+| set of poled heads | teste sui pali | teste, testa, pali, palo |  |
+| marble crypt | cripta di marmo | cripta, tomba, sepolcro | marmo |
+| crypt door | porta della cripta | porta | cripta, nord |
+| secret door | porta segreta | porta, lettera | sud, segreta |
+| lizard | lucertola | lucertola, guardiano, custode, testa | brutta, cattiva |
+| arcane item | oggetto arcano | alambicco, pergamena, pergamene, candele, coltelli | cera, piccoli, piccole |
+| Wizard's workbench | banco da lavoro dello Stregone | banco, tavolo | lavoro, pesante, legno, stregone |
+| ruby stand | supporto di rubino | supporto, supporti | cristallo, rubino |
+| sapphire stand | supporto di zaffiro | supporto, supporti | cristallo, zaffiro |
+| diamond stand | supporto di diamante | supporto, supporti | diamante, cristallo |
+| black obsidian stand | supporto di ossidiana nera | supporto, supporti | ossidiana, nero, cristallo, strano |
+| black crystal sphere | palantir nero | sfera, palla | cristallo, strano, strana, nero, nera |
+| degree | diploma | diploma, laurea |  |
+| set of used wands | bacchette usate | bacchette, bacchetta, rastrelliera, serie | consumate, usate |
+| nicked swords | spade scheggiate | spada, spade | spuntate, scheggiate |
+| small bottles | bottigliette | bottiglia, bottiglie, bottigliette | piccole |
+| warning label | etichetta di avvertenza | etichetta, avviso | avvertenza |
+| Wizard's trophy cabinet | teca dei trofei dello Stregone | teca, vetrina, armadio | trofei, stregone |
+| smashed trophy cabinet | teca dei trofei in frantumi | teca, vetrina, armadio | rotta, frantumata, trofei, stregone |
+| pentagram | pentacolo | pentacolo, pentagramma, stella, cerchio | grande, gesso, nero |
+| aquarium | acquario | acquario, vetro, vasca | enorme |
+| clear crystal sphere | palantir trasparente | sfera, palla | cristallo, bianco, bianca, trasparente, limpido, limpida |
+| baby sea serpent | piccolo serpente marino | serpente, serpentello | piccolo, cucciolo, marino |
+| dead sea serpent | serpente marino morto | serpente, serpentello | morto, piccolo, marino |
+| stone door | porta di pietra | porta | grande, pietra |
+| matchbook | bustina di fiammiferi | fiammiferi, fiammifero, bustina |  |
+| Volcano Gnome | Gnomo del Vulcano | gnomo | vulcano |
+| basket | cesta | mongolfiera, pallone, cesta, cesto | vimini |
+| blue label | etichetta blu | etichetta | blu, azzurra |
+| box | scatola | scatola, cassaforte, cassa | acciaio, arrugginita |
+| braided wire | cavo intrecciato | cavo, filo, corda | intrecciato |
+| brick | mattone | mattone | quadrato, argilla |
+| debris from an explosion | detriti di un'esplosione |  |  |
+| broken balloon | mongolfiera distrutta | mongolfiera, pallone, cesta | rotta, distrutta |
+| round button | pulsante rotondo | pulsante, bottone | rotondo |
+| square button | pulsante quadrato | pulsante, bottone | quadrato |
+| triangular button | pulsante triangolare | pulsante, bottone | triangolare |
+| card | biglietto | biglietto, cartoncino |  |
+| cloth bag | sacco di stoffa | sacco, sacchetto, borsa | stoffa, tela |
+| gaudy crown | corona pacchiana | corona, tesoro | pacchiana, vistosa |
+| red crystal sphere | palantir rosso | sfera, palla | cristallo, rosso, rossa |
+| fancy violin | violino pregiato | violino, stradivari | pregiato |
+| glacier | ghiacciaio | ghiacciaio, ghiaccio, massa | freddo, gelato |
+| stoppered glass flask filled with liquid | ampolla di vetro tappata, piena di liquido | ampolla, fiala, boccetta | vetro |
+| green piece of paper | foglio di carta verde | foglio, pezzo, carta, istruzioni | verde |
+| hole | buco | buco, foro, fessura |  |
+| hook | gancio | gancio | piccolo |
+| lamp | lanterna d'ottone | lanterna, lampada, luce | ottone |
+| broken brass lantern | lanterna d'ottone rotta | lanterna, lampada, luce | rotta, ottone |
+| large oblong table | grande tavolo oblungo | tavolo, tavola | grande, oblungo, rettangolare |
+| mangled cage | gabbia contorta | gabbia | contorta, acciaio, distrutta |
+| pearl necklace | collana di perle | collana, perle, tesoro |  |
+| cake frosted with green letters | torta glassata con lettere verdi | torta, tortina, torte, glassa, lettera, lettere | verde, verdi, glassata |
+| cake frosted with blue letters | torta glassata con lettere blu | torta, tortina, torte, glassa, lettera, lettere | blu, glassata |
+| cake frosted with orange letters | torta glassata con lettere arancioni | torta, tortina, torte, glassa, lettera, lettere | arancione, arancioni, glassata |
+| cake frosted with red letters | torta glassata con lettere rosse | torta, tortina, torte, glassa, lettera, lettere | rossa, rosse, glassata |
+| leak | perdita | perdita, falla | grande |
+| pool of tears | pozza di lacrime | pozza, lacrime | grande |
+| priceless zorkmid | zorkmid inestimabile | moneta, zorkmid, oro, tesoro | oro, inestimabile, preziosa |
+| Flathead stamp | francobollo Testapiatta | francobollo, tesoro | testapiatta |
+| green book | libro verde | libro, copertina, libri | verde, elegante, pelle |
+| blue book | libro blu | libro, copertina, libri | blu |
+| white book | libro bianco | libro, copertina, libri | bianco, lucido |
+| purple book | libro viola | libro, libri | viola |
+| receptacle | recipiente | recipiente, contenitore | metallo |
+| green piece of paper | robot |  |  |
+| ruby | rubino | rubino, tesoro | enorme |
+| steel box | scatola d'acciaio | scatola, cassetta | acciaio, ammaccata |
+| solid steel cage | solida gabbia d'acciaio | gabbia | acciaio, solida |
+| package of candy | pacchetto di dolci | pacchetto, dolci, cavallette, tesoro | candite, rare |
+| wall with etchings | parete con incisioni | incisioni, muro, parete |  |
+| black string | spago nero | spago, filo, cordino, miccia, rotolo | nero, sottile |
+| wooden bucket | secchio di legno | secchio | legno |
+| group of wooden posts | pali di legno | pali, palo | legno |
+| stack of zorkmid bills | mazzetta di banconote in zorkmid | banconote, mazzetta, pila, soldi, denaro, tesoro | ordinata, zorkmid |
+| portrait of J. Pierpont Flathead | ritratto di J. Pierpont Testapiatta | ritratto, quadro, dipinto, tesoro | testapiatta |
+| bank brochure | opuscolo della banca | opuscolo, depliant, foglio | banca, piccolo, consumato |
+| large stone cube | grande cubo di pietra | cubo, caveau, lettera | pietra, grande |
+| shimmering curtain of light | cortina di luce scintillante | cortina, tenda, luce | scintillante |
+| Gnome of Zurich | Gnomo di Zurigo | gnomo, zurigo | zurigo |
+| safety deposit box | cassetta di sicurezza | cassetta | sicurezza, deposito |
+| door made of oak | porta di quercia | porta | legno, quercia |
+| barred window | finestra con le sbarre | finestra, inferriata | sbarrata |
+| metal lid | coperchio di metallo | coperchio | metallo |
+| table | tavolo | tavolo, tavola | polveroso, legno |
+| narrow crack | crepa stretta | crepa, fessura | stretta |
+| keyhole | buco della serratura | serratura, toppa, buco |  |
+| letter opener | tagliacarte | tagliacarte |  |
+| rusty iron key | chiave di ferro arrugginita | chiave | ferro, arrugginita |
+| blue crystal sphere | palantir blu | sfera, palla | cristallo, blu, azzurro, azzurra |
+| gazebo | gazebo | struttura | legno |
+| table | tavolo | tavolo, tavola, tavolino |  |
+| newspaper | giornale | giornale, quotidiano |  |
+| place mat | tovaglietta | tovaglietta |  |
+| china teapot | teiera di porcellana | teiera | porcellana |
+| quantity of salty water | acqua salata | acqua, liquido | salata |
+| delicate gold key | delicata chiave d'oro | chiave, chiavetta, tesoro | delicata, oro |
+| ribbon | nastro | nastro | velluto, raso |
+| roses | rosa perfetta | rosa | bella, rossa, perfetta |
+| demon | demone | demone, diavolo, genio |  |
+| Wizard's trophy cabinet | Stregone di Frobozz | stregone, mago, uomo | strano, piccolo, vecchio |
+| Wizard's magic wand | bacchetta magica dello Stregone | bacchetta | magica |
+| elvish sword | spada elfica | spada, lama | elfica, vecchia, antica |
+| Frobozz Magic Grue Repellent | Repellente Magico per Grue Frobozz | repellente, bomboletta, spray | magico |
+| sphere | palantir | sfera, palantir | rosso, rossa, blu, bianco, bianca, cristallo |
+| footpad | brigante | brigante |  |
+| compass | bussola | bussola |  |
