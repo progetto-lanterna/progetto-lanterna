@@ -1130,7 +1130,7 @@ Nella porta è incastonata una testa di lucertola dall'aria cattiva, con denti a
 Il guardiano divora avidamente i dolci, confezione compresa. (Le cavallette sembrano piacergli in modo particolare.) Poi si calma e chiude gli occhi. (È noto che le lucertole dormono a lungo mentre digeriscono.)
 
 >unlock door with gold key
-La chiave gira e il catenaccio scatta. La porta è aperta.
+La chiave gira e il catenaccio scatta. Ora la porta non è più chiusa a chiave.
 
 >open door
 La porta si apre scricchiolando.
