@@ -7,6 +7,7 @@ Tutto è disegnato qui, pixel per pixel: la lanterna e un font 5x7 nostro.
 - scritta.svg    «PROGETTO LANTERNA», una sola tinta: la pagina la usa come
                  maschera CSS, così prende il colore del tema
 - zork1.svg      il titolo «ZORK I», anche questo come maschera
+- zork2.svg      il titolo «ZORK II», idem (più i titoli di piattaforma .txt)
 """
 from pathlib import Path
 
@@ -100,7 +101,7 @@ COLORI_LANTERNA = {
 }
 
 # Il titolo: font in grassetto, a pixel doppi.
-TITOLO_ZORK1 = ingrandisci(grassetto(scritta("ZORK I", 2)), 2)
+TITOLI = {"zork1": "ZORK I", "zork2": "ZORK II"}
 
 
 # ---- titoli «di piattaforma» ---------------------------------------------------
@@ -137,8 +138,11 @@ if __name__ == "__main__":
     (QUI / "scritta.svg").write_text(
         svg(scritta("PROGETTO LANTERNA"), {'1': "#000"}, scala=2), encoding="utf-8")
     # Il titolo; l'ombra la aggiunge il CSS, con un secondo livello spostato.
-    (QUI / "zork1.svg").write_text(svg(TITOLO_ZORK1, {'1': "#000"}, scala=5), encoding="utf-8")
-    # Titoli di piattaforma.
-    (QUI / "zork1-blocchi.txt").write_text(mezzi_blocchi(grassetto(scritta("ZORK I", 2))), encoding="utf-8")
-    (QUI / "zork1-dos.txt").write_text(blocchi_dos(scritta("ZORK I", 2)), encoding="utf-8")
+    for gioco, nome in TITOLI.items():
+        righe = scritta(nome, 2)
+        (QUI / f"{gioco}.svg").write_text(
+            svg(ingrandisci(grassetto(righe), 2), {'1': "#000"}, scala=5), encoding="utf-8")
+        # Titoli di piattaforma.
+        (QUI / f"{gioco}-blocchi.txt").write_text(mezzi_blocchi(grassetto(righe)), encoding="utf-8")
+        (QUI / f"{gioco}-dos.txt").write_text(blocchi_dos(righe), encoding="utf-8")
     print("ok")

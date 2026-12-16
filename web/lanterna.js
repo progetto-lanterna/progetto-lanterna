@@ -74,7 +74,7 @@ function stampa(s, classe) {
 const STILI = [[1, "s-inv"], [2, "s-gr"], [4, "s-cor"], [8, "s-fisso"]];
 
 // Giochi con il titolo in pixel art (web/grafica/<gioco>.svg).
-const TITOLI = { zork1: "ZORK I" };
+const TITOLI = { zork1: "ZORK I", zork2: "ZORK II" };
 let titolo = null;   // il riquadro del titolo, in attesa del sottotitolo
 
 // Il titolo fatto di # (testo a spaziatura fissa, stile 8) diventa un titolo
@@ -88,6 +88,7 @@ let titolo = null;   // il riquadro del titolo, in attesa del sottotitolo
 function mostraTitolo(originale) {
   const d = document.createElement("div");
   d.className = "titolo-gioco";
+  d.dataset.gioco = GIOCO;   // il CSS adatta le misure (ZORK II è più largo)
   d.setAttribute("role", "img");
   d.setAttribute("aria-label", TITOLI[GIOCO]);
   // Tutto su una riga: #testo è pre-wrap e gli a capo si vedrebbero.

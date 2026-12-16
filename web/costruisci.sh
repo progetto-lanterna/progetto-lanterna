@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
-GIOCHI="zork1"
+GIOCHI="zork1 zork2"
 # Su Windows il primo "python" può essere l'alias del Microsoft Store, che non
 # funziona: si prende il primo che parte davvero.
 PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/dev/null && { command -v "$p"; break; }; done)
@@ -43,13 +43,16 @@ for G in $GIOCHI; do
   # Le posizioni dei luoghi (web/mappe/<gioco>.txt) e i suggerimenti
   # (web/aiuti/<gioco>.txt) indicano i luoghi per nome ZIL: diventano numeri di
   # oggetto, cioè l'ordine delle .OBJECT nel file di dati di ZILF.
-  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" web/illustrazioni > "dist/giochi/$G.json"
+  # Le illustrazioni in web/illustrazioni sono per ora tutte di Zork I.
+  ILL=web/illustrazioni; [ "$G" = zork1 ] || ILL=nessuna
+  "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" "$ILL" > "dist/giochi/$G.json"
 
   # Ogni gioco è un'app installabile a sé, che si apre sul gioco: /zork1/ con la
   # pagina (da gioca.html, con <base> alla radice così i percorsi restano quelli),
   # il manifest (da gioco.webmanifest) e il service worker (più sotto).
   case $G in
     zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
+    zork2) NOME="Zork II: Lo Stregone di Frobozz"; BREVE="Zork II" ;;
     *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
   esac
   # Titolo e descrizione della pagina di gioco: dicono che lì si gioca, per
@@ -64,6 +67,8 @@ for G in $GIOCHI; do
       -e "s#gioca.html?gioco=zork1#$G/#g" \
       -e "s#^<title>.*</title>#<title>$TITOLO</title>#" \
       -e "s#^<meta name=\"description\" content=\"[^\"]*\">#<meta name=\"description\" content=\"$DESCRIZIONE\">#" \
+      -e "s#^<meta property=\"og:title\" content=\"[^\"]*\">#<meta property=\"og:title\" content=\"$NOME, in italiano\">#" \
+      -e "s#^<meta property=\"og:description\" content=\"[^\"]*\">#<meta property=\"og:description\" content=\"Gioca a $BREVE in italiano nel browser, su telefono e tablet. Gratis.\">#" \
       -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
       -e "s#grafica/icone/apple-touch-icon.png#grafica/icone/$G-apple-touch-icon.png#" \
       web/gioca.html > "dist/$G/index.html"

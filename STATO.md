@@ -2,6 +2,47 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 16/12/2026: Zork II, mappa, suggerimenti, «apri con la chiave» (ramo `zork2`, locale)
+
+- **Mappa** (`web/mappe/zork2.txt`): tutti gli 86 luoghi in un blocco solo, nomi
+  italiani nei commenti. A mano:
+  - vulcano: Stanza della lava a ovest del ghiaccio, Fondo del vulcano sotto; la
+    colonna della mongolfiera (VAIR-1..4) a ovest del fondo, le sporgenze a ovest
+    della colonna con Biblioteca e Stanza polverosa a sud; Condotto lavico,
+    Corridoio delle ragnatele e blocco dello Stregone spostati di una colonna;
+  - banca: Stanzetta sopra il Deposito, Caveau accanto (ci si arriva dal Deposito
+    attraversando la cortina, non dalla Stanzetta); Ufficio un po' storto;
+  - pozzo: Cima accanto al fondo, poi Sala da tè, Stanza bassa, Sala macchine,
+    Sgabuzzino e Gabbia; Pali e Pozza a est della sala da tè;
+  - stanze della nebbia (dopo la morte) in fila accanto al Tumulo, dove si torna.
+  Restano storti i passaggi già storti nel gioco e due inevitabili (Stanza bassa ->
+  Sala macchine, Sportello est -> Deposito): escono tratteggiati con l'etichetta.
+- **Suggerimenti** (`web/aiuti/zork2.txt`): 34 domande, dal tumulo alla cripta, più
+  Stregone e morte. Comandi presi dalla soluzione italiana.
+  - Stanze dagli angoli strani = campo da baseball (la clava è una mazza, lo
+    Stregone parla di «basi»): il primo passo è a caso; quando la finestrella è
+    «fioca e tremolante» si va SE, NE, NO, SO, poi alla scalinata e GIÙ.
+  - Banca: la cortina porta dove dice la direzione con cui si è entrati nel
+    Deposito; nel caveau non si resta (allo scadere del tempo si muore).
+- **Stile della mappa per Zork II**: scelta la variante «ombra a blocchi» (riquadri
+  squadrati, bordo chiaro, ombra piena spostata come i menu; sul luogo attuale
+  l'ombra prende il colore del testo). `creaMappa(svg, fisse, stile)` in
+  `web/mappa.js`, attivata in `web/lanterna.js` solo per `zork2`; regole
+  `#mappa.m-ombra` in `web/stile.css`. Zork I resta com'era. Pagina di confronto
+  delle cinque varianti: artifact «Stili mappa Zork II».
+- **«Apri la porta con la chiave»** ora sblocca e apre: `PRE-APRI-CON` in
+  `italiano.zil` (solo v5), attaccata a tutte le SYNTAX di V-OPEN in `gsyntax.zil`
+  (ZILF prende la preazione dalla prima SYNTAX del verbo: messa solo su OPEN ... WITH
+  non partiva). Scatta solo se l'oggetto «con» ha KEY fra i sinonimi e quello da
+  aprire è chiuso. Provato su porta dello stanzino e porta della lucertola.
+  Corretto anche «The door is unlocked» (era «La porta è aperta»). v3 identiche,
+  test di Zork I e II verdi.
+- **Prova locale**: `dist/zork2/` (pagina di Zork I con `data-gioco="zork2"`),
+  `dist/giochi/zork2.z5` e `.json`, compilati a mano; `dist/` non va su git e
+  `costruisci.sh` ha ancora solo Zork I.
+- **Prossimo**: Zork II in `costruisci.sh` (nome, titolo, pagina, manifest),
+  illustrazioni, voce del Diario del 16/12, pubblicazione quando lo dice Cristian.
+
 ## 14/12/2026: inizia Zork II (ramo `zork2`, solo locale)
 
 - **Ramo `zork2`** creato da `main`, non pubblicato. Nel Diario del sito la prima data
@@ -62,7 +103,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   - «riempi X d'acqua»: dopo RIEMPI il «di» diventa WITH (`AZIONE-PRIMA`);
   - Zork II v5: attraversare la cortina o le pareti del deposito = passarci
     attraverso (`V-CROSS`).
-  Da fare: «apri la porta con la chiave» non sblocca (in soluzione c'è «sblocca»).
+  Da fare: «apri la porta con la chiave» non sblocca (in soluzione c'è «sblocca»).  [Fatto il 16/12.]
 - **Prossimo**: mappa (`web/mappe/zork2.txt`) e suggerimenti (`web/aiuti/zork2.txt`).
 
 ## 13/12/2026: Zork I tutto illustrato, Facebook, mappa per partita
