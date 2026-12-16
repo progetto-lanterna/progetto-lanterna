@@ -2988,7 +2988,7 @@ key, though. It grins maniacally."> CR>)
 		      (<EQUAL? ,PRSI ,GOLD-KEY>
 		       <SETG WIZ-DOOR-FLAG T>
 		       <TELL
-%<TRAD "La chiave gira e il catenaccio scatta. La porta è aperta." "The key turns and the bolt clicks. The door is unlocked."> CR>)
+%<TRAD "La chiave gira e il catenaccio scatta. Ora la porta non è più chiusa a chiave." "The key turns and the bolt clicks. The door is unlocked."> CR>)
 		      (T
 		       <SETG WIZ-DOOR-FLAG <>>
 		       <TELL %<TRAD "Con quello non si apre." "That won't unlock it."> CR>)>)
