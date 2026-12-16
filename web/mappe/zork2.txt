@@ -1,91 +1,93 @@
 # Progetto Lanterna: posizioni dei luoghi di Zork II sulla mappa.
 # NOME X Y  (griglia; X cresce verso est, Y verso sud).
-# BOZZA calcolata da web/mappe/disponi.py: il blocco principale è buono; i luoghi
-# raggiunti solo con routine speciali (stanza del magnete, palantir, gabbia, vault...)
-# sono finiti lontano e vanno sistemati a mano durante la traduzione.
-INSIDE-BARROW 13 1  # Inside the Barrow
-NARROW-TUNNEL 13 2  # Narrow Tunnel
-FOOT-BRIDGE 13 3  # Foot Bridge
-GREAT-CAVERN 12 4  # Great Cavern
-SHALLOW-FORD 12 5  # Shallow Ford
-DARK-TUNNEL 11 6  # Dark Tunnel
-GARDEN-NORTH 12 7  # North End of Garden
-GAZEBO-ROOM 13 7  # Gazebo
-FORMAL-GARDEN 11 7  # Formal Garden
-TOPIARY-ROOM 10 8  # Topiary
-STREAM-PATH 10 7  # Path Near Stream
-MARBLE-HALL 9 7  # Marble Hall
-DEEP-FORD 9 6  # Deep Ford
-RAVINE-LEDGE 10 5  # Ledge in Ravine
-LEDGE-TUNNEL 9 5  # End of Ledge
-DRAGON-ROOM 8 5  # Dragon Room
-DRAGON-LAIR 8 4  # Dragon's Lair
-FRESCO-ROOM 7 5  # Fresco Room
-STONE-BRIDGE 8 6  # Stone Bridge
-COOL-ROOM 8 7  # Cool Room
-GLACIER-ROOM 7 7  # Ice Room
-LAVA-TUBE 6 8  # Lava Tube
-COBWEBBY-CORRIDOR 6 9  # Cobwebby Corridor
-ROOM-8 8 8  # Room 8
-MENHIR-ROOM 9 9  # Menhir Room
-KENNEL 8 10  # Kennel
-STAIRWAY-TOP 9 10  # Stairway
-DIAMOND-1 10 10  # Oddly-angled Room
-DIAMOND-2 11 10  # Oddly-angled Room
-DIAMOND-3 12 10  # Oddly-angled Room
-DIAMOND-4 10 11  # Oddly-angled Room
-DIAMOND-5 11 11  # Oddly-angled Room
-DIAMOND-6 12 11  # Oddly-angled Room
-DIAMOND-7 10 12  # Oddly-angled Room
-DIAMOND-8 11 12  # Oddly-angled Room
-DIAMOND-9 12 12  # Oddly-angled Room
-CERBERUS-ROOM 14 11  # Cerberus Room
-CRYPT-ANTEROOM 15 11  # Crypt Anteroom
-CRYPT-ROOM 15 12  # Crypt
-ZORK3 15 13  # Landing
-GUARDIAN-ROOM 5 10  # Guarded Room
-WIZARDS-WORKSHOP 5 11  # Wizard's Workshop
-WORKBENCH-ROOM 4 11  # Wizard's Workroom
-TROPHY-ROOM 5 12  # Trophy Room
-PENTAGRAM-ROOM 4 12  # Pentagram Room
-AQUARIUM-ROOM 3 11  # Aquarium Room
-IN-AQUARIUM 2 11  # Murky Room
-WIZARDS-QUARTERS 3 12  # Wizard's Quarters
-CAROUSEL-ROOM 9 8  # Carousel Room
-RIDDLE-ROOM 10 9  # Riddle Room
-PEARL-ROOM 11 9  # Pearl Room
-VOLCANO-BOTTOM 7 13  # Volcano Bottom
-VAIR-1 11 0  # Volcano Core
-VAIR-2 10 14  # Volcano Near Small Ledge
-VAIR-3 0 4  # Volcano by Viewing Ledge
-VAIR-4 9 13  # Volcano Near Wide Ledge
-LEDGE-1 9 14  # Narrow Ledge
-LIBRARY 9 15  # Library
-VOLCANO-VIEW 5 8  # Volcano View
-LEDGE-2 8 13  # Wide Ledge
-SAFE-ROOM 8 14  # Dusty Room
-LAVA-ROOM 7 12  # Lava Room
-MAGNET-ROOM 43 51  # Low Room
-MACHINE-ROOM 44 50  # Machine Room
-CAGE-ROOM 44 51  # Dingy Closet
-IN-CAGE 23 16  # Cage
-WELL-TOP 43 52  # Top of Well
-WELL-BOTTOM 12 9  # Circular Room
-TEA-ROOM 44 52  # Tea Room
-POSTS-ROOM 62 28  # Posts Room
-POOL-ROOM 63 28  # Pool Room
-BANK-ENTRANCE 6 5  # Bank Entrance
-TELLER-WEST 5 4  # West Teller's Room
-TELLER-EAST 7 4  # East Teller's Room
-VIEWING-WEST 6 4  # West Viewing Room
-VIEWING-EAST 7 3  # East Viewing Room
-SMALL-ROOM 32 13  # Small Room
-VAULT 32 9  # Vault
-DEPOSITORY 4 4  # Safety Depository
-OFFICE 4 5  # Chairman's Office
-DREARY-ROOM 10 3  # Dreary Room
-TINY-ROOM 10 4  # Tiny Room
-DEAD-PALANTIR-1 29 21  # Room of Red Mist
-DEAD-PALANTIR-2 28 21  # Room of Blue Mist
-DEAD-PALANTIR-3 27 21  # Room of White Mist
-DEAD-PALANTIR-4 26 21  # Room of Black Mist
+# Il blocco principale viene da web/mappe/disponi.py; a mano: il vulcano (la colonna
+# della mongolfiera VAIR-1..4 a ovest del fondo, con le sporgenze a ovest della
+# colonna), la banca (stanzetta e caveau accanto al deposito), pozzo, sala da tè,
+# stanza del magnete e gabbia a est del pozzo, le stanze della nebbia (dopo la
+# morte) accanto al tumulo, dove si torna. La mappa mostra solo i luoghi visitati.
+INSIDE-BARROW 10 0  # Dentro il tumulo
+NARROW-TUNNEL 10 1  # Galleria stretta
+FOOT-BRIDGE 10 2  # Passerella
+GREAT-CAVERN 9 3  # Grande caverna
+SHALLOW-FORD 9 4  # Guado basso
+DARK-TUNNEL 8 5  # Galleria buia
+GARDEN-NORTH 9 6  # Giardino, lato nord
+GAZEBO-ROOM 10 6  # Gazebo
+FORMAL-GARDEN 8 6  # Giardino all'italiana
+TOPIARY-ROOM 7 7  # Siepi scolpite
+STREAM-PATH 7 6  # Sentiero lungo il torrente
+MARBLE-HALL 6 6  # Salone di marmo
+DEEP-FORD 6 5  # Guado profondo
+RAVINE-LEDGE 7 4  # Sporgenza nella gola
+LEDGE-TUNNEL 6 4  # Fine della sporgenza
+DRAGON-ROOM 5 4  # Stanza del drago
+DRAGON-LAIR 5 3  # Tana del drago
+FRESCO-ROOM 4 4  # Stanza degli affreschi
+STONE-BRIDGE 5 5  # Ponte di pietra
+COOL-ROOM 5 6  # Stanza fresca
+GLACIER-ROOM 4 6  # Stanza del ghiaccio
+LAVA-TUBE 4 7  # Condotto lavico
+COBWEBBY-CORRIDOR 4 8  # Corridoio delle ragnatele
+ROOM-8 5 7  # Stanza 8
+MENHIR-ROOM 6 8  # Stanza del menhir
+KENNEL 5 9  # Canile
+STAIRWAY-TOP 6 9  # Scalinata
+DIAMOND-1 7 9  # Stanza dagli angoli strani
+DIAMOND-2 8 9  # Stanza dagli angoli strani
+DIAMOND-3 9 9  # Stanza dagli angoli strani
+DIAMOND-4 7 10  # Stanza dagli angoli strani
+DIAMOND-5 8 10  # Stanza dagli angoli strani
+DIAMOND-6 9 10  # Stanza dagli angoli strani
+DIAMOND-7 7 11  # Stanza dagli angoli strani
+DIAMOND-8 8 11  # Stanza dagli angoli strani
+DIAMOND-9 9 11  # Stanza dagli angoli strani
+CERBERUS-ROOM 11 10  # Stanza di Cerbero
+CRYPT-ANTEROOM 12 10  # Anticamera della cripta
+CRYPT-ROOM 12 11  # Cripta
+ZORK3 12 12  # Pianerottolo
+GUARDIAN-ROOM 3 9  # Stanza sorvegliata
+WIZARDS-WORKSHOP 3 10  # Laboratorio dello Stregone
+WORKBENCH-ROOM 2 10  # Stanza di lavoro dello Stregone
+TROPHY-ROOM 3 11  # Sala dei trofei
+PENTAGRAM-ROOM 2 11  # Stanza del pentacolo
+AQUARIUM-ROOM 1 10  # Stanza dell'acquario
+IN-AQUARIUM 0 10  # Stanza torbida
+WIZARDS-QUARTERS 1 11  # Alloggi dello Stregone
+CAROUSEL-ROOM 6 7  # Stanza della giostra
+RIDDLE-ROOM 7 8  # Stanza dell'indovinello
+PEARL-ROOM 8 8  # Stanza della perla
+VOLCANO-BOTTOM 3 7  # Fondo del vulcano
+VAIR-1 2 7  # Cuore del vulcano
+VAIR-2 2 6  # Vulcano presso la sporgenza piccola
+VAIR-3 2 5  # Vulcano presso il belvedere
+VAIR-4 2 4  # Vulcano presso la sporgenza larga
+LEDGE-1 1 6  # Sporgenza stretta
+LIBRARY 1 7  # Biblioteca
+VOLCANO-VIEW 3 5  # Vista sul vulcano
+LEDGE-2 1 4  # Sporgenza larga
+SAFE-ROOM 1 5  # Stanza polverosa
+LAVA-ROOM 3 6  # Stanza della lava
+MAGNET-ROOM 10 7  # Stanza bassa
+MACHINE-ROOM 11 6  # Sala macchine
+CAGE-ROOM 11 7  # Sgabuzzino sudicio
+IN-CAGE 12 7  # Gabbia
+WELL-TOP 10 8  # Cima del pozzo
+WELL-BOTTOM 9 8  # Stanza circolare
+TEA-ROOM 11 8  # Sala da tè
+POSTS-ROOM 12 8  # Stanza dei pali
+POOL-ROOM 13 8  # Stanza della pozza
+BANK-ENTRANCE 3 4  # Ingresso della banca
+TELLER-WEST 2 3  # Sportello ovest
+TELLER-EAST 4 3  # Sportello est
+VIEWING-WEST 2 2  # Sala consultazione ovest
+VIEWING-EAST 4 2  # Sala consultazione est
+SMALL-ROOM 1 2  # Stanzetta
+VAULT 0 2  # Caveau
+DEPOSITORY 1 3  # Deposito di sicurezza
+OFFICE 0 4  # Ufficio del presidente
+DREARY-ROOM 7 2  # Stanza tetra
+TINY-ROOM 7 3  # Stanzino
+DEAD-PALANTIR-1 14 0  # Stanza della nebbia rossa
+DEAD-PALANTIR-2 13 0  # Stanza della nebbia blu
+DEAD-PALANTIR-3 12 0  # Stanza della nebbia bianca
+DEAD-PALANTIR-4 11 0  # Stanza della nebbia nera
