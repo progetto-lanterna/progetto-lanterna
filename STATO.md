@@ -2,7 +2,7 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
-## 16/12/2026: Zork II, mappa, suggerimenti, «apri con la chiave» (ramo `zork2`, locale)
+## 16/12/2026: Zork II pubblicato (mappa, suggerimenti, «apri con la chiave», sito)
 
 - **Mappa** (`web/mappe/zork2.txt`): tutti gli 86 luoghi in un blocco solo, nomi
   italiani nei commenti. A mano:
@@ -37,11 +37,37 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   aprire è chiuso. Provato su porta dello stanzino e porta della lucertola.
   Corretto anche «The door is unlocked» (era «La porta è aperta»). v3 identiche,
   test di Zork I e II verdi.
-- **Prova locale**: `dist/zork2/` (pagina di Zork I con `data-gioco="zork2"`),
-  `dist/giochi/zork2.z5` e `.json`, compilati a mano; `dist/` non va su git e
-  `costruisci.sh` ha ancora solo Zork I.
-- **Prossimo**: Zork II in `costruisci.sh` (nome, titolo, pagina, manifest),
-  illustrazioni, voce del Diario del 16/12, pubblicazione quando lo dice Cristian.
+- **Zork II sul sito** (online su `main` dal 16/12 sera):
+  - `costruisci.sh`: `GIOCHI="zork1 zork2"`, nome «Zork II: Lo Stregone di Frobozz»,
+    breve «Zork II»; pagina `/zork2/`, manifest e service worker propri. La build ora
+    sostituisce anche og:title e og:description della pagina di gioco. Le
+    illustrazioni (`web/illustrazioni`, tutte di Zork I) si passano solo a zork1.
+  - Titolo all'avvio in caratteri # (`TITOLO-ZORK` in `2actions.zil`, solo v5),
+    sostituito dal sito con la pixel art. `genera.py` fa i titoli per ogni gioco
+    (`zork2.svg`, `-blocchi.txt`, `-dos.txt`); ZORK II è largo 84 pixel: misure a
+    parte in `stile.css` (`.titolo-gioco[data-gioco="zork2"]`, fascia Spectrum di
+    13 quadretti).
+  - Icona dell'app: «II» disegnato a mano (due aste con le grazie unite, 9x14) in
+    `NUMERI` di `icone.py`; le icone di Zork I non cambiano.
+  - `zork2.html` (presentazione), scheda in home «Disponibile», sitemap. Domande
+    aggiornate («E Zork III?», e gli aiuti ci sono). Il pulsante grande in cima alla
+    home resta «Gioca a Zork I».
+  - Diario: voce «Zork II parla italiano» del 16/12.
+  - Merge di `zork2` in `main`, push, deploy riuscito; il ramo `zork2` è cancellato.
+- **Prossimo (17/12): illustrazioni di Zork II.** 86 luoghi; con gli alias ne
+  servono circa 66-70:
+  - stanze dagli angoli strani DIAMOND-1..9: 1 sola immagine;
+  - stanze della nebbia (DEAD-PALANTIR-1..4): 2 (nebbia colorata, stanza nera
+    con il volto), o 4 se si vogliono i colori diversi;
+  - mongolfiera nel vulcano VAIR-1..4: 1 o 2; sporgenza stretta e larga: 1;
+  - sportelli ovest/est: 1; sale consultazione ovest/est: 1; gabbia = sgabuzzino;
+  - eventualmente anche galleria stretta/buia e i due guadi.
+  Con Zork I non si condivide nulla (luoghi diversi; Dentro il tumulo non è il Tumulo
+  di pietra visto da fuori), salvo `_buio`. Attenzione: MACHINE-ROOM esiste in tutti
+  e due i giochi (miniera di Zork I, pulsanti di Zork II) e `web/illustrazioni` è una
+  cartella sola. Decisione di Cristian: **una sottocartella per gioco**
+  (`web/illustrazioni/zork2/`, con il suo `alias.txt`); quelle di Zork I restano dove
+  sono. Prima di cominciare adattare `posizioni.py`, `costruisci.sh` e `lanterna.js`.
 
 ## 14/12/2026: inizia Zork II (ramo `zork2`, solo locale)
 
