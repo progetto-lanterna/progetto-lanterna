@@ -236,6 +236,11 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-qui rect { fill: var(--barra); stroke: var(--testo); stroke-width: 2.5; }
 #mappa .m-qui text { fill: var(--barra-testo); font-weight: bold; }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
+/* Stile «ombra» (Zork II): riquadri squadrati con l'ombra piena, come i menu. */
+#mappa.m-ombra .m-stanza rect { stroke: var(--testo); }
+#mappa.m-ombra .m-stanza rect.m-ombra { fill: var(--tenue); stroke: none; }
+#mappa.m-ombra .m-qui rect { stroke-width: 2; }
+#mappa.m-ombra .m-qui rect.m-ombra { fill: var(--testo); }
 
 /* Suggerimenti: una domanda per riga, gli indizi si scoprono uno alla volta. */
 #area-aiuti { flex: 1; overflow: auto; padding: .8em 1em; font-size: 14px; }

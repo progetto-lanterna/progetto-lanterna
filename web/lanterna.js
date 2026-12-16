@@ -572,7 +572,8 @@ async function avvia() {
       const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
       if (Number.isInteger(info.here)) {
         globaleQui = info.here;
-        mappa = creaMappa($("mappa"), info.stanze);
+        // Ogni gioco ha il suo stile di mappa (vedi creaMappa).
+        mappa = creaMappa($("mappa"), info.stanze, { zork2: "ombra" }[GIOCO] || "");
         // Prima la mappa restava nel browser fra una visita e l'altra: ora
         // vale per la partita, e quella vecchia non serve più.
         localStorage.removeItem(`lanterna:${GIOCO}:mappa`);

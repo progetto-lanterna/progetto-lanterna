@@ -1,0 +1,200 @@
+# Progetto Lanterna: suggerimenti per Zork II.
+#
+# @ LUOGO LUOGO...  i luoghi (nomi ZIL) che fanno comparire le domande che
+#                   seguono: basta averne visitato uno. «@ *» = sempre.
+# ? domanda
+# - indizio         dal più vago alla soluzione; si scoprono uno alla volta.
+#
+# Testi originali del progetto. I comandi suggeriti sono quelli della
+# soluzione in test/zork2-soluzione-it.txt.
+
+@ *
+? Come si gioca? Cosa posso scrivere?
+- Scrivi cosa vuoi fare con frasi semplici, in italiano: PRENDI LA LANTERNA, APRI IL BAULE, VAI A SUD.
+- Per muoverti bastano le direzioni (NORD o N, SUD, EST, OVEST, SU, GIÙ...). AIUTO mostra l'elenco dei comandi.
+- SALVA e CARICA salvano la partita nel browser: salva spesso, specie prima delle situazioni pericolose.
+
+? Cosa devo fare, in generale?
+- Sei di nuovo sottoterra, in cerca di tesori. Ogni tesoro che trovi vale punti, e ce ne sono altri per gli enigmi risolti: in tutto 400.
+- Qui non c'è una teca dove riporli. Non buttarli via e non lasciarli in giro a caso: più avanti qualcuno li vorrà tutti.
+- Un buon posto dove accumularli è la stanza della giostra, al centro del sotterraneo (una volta che la giostra si è fermata).
+
+? Uno strano ometto con il cappello a punta mi lancia incantesimi!
+- È lo Stregone di Frobozz, il padrone di questi luoghi. Compare quando meno te lo aspetti, ti fa un dispetto e se ne va.
+- I suoi incantesimi danno fastidio ma passano dopo qualche turno: se ti senti strano, aspetta. Fai attenzione solo a non metterti nei guai mentre sei sotto incantesimo.
+- Per liberartene del tutto ti serve qualcuno più potente di lui, che gli porti via la bacchetta. Lo troverai nelle sue stanze.
+
+@ INSIDE-BARROW NARROW-TUNNEL
+? Da dove comincio?
+- Guarda bene cosa hai intorno: qui ci sono cose che ti servono subito.
+- PRENDI TUTTO: la lanterna e la spada. Accendi la lanterna (ACCENDI LA LANTERNA) e prosegui verso sud.
+
+@ GAZEBO-ROOM GARDEN-NORTH FORMAL-GARDEN
+? Cosa c'è di utile nel gazebo?
+- Sul tavolo ci sono parecchie cose. Prendile pure, prima o poi serviranno tutte.
+- La teiera serve per portare l'acqua. I fiammiferi, il giornale, la tovaglietta e il tagliacarte servono più avanti.
+- Riempi la teiera al guado basso, a nord della galleria buia: RIEMPI LA TEIERA D'ACQUA.
+
+? Nel giardino c'è un unicorno, ma scappa.
+- Non lo puoi prendere tu. Si fida solo di qualcuno di molto più nobile di te.
+- Torna nel gazebo quando avrai salvato una principessa.
+
+@ RIDDLE-ROOM
+? Come apro la porta di pietra?
+- Leggi bene l'indovinello scritto sopra la porta e pensa a qualcosa di profondo.
+- Si risponde con RISPONDI e la parola tra virgolette.
+- RISPONDI "POZZO".
+
+@ WELL-BOTTOM WELL-TOP
+? Come si sale dal pozzo?
+- Le pareti non si scalano, ma il secchio di legno è legato a una corda.
+- Il secchio sale se diventa più pesante dell'altro capo della corda. Hai acqua con te?
+- ENTRA NEL SECCHIO, VERSA L'ACQUA NEL SECCHIO, ed esci in cima (ESCI DAL SECCHIO). Per scendere: entra nel secchio e riprendi l'acqua (PRENDI L'ACQUA).
+
+@ TEA-ROOM POSTS-ROOM POOL-ROOM
+? A cosa servono le torte?
+- Ognuna fa un effetto diverso a chi la mangia, o a cosa la tocca. Quella con la scritta «Mangiami» si mangia senza paura.
+- Le scritte sulle altre sono minuscole. Nella stanza della pozza c'è un'ampolla di vetro che fa da lente.
+- Verde: ti rimpicciolisce e puoi passare dal buco a est. Blu: ti fa tornare grande. Rossa: fa evaporare l'acqua. Arancione: esplode, non mangiarla!
+
+? Come prendo quello che c'è in fondo alla pozza?
+- Non serve tuffarsi: basta che l'acqua sparisca.
+- Una delle torte fa evaporare l'acqua. Portala con te prima di rimpicciolirti.
+- GETTA LA TORTA ROSSA NELLA POZZA, poi PRENDI I DOLCI. Per tornare grande torna a ovest e MANGIA LA TORTA BLU.
+
+@ MAGNET-ROOM MACHINE-ROOM CAROUSEL-ROOM
+? La bussola impazzisce: le uscite mi portano dove vogliono.
+- È colpa della giostra: finché gira, qui le direzioni non contano.
+- Da qualche parte c'è un modo per fermarla. Hai visto i pulsanti nella sala macchine?
+- Il pulsante giusto è quello triangolare, ma non lo raggiungi tu. Leggi la domanda sul robot.
+
+? A cosa serve il robot?
+- Il robot obbedisce agli ordini: si parla con lui scrivendo il suo nome, una virgola e il comando.
+- ROBOT, VAI A EST lo porta nella sala macchine. Lì: ROBOT, PREMI IL PULSANTE TRIANGOLARE, e la giostra si ferma.
+- Poi portalo con te a sud: ROBOT, VAI A SUD. Ti servirà nello sgabuzzino.
+
+@ CAGE-ROOM IN-CAGE
+? Sono chiuso in una gabbia e arriva il gas!
+- Da solo non la sollevi. Qualcuno molto più forte di te, però...
+- Se il robot è nella stanza: ROBOT, SOLLEVA LA GABBIA. Poi prendi il palantir.
+- Se il robot non c'era, ricarica la partita e portalo con te prima di toccare il palantir.
+
+@ CAROUSEL-ROOM
+? C'è qualcosa nella stanza della giostra?
+- Una scatola d'acciaio ammaccata. Aprila.
+- Dentro c'è un violino pregiato: è un tesoro.
+
+@ DRAGON-ROOM STONE-BRIDGE COOL-ROOM
+? Il drago blocca il passaggio verso nord.
+- Combatterlo non funziona: è troppo grosso. Però se lo provochi ti segue.
+- Attaccalo con la spada e allontanati; ripeti finché non ti segue fino a una stanza dove può vedersi... riflesso.
+- ATTACCA IL DRAGO CON LA SPADA, poi S. Di nuovo ATTACCA e S, ancora ATTACCA e O, fino alla stanza del ghiaccio.
+
+@ GLACIER-ROOM LAVA-ROOM
+? Il ghiaccio chiude la stanza a ovest.
+- Ci vuole molto calore per sciogliere un ghiacciaio. Conosci qualcuno che sputa fuoco?
+- Porta qui il drago (leggi la domanda sul drago): quando vede il suo riflesso nel ghiaccio, fa il resto.
+- Dietro il ghiaccio c'è la stanza della lava, con un rubino.
+
+@ DRAGON-LAIR
+? Cosa c'è nella tana del drago?
+- Una ragazza addormentata e un vecchio baule. Il baule è arrugginito: prova ad aprirlo più di una volta.
+- APRI IL BAULE, due volte. Dentro c'è una statuetta d'oro; la principessa si sveglia e se ne va.
+- Seguila fino al gazebo, entra e aspetta: arriva qualcuno con un dono.
+
+@ GAZEBO-ROOM
+? Ho salvato la principessa. E ora?
+- Entra nel gazebo con lei e aspetta qualche turno (ASPETTA).
+- L'unicorno si avvicina alla principessa, che ti dà una chiave d'oro. Ti servirà per una porta sorvegliata.
+
+@ TINY-ROOM DREARY-ROOM
+? La porta dello stanzino è chiusa e la chiave è dall'altra parte.
+- La chiave è nella serratura, dall'altro lato. Se la spingi fuori cade per terra, oltre la porta.
+- Sotto la porta c'è spazio. Fai in modo che la chiave cada su qualcosa che poi puoi tirare verso di te.
+- METTI LA TOVAGLIETTA SOTTO LA PORTA, METTI IL TAGLIACARTE NELLA SERRATURA, PRENDI LA TOVAGLIETTA, PRENDI LA CHIAVE DI FERRO, SBLOCCA LA PORTA CON LA CHIAVE DI FERRO e APRI LA PORTA.
+
+@ VOLCANO-BOTTOM
+? A cosa serve la mongolfiera?
+- Per salire lungo il vulcano. Serve aria calda: nel recipiente bisogna bruciare qualcosa.
+- SALI SULLA MONGOLFIERA, APRI IL RECIPIENTE, METTI IL GIORNALE NEL RECIPIENTE, ACCENDI UN FIAMMIFERO e ACCENDI IL GIORNALE CON IL FIAMMIFERO. Poi ASPETTA.
+- Per scendere: CHIUDI IL RECIPIENTE e aspetta.
+
+@ VAIR-1 VAIR-2 VAIR-3 VAIR-4 LEDGE-1 LEDGE-2
+? Come scendo sulle sporgenze dalla mongolfiera?
+- Quando passi accanto a una sporgenza, vai verso di lei (O).
+- Prima di scendere dalla cesta legala, altrimenti vola via: LEGA IL CAVO AL GANCIO, poi SCENDI DALLA CESTA.
+- Per ripartire: SALI NELLA CESTA e SLEGA IL CAVO. Sulla sporgenza stretta c'è una moneta; dietro le sporgenze, una biblioteca e una stanza polverosa.
+
+@ LIBRARY
+? C'è qualcosa di utile fra i libri?
+- Sono tanti, ma vale la pena aprirli. Uno in particolare.
+- APRI IL LIBRO VIOLA: dentro c'è un francobollo prezioso.
+
+@ SAFE-ROOM LEDGE-2
+? La scatola arrugginita nella stanza polverosa non si apre.
+- Non c'è combinazione, ma ha un buco proprio della forma giusta per qualcosa che esplode.
+- Ti serve il mattone d'argilla (nel salone di marmo) e lo spago (nel corridoio delle ragnatele), che fa da miccia.
+- METTI LO SPAGO NEL MATTONE prima di partire. Qui: METTI IL MATTONE NEL BUCO, ACCENDI UN FIAMMIFERO, ACCENDI LA MICCIA CON IL FIAMMIFERO, esci a nord e aspetta lo scoppio. Poi prendi la corona e riparti subito, slegando il cavo: la sporgenza larga sta per crollare.
+
+@ BANK-ENTRANCE TELLER-WEST TELLER-EAST DEPOSITORY OFFICE VIEWING-WEST VIEWING-EAST SMALL-ROOM VAULT
+? Nella banca suona l'allarme se esco con i tesori.
+- L'allarme scatta solo dalle porte degli sportelli. Hai provato ad attraversare la cortina di luce del deposito, o le pareti? (ATTRAVERSA LA CORTINA)
+- Dove ti porta la cortina dipende dalla direzione in cui sei entrato nel deposito. Le sale consultazione hanno un'uscita a sud, verso l'ingresso.
+- Nel caveau non restare: prendi e vattene subito, o fai una brutta fine.
+- Dall'ufficio, col ritratto: N, ATTRAVERSA LA CORTINA, ATTRAVERSA LA PARETE SUD, ATTRAVERSA LA PARETE NORD, PRENDI LE BANCONOTE, ATTRAVERSA LA PARETE NORD. Posa tutto, poi E, E, aspetta qualche turno, riprendi tutto, ATTRAVERSA LA CORTINA e S.
+
+@ GUARDIAN-ROOM
+? Nella porta c'è una lucertola che non mi fa passare.
+- Ha l'aria affamata. Hai qualcosa di buono da offrirle?
+- DAI I DOLCI ALLA LUCERTOLA: si addormenta.
+- Poi la porta: SBLOCCA LA PORTA CON LA CHIAVE D'ORO e APRI LA PORTA.
+
+@ WORKBENCH-ROOM AQUARIUM-ROOM
+? A cosa servono i tre supporti sul banco da lavoro?
+- Ognuno è fatto di una pietra preziosa diversa, e ognuno aspetta un palantir del colore giusto.
+- Rosso sul rubino, blu sullo zaffiro, trasparente sul diamante: METTI IL PALANTIR ROSSO SUL SUPPORTO DI RUBINO, e così via.
+- Quando sono tutti e tre al loro posto compare un palantir nero.
+
+? Il palantir trasparente è nell'acquario, con un serpente.
+- Mettere la mano nell'acquario non è una buona idea. Meglio rompere il vetro da lontano.
+- Lancia contro l'acquario qualcosa di grosso e pesante. Il ritratto va benissimo.
+- LANCIA IL RITRATTO CONTRO L'ACQUARIO, poi riprendi il ritratto e il palantir.
+
+@ PENTAGRAM-ROOM
+? Cosa faccio nella stanza del pentacolo?
+- Il cerchio nero al centro aspetta qualcosa di nero.
+- METTI IL PALANTIR NERO NEL PENTACOLO: compare un demone, che ti servirà... a pagamento.
+- Il demone vuole tutti i tesori: daglieli uno alla volta (DAI LE BANCONOTE AL DEMONE...) finché non dice che bastano.
+
+? Il demone è pagato. E adesso?
+- Il demone esaudisce un desiderio. Chi ti ha dato fastidio per tutto il gioco?
+- DEMONE, DAMMI LA BACCHETTA. Poi PRENDI LA BACCHETTA: ora gli incantesimi li fai tu.
+
+@ MENHIR-ROOM
+? Come sposto il menhir?
+- Pesa troppo per chiunque. Ci vuole la magia.
+- Agita la bacchetta verso il menhir e poi pronuncia un incantesimo. Gli incantesimi dello Stregone cominciano tutti con la F.
+- AGITA LA BACCHETTA VERSO IL MENHIR, poi DI' FLUTTUA. Sotto c'è il passaggio per il canile, con un collare.
+
+@ STAIRWAY-TOP DIAMOND-1 DIAMOND-2 DIAMOND-3 DIAMOND-4 DIAMOND-5 DIAMOND-6 DIAMOND-7 DIAMOND-8 DIAMOND-9
+? Le stanze dagli angoli strani sono un labirinto senza senso.
+- Guarda la forma delle stanze, e cosa c'è per terra. La clava bruciacchiata è una mazza... e la voce dello Stregone parla di «basi».
+- È un campo da baseball. La finestrella sul pavimento si illumina di più a ogni base giusta e torna buia quando sbagli.
+- Esci dalla stanza con la scalinata in una direzione qualsiasi, finché la finestra non è «fioca e tremolante». Da lì: SE, NE, NO, SO. Poi torna alla stanza con la scalinata e scendi (GIÙ).
+
+@ CERBERUS-ROOM
+? Un cane a tre teste sorveglia la cripta.
+- Non si combatte. Ma in fondo è un cane come tutti gli altri, solo più grande.
+- Hai trovato qualcosa di adatto a un cane molto, molto grosso?
+- METTI IL COLLARE AL CANE: diventa un cagnolone affettuoso.
+
+@ CRYPT-ANTEROOM CRYPT-ROOM
+? Nella cripta non c'è un'uscita.
+- Qualche volta per vedere meglio bisogna fare buio.
+- SPEGNI LA LANTERNA: sulla parete sud compare il contorno di una porta con una F.
+- APRI LA PORTA SEGRETA e vai a S. Fine di Zork II!
+
+@ DEAD-PALANTIR-1 DEAD-PALANTIR-2 DEAD-PALANTIR-3 DEAD-PALANTIR-4
+? Sono morto e mi trovo in una stanza piena di nebbia.
+- Non è finita: segui le stanze della nebbia (vai a ovest).
+- Alla fine qualcuno ti rimanda nel mondo dei vivi, ma le tue cose sono sparse per il sotterraneo. Alla terza morte non c'è un'altra possibilità: meglio ricaricare una partita salvata.

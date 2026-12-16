@@ -58,7 +58,10 @@ const CELLA_X = 170, CELLA_Y = 84, BOX_W = 144, BOX_H = 52;
 
 // fisse: posizioni decise per il gioco ({numero: [x, y]}, da web/mappe/);
 // i luoghi che non ci sono si piazzano da soli.
-function creaMappa(svg, fisse = {}) {
+// stile: "" per i riquadri di Zork I; "ombra" per riquadri squadrati con
+// un'ombra piena spostata, come i menu del sito (Zork II).
+function creaMappa(svg, fisse = {}, stile = "") {
+  svg.classList.toggle("m-ombra", stile === "ombra");
   const vuota = () => ({ stanze: {}, passaggi: [], qui: 0 });
   let dati = vuota();
   let comandoPrec = "";
@@ -230,7 +233,9 @@ function creaMappa(svg, fisse = {}) {
     }
     for (const [id, s] of stanze) {
       const g = el("g", { class: Number(id) === dati.qui ? "m-stanza m-qui" : "m-stanza" }, svg);
-      el("rect", { x: cx(s) - BOX_W / 2, y: cy(s) - BOX_H / 2, width: BOX_W, height: BOX_H, rx: 4 }, g);
+      if (stile === "ombra")
+        el("rect", { x: cx(s) - BOX_W / 2 + 5, y: cy(s) - BOX_H / 2 + 5, width: BOX_W, height: BOX_H, class: "m-ombra" }, g);
+      el("rect", { x: cx(s) - BOX_W / 2, y: cy(s) - BOX_H / 2, width: BOX_W, height: BOX_H, rx: stile === "ombra" ? 0 : 4 }, g);
       const r = righe(s.nome || "?");
       r.forEach((riga, i) => {
         el("text", { x: cx(s), y: cy(s) + (i - (r.length - 1) / 2) * 14 + 4 }, g).textContent = riga;
