@@ -80,6 +80,12 @@ body {
    su una fascia di carta nera allineata ai quadretti (un pixel = 5px; la fascia
    è 12x4 quadretti, il titolo 74x14 pixel al centro). */
 .tema-spectrum .titolo-gioco .t-ombra { filter: none; background: #000; padding: 45px 55px; }
+/* ZORK II è largo 84 pixel invece di 74 (42 caratteri a blocchi, 84 in DOS);
+   la fascia Spectrum diventa di 13 quadretti. */
+.titolo-gioco[data-gioco="zork2"] .t-logo { width: 420px; aspect-ratio: 84 / 14; }
+.titolo-gioco[data-gioco="zork2"] .t-v-blocchi { font-size: min(22px, 3.4vw); }
+.titolo-gioco[data-gioco="zork2"] .t-v-dos { font-size: min(9px, 1.7vw); }
+.tema-spectrum .titolo-gioco[data-gioco="zork2"] .t-ombra { padding: 45px 50px; }
 .tema-spectrum .titolo-gioco .t-logo { background: #ffffff; }
 /* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
 .tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
@@ -236,6 +242,11 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-qui rect { fill: var(--barra); stroke: var(--testo); stroke-width: 2.5; }
 #mappa .m-qui text { fill: var(--barra-testo); font-weight: bold; }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
+/* Stile «ombra» (Zork II): riquadri squadrati con l'ombra piena, come i menu. */
+#mappa.m-ombra .m-stanza rect { stroke: var(--testo); }
+#mappa.m-ombra .m-stanza rect.m-ombra { fill: var(--tenue); stroke: none; }
+#mappa.m-ombra .m-qui rect { stroke-width: 2; }
+#mappa.m-ombra .m-qui rect.m-ombra { fill: var(--testo); }
 
 /* Suggerimenti: una domanda per riga, gli indizi si scoprono uno alla volta. */
 #area-aiuti { flex: 1; overflow: auto; padding: .8em 1em; font-size: 14px; }

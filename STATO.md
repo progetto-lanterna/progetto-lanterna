@@ -2,6 +2,110 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 16/12/2026: Zork II, mappa, suggerimenti, «apri con la chiave» (ramo `zork2`, locale)
+
+- **Mappa** (`web/mappe/zork2.txt`): tutti gli 86 luoghi in un blocco solo, nomi
+  italiani nei commenti. A mano:
+  - vulcano: Stanza della lava a ovest del ghiaccio, Fondo del vulcano sotto; la
+    colonna della mongolfiera (VAIR-1..4) a ovest del fondo, le sporgenze a ovest
+    della colonna con Biblioteca e Stanza polverosa a sud; Condotto lavico,
+    Corridoio delle ragnatele e blocco dello Stregone spostati di una colonna;
+  - banca: Stanzetta sopra il Deposito, Caveau accanto (ci si arriva dal Deposito
+    attraversando la cortina, non dalla Stanzetta); Ufficio un po' storto;
+  - pozzo: Cima accanto al fondo, poi Sala da tè, Stanza bassa, Sala macchine,
+    Sgabuzzino e Gabbia; Pali e Pozza a est della sala da tè;
+  - stanze della nebbia (dopo la morte) in fila accanto al Tumulo, dove si torna.
+  Restano storti i passaggi già storti nel gioco e due inevitabili (Stanza bassa ->
+  Sala macchine, Sportello est -> Deposito): escono tratteggiati con l'etichetta.
+- **Suggerimenti** (`web/aiuti/zork2.txt`): 34 domande, dal tumulo alla cripta, più
+  Stregone e morte. Comandi presi dalla soluzione italiana.
+  - Stanze dagli angoli strani = campo da baseball (la clava è una mazza, lo
+    Stregone parla di «basi»): il primo passo è a caso; quando la finestrella è
+    «fioca e tremolante» si va SE, NE, NO, SO, poi alla scalinata e GIÙ.
+  - Banca: la cortina porta dove dice la direzione con cui si è entrati nel
+    Deposito; nel caveau non si resta (allo scadere del tempo si muore).
+- **Stile della mappa per Zork II**: scelta la variante «ombra a blocchi» (riquadri
+  squadrati, bordo chiaro, ombra piena spostata come i menu; sul luogo attuale
+  l'ombra prende il colore del testo). `creaMappa(svg, fisse, stile)` in
+  `web/mappa.js`, attivata in `web/lanterna.js` solo per `zork2`; regole
+  `#mappa.m-ombra` in `web/stile.css`. Zork I resta com'era. Pagina di confronto
+  delle cinque varianti: artifact «Stili mappa Zork II».
+- **«Apri la porta con la chiave»** ora sblocca e apre: `PRE-APRI-CON` in
+  `italiano.zil` (solo v5), attaccata a tutte le SYNTAX di V-OPEN in `gsyntax.zil`
+  (ZILF prende la preazione dalla prima SYNTAX del verbo: messa solo su OPEN ... WITH
+  non partiva). Scatta solo se l'oggetto «con» ha KEY fra i sinonimi e quello da
+  aprire è chiuso. Provato su porta dello stanzino e porta della lucertola.
+  Corretto anche «The door is unlocked» (era «La porta è aperta»). v3 identiche,
+  test di Zork I e II verdi.
+- **Prova locale**: `dist/zork2/` (pagina di Zork I con `data-gioco="zork2"`),
+  `dist/giochi/zork2.z5` e `.json`, compilati a mano; `dist/` non va su git e
+  `costruisci.sh` ha ancora solo Zork I.
+- **Prossimo**: Zork II in `costruisci.sh` (nome, titolo, pagina, manifest),
+  illustrazioni, voce del Diario del 16/12, pubblicazione quando lo dice Cristian.
+
+## 14/12/2026: inizia Zork II (ramo `zork2`, solo locale)
+
+- **Ramo `zork2`** creato da `main`, non pubblicato. Nel Diario del sito la prima data
+  di Zork II sarà il **16/12** (oggi è troppo vicino al rilascio di ieri).
+- Ricompilazione con ZILF ricontrollata: v3 e v5 arrivano a 400/400.
+- **Nomi degli oggetti di Zork II** (come il passo 3b+4 di Zork I): in `2dungeon.zil` tutti
+  i 145 oggetti hanno parole italiane in SYNONYM/ADJECTIVE (`%<ITA ...>`), DESC italiana
+  (`%<TRAD ...>`) e genere/numero. Tabella in fondo a `docs/GLOSSARIO.md`.
+  La v3 è identica byte per byte a quella di prima; aggiornati `test/attesi/zork2-v5.txt`
+  e `zork2-oggetti.txt` (frasi miste: "The giornale burns inside the receptacle.").
+  Parole che in v5 si fondono per le 9 lettere, tutte innocue (stesso oggetto):
+  bottiglie/bottigliette, fiammiferi/fiammifero, fosforescente/i, pentagram/pentagramma,
+  repellent/repellente.
+- **Palantir**: il nome resta (decisione di Cristian: rimanda subito al Signore degli
+  Anelli). Maschile: «il palantir rosso/blu/trasparente/nero»; «sfera» e «palla» restano
+  fra i sinonimi.
+- **Nomi delle stanze**: tutte le 86 stanze con `%<TRAD ...>` (tabella «Stanze di Zork II»
+  nel glossario). Scelte: Formal Garden = «Giardino all'italiana», Topiary = «Siepi
+  scolpite», i tre punti nel vulcano = «Vulcano presso la sporgenza piccola / il
+  belvedere / la sporgenza larga» (senza virgola, perché in mongolfiera si aggiunge
+  «, nella cesta»). v3 ancora identica byte per byte.
+- **Testi**: tradotti tutti i testi di `2dungeon.zil` (LDESC/FDESC/TEXT) e di
+  `2actions.zil`, con `%<TRAD ...>`. v3 identica byte per byte, v5 a 400/400, attesi
+  aggiornati, test di Zork I ancora verdi (`vocabolario.zil`: aggiunti ATTERRA/ATTERRARE
+  ecc. a LAND, per l'etichetta della mongolfiera «di' ATTERRA»).
+  Scelte da far vedere a Cristian:
+  - «Well done» = «Ben fatto, anzi: ben pozzo»; l'indovinello accetta anche POZZO (solo v5).
+  - Torte: «Evapora / Esplodi / Espandi» (restano le E); porta della cripta «Fai pure»
+    (resta la F); esclamazioni dello Stregone con la F: «Friggi! Follie! Fluoresci!
+    Fondente! Fuori! Fifa!».
+  - GUE Tech = «Politecnico GIS»; incisioni del pozzo POZZO/MAGICO; cubo della banca
+    «Banca di Zork / CAVEAU / *722 GIS*».
+  - Parole PSEUDO italiane aggiunte (stalattiti, crepa, tomba, mortaio, gufo, buco...).
+  - Punteggio: Zork II dice sempre «sarebbe» (come «would be» dell'originale);
+    `verifica.sh` ora accetta «è» e «sarebbe».
+- **Incantesimi dello Stregone** (decisione di Cristian: in italiano, sempre con la F):
+  Fiacca (Feeble), Frolla (Fumble), Fifa (Fear), Frega (Filch), Fermo (Freeze),
+  Frana (Fall), Fiasco (Ferment), Feroce (Fierce), Fluttua (Float), Fiammifugo
+  (Fireproof), Fossato (Fence), Fantastica (Fantasize); più Friggi/Fluoresci/Fondente
+  per Fry/Fluoresce/Fudge («Fosforesci» cozzava con FOSFORESCENTE alle 9 lettere).
+  Solo in v5: sono BUZZ in `gsyntax.zil` e `V-INCANT` (`gverbs.zil`) traduce la parola
+  detta in quella inglese con le tabelle INCANTESIMI-IT/EN di `2actions.zil`, così il
+  resto del codice (W?FLOAT...) non cambia. Battuta del robot: «Fluttua» e processore
+  «a virgola fluttuante». Aggiunto DI' fra i sinonimi di SAY (`vocabolario.zil`):
+  «di' "fluttua"» solleva il menhir.
+  Funziona anche senza virgolette (di' fluttua, dici fluttua, say float): in v5, se
+  manca la virgoletta, `V-INCANT` cerca nella frase una parola d'incantesimo
+  (nell'originale senza virgolette la bacchetta si spegneva senza effetto).
+- **Soluzione italiana** `test/zork2-soluzione-it.txt`: stessa partita di quella
+  inglese, comandi in italiano misti (imperativo, infinito, prima persona);
+  `verifica.sh zork2 v5` controlla che dia le stesse risposte. Per farla passare, nel
+  parser italiano (valgono anche per Zork I, i cui test restano verdi):
+  - «contro» = AT (lancia il ritratto contro l'acquario);
+  - agita X verso Y (WAVE ... TO) e metti X al Y (PUT ... TO = PUT-ON, il collare al
+    cane), in `vocabolario.zil`;
+  - pronome attaccato -mi = ME, e consonante doppia dei monosillabi (dammi -> dai me,
+    dallo -> dai it), in `normalizza.zil`: «demone, dammi la bacchetta»;
+  - «riempi X d'acqua»: dopo RIEMPI il «di» diventa WITH (`AZIONE-PRIMA`);
+  - Zork II v5: attraversare la cortina o le pareti del deposito = passarci
+    attraverso (`V-CROSS`).
+  Da fare: «apri la porta con la chiave» non sblocca (in soluzione c'è «sblocca»).  [Fatto il 16/12.]
+- **Prossimo**: mappa (`web/mappe/zork2.txt`) e suggerimenti (`web/aiuti/zork2.txt`).
+
 ## 13/12/2026: Zork I tutto illustrato, Facebook, mappa per partita
 
 - **Illustrazioni complete**: 78 immagini per i 110 luoghi di Zork I (gli altri con

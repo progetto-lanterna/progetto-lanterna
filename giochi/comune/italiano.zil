@@ -316,4 +316,18 @@
 "Più cose insieme: PRENDI TUTTO, PRENDI TUTTO TRANNE LA CORDA, APRI LA PORTA E VAI A NORD." CR CR
 "La partita: SALVA, CARICA, RICOMINCIA, FINE, PUNTEGGIO, ANCORA (o G) per ripetere l'ultimo comando." CR>>
 
+;"APRI LA PORTA CON LA CHIAVE: con una chiave (un oggetto che fra i sinonimi
+  ha KEY) e qualcosa di chiuso, prima si sblocca e poi, se serve, si apre.
+  Nell'originale OPEN ... WITH apriva soltanto, e una porta chiusa a chiave
+  restava chiusa."
+<ROUTINE PRE-APRI-CON ("AUX" S)
+	<COND (<AND ,PRSI
+		    <NOT <FSET? ,PRSO ,OPENBIT>>
+		    <SET S <GETPT ,PRSI ,P?SYNONYM>>
+		    <OBJLIST-MEMQ ,W?KEY .S>>
+	       <PERFORM ,V?UNLOCK ,PRSO ,PRSI>
+	       <COND (<NOT <FSET? ,PRSO ,OPENBIT>>
+		      <PERFORM ,V?OPEN ,PRSO>)>
+	       <RTRUE>)>>
+
 )>
