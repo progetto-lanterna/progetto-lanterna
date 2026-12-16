@@ -1,3 +1,10 @@
+
+ #######   ######   ######   ##   ##      ####  ####
+     ##   ##    ##  ##   ##  ##  ##        ##    ##
+   ##     ##    ##  ######   #####         ##    ##
+ ##       ##    ##  ##  ##   ##  ##        ##    ##
+ #######   ######   ##   ##  ##   ##      ####  ####
+
 ZORK II: Lo Stregone di Frobozz
 Un'avventura fantasy interattiva di Infocom
 Traduzione italiana di Cristian Castellari per il Progetto Lanterna

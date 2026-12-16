@@ -71,7 +71,12 @@ FONT = {  # da genera.py
     'R': ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
     'Z': ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
 }
-GIOCHI = {"zork1": "I"}   # zork2 «II», zork3 «III»: da disegnare, a 13 quadretti non ci stanno
+GIOCHI = {"zork1": "I", "zork2": "II"}   # zork3 «III»: da disegnare
+# Numeri romani disegnati a mano, quando ingranditi del doppio non ci stanno: alti
+# quanto la «I» grande (14 quadretti) e larghi al massimo 9, con le grazie unite.
+NUMERI = {
+    "II": ["111111111"] * 2 + ["011000110"] * 10 + ["111111111"] * 2,
+}
 
 
 def punti(testo, x0, y0, k=1):
@@ -103,7 +108,12 @@ def icona_gioco(lato, quadretti, numero):
         for j in range(h):
             for i in range(w):
                 g[ox + x + i, oy + y + j] = f
-    testo = punti("ZORK", m + 3, m + 2) + punti(numero, m + 18, m + 13, k=2)
+    if numero in NUMERI:
+        num = [(m + 18 + i, m + 13 + j) for j, r in enumerate(NUMERI[numero])
+               for i, b in enumerate(r) if b == "1"]
+    else:
+        num = punti(numero, m + 18, m + 13, k=2)
+    testo = punti("ZORK", m + 3, m + 2) + num
     if max(x for x, _ in testo) > m + 26:
         raise SystemExit(f"icone.py: il numero «{numero}» non ci sta")
     for x, y in testo:

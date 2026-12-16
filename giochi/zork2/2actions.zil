@@ -4058,3 +4058,17 @@ up completely, but you can't have everything."> CR CR>
 <ROUTINE BUCKET-CONT ()
 	 <COND (<AND <VERB? TAKE> <NOT <IN? ,WINNER ,BUCKET>>>
 	        <TELL %<TRAD "Per arrivarci dovrai entrare nel secchio." "You'll need to get in the bucket to reach it."> CR>)>>
+;"Lanterna, solo v5: il titolo in caratteri grandi all'avvio (scritta nuova,
+  niente grafica originale). HLIGHT 8 = carattere a spaziatura fissa.
+  Il sito lo sostituisce con il titolo in pixel art (web/grafica/zork2.svg)."
+<VERSION? (ZIP)
+ (T
+  <ROUTINE TITOLO-ZORK ()
+	<HLIGHT 8>
+	<TELL CR
+" #######   ######   ######   ##   ##      ####  ####" CR
+"     ##   ##    ##  ##   ##  ##  ##        ##    ##" CR
+"   ##     ##    ##  ######   #####         ##    ##" CR
+" ##       ##    ##  ##  ##   ##  ##        ##    ##" CR
+" #######   ######   ##   ##  ##   ##      ####  ####" CR CR>
+	<HLIGHT 0>>)>

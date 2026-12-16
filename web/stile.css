@@ -80,6 +80,12 @@ body {
    su una fascia di carta nera allineata ai quadretti (un pixel = 5px; la fascia
    è 12x4 quadretti, il titolo 74x14 pixel al centro). */
 .tema-spectrum .titolo-gioco .t-ombra { filter: none; background: #000; padding: 45px 55px; }
+/* ZORK II è largo 84 pixel invece di 74 (42 caratteri a blocchi, 84 in DOS);
+   la fascia Spectrum diventa di 13 quadretti. */
+.titolo-gioco[data-gioco="zork2"] .t-logo { width: 420px; aspect-ratio: 84 / 14; }
+.titolo-gioco[data-gioco="zork2"] .t-v-blocchi { font-size: min(22px, 3.4vw); }
+.titolo-gioco[data-gioco="zork2"] .t-v-dos { font-size: min(9px, 1.7vw); }
+.tema-spectrum .titolo-gioco[data-gioco="zork2"] .t-ombra { padding: 45px 50px; }
 .tema-spectrum .titolo-gioco .t-logo { background: #ffffff; }
 /* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
 .tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
