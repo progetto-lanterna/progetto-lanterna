@@ -404,6 +404,15 @@ Release ">>
 		<TELL %<TRAD "Hai perso la testa." "You have lost your mind."> CR>)>>
 
 <ROUTINE V-CROSS ()
+	 %<COND (<AND <==? ,ZORK-NUMBER 2> <VERSION? (ZIP <>) (T T)>>
+		 ;"v5: attraversa la cortina/la parete = passaci attraverso"
+		 '<COND (<EQUAL? ,PRSO ,CURTAIN ,SNWL ,SSWL>
+			 <PERFORM ,V?THROUGH ,PRSO>
+			 <RTRUE>)
+			(<EQUAL? ,PRSO ,SEWL ,SWWL>
+			 <PERFORM ,V?THROUGH ,PRSO>
+			 <RTRUE>)>)
+		(T #SPLICE ())>
 	 <TELL %<TRAD "Non si può attraversare!" "You can't cross that!"> CR>>
 
 <ROUTINE V-CURSES ()
@@ -771,13 +780,30 @@ D ,PRSO "." CR>>)>)
 	       (T
 		<TELL <PICK-ONE ,HELLOS> CR>)>>
 
-<ROUTINE V-INCANT ()
+<ROUTINE V-INCANT (%<ITA "AUX" W>)
 %<COND (<==? ,ZORK-NUMBER 2>
 	'<COND (,SPELL-USED
 		<TELL %<TRAD "Non succede niente." "Nothing happens."> CR>)
 	       (,WAND-ON
 		<SETG SPELL-VICTIM ,WAND-ON>
 		<SETG SPELL-USED <GET ,P-LEXV ,P-CONT>>
+		%<ITA <COND (<NOT ,P-CONT>
+			     ;"senza virgolette (di' fluttua): cerca nella frase una
+			       parola d'incantesimo, italiana o inglese"
+			     <SET W <- <* <GETB ,P-LEXV ,P-LEXWORDS> ,P-LEXELEN> 1>>
+			     <REPEAT ()
+				     <COND (<L? .W ,P-LEXSTART> <RETURN>)
+					   (<OR <INTBL? <GET ,P-LEXV .W> ,INCANTESIMI-IT 15>
+						<INTBL? <GET ,P-LEXV .W> ,INCANTESIMI-EN 15>>
+					    <SETG SPELL-USED <GET ,P-LEXV .W>>
+					    <RETURN>)>
+				     <SET W <- .W ,P-LEXELEN>>>)>
+		      <COND (<INTBL? ,SPELL-USED ,INCANTESIMI-IT 15>
+			     ;"l'incantesimo detto in italiano diventa quello inglese"
+			     <SETG SPELL-USED
+				   <GET ,INCANTESIMI-EN
+					</ <- <INTBL? ,SPELL-USED ,INCANTESIMI-IT 15>
+					      ,INCANTESIMI-IT> 2>>>)>>
 		<TELL %<TRAD "Per un attimo la bacchetta brilla intensamente." "The wand glows very brightly for a moment."> CR>
 		<ENABLE <QUEUE I-SPELL <+ 10 <RANDOM 10>>>>
 		<SETG WAND-ON <>>

@@ -1,3 +1,10 @@
+
+ #######   ######   ######   ##   ##      ####  ####
+     ##   ##    ##  ##   ##  ##  ##        ##    ##
+   ##     ##    ##  ######   #####         ##    ##
+ ##       ##    ##  ##  ##   ##  ##        ##    ##
+ #######   ######   ##   ##  ##   ##      ####  ####
+
 ZORK II: Lo Stregone di Frobozz
 Un'avventura fantasy interattiva di Infocom
 Traduzione italiana di Cristian Castellari per il Progetto Lanterna
@@ -5,316 +12,316 @@ Copyright (c) 1981, 1982, 1983, 1986 Infocom, Inc. Tutti i diritti riservati.
 ZORK è un marchio registrato di Infocom, Inc.
 Traduzione amatoriale non ufficiale.
 
-Inside the Barrow
-You are inside an ancient barrow hidden deep within a dark forest. The barrow opens into a narrow tunnel at its southern end. You can see a faint glow at the far end.
-A strangely familiar brass lantern is lying on the ground.
-A sword of Elvish workmanship is on the ground.
+Dentro il tumulo
+Sei dentro un antico tumulo, nascosto nel cuore di una foresta oscura. All'estremità sud il tumulo si apre in una stretta galleria. In fondo si intravede un debole bagliore.
+Per terra c'è una lanterna d'ottone stranamente familiare.
+Per terra c'è una spada di fattura elfica.
 
 >
 Prego?
 
 >take all
-Il lamp: Preso.
-L'elvish sword: Preso.
+La lanterna d'ottone: Presa.
+La spada elfica: Presa.
 
 >turn on lamp
-Il lamp ora è acceso.
+La lanterna d'ottone ora è accesa.
 
 >s
-Narrow Tunnel
-You are standing at the southern end of a narrow tunnel where it opens into a wide cavern. The cavern is dimly illuminated by phosphorescent mosses clinging to its high ceiling. A deep ravine winds through the cavern, with a small stream at the bottom. The walls of the ravine are steep and crumbly. A foot bridge crosses the ravine to the south.
+Galleria stretta
+Sei all'estremità sud di una stretta galleria, dove questa si apre in un'ampia caverna. La caverna è debolmente illuminata dai muschi fosforescenti attaccati all'alto soffitto. Una gola profonda serpeggia attraverso la caverna, con un piccolo torrente sul fondo. Le pareti della gola sono ripide e friabili. Una passerella attraversa la gola verso sud.
 
 >s
-Foot Bridge
-You are standing on a crude but sturdy wooden foot bridge crossing a deep ravine. The path runs north and south from here.
+Passerella
+Sei su una passerella di legno, rozza ma robusta, che attraversa una gola profonda. Il sentiero prosegue a nord e a sud.
 
 >s
-Great Cavern
-This is the center of the great cavern, carved out of the limestone. Stalactites and stalagmites of many sizes are everywhere. The room glows with dim light provided by phosphorescent moss, and weird shadows move all around you. A narrow path winds southwest among the stalagmites, and another leads northeast.
+Grande caverna
+Questo è il centro della grande caverna, scavata nel calcare. Stalattiti e stalagmiti di ogni dimensione sono dappertutto. La stanza brilla della luce fioca dei muschi fosforescenti, e strane ombre si muovono tutt'intorno. Uno stretto sentiero serpeggia verso sud-ovest fra le stalagmiti, e un altro porta a nord-est.
 
 >sw
-Shallow Ford
-You are at the southern edge of a great cavern. To the south across a shallow ford is a dark tunnel which looks like it was once enlarged and smoothed. To the north a narrow path winds among stalagmites. Dim light illuminates the cavern.
+Guado basso
+Sei al margine sud di una grande caverna. A sud, oltre un guado poco profondo, c'è una galleria buia che sembra essere stata un tempo allargata e levigata. A nord uno stretto sentiero serpeggia fra le stalagmiti. Una luce fioca rischiara la caverna.
 
 >s
-Dark Tunnel
-This is a dark tunnel with dim light to the northeast. The tunnel is smooth but dusty and filled with twigs and leaves, debris which becomes deeper as the tunnel branches into a wide corridor leading southwest and a narrower one leading southeast.
+Galleria buia
+Questa è una galleria buia, con una luce fioca verso nord-est. La galleria è liscia ma polverosa, piena di ramoscelli e foglie: detriti che si fanno più fitti dove la galleria si divide in un ampio corridoio verso sud-ovest e in uno più stretto verso sud-est.
 
 >se
-North End of Garden
-This is the northern end of a formal garden. Hedges hide the cavern walls, and if you don't look up, the illusion is of a cloudy day outside. The light comes from a large growth of glowing mosses on the roof of the cave. A break in the hedge is almost overgrown to the north. A carefully manicured path leads south. In the center of a rosebed is a small open structure, painted white. It appears to be a gazebo.
-You catch a glimpse of something white between two hedges.
-Your sword has begun to glow very brightly.
+Giardino, lato nord
+Questa è l'estremità nord di un giardino all'italiana. Le siepi nascondono le pareti della caverna e, se non guardi in alto, sembra di essere all'aperto in una giornata nuvolosa. La luce viene da una grande distesa di muschi luminosi sulla volta della grotta. A nord c'è un varco nella siepe, quasi coperto dalla vegetazione. Un sentiero curatissimo porta a sud. Al centro di un'aiuola di rose c'è una piccola struttura aperta, dipinta di bianco. Sembra un gazebo.
+Intravedi qualcosa di bianco fra due siepi.
+La tua spada ha cominciato a brillare intensamente.
 
 >in
 Gazebo
-This is a gazebo in the midst of a formal garden. It is cool and restful here. A tea table adorns the center of the gazebo.
-Sopra il table c'è:
-  Un matchbook
-  Un china teapot
-  Un place mat
-  Un newspaper
-  Un letter opener
-Your sword is glowing with a faint blue glow.
+Questo è un gazebo in mezzo a un giardino all'italiana. Qui è fresco e riposante. Al centro del gazebo c'è un tavolino da tè.
+Sopra il tavolo c'è:
+  Una bustina di fiammiferi
+  Una teiera di porcellana
+  Una tovaglietta
+  Un giornale
+  Un tagliacarte
+La tua spada emana un debole bagliore azzurro.
 
 >take teapot
-Preso.
-The unicorn bounds lightly away.
-Your sword is no longer glowing.
+Presa.
+L'unicorno si allontana con un balzo leggero.
+La tua spada non brilla più.
 
 >out
-North End of Garden
-You catch a glimpse of something white between two hedges.
-Your sword has begun to glow very brightly.
+Giardino, lato nord
+Intravedi qualcosa di bianco fra due siepi.
+La tua spada ha cominciato a brillare intensamente.
 
 >n
-Dark Tunnel
-Your sword is no longer glowing.
+Galleria buia
+La tua spada non brilla più.
 
 >ne
-Shallow Ford
+Guado basso
 
 >fill teapot with water
-The teapot is now full of water.
+Ora la teiera è piena d'acqua.
 
 >s
-Dark Tunnel
+Galleria buia
 
 >sw
-Path Near Stream
-The path follows the south edge of a deep ravine and heads northeast. A tunnel heads southwest, narrowing to a rather tight crawl. A faint whirring sound can be heard in that direction. On the east is a ruined archway choked with vegetation.
+Sentiero lungo il torrente
+Il sentiero segue il bordo sud di una gola profonda e va verso nord-est. Una galleria va a sud-ovest, restringendosi fino a diventare un cunicolo piuttosto angusto. Da quella parte si sente un debole ronzio. A est c'è un arco in rovina soffocato dalla vegetazione.
 
 >sw
-Carousel Room
-You are in a large circular room whose high ceiling is lost in gloom. Eight identical passages leave the room.
-A loud whirring sound comes from all around, and you feel sort of disoriented in here.
+Stanza della giostra
+Sei in una grande stanza circolare, con un soffitto altissimo che si perde nell'oscurità. Dalla stanza partono otto passaggi identici.
+Da tutt'intorno arriva un forte ronzio, e qui dentro ti senti un po' disorientato.
 
 >se
-You're not sure which direction is which. This room is very disorienting.
+Non sai più quale direzione sia quale. Questa stanza fa proprio perdere l'orientamento.
 
-Riddle Room
-This is a room which is bare on all sides. There is an exit down in the northwest corner of the room. To the east is a great closed door made of stone. Above the stone, the following words are written: "No man shall pass this door without solving this riddle:
-
-  What is tall as a house,
-    round as a cup,
-      and all the king's horses
-        can't draw it up?"
+Stanza dell'indovinello
+Questa è una stanza completamente spoglia. Nell'angolo nord-ovest c'è un'uscita verso il basso. A est c'è una grande porta di pietra chiusa. Sopra la porta sono scritte queste parole: «Nessuno passerà da questa porta senza risolvere questo indovinello:
+ 
+ Alto come una casa,
+   tondo come una tazza,
+     e tutti i cavalli del re
+       non lo tirano su?»
 
 >
 Prego?
 
 >answer "well"
-There is a deafening clap of thunder and the stone door quietly swings open to reveal a passageway beyond.
+Si sente un tuono assordante e la porta di pietra si apre silenziosa, rivelando un passaggio.
 
 >e
-Pearl Room
-This is a former broom closet. The exits are to the east and west.
-There is a pearl necklace here with hundreds of large pearls.
+Stanza della perla
+Questo era un ripostiglio delle scope. Le uscite sono a est e a ovest.
+Qui c'è una collana con centinaia di grosse perle.
 
 >take necklace
-Preso.
+Presa.
 
 >e
-Circular Room
-This is a damp circular room, whose walls are made of brick and mortar. The roof of this room is not visible, but there appear to be some etchings on the walls. There is a passageway to the west.
-There is a wooden bucket here, 3 feet in diameter and 3 feet high.
+Stanza circolare
+Questa è una stanza circolare e umida, con le pareti di mattoni e malta. Il soffitto non si vede, ma sulle pareti sembrano esserci delle incisioni. A ovest c'è un passaggio.
+Qui c'è un secchio di legno, largo un metro e alto un metro.
 
 >get in bucket
-Ora sei nel wooden bucket.
+Ora sei nel secchio di legno.
 
 >pour water in bucket
-There is now a puddle in the bottom of the wooden bucket.
-The bucket rises and comes to a stop.
+Ora sul fondo del secchio di legno c'è una pozzanghera.
+Il secchio sale e si ferma.
 
-Top of Well, nel wooden bucket
-You are at the top of the well. Well done. There are etchings on the side of the well. There is a small crack across the floor at the entrance to a room on the east, but it can be crossed easily.
-Il wooden bucket contiene:
+Cima del pozzo, nel secchio di legno
+Sei in cima al pozzo. Ben fatto, anzi: ben pozzo. Sulla parete del pozzo ci sono delle incisioni. Sul pavimento, all'ingresso di una stanza a est, c'è una piccola crepa, ma si scavalca facilmente.
+Il secchio di legno contiene:
   Dell'acqua
 
 >get out of bucket
 Sei di nuovo con i piedi per terra.
 
 >e
-Tea Room
-This is a small room containing a large oblong table, no doubt set for afternoon tea. It is clear from the objects on the table that the users were indeed mad. In the eastern corner of the room is a small hole (no more than four inches high). There are passageways leading away to the west and the northwest.
-C'è un large oblong table qui.
-Sopra il large oblong table c'è:
-  Un cake frosted with green letters
-  Un cake frosted with red letters
-  Un cake frosted with orange letters
-  Un cake frosted with blue letters
+Sala da tè
+Questa è una piccola stanza con un grande tavolo oblungo, senza dubbio apparecchiato per il tè del pomeriggio. Dagli oggetti sul tavolo si capisce che chi lo usava era davvero matto. Nell'angolo est della stanza c'è un piccolo buco (alto non più di dieci centimetri). Ci sono passaggi verso ovest e verso nord-ovest.
+C'è un grande tavolo oblungo qui.
+Sopra il grande tavolo oblungo c'è:
+  Una torta glassata con lettere verdi
+  Una torta glassata con lettere rosse
+  Una torta glassata con lettere arancioni
+  Una torta glassata con lettere blu
 
 >
 Prego?
 
 >take blue cake
-Preso.
+Presa.
 
 >take red cake
-Preso.
+Presa.
 
 >eat green cake
-(Preso)
-Suddenly, the room appears to have become very large (although everything you are carrying seems to be its normal size).
+(Presa)
+All'improvviso la stanza sembra diventata enorme (anche se tutto quello che porti con te sembra avere le sue dimensioni normali).
 
-Posts Room
-This is an enormous room, in the center of which are four wooden posts delineating a rectangular area, above which is what appears to be a wooden roof. In fact, all objects in this room appear to be abnormally large. To the east is a passageway. There are large gaping chasms to the west and northwest.
+Stanza dei pali
+Questa è una stanza enorme. Al centro quattro pali di legno delimitano un'area rettangolare, sopra la quale c'è quello che sembra un tetto di legno. In effetti tutti gli oggetti in questa stanza sembrano di dimensioni anormali. A est c'è un passaggio. A ovest e a nord-ovest si aprono grandi voragini.
 
 >e
-Pool Room
-This is a large room, one half of which is depressed. Salty water flows from a large leak in the ceiling. The only exit is to the west.
-A stoppered glass flask with a skull-and-crossbones marking is here. The flask is filled with some clear liquid.
-The leak has submerged the depressed area in a pool of tears. There is a hazy something at the deepest part of the pool.
+Stanza della pozza
+Questa è una grande stanza con metà del pavimento più in basso. Da una grossa falla nel soffitto scende acqua salata. L'unica uscita è a ovest.
+Qui c'è un'ampolla di vetro tappata, con sopra un teschio con le tibie incrociate. L'ampolla è piena di un liquido trasparente.
+La falla ha sommerso la parte più bassa della stanza, formando una pozza di lacrime. Nel punto più profondo della pozza c'è qualcosa di indistinto.
 
 >throw red cake in pool
-Most of the pool evaporates, revealing a (slightly damp but still valuable) package of rare candies. The red cake must be pretty strong stuff, since it remains intact!
+Quasi tutta la pozza evapora, rivelando un pacchetto di dolci rari (un po' umido, ma ancora prezioso). La torta rossa dev'essere roba forte, visto che è rimasta intatta!
 
 >take candy
 Preso.
 
 >w
-Posts Room
+Stanza dei pali
 
 >eat blue cake
-The room around you seems to be getting smaller.
+La stanza intorno a te sembra rimpicciolire.
 
-Tea Room
-C'è un large oblong table qui.
-Sopra il large oblong table c'è:
-  Un cake frosted with orange letters
+Sala da tè
+C'è un grande tavolo oblungo qui.
+Sopra il grande tavolo oblungo c'è:
+  Una torta glassata con lettere arancioni
 
 >
 Prego?
 
 >nw
-Low Room
-You are in a circular room with a low ceiling. There are exits to the east and southeast.
-There is a green piece of paper here.
-There is a robot here.
+Stanza bassa
+Sei in una stanza circolare dal soffitto basso. Ci sono uscite a est e a sud-est.
+Qui c'è un foglio di carta verde.
+Qui c'è un robot.
 
 >robot, go east
-"Whirr, buzz, click!"
+«Ronz, bzz, clic!»
 Il robot esce dalla stanza.
 
 >e
-Machine Room
-This is a large room full of assorted heavy machinery, whirring noisily. The room smells of burned resistors. Along one wall are three buttons which are, respectively, round, triangular, and square. Naturally, above these buttons are instructions written in EBCDIC. A large sign in English above all the buttons says
-       "DANGER -- HIGH VOLTAGE"
-There are exits to the west and the south.
-There is a robot here.
+Sala macchine
+Questa è una grande stanza piena di macchinari pesanti di ogni tipo, che ronzano rumorosamente. C'è odore di resistenze bruciate. Lungo una parete ci sono tre pulsanti: uno rotondo, uno triangolare e uno quadrato. Naturalmente sopra i pulsanti ci sono istruzioni scritte in EBCDIC. Sopra tutti i pulsanti, un grande cartello in italiano dice:
+ «PERICOLO -- ALTA TENSIONE»
+ Ci sono uscite a ovest e a sud.
+Qui c'è un robot.
 
 >robot, push triangular button
-"Whirr, buzz, click!"
-A dull thump is heard in the distance.
+«Ronz, bzz, clic!»
+In lontananza si sente un tonfo sordo.
 
 >robot, go south
-"Whirr, buzz, click!"
+«Ronz, bzz, clic!»
 Il robot esce dalla stanza.
 
 >s
-Dingy Closet
-This is a dingy closet adjacent to a larger room to the north. Chiselled into a wall are these words:
+Sgabuzzino sudicio
+Questo è uno sgabuzzino sudicio accanto a una stanza più grande, a nord. Su una parete sono scolpite queste parole:
+ 
+ Protetto dalla
+ FROBOZZ
+ Società Magica d'Allarmi
+ (Ciao, brigante!)
 
-     Protected by
-       FROBOZZ
- Magic Alarm Company
-  (Hello, footpad!)
-
-There doesn't seem to be any footpad here, however.
-There is a robot here.
-There is a beautiful red crystal sphere here.
+ Però qui di briganti non se ne vedono.
+Qui c'è un robot.
+Qui c'è un bellissimo palantir rosso.
 
 >take sphere
-As you reach for the sphere, a solid steel cage falls from the ceiling to entrap you. To make matters worse, poisonous gas starts coming into the room.
+Appena allunghi la mano verso il palantir, dal soffitto cade una solida gabbia d'acciaio che ti imprigiona. Come se non bastasse, nella stanza comincia a entrare un gas velenoso.
 
-Cage
-You are trapped inside a solid steel cage.
+Gabbia
+Sei intrappolato in una solida gabbia d'acciaio.
 
 >robot, lift cage
-The cage shakes and is hurled across the room. It's hard to say, but the robot appears to be smiling.
+La gabbia trema e viene scagliata dall'altra parte della stanza. È difficile dirlo, ma il robot sembra sorridere.
 
-Dingy Closet
-There is a beautiful red crystal sphere here.
+Sgabuzzino sudicio
+Qui c'è un bellissimo palantir rosso.
 
 >take sphere
 Preso.
 
 >n
-Machine Room
+Sala macchine
 
 >w
-As you enter, your compass starts spinning wildly.
-What compass, you ask? The one which allows you to specify compass directions for movement.
-Low Room
-There is a green piece of paper here.
+Appena entri, la tua bussola comincia a girare all'impazzata.
+Quale bussola, chiedi? Quella che ti permette di indicare le direzioni per muoverti.
+Stanza bassa
+Qui c'è un foglio di carta verde.
 
 >se
-You cannot get your bearings...
+Non riesci a orientarti...
 
-Machine Room
+Sala macchine
 
 >w
-As you enter, your compass starts spinning wildly.
+Appena entri, la tua bussola comincia a girare all'impazzata.
 
-Low Room
-There is a green piece of paper here.
+Stanza bassa
+Qui c'è un foglio di carta verde.
 
 >se
-You cannot get your bearings...
+Non riesci a orientarti...
 
-Tea Room
-C'è un large oblong table qui.
-Sopra il large oblong table c'è:
-  Un cake frosted with orange letters
+Sala da tè
+C'è un grande tavolo oblungo qui.
+Sopra il grande tavolo oblungo c'è:
+  Una torta glassata con lettere arancioni
 
 >
 Prego?
 
 >w
-Top of Well
-There is a wooden bucket here, 3 feet in diameter and 3 feet high.
-Il wooden bucket contiene:
+Cima del pozzo
+Qui c'è un secchio di legno, largo un metro e alto un metro.
+Il secchio di legno contiene:
   Dell'acqua
 
 >get in bucket
-Ora sei nel wooden bucket.
+Ora sei nel secchio di legno.
 
 >take water
-The teapot is now full of water.
-The bucket descends and comes to a stop.
+Ora la teiera è piena d'acqua.
+Il secchio scende e si ferma.
 
-Circular Room, nel wooden bucket
+Stanza circolare, nel secchio di legno
 
 >get out of bucket
 Sei di nuovo con i piedi per terra.
 
 >w
-Pearl Room
+Stanza della perla
 
 >w
-Riddle Room
+Stanza dell'indovinello
 
 >nw
-Carousel Room
-You are in a large circular room whose high ceiling is lost in gloom. Eight identical passages leave the room.
-There is a dented steel box here.
+Stanza della giostra
+Sei in una grande stanza circolare, con un soffitto altissimo che si perde nell'oscurità. Dalla stanza partono otto passaggi identici.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >open box
-Apri lo steel box e trovi un fancy violin.
-A strange little man in a long cloak appears suddenly in the room. He is wearing a high pointed hat embroidered with astrological signs. He has a long, stringy, and unkempt beard.
-He mutters something (muffled by his beard) and disappears as suddenly as he came.
+Apri la scatola d'acciaio e trovi un violino pregiato.
+Nella stanza compare all'improvviso uno strano ometto con un lungo mantello. Porta un alto cappello a punta ricamato con segni astrologici. Ha una barba lunga, stopposa e incolta.
+Borbotta qualcosa (soffocato dalla barba) e sparisce all'improvviso così come è venuto.
 
 >take violin
 Preso.
 
 >drop teapot
-Lasciato.
+Lasciata.
 
 >drop violin
 Lasciato.
 
 >drop necklace
-Lasciato.
+Lasciata.
 
 >drop red sphere
 Lasciato.
@@ -323,141 +330,141 @@ Lasciato.
 Prego?
 
 >n
-Marble Hall
-This is an arched hall of fine marble. The hall stops abruptly to the north at a ford across a stream, where the marble is cracked and broken. Perhaps a flood or collapse of the cave was responsible. To the south the hall opens into a large room. There is rather annoying whirring sound coming from that room.
-There is a square brick here which feels like clay.
+Salone di marmo
+Questo è un salone a volta di marmo pregiato. A nord il salone finisce di colpo su un guado del torrente, dove il marmo è crepato e spezzato: forse è stata un'alluvione, o un crollo della grotta. A sud il salone si apre su una grande stanza, da cui arriva un ronzio piuttosto fastidioso.
+Qui c'è un mattone quadrato che al tatto sembra d'argilla.
 
 >n
-Deep Ford
-You are fording the stream at a deep but not impossible spot. The water is very cold. The walls of the ravine rise to east and west. There is a small ledge along the north wall of the ravine. To the south is the entrance to a well-constructed but somewhat ruined hall.
+Guado profondo
+Stai guadando il torrente in un punto profondo ma non impossibile. L'acqua è gelida. Le pareti della gola salgono a est e a ovest. Lungo la parete nord della gola corre una piccola sporgenza. A sud c'è l'ingresso di un salone ben costruito, anche se un po' in rovina.
 
 >n
-Ledge in Ravine
-You are on a narrow ledge near the bottom of a deep ravine. The ledge continues to the west. A precarious climb up to another tiny ledge is possible. A short scramble down the rock face leads to a stream.
+Sporgenza nella gola
+Sei su una stretta sporgenza vicino al fondo di una gola profonda. La sporgenza prosegue verso ovest. Si può tentare un'arrampicata rischiosa fino a un'altra minuscola sporgenza più in alto. Scendendo un breve tratto di parete si arriva al torrente.
 
 >w
-End of Ledge
-A ledge from the east ends here, and a tunnel leads north into the wall. There is a rather odd smokey odor in the warm air of the tunnel.
-Your sword is glowing with a faint blue glow.
+Fine della sporgenza
+Qui finisce una sporgenza che arriva da est, e una galleria si inoltra a nord nella parete. Nell'aria tiepida della galleria c'è uno strano odore di fumo.
+La tua spada emana un debole bagliore azzurro.
 
 >n
-Dragon Room
-The room is a large cavern full of broken stone. The walls are scorched and there are deep scratches on the floor. A sooty dry smell is very strong here. A paved path winds from a large passage to the west, through the room, and across a huge stone bridge to the south. To the east a small crack is visible. A dark and smokey tunnel leads north.
-A huge red dragon is lying here, blocking the entrance to a tunnel leading north. Smoke curls from his nostrils and out between his teeth.
-Your sword has begun to glow very brightly.
+Stanza del drago
+La stanza è una grande caverna piena di pietre spezzate. Le pareti sono annerite dal fuoco e sul pavimento ci sono graffi profondi. C'è un forte odore secco di fuliggine. Un sentiero lastricato arriva da un ampio passaggio a ovest, attraversa la stanza e prosegue a sud su un enorme ponte di pietra. A est si vede una piccola crepa. Una galleria buia e fumosa porta a nord.
+Un enorme drago rosso è sdraiato qui e blocca l'ingresso di una galleria che porta a nord. Dalle narici e fra i denti gli escono volute di fumo.
+La tua spada ha cominciato a brillare intensamente.
 
 >attack dragon with sword
-That captured his interest. He stares at you balefully.
-The dragon continues to watch you carefully.
+Questo ha attirato la sua attenzione. Ti fissa con aria minacciosa.
+Il drago continua a osservarti attentamente.
 
 >s
-Stone Bridge
-This is the middle of a ruined but still impressive stone bridge spanning a deep chasm. Water flows far beneath. A paved path leads north into a large open space. To the south, the path leads into a misty tunnel.
-The dragon follows you, out of mingled curiosity and anger.
-A strange little man in a long cloak appears suddenly in the room. He is wearing a high pointed hat embroidered with astrological signs. He has a long, stringy, and unkempt beard.
-He mutters something (muffled by his beard) and disappears as suddenly as he came.
+Ponte di pietra
+Sei a metà di un ponte di pietra in rovina, ma ancora imponente, sopra un baratro profondo. Molto più in basso scorre l'acqua. Un sentiero lastricato porta a nord in un grande spazio aperto. A sud il sentiero entra in una galleria piena di nebbia.
+Il drago ti segue, un po' per curiosità e un po' per rabbia.
+Nella stanza compare all'improvviso uno strano ometto con un lungo mantello. Porta un alto cappello a punta ricamato con segni astrologici. Ha una barba lunga, stopposa e incolta.
+Borbotta qualcosa (soffocato dalla barba) e sparisce all'improvviso così come è venuto.
 
 >attack dragon with sword
-That captured his interest. He stares at you balefully.
-The dragon continues to watch you carefully.
+Questo ha attirato la sua attenzione. Ti fissa con aria minacciosa.
+Il drago continua a osservarti attentamente.
 
 >s
-Cool Room
-The room is cool and damp. The air is misty. A twisty path from the southeast splits here toward a wide northerly stone bridge, and a narrow westerly tunnel. It is from the latter that the mist and chill seem to originate.
-The dragon follows you, out of mingled curiosity and anger.
+Stanza fresca
+La stanza è fresca e umida. L'aria è nebbiosa. Un sentiero tortuoso che arriva da sud-est qui si divide: verso un ampio ponte di pietra a nord e verso una stretta galleria a ovest. È proprio da quest'ultima che sembrano venire la nebbia e il freddo.
+Il drago ti segue, un po' per curiosità e un po' per rabbia.
 
 >attack dragon with sword
-The dragon is surprised and interested (for the moment).
-The dragon continues to watch you carefully.
+Il drago è sorpreso e incuriosito (per il momento).
+Il drago continua a osservarti attentamente.
 
 >w
-Ice Room
-This is a large hall of ancient lava, since worn smooth by the movement of a glacier. A large passage exits to the east and an upward lava tube is at the top of a jumble of fallen rocks.
-A mass of ice fills the western half of the room.
+Stanza del ghiaccio
+Questa è una grande sala di lava antica, levigata nel tempo dal movimento di un ghiacciaio. Un ampio passaggio esce a est e un condotto lavico che sale si apre in cima a un ammasso di rocce crollate.
+Una massa di ghiaccio occupa la metà ovest della stanza.
 
-As the dragon enters, he sees his reflection on the icy surface of the glacier at its western end. He becomes enraged: There is another dragon here, behind that glass, he thinks! Dragons are smart, but sometimes naive, and this one has never seen ice before. He rears up to his full height to challenge this intruder into his territory. He roars a challenge! The intruder responds! The dragon takes a deep breath, and out of his mouth pours a massive gout of flame. It washes over the ice, which melts rapidly, sending out torrents of water and a huge cloud of steam! You manage to clamber up to a small shelf, but the dragon is terrified! A huge splash goes down his throat! There is a muffled explosion and the dragon, a puzzled expression on his face, dies. He is carried away by the water.
-
-When the flood recedes you climb gingerly down. While no trace of the dragon can be found, the melting of the ice has revealed a passage leading west.
-Your sword is no longer glowing.
+Appena entra, il drago vede il suo riflesso sulla superficie gelata del ghiacciaio, in fondo verso ovest. Si infuria: c'è un altro drago lì, dietro quel vetro, pensa! I draghi sono intelligenti ma a volte ingenui, e questo non ha mai visto il ghiaccio. Si alza in tutta la sua altezza per sfidare l'intruso nel suo territorio. Lancia un ruggito di sfida! L'intruso risponde! Il drago prende un gran respiro e dalla bocca gli esce un'enorme fiammata. Le fiamme investono il ghiaccio, che si scioglie rapidamente, liberando torrenti d'acqua e un'enorme nuvola di vapore! Riesci ad arrampicarti su una piccola cengia, ma il drago è terrorizzato! Un'ondata gli finisce dritta in gola! Si sente un'esplosione soffocata e il drago, con un'espressione perplessa sul muso, muore. L'acqua lo trascina via.
+ 
+ Quando la piena si ritira, scendi con cautela. Del drago non c'è più traccia, ma lo scioglimento del ghiaccio ha rivelato un passaggio verso ovest.
+La tua spada non brilla più.
 
 >w
-Lava Room
-This is a small room, whose walls are formed by an old lava flow. There are exits here to the east and the south.
-On the floor lies a moby ruby.
+Stanza della lava
+Questa è una piccola stanza, le cui pareti sono formate da un'antica colata di lava. Ci sono uscite a est e a sud.
+Sul pavimento c'è un rubino enorme.
 
 >take ruby
 Preso.
 
 >e
-Ice Room
+Stanza del ghiaccio
 
 >e
-Cool Room
+Stanza fresca
 
 >
 Prego?
 
 >n
-Stone Bridge
+Ponte di pietra
 
 >n
-Dragon Room
-Your sword is glowing with a faint blue glow.
+Stanza del drago
+La tua spada emana un debole bagliore azzurro.
 
 >n
-Dragon's Lair
-You are in the dragon's lair, where the rock walls are scarred by flame. A blackened doorway leads to the south.
-A rotten old wooden chest is in one corner among the debris.
-A beautiful young woman, wearing a dirty and bedraggled gown, sits on a rock in the corner. Her hair is unkempt and she is oblivious to your presence, almost in a trance.
-Your sword has begun to glow very brightly.
+Tana del drago
+Sei nella tana del drago, dove le pareti di roccia sono segnate dalle fiamme. Una porta annerita dà a sud.
+In un angolo, fra i detriti, c'è un vecchio baule di legno marcio.
+Una bella ragazza, con un abito sporco e sbrindellato, siede su una roccia nell'angolo. Ha i capelli arruffati e non si accorge di te: sembra quasi in trance.
+La tua spada ha cominciato a brillare intensamente.
 
 >open chest
-The hinges are very rusty, but they seem to be starting to give. You can probably open it if you try again. There is something bumping around inside. All this rummaging around has startled the young woman.
-The princess (for she is obviously one) shakes herself awake, then notices you for the first time. She smiles. "Thank you for rescuing me from that horrid worm," she says. "I must depart. My parents will be worried about me." With that, she arises, looking purposefully out of the lair.
+I cardini sono molto arrugginiti, ma sembrano cominciare a cedere. Se ci riprovi, probabilmente riesci ad aprirlo. Dentro c'è qualcosa che sbatacchia. Tutto questo trafficare ha fatto trasalire la ragazza.
+La principessa (perché è evidente che lo è) si scuote dal torpore e solo ora si accorge di te. Sorride. «Grazie per avermi salvata da quell'orribile serpe», dice. «Devo andare. I miei genitori saranno in pensiero.» Detto questo si alza e guarda decisa verso l'uscita della tana.
 
 >open chest
-Il rotten wooden chest si apre.
-Nestled in the chest is a wrought gold statuette of a dragon.
-The princess walks south. She glances back at you as she goes.
-Your sword is glowing with a faint blue glow.
+Il baule di legno marcio si apre.
+Adagiata nel baule c'è una statuetta di drago in oro lavorato.
+La principessa si avvia verso sud. Mentre se ne va, si volta a guardarti.
+La tua spada emana un debole bagliore azzurro.
 
 >take statuette
-Preso.
-Your sword is no longer glowing.
+Presa.
+La tua spada non brilla più.
 
 >s
-Dragon Room
+Stanza del drago
 
 >e
-End of Ledge
+Fine della sporgenza
 
 >e
-Ledge in Ravine
+Sporgenza nella gola
 
 >d
-Deep Ford
-A huge dead dragon is lying half blocking the stream.
-Your sword is glowing with a faint blue glow.
+Guado profondo
+Un enorme drago morto giace qui e sbarra per metà il torrente.
+La tua spada emana un debole bagliore azzurro.
 
 >s
-Marble Hall
-There is a dishevelled and slightly unkempt princess here.
-There is a square brick here which feels like clay.
-The princess presses a loose piece of marble in the wall and a large section of the wall slides away, revealing a passage to the east. She enters it.
+Salone di marmo
+Qui c'è una principessa spettinata e un po' trasandata.
+Qui c'è un mattone quadrato che al tatto sembra d'argilla.
+La principessa preme un pezzo di marmo smosso nella parete e un'ampia sezione del muro scorre via, rivelando un passaggio verso est. Lei ci entra.
 
 >s
-Carousel Room
-There is a beautiful red crystal sphere here.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è un bellissimo palantir rosso.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
-Your sword is no longer glowing.
+Qui c'è una scatola d'acciaio ammaccata.
+La tua spada non brilla più.
 
 >drop statuette
-Lasciato.
+Lasciata.
 
 >drop ruby
 Lasciato.
@@ -466,118 +473,118 @@ Lasciato.
 Lasciato.
 
 >ne
-Path Near Stream
+Sentiero lungo il torrente
 
 >e
-Formal Garden
-This is the middle part of a formal garden. Hedges hide the cavern walls and a dim illumination comes from mosses far above. The path is of small crushed white stones. It winds among bushes and flower beds from south to north. To the north a small structure can be seen. To the south are peculiarly shaped bushes. There is a small gap in the hedges to the west.
+Giardino all'italiana
+Questa è la parte centrale di un giardino all'italiana. Le siepi nascondono le pareti della caverna e una luce fioca arriva dai muschi, molto in alto. Il sentiero è di piccoli sassi bianchi frantumati e serpeggia da sud a nord fra cespugli e aiuole. A nord si vede una piccola struttura. A sud ci sono cespugli dalle forme bizzarre. A ovest c'è un piccolo varco nelle siepi.
 
 >n
-North End of Garden
-Your sword is glowing with a faint blue glow.
+Giardino, lato nord
+La tua spada emana un debole bagliore azzurro.
 
 >in
 Gazebo
-There is a dishevelled and slightly unkempt princess here.
-  Sopra il table c'è:
-    Un matchbook
-    Un place mat
-    Un newspaper
-    Un letter opener
-Your sword has begun to glow very brightly.
+Qui c'è una principessa spettinata e un po' trasandata.
+  Sopra il tavolo c'è:
+    Una bustina di fiammiferi
+    Una tovaglietta
+    Un giornale
+    Un tagliacarte
+La tua spada ha cominciato a brillare intensamente.
 
 >wait
 Il tempo passa...
-Shyly, a unicorn peeks out of the hedges. It notices the princess and seems captivated. It approaches her and bows its head as though curtseying to her. Around its neck is a red satin ribbon on which is strung a delicate gold key. The princess takes the ribbon and uses it to tie up her hair. She looks at you and then, smiling, hands you the key and a fresh rose which she plucks from the arbor. "You may have use of such a thing," she says. "It is the least I can do for one who rescued me from a fate I dare not contemplate." With that, she mounts the unicorn (side-saddle, of course) and rides off into the gloom.
-Your sword is no longer glowing.
+Timidamente, un unicorno sbuca dalle siepi. Vede la principessa e sembra incantato. Le si avvicina e china la testa come in un inchino. Al collo ha un nastro di raso rosso a cui è infilata una delicata chiave d'oro. La principessa prende il nastro e lo usa per legarsi i capelli. Ti guarda e poi, sorridendo, ti porge la chiave e una rosa fresca che coglie dal pergolato. «Forse queste ti saranno utili», dice. «È il minimo che io possa fare per chi mi ha salvata da una sorte che non oso nemmeno immaginare.» Detto questo, monta sull'unicorno (all'amazzone, naturalmente) e si allontana nell'oscurità.
+La tua spada non brilla più.
 
 >wait
 Il tempo passa...
-A strange little man in a long cloak appears suddenly in the room. He is wearing a high pointed hat embroidered with astrological signs. He has a long, stringy, and unkempt beard.
-The Wizard draws forth his wand and waves it in your direction. It begins to glow with a faint blue glow.
-The Wizard, in a deep and resonant voice, speaks the word "Fireproof!" He then vanishes, cackling gleefully.
+Nella stanza compare all'improvviso uno strano ometto con un lungo mantello. Porta un alto cappello a punta ricamato con segni astrologici. Ha una barba lunga, stopposa e incolta.
+Lo Stregone sfodera la bacchetta e la agita verso di te. La bacchetta comincia a emanare un debole bagliore azzurro.
+Lo Stregone, con voce profonda e risonante, pronuncia la parola «Fiammifugo!» Poi svanisce, ridacchiando tutto contento.
 
 >
 Prego?
 
 >drop rose
-Lasciato.
+Lasciata.
 
 >drop sword
-Lasciato.
+Lasciata.
 
 >take all from table
-Il matchbook: Preso.
-Il place mat: Preso.
-Il newspaper: Preso.
-Il letter opener: Preso.
+La bustina di fiammiferi: Presa.
+La tovaglietta: Presa.
+Il giornale: Preso.
+Il tagliacarte: Preso.
 
 >out
-North End of Garden
+Giardino, lato nord
 
 >s
-Formal Garden
+Giardino all'italiana
 
 >w
-Path Near Stream
+Sentiero lungo il torrente
 
 >sw
-Carousel Room
-There is a package of candied goodies here.
-There is a moby ruby lying here.
-C'è un golden dragon statuette qui.
-There is a beautiful red crystal sphere here.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è un pacchetto di leccornie candite.
+Qui c'è un rubino enorme.
+C'è una statuetta di drago d'oro qui.
+Qui c'è un bellissimo palantir rosso.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >n
-Marble Hall
-There is a square brick here which feels like clay.
+Salone di marmo
+Qui c'è un mattone quadrato che al tatto sembra d'argilla.
 
 >n
-Deep Ford
-A huge dead dragon is lying half blocking the stream.
+Guado profondo
+Un enorme drago morto giace qui e sbarra per metà il torrente.
 
 >n
-Ledge in Ravine
+Sporgenza nella gola
 
 >u
-Tiny Room
-This is a tiny room carved out of the wall of the ravine. There is an exit down a precarious climb. On the north side of the room is a massive wooden door, which has a small window barred with iron. A formidable bolt lock is set within the door frame. A keyhole covered by a thin metal lid lies within the lock.
+Stanzino
+Questo è uno stanzino scavato nella parete della gola. Si esce scendendo con un'arrampicata rischiosa. Sul lato nord della stanza c'è una massiccia porta di legno con una finestrella sbarrata col ferro. Nello stipite è incassata una robusta serratura a catenaccio. Al centro c'è il buco della serratura, coperto da un sottile coperchio di metallo.
 
 >put place mat under door
-The place mat fits easily under the door.
+La tovaglietta passa facilmente sotto la porta.
 
 >open lid
-The lid is now open.
+Ora il coperchio è aperto.
 
 >put letter opener in keyhole
-There is a faint noise from behind the door and a small cloud of dust rises from beneath it.
+Da dietro la porta arriva un rumore leggero e da sotto si alza una nuvoletta di polvere.
 Fatto.
 
 >take place mat
-As the place mat is moved, a rusty iron key falls from it and onto the floor.
+Appena sposti la tovaglietta, una chiave di ferro arrugginita ne cade sul pavimento.
 
 >take iron key
-Preso.
+Presa.
 
 >take letter opener
 Preso.
 
 >unlock door with iron key
-The door is now unlocked.
+Ora la porta non è più chiusa a chiave.
 
 >open door
-The door is now open.
+Ora la porta è aperta.
 
 >n
-Dreary Room
-This is a small and rather dreary room, eerily illuminated by a red glow emanating from a crack in one wall. The light falls upon a dusty wooden table in the center of the room. On the south side of the room is a massive wooden door, which has a small window barred with iron. A formidable bolt lock is set within the door frame. A keyhole lies within the lock.
-In the center of the table sits a blue crystal sphere.
+Stanza tetra
+Questa è una stanzetta piuttosto tetra, illuminata in modo inquietante da un bagliore rosso che esce da una crepa in una parete. La luce cade su un tavolo di legno polveroso al centro della stanza. Sul lato sud della stanza c'è una massiccia porta di legno con una finestrella sbarrata col ferro. Nello stipite è incassata una robusta serratura a catenaccio. Al centro c'è il buco della serratura.
+Al centro del tavolo c'è un palantir blu.
 
 >take blue sphere
 Preso.
@@ -589,53 +596,53 @@ Prego?
 Lasciato.
 
 >drop iron key
-Lasciato.
+Lasciata.
 
 >s
-Tiny Room
-C'è un place mat qui.
+Stanzino
+C'è una tovaglietta qui.
 
 >d
-Ledge in Ravine
+Sporgenza nella gola
 
 >s
-Deep Ford
-A huge dead dragon is lying half blocking the stream.
+Guado profondo
+Un enorme drago morto giace qui e sbarra per metà il torrente.
 
 >s
-Marble Hall
-There is a square brick here which feels like clay.
+Salone di marmo
+Qui c'è un mattone quadrato che al tatto sembra d'argilla.
 
 >take brick
 Preso.
 
 >s
-Carousel Room
-There is a package of candied goodies here.
-There is a moby ruby lying here.
-C'è un golden dragon statuette qui.
-There is a beautiful red crystal sphere here.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è un pacchetto di leccornie candite.
+Qui c'è un rubino enorme.
+C'è una statuetta di drago d'oro qui.
+Qui c'è un bellissimo palantir rosso.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >sw
-Cobwebby Corridor
-A winding corridor is filled with cobwebs. Some are broken and the dust on the floor is disturbed. The trend of the twists and turns is northeast to southwest. On the north side of one twist, high up, is a narrow crack.
-There is a coil of black, braided string here.
+Corridoio delle ragnatele
+Un corridoio tortuoso è pieno di ragnatele. Alcune sono rotte e la polvere sul pavimento è smossa. Le curve vanno, nel complesso, da nord-est a sud-ovest. Sul lato nord di una curva, in alto, c'è una stretta crepa.
+Qui c'è un rotolo di spago nero intrecciato.
 
 >take string
 Preso.
-A strange little man in a long cloak appears suddenly in the room. He is wearing a high pointed hat embroidered with astrological signs. He has a long, stringy, and unkempt beard.
-The Wizard draws forth his wand and waves it in your direction. It begins to glow with a faint blue glow.
-The Wizard, in a deep and resonant voice, speaks the word "Fumble!" He then vanishes, cackling gleefully.
-Ooops! You dropped the black string.
+Nella stanza compare all'improvviso uno strano ometto con un lungo mantello. Porta un alto cappello a punta ricamato con segni astrologici. Ha una barba lunga, stopposa e incolta.
+Lo Stregone sfodera la bacchetta e la agita verso di te. La bacchetta comincia a emanare un debole bagliore azzurro.
+Lo Stregone, con voce profonda e risonante, pronuncia la parola «Frolla!» Poi svanisce, ridacchiando tutto contento.
+Ops! Ti è caduto lo spago nero.
 
 >drop gold key
-Lasciato.
+Lasciata.
 
 >drop blue sphere
 Lasciato.
@@ -653,25 +660,25 @@ Fatto.
 Preso.
 
 >n
-Lava Tube
-You are in a tight chimney of solidified lava. It extends up at least another hundred feet and down to a large room far below. A large crack opens to the south, probably the result of a shift in the rock strata.
+Condotto lavico
+Sei in uno stretto camino di lava solidificata. Sale per almeno un'altra trentina di metri e scende fino a una grande stanza molto più in basso. A sud si apre una grande crepa, probabilmente dovuta a uno spostamento degli strati di roccia.
 
 >d
-Ice Room
+Stanza del ghiaccio
 
 >w
-Lava Room
+Stanza della lava
 
 >s
-Volcano Bottom
-You are at the bottom of a large dormant volcano. High above you light enters from the cone of the volcano. The only exit is to the north.
-There is a large and extremely heavy wicker basket here. An enormous cloth bag is draped over the side and is firmly attached to the basket. A metal receptacle is fastened to the center of the basket. Dangling from the basket is a piece of braided wire.
+Fondo del vulcano
+Sei sul fondo di un grande vulcano spento. In alto, molto sopra di te, la luce entra dal cono del vulcano. L'unica uscita è a nord.
+Qui c'è una grande cesta di vimini, pesantissima. Un enorme sacco di stoffa pende da un lato ed è legato saldamente alla cesta. Al centro della cesta è fissato un recipiente di metallo. Dalla cesta penzola un pezzo di cavo intrecciato.
 
 >
 Prego?
 
 >get in balloon
-Ora sei nel basket.
+Ora sei nella cesta.
 
 >open receptacle
 Aperto.
@@ -680,49 +687,49 @@ Aperto.
 Fatto.
 
 >light match
-One of the matches starts to burn.
+Uno dei fiammiferi si accende.
 
 >light newspaper with match
-The newspaper burns inside the receptacle.
-The cloth bag inflates as it fills with hot air.
-A small label drops from the bag into the basket.
-The match has gone out.
+Il giornale brucia nel recipiente.
+Il sacco di stoffa si gonfia riempiendosi di aria calda.
+Dal sacco cade nella cesta una piccola etichetta.
+Il fiammifero si è spento.
 
 >wait
 Il tempo passa...
 
 >wait
 Il tempo passa...
-The balloon rises slowly from the ground.
+La mongolfiera si alza lentamente da terra.
 
-Volcano Core, nel basket
-You are about one hundred feet above the bottom of the volcano. The top of the volcano is clearly visible here.
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Cuore del vulcano, nella cesta
+Sei una trentina di metri sopra il fondo del vulcano. Da qui si vede bene la cima.
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >wait
 Il tempo passa...
-The balloon ascends.
+La mongolfiera sale.
 
-Volcano Near Small Ledge, nel basket
-You are about two hundred feet above the volcano floor. Looming above is the rim of the volcano. There is a small ledge on the west side.
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Vulcano presso la sporgenza piccola, nella cesta
+Sei una sessantina di metri sopra il fondo del vulcano. In alto incombe l'orlo del cratere. Sul lato ovest c'è una piccola sporgenza.
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >w
-Il basket atterra.
-Narrow Ledge, nel basket
-You are on a narrow ledge within an old dormant volcano. This ledge is about halfway between the floor below and the rim above. There is an exit to the south.
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-On the floor is a priceless gold zorkmid (a valuable collector's item).
-There is a small hook attached to the rock here. (fuori dal basket)
-  Il basket contiene:
-    Un blue label
+La cesta atterra.
+Sporgenza stretta, nella cesta
+Sei su una stretta sporgenza dentro un vecchio vulcano spento, più o meno a metà strada fra il fondo e l'orlo. C'è un'uscita a sud.
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+Sul pavimento c'è uno zorkmid d'oro inestimabile (un prezioso pezzo da collezione).
+Qui c'è un piccolo gancio fissato alla roccia. (fuori dalla cesta)
+  La cesta contiene:
+    Un'etichetta blu
 
 >tie wire to hook
-The balloon is fastened to the hook.
+La mongolfiera è legata al gancio.
 
 >get out of basket
 Sei di nuovo con i piedi per terra.
@@ -731,175 +738,175 @@ Sei di nuovo con i piedi per terra.
 Preso.
 
 >s
-Library
-This must have been a large library, probably for the royal family. All of the shelves have been gnawed to pieces by unfriendly gnomes. To the north is an exit.
-A handsome book, bound in green leather, sits in the center of the room.
-Right beside the purple book sits a white one.
-Worn and battered in one corner of the room is a blue book.
-Lying in the dust, and covered with mold, is a purple book.
+Biblioteca
+Questa doveva essere una grande biblioteca, probabilmente della famiglia reale. Tutti gli scaffali sono stati rosicchiati e ridotti a pezzi da gnomi poco amichevoli. A nord c'è un'uscita.
+Al centro della stanza c'è un bel libro rilegato in pelle verde.
+Proprio accanto al libro viola ce n'è uno bianco.
+In un angolo della stanza c'è un libro blu, logoro e malridotto.
+Nella polvere, coperto di muffa, c'è un libro viola.
 
 >look
-Library
-This must have been a large library, probably for the royal family. All of the shelves have been gnawed to pieces by unfriendly gnomes. To the north is an exit.
-A handsome book, bound in green leather, sits in the center of the room.
-Right beside the purple book sits a white one.
-Worn and battered in one corner of the room is a blue book.
-Lying in the dust, and covered with mold, is a purple book.
+Biblioteca
+Questa doveva essere una grande biblioteca, probabilmente della famiglia reale. Tutti gli scaffali sono stati rosicchiati e ridotti a pezzi da gnomi poco amichevoli. A nord c'è un'uscita.
+Al centro della stanza c'è un bel libro rilegato in pelle verde.
+Proprio accanto al libro viola ce n'è uno bianco.
+In un angolo della stanza c'è un libro blu, logoro e malridotto.
+Nella polvere, coperto di muffa, c'è un libro viola.
 
 >open purple book
-Apri il purple book e trovi un Flathead stamp.
+Apri il libro viola e trovi un francobollo Testapiatta.
 
 >take stamp
 Preso.
 
 >n
-Narrow Ledge
-There is a large and extremely heavy wicker basket here. An enormous cloth bag attached to the basket is inflated. A metal receptacle is fastened to the center of the basket. In it is a burning newspaper. A piece of wire tied to a hook holds the balloon in place.
+Sporgenza stretta
+Qui c'è una grande cesta di vimini, pesantissima. Un enorme sacco di stoffa legato alla cesta è gonfio. Al centro della cesta è fissato un recipiente di metallo. Dentro brucia un giornale. Un pezzo di cavo legato a un gancio tiene ferma la mongolfiera.
 
 >get in basket
-Ora sei nel basket.
+Ora sei nella cesta.
 
 >untie wire
-The wire falls off of the hook.
+Il cavo si sfila dal gancio.
 
 >wait
 Il tempo passa...
-The balloon leaves the ledge.
+La mongolfiera si stacca dalla sporgenza.
 
-Volcano Near Small Ledge, nel basket
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
-
->wait
-Il tempo passa...
-The balloon ascends.
-
-Volcano by Viewing Ledge, nel basket
-You are high above the floor of the volcano. The rim of the volcano looks very narrow and you are very near it. To the east is what appears to be a viewing ledge, too thin to land on.
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Vulcano presso la sporgenza piccola, nella cesta
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >wait
 Il tempo passa...
-The balloon ascends.
+La mongolfiera sale.
 
-Volcano Near Wide Ledge, nel basket
-You are near the rim of the volcano. Above you it is open to the sky. To the west, there is a place to land on a wide ledge.
-The cloth bag is inflated and there is a newspaper burning in the receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Vulcano presso il belvedere, nella cesta
+Sei molto in alto sopra il fondo del vulcano. L'orlo del cratere sembra molto stretto e ci sei vicinissimo. A est c'è quello che sembra un belvedere, troppo stretto per atterrarci.
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
+
+>wait
+Il tempo passa...
+La mongolfiera sale.
+
+Vulcano presso la sporgenza larga, nella cesta
+Sei vicino all'orlo del vulcano. Sopra di te c'è il cielo aperto. A ovest c'è un punto dove atterrare, su un'ampia sporgenza.
+Il sacco di stoffa è gonfio e nel recipiente brucia un giornale. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >w
-Il basket atterra.
-Wide Ledge, nel basket
-You are on a wide ledge high in the volcano. The rim of the volcano is about 200 feet above and there is a precipitous drop to the bottom. There is a small door to the south.
-There is a small hook attached to the rock here. (fuori dal basket)
-  Il basket contiene:
-    Un blue label
+La cesta atterra.
+Sporgenza larga, nella cesta
+Sei su un'ampia sporgenza in alto nel vulcano. L'orlo del cratere è una sessantina di metri più su, e sotto c'è un salto a strapiombo fino al fondo. A sud c'è una porticina.
+Qui c'è un piccolo gancio fissato alla roccia. (fuori dalla cesta)
+  La cesta contiene:
+    Un'etichetta blu
 
 >tie wire to hook
-The balloon is fastened to the hook.
+La mongolfiera è legata al gancio.
 
 >get out of basket
 Sei di nuovo con i piedi per terra.
 
 >s
-Dusty Room
-You are in a dusty old room which is featureless, except for an exit on the north side.
-Imbedded in the far wall is a rusty box. It appears to be somewhat damaged, since an oblong hole has been chipped out of the front of it.
+Stanza polverosa
+Sei in una vecchia stanza polverosa e spoglia, con un'unica uscita sul lato nord.
+Nella parete di fondo è incassata una scatola arrugginita. Sembra un po' danneggiata: nella parte anteriore è stato scavato un buco oblungo.
 
 >put brick in hole
 Fatto.
 
 >light match
-One of the matches starts to burn.
+Uno dei fiammiferi si accende.
 
 >light fuse with match
-The string starts to burn.
-The match has gone out.
+Lo spago comincia a bruciare.
+Il fiammifero si è spento.
 
 >n
-Wide Ledge
-There is a large and extremely heavy wicker basket here. An enormous cloth bag attached to the basket is inflated. A metal receptacle is fastened to the center of the basket. In it is a burning newspaper. A piece of wire tied to a hook holds the balloon in place.
-There is an explosion nearby.
+Sporgenza larga
+Qui c'è una grande cesta di vimini, pesantissima. Un enorme sacco di stoffa legato alla cesta è gonfio. Al centro della cesta è fissato un recipiente di metallo. Dentro brucia un giornale. Un pezzo di cavo legato a un gancio tiene ferma la mongolfiera.
+Qui vicino c'è un'esplosione.
 
 >s
-Dusty Room
-You are in a dusty old room which is featureless, except for an exit on the north side.
-On the far wall is a rusty box, whose door has been blown off.
-The room is cluttered with debris from an explosion. The walls seem ready to collapse.
-The excessively gaudy crown of Lord Dimwit Flathead sits in the safe.
-  Il box contiene:
-    Un card
+Stanza polverosa
+Sei in una vecchia stanza polverosa e spoglia, con un'unica uscita sul lato nord.
+Sulla parete di fondo c'è una scatola arrugginita, con lo sportello divelto da un'esplosione.
+La stanza è ingombra di detriti di un'esplosione. Le pareti sembrano sul punto di crollare.
+Nella cassaforte c'è la corona, decisamente troppo pacchiana, di Lord Stoltonio Testapiatta.
+  La scatola contiene:
+    Un biglietto
 
 >take crown
-Ora indossi il gaudy crown.
+Ora indossi la corona pacchiana.
 
 >n
-Wide Ledge
-There is a large and extremely heavy wicker basket here. An enormous cloth bag attached to the basket is inflated. A metal receptacle is fastened to the center of the basket. In it is a burning newspaper. A piece of wire tied to a hook holds the balloon in place.
+Sporgenza larga
+Qui c'è una grande cesta di vimini, pesantissima. Un enorme sacco di stoffa legato alla cesta è gonfio. Al centro della cesta è fissato un recipiente di metallo. Dentro brucia un giornale. Un pezzo di cavo legato a un gancio tiene ferma la mongolfiera.
 
 >get in basket
-Ora sei nel basket.
+Ora sei nella cesta.
 
 >close receptacle
 Chiuso.
-You may recall that recent explosion. Probably as a result of it, you hear an ominous rumbling, as if a nearby room had collapsed.
+Ti ricordi quell'esplosione di poco fa? Probabilmente per colpa sua, senti un rombo minaccioso, come se una stanza qui vicino fosse crollata.
 
 >untie wire
-The wire falls off of the hook.
+Il cavo si sfila dal gancio.
 
 >wait
 Il tempo passa...
-The balloon leaves the ledge.
+La mongolfiera si stacca dalla sporgenza.
 
-Volcano Near Wide Ledge, nel basket
-The cloth bag is inflated and some smoke is leaking out of the closed receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
-
->wait
-Il tempo passa...
-The balloon descends.
-
-Volcano by Viewing Ledge, nel basket
-The cloth bag is inflated and some smoke is leaking out of the closed receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Vulcano presso la sporgenza larga, nella cesta
+Il sacco di stoffa è gonfio e dal recipiente chiuso esce un po' di fumo. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >wait
 Il tempo passa...
-The ledge collapses. (That was a narrow escape!)
+La mongolfiera scende.
+
+Vulcano presso il belvedere, nella cesta
+Il sacco di stoffa è gonfio e dal recipiente chiuso esce un po' di fumo. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >wait
 Il tempo passa...
-The balloon descends.
-
-Volcano Near Small Ledge, nel basket
-The cloth bag is inflated and some smoke is leaking out of the closed receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+La sporgenza crolla. (C'è mancato poco!)
 
 >wait
 Il tempo passa...
-The balloon descends.
+La mongolfiera scende.
 
-Volcano Core, nel basket
-The cloth bag is inflated and some smoke is leaking out of the closed receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Vulcano presso la sporgenza piccola, nella cesta
+Il sacco di stoffa è gonfio e dal recipiente chiuso esce un po' di fumo. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >wait
 Il tempo passa...
-The balloon has landed.
+La mongolfiera scende.
 
-Il basket atterra.
-Volcano Bottom, nel basket
-The cloth bag is inflated and some smoke is leaking out of the closed receptacle. A braided wire is dangling over the side of the basket.
-Il basket contiene:
-  Un blue label
+Cuore del vulcano, nella cesta
+Il sacco di stoffa è gonfio e dal recipiente chiuso esce un po' di fumo. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
+
+>wait
+Il tempo passa...
+La mongolfiera è atterrata.
+
+La cesta atterra.
+Fondo del vulcano, nella cesta
+Il sacco di stoffa è gonfio e dal recipiente chiuso esce un po' di fumo. Un cavo intrecciato penzola da un lato della cesta.
+La cesta contiene:
+  Un'etichetta blu
 
 >
 Prego?
@@ -908,32 +915,32 @@ Prego?
 Sei di nuovo con i piedi per terra.
 
 >n
-Lava Room
+Stanza della lava
 
 >e
-Ice Room
-The lamp appears a bit dimmer.
+Stanza del ghiaccio
+La lanterna sembra un po' più fioca.
 
 >u
-Lava Tube
+Condotto lavico
 
 >s
-Cobwebby Corridor
-C'è un blue crystal sphere qui.
-C'è un delicate gold key qui.
+Corridoio delle ragnatele
+C'è un palantir blu qui.
+C'è una delicata chiave d'oro qui.
 
 >ne
-Carousel Room
-There is a package of candied goodies here.
-There is a moby ruby lying here.
-C'è un golden dragon statuette qui.
-There is a beautiful red crystal sphere here.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è un pacchetto di leccornie candite.
+Qui c'è un rubino enorme.
+C'è una statuetta di drago d'oro qui.
+Qui c'è un bellissimo palantir rosso.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >drop coin
 Lasciato.
@@ -942,101 +949,101 @@ Lasciato.
 Lasciato.
 
 >drop crown
-Lasciato.
+Lasciata.
 
 >drop matchbook
-Lasciato.
+Lasciata.
 
 >nw
-Cool Room
+Stanza fresca
 
 >n
-Stone Bridge
+Ponte di pietra
 
 >n
-Dragon Room
+Stanza del drago
 
 >w
-Fresco Room
-A path leads east-west through a room decorated with beautiful frescoes of someone battling dragons and rescuing fair maidens. It is hard to tell who is doing this as those parts of the frescoes have been blackened and cracked by intense heat.
+Stanza degli affreschi
+Un sentiero attraversa da est a ovest una stanza decorata con splendidi affreschi: qualcuno combatte draghi e salva fanciulle. Chi sia, è difficile dirlo: proprio quelle parti degli affreschi sono annerite e crepate da un calore intenso.
 
 >w
-Bank Entrance
-This is the entrance hall of the Bank of Zork, the largest banking institution of the Great Underground Empire. A partial account of its history is in "The Lives of the Twelve Flatheads," in the chapter on J. Pierpont Flathead. A more detailed history (albeit less objective) may be found in Flathead's outrageous autobiography "I'm Rich and You Aren't - So There!". Most of the furniture has been ravaged by passing scavengers. All that remains are two signs at the northwest and northeast corners of the room, which say:
-
-    <--  VIEWING ROOMS  -->
-
-The way out (ornate but tasteful) is to the east. 
+Ingresso della banca
+Questo è l'atrio della Banca di Zork, il più grande istituto bancario del Grande Impero Sotterraneo. Una storia parziale della banca si trova in «Le vite dei dodici Testapiatta», nel capitolo su J. Pierpont Testapiatta. Una storia più dettagliata (anche se meno obiettiva) si trova nella scandalosa autobiografia di Testapiatta, «Io sono ricco e tu no - Tiè!». Quasi tutto il mobilio è stato devastato da saccheggiatori di passaggio. Restano solo due cartelli negli angoli nord-ovest e nord-est della stanza, che dicono:
+ 
+ <-- SALE CONSULTAZIONE -->
+ 
+ L'uscita (sfarzosa ma di buon gusto) è a est.
 
 >ne
-East Teller's Room
-You are in a small room, which was used by a bank officer who retrieved safety deposit boxes for the customer. On the north side of the room is a sign which reads  "Viewing Room". On the east side of the room, above an open door, is a sign reading:
-
-          BANK PERSONNEL ONLY
+Sportello est
+Sei in una stanzetta che usava un impiegato della banca per andare a prendere le cassette di sicurezza dei clienti. Sulla parete nord c'è un cartello con la scritta «Sala consultazione». Sul lato est della stanza, sopra una porta aperta, c'è un cartello che dice:
+ 
+         RISERVATO AL PERSONALE
 
 
 >e
-Safety Depository
-This is a large rectangular room. The east and west walls were used for storing safety deposit boxes, but all have been carefully removed by evil persons. To the east, west, and south of the room are large doorways. The northern "wall" of the room is a shimmering curtain of light. In the center of the room is a large stone cube, about 10 feet on a side. Engraved on the side of the cube is some lettering.
-On the ground is a small, worn piece of paper.
+Deposito di sicurezza
+Questa è una grande stanza rettangolare. Le pareti est e ovest servivano a custodire le cassette di sicurezza, ma sono state tutte asportate con cura da malintenzionati. A est, a ovest e a sud ci sono grandi aperture. La «parete» nord della stanza è una cortina di luce scintillante. Al centro della stanza c'è un grande cubo di pietra, di circa tre metri di lato. Su un lato del cubo è incisa una scritta.
+Per terra c'è un piccolo foglio di carta consumato.
 
 >s
-Chairman's Office
-This room was the office of the Chairman of the Bank of Zork. Like the other rooms here, it has been extensively vandalized. The lone exit is to the north.
-A portrait of J. Pierpont Flathead hangs on the wall.
+Ufficio del presidente
+Questa stanza era l'ufficio del presidente della Banca di Zork. Come le altre stanze, è stata ampiamente vandalizzata. L'unica uscita è a nord.
+Alla parete è appeso un ritratto di J. Pierpont Testapiatta.
 
 >take portrait
 Preso.
 
 >n
-Safety Depository
-On the ground is a small, worn piece of paper.
+Deposito di sicurezza
+Per terra c'è un piccolo foglio di carta consumato.
 
 >walk through curtain
-You feel somewhat disoriented as you pass through...
+Mentre la attraversi ti senti un po' disorientato...
 
-Small Room
-This is a small, bare room with no distinguishing features. There are no exits from this room.
+Stanzetta
+Questa è una stanzetta spoglia, senza niente di particolare. Non ha uscite.
 
 >walk through south wall
-You feel somewhat disoriented as you pass through...
+Mentre la attraversi ti senti un po' disorientato...
 
-Safety Depository
-On the ground is a small, worn piece of paper.
+Deposito di sicurezza
+Per terra c'è un piccolo foglio di carta consumato.
 
 >walk through north wall
-You feel somewhat disoriented as you pass through...
+Mentre la attraversi ti senti un po' disorientato...
 
-Vault
-This is the Vault of the Bank of Zork, in which there are no doors.
-On the floor sit 200 neatly stacked zorkmid bills.
+Caveau
+Questo è il caveau della Banca di Zork, che non ha porte.
+Sul pavimento ci sono 200 banconote da uno zorkmid, impilate con cura.
 
 >take bills
-Preso.
+Presa.
 
 >walk through north wall
-You feel somewhat disoriented as you pass through...
+Mentre la attraversi ti senti un po' disorientato...
 
-Safety Depository
-On the ground is a small, worn piece of paper.
+Deposito di sicurezza
+Per terra c'è un piccolo foglio di carta consumato.
 
 >drop bills
-Lasciato.
+Lasciata.
 
 >drop portrait
 Lasciato.
 
 >e
-East Teller's Room
+Sportello est
 
 >e
-Safety Depository
-On the ground is a small, worn piece of paper.
-The portrait of J. Pierpont Flathead is here.
-200 neatly stacked zorkmid bills are here.
-A strange little man in a long cloak appears suddenly in the room. He is wearing a high pointed hat embroidered with astrological signs. He has a long, stringy, and unkempt beard.
-The Wizard draws forth his wand and waves it in your direction. It begins to glow with a faint blue glow.
-The Wizard, in a deep and resonant voice, speaks the word "Filch!" He then vanishes, cackling gleefully.
+Deposito di sicurezza
+Per terra c'è un piccolo foglio di carta consumato.
+Qui c'è il ritratto di J. Pierpont Testapiatta.
+Qui ci sono 200 banconote da uno zorkmid, impilate con cura.
+Nella stanza compare all'improvviso uno strano ometto con un lungo mantello. Porta un alto cappello a punta ricamato con segni astrologici. Ha una barba lunga, stopposa e incolta.
+Lo Stregone sfodera la bacchetta e la agita verso di te. La bacchetta comincia a emanare un debole bagliore azzurro.
+Lo Stregone, con voce profonda e risonante, pronuncia la parola «Frega!» Poi svanisce, ridacchiando tutto contento.
 
 >wait
 Il tempo passa...
@@ -1054,55 +1061,55 @@ Il tempo passa...
 Il tempo passa...
 
 >take bills
-Preso.
+Presa.
 
 >take portrait
 Preso.
 
 >walk through curtain
-You feel somewhat disoriented as you pass through...
+Mentre la attraversi ti senti un po' disorientato...
 
-East Viewing Room
-This room was used by holders of safety deposit boxes to view their contents. On the north side of the room is a sign which says
-
-"Remain here while the teller retrieves your safety deposit box. When you are finished, leave the box, and exit to the south. Safety deposit boxes cannot be removed from this room!
-
-Thank You for Banking at the Zork!" 
+Sala consultazione est
+Questa stanza serviva ai titolari delle cassette di sicurezza per esaminarne il contenuto. Sulla parete nord c'è un cartello che dice:
+ 
+ «Restate qui mentre l'impiegato vi porta la cassetta di sicurezza. Quando avete finito lasciate la cassetta ed uscite a sud. Le cassette di sicurezza non possono essere portate fuori da questa stanza!
+ 
+ Grazie per aver scelto la Banca di Zork!»
 
 >s
-Bank Entrance
+Ingresso della banca
 
 >
 Prego?
 
 >e
-Fresco Room
+Stanza degli affreschi
 
 >e
-Dragon Room
+Stanza del drago
 
 >s
-Stone Bridge
+Ponte di pietra
 
 >s
-Cool Room
+Stanza fresca
 
 >se
-Carousel Room
-There is a matchbook saying "Visit ZORK I" here.
-Lord Dimwit's crown is here.
-There is a Flathead stamp here.
-There is an engraved zorkmid here.
-There is a package of candied goodies here.
-There is a moby ruby lying here.
-C'è un golden dragon statuette qui.
-There is a beautiful red crystal sphere here.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è una bustina di fiammiferi con la scritta «Visita ZORK I».
+Qui c'è la corona di Lord Stoltonio.
+Qui c'è un francobollo Testapiatta.
+Qui c'è uno zorkmid inciso.
+Qui c'è un pacchetto di leccornie candite.
+Qui c'è un rubino enorme.
+C'è una statuetta di drago d'oro qui.
+Qui c'è un bellissimo palantir rosso.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >take candy
 Preso.
@@ -1111,37 +1118,37 @@ Preso.
 Preso.
 
 >sw
-Cobwebby Corridor
-C'è un blue crystal sphere qui.
-C'è un delicate gold key qui.
+Corridoio delle ragnatele
+C'è un palantir blu qui.
+C'è una delicata chiave d'oro qui.
 
 >take gold key
-Preso.
+Presa.
 
 >take blue sphere
 Preso.
 
 >sw
-Guarded Room
-This room is cobwebby and musty, but tracks in the dust show that it has seen visitors recently. At the south end of the room is a stained and battered (but very strong-looking) door. To the north, a corridor exits.
-Imbedded in the door is a nasty-looking lizard head, with sharp teeth and beady eyes. The lizard is sniffing at you.
+Stanza sorvegliata
+Questa stanza è piena di ragnatele e puzza di chiuso, ma le impronte nella polvere dicono che di recente ha avuto visite. All'estremità sud c'è una porta macchiata e malconcia (ma dall'aria molto robusta). A nord esce un corridoio.
+Nella porta è incastonata una testa di lucertola dall'aria cattiva, con denti aguzzi e occhietti luccicanti. La lucertola ti annusa.
 
 >give candy to lizard
-The guardian greedily wolfs down the candy, including the package. (It seemed to enjoy the grasshoppers particularly.) It then becomes quiet and its eyes close. (Lizards are known to sleep a long time while digesting their meals.)
+Il guardiano divora avidamente i dolci, confezione compresa. (Le cavallette sembrano piacergli in modo particolare.) Poi si calma e chiude gli occhi. (È noto che le lucertole dormono a lungo mentre digeriscono.)
 
 >unlock door with gold key
-The key turns and the bolt clicks. The door is unlocked.
+La chiave gira e il catenaccio scatta. Ora la porta non è più chiusa a chiave.
 
 >open door
-The door creaks open.
+La porta si apre scricchiolando.
 
 >s
-Wizard's Workshop
-You are standing in the entry hall of the Wizard's Workshop. Dark corridors lead west and south from here. The corridor to the west smells slightly of incense or candle smoke. The workshop door is open.
+Laboratorio dello Stregone
+Sei nell'atrio del laboratorio dello Stregone. Da qui partono corridoi bui verso ovest e verso sud. Il corridoio a ovest sa leggermente di incenso, o di fumo di candela. La porta del laboratorio è aperta.
 
 >w
-Wizard's Workroom
-This room is the Wizard's workroom. A hall continues east and west, and a larger room lies to the south. There are many shelves and racks on the walls, but the Wizard's workbench dominates the room. It is made of dark, heavy wood bound with iron. The workbench is stained from many years of use, and is deeply gouged as though some huge clawed animal was imprisoned on it. There are burn marks and even notes written in a crabbed hand. Many arcane items are scattered about the bench; alembics, mortar and pestle, small knives of various sizes, odd scraps of vellum, wax candles, and much more. In the center of a relatively clear area of the bench are affixed three stands - ruby, sapphire, and diamond - which form a triangle.
+Stanza di lavoro dello Stregone
+Questa è la stanza di lavoro dello Stregone. Un corridoio prosegue a est e a ovest, e a sud c'è una stanza più grande. Alle pareti ci sono molti scaffali e rastrelliere, ma a dominare la stanza è il banco da lavoro dello Stregone, di legno scuro e pesante rinforzato col ferro. Il banco è macchiato da anni di uso e solcato da tagli profondi, come se ci fosse stato imprigionato sopra un enorme animale con gli artigli. Ci sono bruciature e perfino appunti scritti con una calligrafia minuta e contorta. Sul banco sono sparsi molti oggetti arcani: alambicchi, mortaio e pestello, coltellini di varie misure, strani ritagli di pergamena, candele di cera e molto altro. Al centro di uno spazio relativamente sgombro sono fissati tre supporti, di rubino, di zaffiro e di diamante, disposti a triangolo.
 
 >put red sphere on ruby stand
 Fatto.
@@ -1150,14 +1157,14 @@ Fatto.
 Fatto.
 
 >w
-Aquarium Room
-Here a dark hallway turns a corner. To the south is a dark room, to the east is fitful light.
-Filling the northern half of the room is a huge aquarium.
-L'aquarium contiene:
-  Un baby sea serpent
+Stanza dell'acquario
+Qui un corridoio buio svolta. A sud c'è una stanza buia, a est una luce intermittente.
+Un enorme acquario occupa la metà nord della stanza.
+L'acquario contiene:
+  Un piccolo serpente marino
 
 >throw portrait at aquarium
-The portrait of J. Pierpont Flathead shatters the glass wall of the aquarium, spilling out an impressive amount of salt water and wet sand. It also spills out an extremely annoyed sea serpent who bites angrily at the portrait of J. Pierpont Flathead, and then at you. He is having difficulty breathing, and he seems to hold you responsible for his current problem. He tries to slither across the stone floor towards you. Fortunately, he expires mere inches away from biting off your foot. A clear crystal sphere sits amid the sand and broken glass on the bottom of the aquarium.
+Il ritratto di J. Pierpont Testapiatta manda in frantumi la parete di vetro dell'acquario, rovesciando fuori una quantità impressionante di acqua salata e sabbia bagnata. Ne esce anche un serpente marino molto seccato, che morde furioso il ritratto di J. Pierpont Testapiatta e poi te. Fa fatica a respirare, e sembra ritenerti responsabile del suo problema. Cerca di strisciare verso di te sul pavimento di pietra. Per fortuna spira a pochi centimetri dal tuo piede, prima di riuscire a staccartelo. Fra la sabbia e i vetri rotti, sul fondo dell'acquario, c'è un palantir trasparente.
 
 >take portrait
 Preso.
@@ -1166,79 +1173,79 @@ Preso.
 Preso.
 
 >e
-Wizard's Workroom
-  Sopra il ruby stand c'è:
-    Un red crystal sphere
-  Sopra il sapphire stand c'è:
-    Un blue crystal sphere
+Stanza di lavoro dello Stregone
+  Sopra il supporto di rubino c'è:
+    Un palantir rosso
+  Sopra il supporto di zaffiro c'è:
+    Un palantir blu
 
 >put clear sphere on diamond stand
 Fatto.
-As you place the clear crystal sphere in the diamond stand, a low humming noise begins, and you can feel the hairs on the back of your neck begin to stand up. The three spheres begin to vibrate, faster and faster, as the noise becomes higher and higher pitched. Three puffs of smoke, one red, one blue, one white, rise up from empty stands. The spheres are gone! But in the center of the triangle formed by the stands is now a black stand of obsidian in which rests a strange black sphere.
+Appena metti il palantir trasparente sul supporto di diamante, comincia un ronzio sommesso, e senti rizzarsi i peli sulla nuca. I tre palantir cominciano a vibrare, sempre più in fretta, mentre il ronzio si fa sempre più acuto. Dai supporti vuoti si alzano tre sbuffi di fumo, uno rosso, uno blu e uno bianco. I palantir sono spariti! Ma al centro del triangolo formato dai supporti ora c'è un supporto nero di ossidiana, su cui poggia uno strano palantir nero.
 
 >take black sphere
 Preso.
 
 >s
-Pentagram Room
-In this room, inscribed on the floor, is a great pentagram drawn with black chalk. In its center is a black circle.
+Stanza del pentacolo
+In questa stanza, tracciato sul pavimento col gesso nero, c'è un grande pentacolo. Al centro c'è un cerchio nero.
 
 >put black sphere in pentagram
-A cold wind blows outward from the sphere. The candles flicker, and a low moan, almost inaudible, is heard. It rises in volume and pitch until it becomes a high-pitched keening. A dim shape becomes visible in the air above the sphere. The shape resolves into a large and somewhat formidable looking demon. He looks around, tests the walls of the pentagram experimentally, then sees you! "Hmm, a new master..." he says under his breath. "Greetings, oh master! Wouldst desire a service, as our contract stateth? For some pittance of wealth, some trifle, I will gratify thy desires to the utmost limit of my powers, and they are not inconsiderable." He makes a pass with his massive arms and the walls begin to shake a little. Another pass and the shaking stops. "A nice effect... I find it makes for a better relationship to give such a demonstration early on." He grins vilely.
+Dal palantir soffia verso l'esterno un vento gelido. Le candele tremolano e si sente un lamento sommesso, quasi impercettibile, che cresce di volume e di tono fino a diventare un gemito acutissimo. Nell'aria sopra il palantir diventa visibile una forma indistinta, che prende l'aspetto di un demone grosso e dall'aria piuttosto temibile. Si guarda intorno, saggia con prudenza le pareti del pentacolo, poi ti vede! «Mmm, un nuovo padrone...» dice sottovoce. «Salute a te, o padrone! Desideri forse un servigio, come recita il nostro patto? Per una miseria, una bazzecola, esaudirò i tuoi desideri fino al limite estremo dei miei poteri, che non sono pochi.» Fa un gesto con le sue braccia massicce e le pareti cominciano a tremare un poco. Un altro gesto e il tremore cessa. «Bell'effetto, eh... Trovo che una dimostrazione all'inizio aiuti ad avere un rapporto migliore.» Sogghigna in modo ripugnante.
 
 >give bills to demon
-"Most fine, master! But 'tis not enough. I will do a great service, and are not great services bought at great price?"
-Suddenly the Wizard materializes in the room. He is astonished by what he sees: his servant in deep conversation with a common adventurer! He draws forth his wand, waves it frantically, and incants "Frobizz! Frobozzle! Frobnoid!" The demon laughs heartily. "You no longer control the Black Crystal, hedge-wizard! Your wand is powerless! Your doom is sealed!" The demon turns to you, expectantly.
+«Ottimo, padrone! Ma non basta. Ti renderò un grande servigio, e i grandi servigi non si comprano forse a caro prezzo?»
+All'improvviso lo Stregone si materializza nella stanza. È sbalordito da quello che vede: il suo servitore in fitta conversazione con un avventuriero qualunque! Sfodera la bacchetta, la agita freneticamente e intona: «Frobizz! Frobozzle! Frobnoid!» Il demone ride di gusto. «Non controlli più il Cristallo Nero, stregone da strapazzo! La tua bacchetta è impotente! Il tuo destino è segnato!» Il demone si volta verso di te, in attesa.
 
 >give portrait to demon
-"Very nice, but not enough!"
+«Molto bello, ma non basta!»
 
 >give gold key to demon
-"Ah, truly magnificent! Keep them coming."
+«Ah, davvero magnifico! Continua così.»
 
 >
 Prego?
 
 >n
-Wizard's Workroom
-Sopra il Wizard's workbench c'è:
-  Un black obsidian stand
+Stanza di lavoro dello Stregone
+Sopra il banco da lavoro dello Stregone c'è:
+  Un supporto di ossidiana nera
 
 >e
-Wizard's Workshop
+Laboratorio dello Stregone
 
 >n
-Guarded Room
+Stanza sorvegliata
 
 >n
-Cobwebby Corridor
+Corridoio delle ragnatele
 
 >ne
-Carousel Room
-There is a matchbook saying "Visit ZORK I" here.
-Lord Dimwit's crown is here.
-There is a Flathead stamp here.
-There is an engraved zorkmid here.
-There is a moby ruby lying here.
-C'è un golden dragon statuette qui.
-There is a pearl necklace here with hundreds of large pearls.
-There is a Stradivarius here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è una bustina di fiammiferi con la scritta «Visita ZORK I».
+Qui c'è la corona di Lord Stoltonio.
+Qui c'è un francobollo Testapiatta.
+Qui c'è uno zorkmid inciso.
+Qui c'è un rubino enorme.
+C'è una statuetta di drago d'oro qui.
+Qui c'è una collana con centinaia di grosse perle.
+Qui c'è uno Stradivari.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >take statuette
-Preso.
+Presa.
 
 >take crown
-Ora indossi il gaudy crown.
+Ora indossi la corona pacchiana.
 
 >take violin
 Preso.
 
 >take necklace
-Preso.
+Presa.
 
 >take coin
 Preso.
@@ -1247,233 +1254,233 @@ Preso.
 Preso.
 
 >sw
-Cobwebby Corridor
+Corridoio delle ragnatele
 
 >sw
-Guarded Room
+Stanza sorvegliata
 
 >s
-Wizard's Workshop
+Laboratorio dello Stregone
 
 >w
-Wizard's Workroom
-Sopra il Wizard's workbench c'è:
-  Un black obsidian stand
+Stanza di lavoro dello Stregone
+Sopra il banco da lavoro dello Stregone c'è:
+  Un supporto di ossidiana nera
 
 >s
-Pentagram Room
-The Wizard of Frobozz is here, eyeing you warily.
-There is a demon floating in midair here.
+Stanza del pentacolo
+Qui c'è lo Stregone di Frobozz, che ti osserva diffidente.
+Qui c'è un demone che fluttua a mezz'aria.
 
 >give statuette to demon
-"Almost halfway there, oh worthy one!"
+«Sei quasi a metà strada, o degno avventuriero!»
 
 >give crown to demon
-"Oh, such beauty! Your generosity almost overwhelms me!"
+«Oh, quanta bellezza! La tua generosità quasi mi travolge!»
 
 >give violin to demon
-"Truly I shall do thee a wonderful service when thou hast finished!"
+«In verità ti renderò un servigio meraviglioso, quando avrai finito!»
 
 >give necklace to demon
-"Truly you are most generous! But still, this is yet not enough."
+«Davvero sei generosissimo! Eppure non basta ancora.»
 
 >give coin to demon
-"A fine gift, mighty one, you have almost reached my fee."
-The Wizard looks at you as if you are a madman. He tears his beard and stares at you fearfully.
+«Un bel dono, o potente: hai quasi raggiunto il mio compenso.»
+Lo Stregone ti guarda come se fossi pazzo. Si strappa la barba e ti fissa impaurito.
 
 >give stamp to demon
-"Wondrous fine, master! But one treasure is yet to be given!"
+«Splendido, padrone! Ma manca ancora un tesoro!»
 
 >n
-Wizard's Workroom
-Sopra il Wizard's workbench c'è:
-  Un black obsidian stand
+Stanza di lavoro dello Stregone
+Sopra il banco da lavoro dello Stregone c'è:
+  Un supporto di ossidiana nera
 
 >e
-Wizard's Workshop
+Laboratorio dello Stregone
 
 >n
-Guarded Room
+Stanza sorvegliata
 
 >n
-Cobwebby Corridor
+Corridoio delle ragnatele
 
 >ne
-Carousel Room
-There is a matchbook saying "Visit ZORK I" here.
-There is a moby ruby lying here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è una bustina di fiammiferi con la scritta «Visita ZORK I».
+Qui c'è un rubino enorme.
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >take ruby
 Preso.
 
 >sw
-Cobwebby Corridor
+Corridoio delle ragnatele
 
 >sw
-Guarded Room
+Stanza sorvegliata
 
 >s
-Wizard's Workshop
+Laboratorio dello Stregone
 
 >w
-Wizard's Workroom
-Sopra il Wizard's workbench c'è:
-  Un black obsidian stand
+Stanza di lavoro dello Stregone
+Sopra il banco da lavoro dello Stregone c'è:
+  Un supporto di ossidiana nera
 
 >s
-Pentagram Room
-The Wizard of Frobozz is here, eyeing you warily.
-There is a demon floating in midair here.
+Stanza del pentacolo
+Qui c'è lo Stregone di Frobozz, che ti osserva diffidente.
+Qui c'è un demone che fluttua a mezz'aria.
 
 >give ruby to demon
-"This will do for my fee. 'Tis a paltry hoard, but as you have done me a small service by loosing me from this wizard, it will suffice."
+«Questo basterà come compenso. È un tesoretto misero, ma visto che mi hai reso un piccolo servizio liberandomi da questo stregone, andrà bene.»
 
 >demon, give me the wand
-"I hear and obey!" says the demon. He stretches out an enormous hand towards the wand. The Wizard is unsure what to do, pointing it threateningly at the demon, then at you. "Fudge!" he cries, but aside from a strong odor of chocolate in the air, there is no effect. The demon plucks the wand out of his hand (it's about toothpick-size to him) and gingerly lays it before you. He fades into the smoke, which disperses. The wizard runs from the room in terror.
+«Sento e obbedisco!» dice il demone. Allunga un'enorme mano verso la bacchetta. Lo Stregone non sa cosa fare: la punta minaccioso verso il demone, poi verso di te. «Fondente!» grida, ma a parte un forte odore di cioccolato nell'aria non succede niente. Il demone gli strappa di mano la bacchetta (per lui ha le dimensioni di uno stuzzicadenti) e la posa con delicatezza davanti a te. Poi svanisce nel fumo, che si disperde. Lo Stregone scappa dalla stanza terrorizzato.
 
 >take wand
-Preso.
+Presa.
 
 >n
-Wizard's Workroom
-Sopra il Wizard's workbench c'è:
-  Un black obsidian stand
+Stanza di lavoro dello Stregone
+Sopra il banco da lavoro dello Stregone c'è:
+  Un supporto di ossidiana nera
 
 >e
-Wizard's Workshop
+Laboratorio dello Stregone
 
 >n
-Guarded Room
+Stanza sorvegliata
 
 >n
-Cobwebby Corridor
+Corridoio delle ragnatele
 
 >ne
-Carousel Room
-There is a matchbook saying "Visit ZORK I" here.
-C'è un china teapot qui.
-Il china teapot contiene:
+Stanza della giostra
+Qui c'è una bustina di fiammiferi con la scritta «Visita ZORK I».
+C'è una teiera di porcellana qui.
+La teiera di porcellana contiene:
   Dell'acqua
-There is a dented steel box here.
+Qui c'è una scatola d'acciaio ammaccata.
 
 >s
-Menhir Room
-This is a large room which was evidently used once as a quarry. Many large limestone chunks lie helter-skelter around the room. Some are rough-hewn and unworked, others smooth and well-finished. One side of the room appears to have been used to quarry building blocks, the other to produce menhirs (standing stones). Obvious passages lead north and south.
-One particularly large menhir, at least twenty feet tall and eight feet thick, is leaning against the wall blocking a dark opening leading southwest. On this side of the menhir is carved an ornate letter "F".
+Stanza del menhir
+Questa è una grande stanza che un tempo doveva essere una cava. Grossi blocchi di calcare sono sparsi alla rinfusa per la stanza. Alcuni sono grezzi e non lavorati, altri lisci e ben rifiniti. Un lato della stanza sembra essere servito a cavare blocchi da costruzione, l'altro a produrre menhir (pietre erette). Ci sono passaggi evidenti verso nord e verso sud.
+Un menhir particolarmente grande, alto almeno sei metri e spesso due e mezzo, è appoggiato alla parete e blocca un'apertura buia che porta a sud-ovest. Su questo lato del menhir è scolpita un'elaborata lettera «F».
 
 >
 Prego?
 
 >wave wand at menhir
-The wand grows warm, the enormous menhir seems to glow dimly with magical essences, and you feel suffused with power.
+La bacchetta si scalda, l'enorme menhir sembra emanare un debole bagliore di essenze magiche e ti senti pervaso di potere.
 
 >say "float"
 Per un attimo la bacchetta brilla intensamente.
-The menhir floats majestically into the air, rising about ten feet. The passage beneath it beckons invitingly.
+Il menhir si solleva maestoso a mezz'aria, salendo di circa tre metri. Il passaggio sotto di esso è un invito irresistibile.
 
 >sw
-Kennel
-This room looks like it was once a kennel for a very large dog (some of the bones would fit a dinosaur). It apparently hasn't been used for a long time, as the dust is fairly thick all over. The only exit is northeast.
-A gigantic dog collar, large enough for three rhinoceros-sized dogs, is lying amidst the debris.
+Canile
+Questa stanza sembra un vecchio canile per un cane molto grosso (alcune delle ossa andrebbero bene per un dinosauro). A quanto pare non viene usata da molto tempo: la polvere è piuttosto spessa dappertutto. L'unica uscita è a nord-est.
+Fra i detriti c'è un gigantesco collare da cane, grande abbastanza per tre cani della taglia di un rinoceronte.
 
 >take collar
 Preso.
 
 >ne
-Menhir Room
-There is a huge menhir here.
+Stanza del menhir
+Qui c'è un enorme menhir.
 
 >s
-Stairway
-A marble stairway leads down into the gloom and a passage leads north.
+Scalinata
+Una scalinata di marmo scende nell'oscurità e un passaggio porta a nord.
 
 >d
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-A marble stairway leads upward.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Una scalinata di marmo sale verso l'alto.
 
 >n
-There is no way to go in that direction.
+Da quella parte non si può andare.
 
 >n
-There is no way to go in that direction.
+Da quella parte non si può andare.
 
 >n
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-On the floor is a very small diamond shaped window which is flickering dimly.
-A long wooden club lies on the ground near the diamond-shaped window. The club is curiously burned at the thick end.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Sul pavimento c'è una minuscola finestra a forma di diamante, fioca e tremolante.
+Per terra, vicino alla finestra a forma di diamante, c'è una lunga clava di legno. Stranamente, l'estremità più grossa è bruciacchiata.
 
 >se
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-On the floor is a very small diamond shaped window which is dimly glowing.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Sul pavimento c'è una minuscola finestra a forma di diamante, debolmente luminosa.
 
 >ne
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-On the floor is a very small diamond shaped window which is glowing.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Sul pavimento c'è una minuscola finestra a forma di diamante, luminosa.
 
 >nw
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-On the floor is a very small diamond shaped window which is glowing brightly.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Sul pavimento c'è una minuscola finestra a forma di diamante, molto luminosa.
 
 >sw
-You hear a strange rusty squeal echoing in the distance.
-Oddly-angled Room
-On the floor is a very small diamond shaped window which is glowing serenely.
-A long wooden club lies on the ground near the diamond-shaped window. The club is curiously burned at the thick end.
+Senti uno strano cigolio arrugginito che riecheggia in lontananza.
+Stanza dagli angoli strani
+Sul pavimento c'è una minuscola finestra a forma di diamante, serenamente luminosa.
+Per terra, vicino alla finestra a forma di diamante, c'è una lunga clava di legno. Stranamente, l'estremità più grossa è bruciacchiata.
 
 >n
-Oddly-angled Room
-This is a room with oddly angled walls and passages in all directions. The walls are made of some glassy substance.
-A marble stairway leads upward. The floor has swung down at the end of the stairway to reveal a secret passage leading down into unrelieved darkness.
+Stanza dagli angoli strani
+Questa è una stanza con pareti dagli angoli strani e passaggi in tutte le direzioni. Le pareti sono fatte di una sostanza vetrosa.
+Una scalinata di marmo sale verso l'alto. In fondo alla scalinata il pavimento si è abbassato, rivelando un passaggio segreto che scende in un buio assoluto.
 
 >d
-Cerberus Room
-This is the entrance to a huge crypt or tomb. A marble stairway leads up from a gateway arch.
-There is a vicious-looking dog guarding the entrance. It is more or less your usual dog, except that it has three heads and is the size of an elephant.
+Stanza di Cerbero
+Questo è l'ingresso di un'enorme cripta, o tomba. Una scalinata di marmo sale da un arco d'ingresso.
+All'ingresso c'è di guardia un cane dall'aria feroce. È più o meno un cane come tutti gli altri, solo che ha tre teste ed è grande come un elefante.
 
 >
 Prego?
 
 >put collar on dog
-The creature whines happily, then the center head licks your face (which is roughly like experiencing a sandpaper washcloth). The other two heads look about, as though the monster felt a sudden need to find a pair of slippers somewhere. Its huge tail wags enthusiastically, knocking small rocks around and almost blowing you over from the breeze it creates.
+La creatura uggiola felice, poi la testa centrale ti lecca la faccia (più o meno come essere lavati con una spugna di carta vetrata). Le altre due teste si guardano intorno, come se al mostro fosse venuto un improvviso bisogno di trovare un paio di pantofole. La sua enorme coda scodinzola entusiasta, spazzando via i sassi e quasi buttandoti per terra con lo spostamento d'aria.
 
 >e
-Crypt Anteroom
-The anteroom is large and empty. Marble bas reliefs depict the stirring times and afterlife of the Flatheads (the latter a bit optimistically). The exit is to the west. A huge marble door stands to the south. The door is closed. Above the door is the cryptic inscription: "Feel Free".
+Anticamera della cripta
+L'anticamera è grande e vuota. Bassorilievi di marmo raffigurano i tempi gloriosi e l'aldilà dei Testapiatta (quest'ultimo con un certo ottimismo). L'uscita è a ovest. A sud c'è un'enorme porta di marmo. La porta è chiusa. Sopra la porta c'è un'enigmatica iscrizione: «Fai pure».
 
 >open door
-The crypt door squeaks open.
+La porta della cripta si apre cigolando.
 
 >s
-Crypt
-The room contains the earthly remains of the mighty Flatheads, twelve somewhat flat heads mounted securely on poles. While the room might be expected to contain funerary urns or other evidence of the ritual practices of the ancient Zorkers, it is empty of all such objects. There is writing carved on the crypt. The only apparent exit is to the north through the door to the anteroom. The door is open.
+Cripta
+La stanza contiene le spoglie mortali dei potenti Testapiatta: dodici teste piuttosto piatte, ben fissate su dei pali. Ci si aspetterebbe di trovarci urne funerarie o altre testimonianze dei riti degli antichi zorkiani, ma non c'è niente del genere. Sulla cripta è scolpita una scritta. L'unica uscita visibile è a nord, attraverso la porta dell'anticamera. La porta è aperta.
 
 >turn off lamp
-Il lamp ora è spento.
-It is dark, but on the south wall is a faint outline of a rectangle, as though light were shining around a doorway. You can also make out a faintly glowing letter in the center of this area. It might be an "F".
+La lanterna d'ottone ora è spenta.
+È buio, ma sulla parete sud si vede il debole contorno di un rettangolo, come se una luce filtrasse attorno a una porta. Al centro distingui anche una lettera che brilla debolmente. Potrebbe essere una «F».
 
 >open secret door
-The secret door opens noiselessly.
+La porta segreta si apre senza far rumore.
 
 >s
-Landing
-Beyond the door is a roughly hewn staircase leading down into darkness. The landing on which you stand is covered with carefully drawn magical runes like those sketched upon the workbench of the Wizard of Frobozz. These have been overlaid with sweeping green lines of enormous power, which undulate back and forth across the landing. The wand begins to vibrate in harmony with the motion of the lines. You feel yourself compelled downward, and you yield, stepping onto the staircase. As you pass the green lines, they flare and disappear with a burst of light, and you tumble down the staircase!
+Pianerottolo
+Oltre la porta c'è una scala scavata rozzamente nella roccia, che scende nel buio. Il pianerottolo su cui ti trovi è coperto di rune magiche disegnate con cura, come quelle tracciate sul banco da lavoro dello Stregone di Frobozz. Sopra le rune si snodano ampie linee verdi di enorme potenza, che ondeggiano avanti e indietro sul pianerottolo. La bacchetta comincia a vibrare in sintonia con il movimento delle linee. Ti senti spinto verso il basso e ti lasci andare, mettendo piede sulla scala. Mentre attraversi le linee verdi, queste divampano e scompaiono in un lampo di luce, e tu ruzzoli giù per le scale!
+ 
+ In fondo, un immenso salone illuminato di rosso si stende in lontananza. Statue sinistre sorvegliano l'ingresso di una stanza che si intravede appena, molto più avanti. Con coraggio e astuzia hai sconfitto lo Stregone di Frobozz e sei diventato il padrone del suo regno, ma la sfida finale ti aspetta!
+ 
+ (L'avventura si conclude in «Zork III: Il Signore del Sotterraneo».)
+ 
 
-At the bottom, a vast red-lit hall stretches off into the distance. Sinister statues guard the entrance to a dimly visible room far ahead. With courage and cunning you have conquered the Wizard of Frobozz and become the master of his domain, but the final challenge awaits!
-
-(The ultimate adventure concludes in "Zork III: The Dungeon Master".)
-
-
-Your score would be 400 (total of 400 points), in 338 moves.
-This score gives you the rank of Master Adventurer.
+Il tuo punteggio sarebbe 400 (su un totale di 400 punti), in 338 mosse.
+Questo punteggio ti vale il grado di Maestro Avventuriero.
 
 Vuoi ricominciare dall'inizio, caricare una partita salvata o finire qui?
 (Scrivi RICOMINCIA, CARICA o FINE):

@@ -1,0 +1,345 @@
+# Soluzione completa di Zork II (400 punti) con i comandi in italiano.
+# Stessa partita di zork2-soluzione.txt; va eseguita con il seme 1.
+
+# --- Il tumulo, il giardino e la teiera
+prendi tutto
+accendi la lanterna
+s
+s
+s
+so
+s
+se
+entra
+prendi la teiera
+esci
+n
+ne
+riempi la teiera d'acqua
+s
+so
+so
+se
+
+# --- L'indovinello, la collana e il pozzo
+rispondi "pozzo"
+e
+prendi la collana
+e
+entra nel secchio
+versa l'acqua nel secchio
+esci dal secchio
+e
+
+# --- La stanza del tè: le torte e le caramelle
+prendi la torta blu
+prendere la torta rossa
+mangia la torta verde
+e
+getta la torta rossa nella pozza
+prendi i dolci
+o
+mangio la torta blu
+
+# --- Il robot, la gabbia e la sfera rossa
+no
+robot, vai a est
+e
+robot, premi il pulsante triangolare
+robot, vai a sud
+s
+prendi il palantir
+robot, solleva la gabbia
+prendi il palantir
+n
+o
+se
+o
+se
+
+# --- Giù dal pozzo; la giostra è ferma: il violino
+o
+entra nel secchio
+prendi l'acqua
+esci dal secchio
+o
+o
+no
+apri la scatola
+prendi il violino
+posa la teiera
+lascia il violino
+posa la collana
+posa il palantir rosso
+
+# --- Il drago e il ghiacciaio; il rubino
+n
+n
+n
+o
+n
+attacca il drago con la spada
+s
+colpisci il drago con la spada
+s
+attacca il drago con la spada
+o
+o
+prendi il rubino
+e
+e
+
+# --- La principessa, la statuetta e la chiave d'oro
+n
+n
+n
+apri il baule
+apri il baule
+prendi la statuetta
+s
+e
+e
+giù
+s
+s
+posa la statuetta
+posa il rubino
+posa i dolci
+ne
+e
+n
+entra
+aspetta
+aspetta
+
+# --- La stanza minuscola e la sfera blu
+posa la rosa
+posa la spada
+prendi tutto dal tavolo
+esci
+s
+o
+so
+n
+n
+n
+su
+metti la tovaglietta sotto la porta
+apri il coperchio
+metti il tagliacarte nella serratura
+prendi la tovaglietta
+prendi la chiave di ferro
+prendi il tagliacarte
+sblocca la porta con la chiave di ferro
+apri la porta
+n
+prendi il palantir blu
+
+# --- Il mattone, la miccia e il vulcano
+posa il tagliacarte
+posa la chiave di ferro
+s
+giù
+s
+s
+prendi il mattone
+s
+so
+prendi lo spago
+posa la chiave d'oro
+posa il palantir blu
+posa il giornale
+prendi lo spago
+metti lo spago nel mattone
+prendi il giornale
+n
+giù
+o
+s
+
+# --- In mongolfiera: la moneta, il francobollo e la corona
+sali sulla mongolfiera
+apri il recipiente
+metti il giornale nel recipiente
+accendi un fiammifero
+accendi il giornale con il fiammifero
+aspetta
+aspetta
+aspetta
+o
+lega il cavo al gancio
+scendi dalla cesta
+prendi la moneta
+s
+guarda
+apri il libro viola
+prendi il francobollo
+n
+sali nella cesta
+slega il cavo
+aspetta
+aspetta
+aspetta
+o
+lega il cavo al gancio
+scendi dalla cesta
+s
+metti il mattone nel buco
+accendi un fiammifero
+accendi la miccia con il fiammifero
+n
+s
+prendi la corona
+n
+sali nella cesta
+chiudi il recipiente
+slega il cavo
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+
+# --- La banca di Zork: il ritratto e le banconote
+scendi dalla cesta
+n
+e
+su
+s
+ne
+posa la moneta
+posa il francobollo
+posa la corona
+posa i fiammiferi
+no
+n
+n
+o
+o
+ne
+e
+s
+prendi il ritratto
+n
+attraversa la cortina
+attraversa la parete sud
+attraversa la parete nord
+prendi le banconote
+attraversa la parete nord
+posa le banconote
+posa il ritratto
+e
+e
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+prendi le banconote
+prendi il ritratto
+attraversa la cortina
+s
+
+# --- Il guardiano, le sfere e il demone
+e
+e
+s
+s
+se
+prendi i dolci
+prendi il palantir rosso
+so
+prendi la chiave d'oro
+prendi il palantir blu
+so
+dai i dolci alla lucertola
+sblocca la porta con la chiave d'oro
+apri la porta
+s
+o
+metti il palantir rosso sul supporto di rubino
+metti il palantir blu sul supporto di zaffiro
+o
+lancia il ritratto contro l'acquario
+prendi il ritratto
+prendi il palantir trasparente
+e
+metti il palantir trasparente sul supporto di diamante
+prendi il palantir nero
+s
+metti il palantir nero nel pentacolo
+dai le banconote al demone
+dai il ritratto al demone
+dai la chiave d'oro al demone
+
+# --- Gli altri tesori al demone; la bacchetta
+n
+e
+n
+n
+ne
+prendi la statuetta
+prendi la corona
+prendi il violino
+prendi la collana
+prendi la moneta
+prendi il francobollo
+so
+so
+s
+o
+s
+dai la statuetta al demone
+dai la corona al demone
+dai il violino al demone
+dai la collana al demone
+dai la moneta al demone
+dai il francobollo al demone
+n
+e
+n
+n
+ne
+prendi il rubino
+so
+so
+s
+o
+s
+dai il rubino al demone
+demone, dammi la bacchetta
+prendi la bacchetta
+n
+e
+n
+n
+ne
+s
+
+# --- Il menhir, il collare e la stanza dagli angoli strani
+agita la bacchetta verso il menhir
+di' fluttua
+so
+prendi il collare
+ne
+s
+giù
+n
+n
+n
+se
+ne
+no
+so
+n
+giù
+
+# --- Cerbero, la cripta e la fine
+metti il collare al cane
+e
+apri la porta
+s
+spegni la lanterna
+apri la porta segreta
+s
