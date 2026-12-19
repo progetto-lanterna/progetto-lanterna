@@ -30,9 +30,20 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   In `parametri.txt` le correzioni `colore.saturazione/contrasto` (tarate sull'EGA) non
   valgono più con l'Amiga; nuove `amiga.saturazione` per l'arcobaleno (aragain-falls,
   end-of-rainbow). Dettagli in `docs/GRAFICA.md`. Voce del Diario «Zork I passa ai 16 bit».
-- **Prossimo**: i prompt per Gemini / Nano Banana delle illustrazioni di Zork II (circa
-  66-70, vedi la sezione del 16/12); con le prime immagini adattare `costruisci.sh` e
-  `lanterna.js` alla sottocartella `web/illustrazioni/zork2/`.
+- **Palette adattiva corretta**: arrotondando ai 4096 colori i toni vicini si fondevano (Zork I
+  usava circa 20 colori invece di 32). Ora `palette_adattiva` chiede più colori finché arriva
+  al numero previsto; Zork I riconvertito di nuovo (71 immagini cambiate, colore 1,9 MB).
+- **Illustrazioni di Zork II, avviate**: prompt in `grafica/BRIEF-ZORK2.md` (68 immagini per 86
+  luoghi, 10 zone, alias in fondo). Ogni prompt comincia con «Genera un'immagine...»; va usata
+  una chat nuova di Gemini (non quella di Zork I) e incollato solo il riquadro del luogo.
+  Gemini tende a rifare l'immagine precedente quando due luoghi si somigliano: chiedere
+  un'inquadratura diversa (es. `foot-bridge` in prima persona sulle assi). Fatte 5 su 68
+  (zona 1: `inside-barrow`, `narrow-tunnel`, `foot-bridge`, `great-cavern`, `shallow-ford`),
+  sorgenti in `grafica/sorgenti/zork2/`, conversioni a 64 colori in `web/illustrazioni/zork2/`,
+  correzioni in `grafica/sorgenti/zork2/parametri.txt`. **Non ancora sul sito**: `costruisci.sh`
+  copia solo `web/illustrazioni/*.webp` e `lanterna.js` non conosce la sottocartella.
+- **Prossimo**: `dark-tunnel` (ultima della zona 1), poi le altre zone; adattare `costruisci.sh`,
+  `lanterna.js` e `posizioni.py` alla sottocartella `web/illustrazioni/zork2/`.
 
 ## 16/12/2026: Zork II pubblicato (mappa, suggerimenti, «apri con la chiave», sito)
 

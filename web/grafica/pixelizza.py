@@ -108,10 +108,22 @@ def palette_adattiva(small, n):
     """I colori migliori per questa immagine (median cut di Pillow), arrotondati ai
     4096 colori dell'Amiga: 16 livelli per canale (0, 17, 34 ... 255)."""
     img = Image.fromarray(np.clip(small, 0, 255).astype(np.uint8), "RGB")
-    q = img.quantize(n, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
-    pal = np.array(q.getpalette()[:n * 3], float).reshape(-1, 3)
-    pal = np.round(pal / 17) * 17
-    return np.unique(pal, axis=0)
+
+    def prova(m):
+        q = img.quantize(m, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+        pal = np.array(q.getpalette()[:m * 3], float).reshape(-1, 3)
+        return np.unique(np.round(pal / 17) * 17, axis=0)
+
+    # Arrotondando, i colori vicini (immagini spente: roccia, terra) si fondono e ne
+    # restano molti meno di n: si chiedono più colori finché si arriva a n, senza superarli.
+    pal, m = prova(n), n
+    while len(pal) < n and m < 256:
+        m += 4
+        nuova = prova(m)
+        if len(nuova) > n:
+            break
+        pal = nuova
+    return pal
 
 
 def maschera_lanterna(larghezza, altezza, forza):
