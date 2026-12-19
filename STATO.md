@@ -22,6 +22,17 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   da `post_zork2.py` (titolo scolpito, sottotitolo nel font 5x7, cielo e cornice
   come lo stemma).
 - **Diario**: voce del 19/12 (nuova faccia su Facebook, ritocchi). Sitemap aggiornata.
+- **Illustrazioni in stile Amiga (16 bit)**: dopo un confronto EGA / Amiga 32 / Amiga 64
+  su sei luoghi, decisione di Cristian: **Zork I a 32 colori, Zork II a 64**. In
+  `pixelizza.py` le palette adattive `amiga` e `amiga64` (median cut, colori arrotondati
+  ai 4096 dell'Amiga) e `--tutto --gioco zork1|zork2 [--solo ...]`. Zork I riconvertito
+  tutto (77 immagini a colori; mono e `_buio` invariati); colore da circa 0,8 a 1,7 MB.
+  In `parametri.txt` le correzioni `colore.saturazione/contrasto` (tarate sull'EGA) non
+  valgono più con l'Amiga; nuove `amiga.saturazione` per l'arcobaleno (aragain-falls,
+  end-of-rainbow). Dettagli in `docs/GRAFICA.md`. Voce del Diario «Zork I passa ai 16 bit».
+- **Prossimo**: i prompt per Gemini / Nano Banana delle illustrazioni di Zork II (circa
+  66-70, vedi la sezione del 16/12); con le prime immagini adattare `costruisci.sh` e
+  `lanterna.js` alla sottocartella `web/illustrazioni/zork2/`.
 
 ## 16/12/2026: Zork II pubblicato (mappa, suggerimenti, «apri con la chiave», sito)
 

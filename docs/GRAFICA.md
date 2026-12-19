@@ -32,6 +32,21 @@ personaggio, nessuna scritta, nessun logo, nessuna cornice. Atmosfera misteriosa
 Per ogni luogo si descrive la scena partendo dal testo italiano del gioco, e si aggiungono
 i dettagli che servono alla coerenza ("è la stessa casa a due piani della prima immagine").
 
+## Stile Amiga, 16 bit (deciso il 19/12)
+
+Fino al 18/12 la versione a colori era EGA (16 colori fissi, molto dithering). Dal 19/12,
+dopo un confronto su sei luoghi, si passa allo stile Amiga: niente palette fissa, ogni
+immagine sceglie i suoi colori (median cut) fra i 4096 della macchina (12 bit).
+- **Zork I: 32 colori** (modo normale dell'Amiga). Riconvertite tutte dai sorgenti.
+- **Zork II: 64 colori** (Extra Half-Brite, semplificato: 64 colori liberi).
+- Dithering più leggero (forza 0.5), saturazione 1.2, contrasto 1.1. Le correzioni
+  `colore.saturazione/contrasto` di `parametri.txt` erano per l'EGA e non valgono più;
+  per l'Amiga si usa `amiga.chiave=valore`.
+- Comando: `python web/grafica/pixelizza.py --tutto --gioco zork1` (o `zork2`, con
+  sorgenti in `grafica/sorgenti/zork2/` e uscita in `web/illustrazioni/zork2/`).
+- Peso: la versione a colori passa da circa 10 a circa 22 KB per luogo.
+- La versione mono non cambia.
+
 ## Formato: 16:9 (deciso il 9/12)
 
 Le prime prove erano 4:3 (320x240). Nel gioco, sopra la mappa, l'immagine toglieva
@@ -60,7 +75,7 @@ Per non moltiplicare le immagini si usano **due file per luogo**:
 
 | File | Come si genera | Temi |
 |------|----------------|------|
-| `<luogo>-colore` | `--palette ega --larghezza 320 --dither floyd --forza 0.8 --saturazione 1.8 --contrasto 1.15` | MS-DOS, C64, Amiga, Spectrum, Carta |
+| `<luogo>-colore` | Zork I: `--palette amiga` (32 colori), Zork II: `--palette amiga64`; `--dither floyd --forza 0.5 --saturazione 1.2 --contrasto 1.1` | MS-DOS, C64, Amiga, Spectrum, Carta |
 | `<luogo>-mono` | `--palette mono --larghezza 320 --dither floyd --forza 0.8 --contrasto 1.15` | Fosforo, Ambra (forse Carta) |
 
 L'immagine mono ha solo 4 livelli, quindi il browser la colora con la palette del

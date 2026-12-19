@@ -6,8 +6,9 @@ Una sola immagine:
                [--larghezza 320] [--dither floyd|bayer|nessuno] [--forza 0.8]
                [--saturazione 1.0] [--contrasto 1.0] [--luminosita 1.0] [--aspetto 16:9] [--ritaglio 0.5[,0.5]] [--scala 1]
 
-Tutta la cartella dei sorgenti (le due versioni per il sito, «colore» e «mono»):
-  pixelizza.py --tutto [--sorgenti grafica/sorgenti] [--uscita web/illustrazioni]
+Tutta la cartella dei sorgenti di un gioco (le due versioni per il sito, «colore» e «mono»):
+  pixelizza.py --tutto --gioco zork1|zork2 [--solo luogo1,luogo2]
+  (zork1: Amiga 32 colori, zork2: Amiga 64; senza --gioco: EGA, cartelle di Zork I)
 
 L'uscita è a palette: WebP senza perdita (.webp) o PNG indicizzato (.png).
 La versione «mono» ha 4 livelli di grigio: il sito la ricolora con i colori del
@@ -36,15 +37,27 @@ PALETTE = {
     "ambra": ["1A0F00", "6B3F00", "C27400", "FFB000"],
     "fosforo": ["001A05", "0B5A1E", "21A83C", "66FF66"],
     "carta": ["2B2118", "6E5B45", "B8A48A", "F2E8D5"],
+    # Amiga (16 bit): nessuna palette fissa, ogni immagine sceglie i suoi colori fra
+    # i 4096 della macchina (12 bit). 32 = modo normale, 64 = Extra Half-Brite (semplificato).
+    "amiga": [], "amiga64": [],
 }
+ADATTIVE = {"amiga": 32, "amiga64": 64}
 MONO = ("mono", "ambra", "fosforo", "carta")
 
-# Le due versioni per il sito (vedi docs/GRAFICA.md).
+# Le due versioni per il sito (vedi docs/GRAFICA.md). La «colore» dipende dal gioco:
+# dal 19/12/2026 Zork I è in stile Amiga a 32 colori, Zork II a 64 (EHB).
 VERSIONI = {
     "colore": dict(palette="ega", saturazione=1.8, contrasto=1.15),
     "mono": dict(palette="mono", contrasto=1.15),
 }
+COLORE_ADATTIVO = dict(saturazione=1.2, contrasto=1.1, forza=0.5)
 COMUNI = dict(larghezza=320, dither="floyd", forza=0.8, aspetto=16 / 9)  # 320x180
+GIOCHI = {
+    "zork1": dict(palette="amiga", sorgenti="grafica/sorgenti", uscita="web/illustrazioni",
+                  zil="giochi/zork1/1dungeon.zil"),
+    "zork2": dict(palette="amiga64", sorgenti="grafica/sorgenti/zork2", uscita="web/illustrazioni/zork2",
+                  zil="giochi/zork2/2dungeon.zil"),
+}
 
 BAYER8 = np.array([
     [0, 32, 8, 40, 2, 34, 10, 42], [48, 16, 56, 24, 50, 18, 58, 26],
@@ -91,6 +104,16 @@ def floyd(img, pal, forza):
     return idx
 
 
+def palette_adattiva(small, n):
+    """I colori migliori per questa immagine (median cut di Pillow), arrotondati ai
+    4096 colori dell'Amiga: 16 livelli per canale (0, 17, 34 ... 255)."""
+    img = Image.fromarray(np.clip(small, 0, 255).astype(np.uint8), "RGB")
+    q = img.quantize(n, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    pal = np.array(q.getpalette()[:n * 3], float).reshape(-1, 3)
+    pal = np.round(pal / 17) * 17
+    return np.unique(pal, axis=0)
+
+
 def maschera_lanterna(larghezza, altezza, forza):
     """Luogo buio visto alla luce di una lanterna: piena luce al centro (un po' in
     basso, dove c'è la lanterna), poi i bordi sfumano nel nero."""
@@ -132,7 +155,10 @@ def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, satur
     small = np.asarray(img.resize((larghezza, altezza), Image.LANCZOS), float)
     if lanterna:
         small = small * maschera_lanterna(larghezza, altezza, lanterna)[..., None]
-    pal = colori(palette)
+    if palette in ADATTIVE:
+        pal = palette_adattiva(small, ADATTIVE[palette])
+    else:
+        pal = colori(palette)
     if palette in MONO:
         # monocromatico: lavora sulla luminosità, stirata su tutta la gamma
         lum = small @ PESI
@@ -189,23 +215,35 @@ def leggi_parametri(cartella):
     return par
 
 
-def tutto(sorgenti, uscita, formato, zil=None):
+def tutto(sorgenti, uscita, formato, zil=None, palette="ega", solo=None):
+    """Converte i sorgenti nelle due versioni. Con una palette adattiva (amiga) le
+    correzioni «colore.saturazione» e «colore.contrasto» di parametri.txt, tarate
+    sull'EGA, non valgono; valgono invece quelle col nome della palette
+    («amiga.saturazione=1.4»)."""
     sorgenti, uscita = pathlib.Path(sorgenti), pathlib.Path(uscita)
     uscita.mkdir(parents=True, exist_ok=True)
     par = leggi_parametri(sorgenti)
     # I luoghi bui (senza ONBIT) hanno l'effetto lanterna, salvo «lanterna=0» in parametri.txt.
     bui = luoghi_bui(zil) if zil and pathlib.Path(zil).exists() else set()
     file = sorted(p for p in sorgenti.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+    if solo:
+        file = [p for p in file if p.stem in solo]
+    adattiva = palette in ADATTIVE
     for p in file:
         extra = par.get(p.stem, {})
         img = Image.open(p)
         for versione, base in VERSIONI.items():
+            if versione == "colore" and palette != "ega":
+                base = {**base, "palette": palette, **(COLORE_ADATTIVO if adattiva else {})}
             opz = {**COMUNI, **base, "lanterna": 1.0 if p.stem in bui else 0.0}
             for k, v in extra.items():
-                # «mono.contrasto=1.3» vale solo per quella versione, «contrasto=1.3» per tutte
+                # «mono.contrasto=1.3» vale solo per quella versione, «contrasto=1.3» per tutte,
+                # «amiga.contrasto=1.3» solo per la versione colore con quella palette
                 if "." in k:
                     ver, k = k.split(".", 1)
-                    if ver != versione:
+                    if ver == palette and versione == "colore":
+                        pass
+                    elif ver != versione or (adattiva and k in ("saturazione", "contrasto")):
                         continue
                 opz[k] = (leggi_ritaglio(v) if k == "ritaglio" else leggi_aspetto(v) if k == "aspetto"
                           else v if k in ("palette", "dither") else float(v))
@@ -219,6 +257,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("ingresso", nargs="?"); p.add_argument("uscita", nargs="?")
     p.add_argument("--tutto", action="store_true", help="converte tutta la cartella dei sorgenti")
+    p.add_argument("--gioco", choices=GIOCHI, help="con --tutto: cartelle, luoghi bui e palette del gioco")
+    p.add_argument("--solo", help="con --tutto: solo questi luoghi, separati da virgole")
     p.add_argument("--sorgenti", default="grafica/sorgenti")
     p.add_argument("--formato", default="webp", choices=["webp", "png"], help="con --tutto")
     p.add_argument("--zil", default="giochi/zork1/1dungeon.zil", help="con --tutto: da qui i luoghi bui")
@@ -235,7 +275,9 @@ if __name__ == "__main__":
     p.add_argument("--scala", type=int, default=1, help="ingrandimento a pixel netti (solo anteprime)")
     a = p.parse_args()
     if a.tutto:
-        tutto(a.sorgenti, a.uscita or "web/illustrazioni", a.formato, a.zil)
+        g = GIOCHI.get(a.gioco, {})
+        tutto(g.get("sorgenti", a.sorgenti), a.uscita or g.get("uscita", "web/illustrazioni"), a.formato,
+              g.get("zil", a.zil), g.get("palette", "ega"), a.solo and a.solo.split(","))
     elif a.ingresso and a.uscita:
         img = converti(Image.open(a.ingresso), a.palette, a.larghezza, a.dither, a.forza,
                        a.saturazione, a.contrasto, leggi_ritaglio(a.ritaglio), leggi_aspetto(a.aspetto),
