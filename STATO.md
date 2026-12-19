@@ -2,6 +2,27 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 19/12/2026: ritocchi al sito, nuova grafica Facebook, post su Zork II
+
+- **Mappa di Zork II**: l'ombra dei riquadri è sempre `--tenue`, anche sul luogo
+  attuale (prima era `--testo`, che nei temi con `--barra` == `--testo`, cioè MS-DOS,
+  Carta, Amiga e Spectrum, la fondeva con il riquadro). Bordi `crispEdges`.
+- **Link fra le schede** (proposta P3 del SEO Monitor): «Zork I» linkato in
+  `zork2.html`; in `zork1.html` la riga «Il seguito: Zork II…». Le schede sono
+  scritte a mano, non le genera `costruisci.sh`: per Zork III il link va aggiunto a mano.
+- **Home**: sotto «Gioca a Zork I» la riga «Novità: Zork II, Lo Stregone di Frobozz →»
+  (classe `.novita` in `sito.css`). Decisione: un solo pulsante principale, Zork I;
+  la riga Novità si aggiorna quando esce Zork III.
+- **Facebook**: profilo e copertina nuovi, fatti da Cristian con Nano Banana
+  (`grafica/social/profilo.png`, stemma blu notte e oro con «> accendi lanterna»;
+  `copertina-facebook.jpg`, 2688x1512, su Facebook riposizionata a mano perché
+  tagliava il titolo). La copertina vecchia è `copertina-illustrazioni.png`,
+  rigenerata da `copertina.py`.
+- **Post di presentazione di Zork II**: immagine `grafica/social/post/zork2-1-titolo.png`
+  da `post_zork2.py` (titolo scolpito, sottotitolo nel font 5x7, cielo e cornice
+  come lo stemma).
+- **Diario**: voce del 19/12 (nuova faccia su Facebook, ritocchi). Sitemap aggiornata.
+
 ## 16/12/2026: Zork II pubblicato (mappa, suggerimenti, «apri con la chiave», sito)
 
 - **Mappa** (`web/mappe/zork2.txt`): tutti gli 86 luoghi in un blocco solo, nomi

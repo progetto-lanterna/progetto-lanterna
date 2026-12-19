@@ -1,4 +1,5 @@
-"""Genera la copertina per i social (1640x624, formato Facebook).
+"""Genera la copertina fatta con le illustrazioni del sito (1640x624, formato Facebook).
+La copertina in uso su Facebook ora è copertina-facebook.jpg (Nano Banana, 19/12/2026).
 
 A sinistra la casa bianca (west-of-house), a destra il fiume con il gommone
 e la cascata (river-5), uniti da una dissolvenza. Le illustrazioni 320x180
@@ -12,7 +13,7 @@ from PIL import Image
 
 RADICE = Path(__file__).resolve().parents[2]
 ILL = RADICE / "web" / "illustrazioni"
-USCITA = Path(__file__).resolve().parent / "copertina-facebook.png"
+USCITA = Path(__file__).resolve().parent / "copertina-illustrazioni.png"
 
 def grande(nome, k=4):
     im = Image.open(ILL / f"{nome}-colore.webp").convert("RGB")

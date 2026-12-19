@@ -4,8 +4,11 @@ Immagini per le pagine social del Progetto Lanterna.
 
 | File | Uso | Formato |
 |---|---|---|
-| `profilo.png` | immagine del profilo (lanterna) | 1024×1024 |
-| `copertina-facebook.png` | copertina Facebook (casa + fiume) | 1640×624 |
-| `copertina.py` | rigenera la copertina dalle illustrazioni | `py grafica/social/copertina.py` |
+| `profilo.png` | immagine del profilo (stemma con lanterna e «> accendi lanterna») | 2048×2048 |
+| `copertina-facebook.jpg` | copertina Facebook in uso (Nano Banana: casa, ingresso, cascata; «> accendi lanterna» al centro) | 2688×1512 |
+| `copertina-illustrazioni.png` | copertina precedente, fatta con le illustrazioni del sito (casa + fiume) | 1640×624 |
+| `copertina.py` | rigenera `copertina-illustrazioni.png` | `py grafica/social/copertina.py` |
+| `post/` | immagini dei post | |
+| `post_zork2.py` | genera `post/zork2-1-titolo.png` (presentazione di Zork II) | `py grafica/social/post_zork2.py` |
 
 Pagina Facebook: https://www.facebook.com/progettolanterna
