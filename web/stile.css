@@ -233,10 +233,12 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa { display: block; font-family: var(--carattere); }
 #mappa .m-passaggi path { stroke: var(--tenue); stroke-width: 2; fill: none; }
 #mappa .m-passaggi path.m-trat { stroke-dasharray: 5 4; }
+#mappa .m-freccia { fill: var(--testo); }
 #mappa .m-etich {
   fill: var(--testo); font-size: 11px; text-anchor: middle;
-  stroke: var(--sfondo); stroke-width: 4px; paint-order: stroke; stroke-linejoin: round;
+  stroke: var(--sfondo); stroke-width: 7px; paint-order: stroke; stroke-linejoin: round;
 }
+#mappa .m-punta { font-size: 13px; stroke: none; }
 #mappa .m-stanza rect { fill: var(--sfondo); stroke: var(--tenue); stroke-width: 1.5; }
 #mappa .m-stanza text { fill: var(--testo); font-size: 12px; text-anchor: middle; }
 #mappa .m-qui rect { fill: var(--barra); stroke: var(--testo); stroke-width: 2.5; }

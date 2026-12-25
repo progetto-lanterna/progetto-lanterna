@@ -37,7 +37,7 @@ DEAD-END-3 4 11  # Vicolo cieco
 MAZE-9 2 8  # Labirinto
 MAZE-10 3 8  # Labirinto
 MAZE-11 2 7  # Labirinto
-GRATING-ROOM 4 7  # Stanza della grata
+GRATING-ROOM 3 6  # Stanza della grata
 MAZE-12 1 8  # Labirinto
 DEAD-END-4 1 7  # Vicolo cieco
 MAZE-13 3 7  # Labirinto
@@ -53,7 +53,7 @@ STREAM-VIEW 9 8  # Vista sul torrente
 IN-STREAM 9 7  # Torrente
 MIRROR-ROOM-1 8 14  # Stanza dello specchio
 MIRROR-ROOM-2 10 13  # Stanza dello specchio
-SMALL-CAVE 9 14  # Grotta
+SMALL-CAVE 9 15  # Grotta
 TINY-CAVE 10 14  # Grotta
 COLD-PASSAGE 8 13  # Passaggio freddo
 NARROW-PASSAGE 10 12  # Passaggio stretto

@@ -14,7 +14,7 @@ DARK-TUNNEL 8 5  # Galleria buia
 GARDEN-NORTH 9 6  # Giardino, lato nord
 GAZEBO-ROOM 10 6  # Gazebo
 FORMAL-GARDEN 8 6  # Giardino all'italiana
-TOPIARY-ROOM 7 7  # Siepi scolpite
+TOPIARY-ROOM 8 7  # Siepi scolpite
 STREAM-PATH 7 6  # Sentiero lungo il torrente
 MARBLE-HALL 6 6  # Salone di marmo
 DEEP-FORD 6 5  # Guado profondo

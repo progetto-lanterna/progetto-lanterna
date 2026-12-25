@@ -65,6 +65,8 @@ function creaMappa(svg, fisse = {}, stile = "") {
   const vuota = () => ({ stanze: {}, passaggi: [], qui: 0 });
   let dati = vuota();
   let comandoPrec = "";
+  // Quanto il disegno sporge a sinistra e in alto dalla griglia (vedi moncone).
+  let margine = [0, 0];
   // Una casella è occupata anche se è il posto fisso di un luogo non ancora visto.
   const postiFissi = new Set(Object.values(fisse).map(([x, y]) => x + "," + y));
   const occupata = (x, y) => postiFissi.has(x + "," + y) ||
@@ -183,13 +185,29 @@ function creaMappa(svg, fisse = {}, stile = "") {
 
     const gl = el("g", { class: "m-passaggi" }, svg);
     const etichette = [];
-    // Un passaggio è «giusto» se il disegno corrisponde alla direzione presa:
-    // linea continua, senza etichetta. Altrimenti linea tratteggiata e la
-    // direzione scritta accanto al luogo di partenza, per ogni verso percorso.
+    const frecce = [];
+    // Un passaggio è «giusto» se il disegno corrisponde alla direzione presa
+    // (anche con una casella vuota in mezzo): linea continua, senza etichetta.
+    // Finché lo si è percorso in un verso solo c'è una freccia: del ritorno non
+    // si sa niente, e in Zork spesso non è la direzione opposta. Altrimenti
+    // linea tratteggiata e la direzione scritta accanto al luogo di partenza,
+    // per ogni verso percorso.
     const giusto = (p, a, b) => {
       const d = PASSO[p.dir];
-      return !!d && b.x - a.x === d[0] && b.y - a.y === d[1];
+      return !!d && [1, 2].some((k) => b.x - a.x === d[0] * k && b.y - a.y === d[1] * k);
     };
+    // La punta della freccia, appena fuori dal riquadro di arrivo.
+    function freccia(via, avanti, b) {
+      const stacco = stile === "ombra" ? 7 : 2;
+      const fuori = ([x, y]) => Math.abs(x - cx(b)) > BOX_W / 2 + stacco || Math.abs(y - cy(b)) > BOX_H / 2 + stacco;
+      const punto = (t) => via.punto(avanti ? t : 1 - t);
+      let t = 1;
+      while (t > 0 && !fuori(punto(t))) t -= 0.005;
+      const [x, y] = punto(t), [px, py] = punto(Math.max(0, t - 0.02));
+      const lun = Math.hypot(x - px, y - py) || 1, ux = (x - px) / lun, uy = (y - py) / lun;
+      const bx = x - ux * 11, by = y - uy * 11;
+      frecce.push(`M${x} ${y} L${bx - uy * 6} ${by + ux * 6} L${bx + uy * 6} ${by - ux * 6} Z`);
+    }
     const coppie = new Map();
     for (const p of dati.passaggi) {
       if (!dati.stanze[p.da] || !dati.stanze[p.a] || p.da === p.a) continue;
@@ -197,33 +215,65 @@ function creaMappa(svg, fisse = {}, stile = "") {
       if (!coppie.has(k)) coppie.set(k, []);
       coppie.get(k).push(p);
     }
-    // Un moncone di linea che esce dal riquadro di s verso (tx, ty), con
-    // l'etichetta in fondo: per i passaggi fra luoghi lontani sulla mappa
-    // (la botola fra soggiorno e cantina), invece di una lunga diagonale.
-    function moncone(s, tx, ty, testo) {
+    // Un moncone di linea che esce dal riquadro di s, con l'etichetta in fondo:
+    // per i passaggi fra luoghi lontani sulla mappa (la botola fra soggiorno e
+    // cantina), invece di una lunga diagonale. Esce dal lato della direzione
+    // presa (nord in alto), se lì accanto non c'è già un altro luogo; altrimenti,
+    // o per su/giù, verso il luogo di arrivo (tx, ty).
+    let sinistra = 0, sopra = 0, destra = larg, fondo = alt;
+    function moncone(s, tx, ty, testo, dirs) {
       const x0 = cx(s), y0 = cy(s);
+      const passo = dirs.map((d) => PASSO[d]).find((d) => d &&
+        !stanze.some(([, r]) => r.x === s.x + d[0] && r.y === s.y + d[1]));
+      if (passo) { tx = x0 + passo[0] * CELLA_X; ty = y0 + passo[1] * CELLA_Y; }
       const lun = Math.hypot(tx - x0, ty - y0) || 1;
       const ux = (tx - x0) / lun, uy = (ty - y0) / lun;
       const bordo = Math.min(ux ? BOX_W / 2 / Math.abs(ux) : Infinity, uy ? BOX_H / 2 / Math.abs(uy) : Infinity);
       const x1 = x0 + ux * bordo, y1 = y0 + uy * bordo;
       const x2 = x0 + ux * (bordo + 22), y2 = y0 + uy * (bordo + 22);
       el("path", { d: `M${x1} ${y1} L${x2} ${y2}`, class: "m-trat" }, gl);
-      etichette.push([x0 + ux * (bordo + 34), y0 + uy * (bordo + 34) + 4, testo]);
+      // Di lato il testo parte dalla fine della linea, per non coprire il riquadro.
+      const lato = Math.abs(ux) > 0.95 ? (ux > 0 ? "start" : "end") : "middle";
+      const ex = lato === "middle" ? x0 + ux * (bordo + 34) : x2 + ux * 4;
+      const ey = y0 + uy * (bordo + 34) + 4;
+      etichette.push([ex, ey, testo, lato]);
+      // Se il testo esce dal disegno, il disegno si allarga.
+      const lt = testo.length * 7.5;
+      const da = lato === "start" ? ex : lato === "end" ? ex - lt : ex - lt / 2;
+      sinistra = Math.min(sinistra, da - 4); destra = Math.max(destra, da + lt + 4);
+      sopra = Math.min(sopra, ey - 14); fondo = Math.max(fondo, ey + 6);
     }
     const breve = (n) => (n || "?").length > 16 ? n.slice(0, 15) + "…" : (n || "?");
     for (const lista of coppie.values()) {
       const a = dati.stanze[lista[0].da], b = dati.stanze[lista[0].a];
       const tutti = lista.every((p) => p.da === lista[0].da ? giusto(p, a, b) : giusto(p, b, a));
       if (!tutti && Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) > 2) {
-        const dir = (da) => lista.filter((p) => dati.stanze[p.da] === da).map((p) => p.dir).join("/");
+        const dir = (da) => lista.filter((p) => dati.stanze[p.da] === da).map((p) => p.dir);
         const da = dir(a), db = dir(b);
-        moncone(a, cx(b), cy(b), (da ? da + ": " : "") + breve(b.nome));
-        moncone(b, cx(a), cy(a), (db ? db + ": " : "") + breve(a.nome));
+        moncone(a, cx(b), cy(b), (da.length ? da.join("/") + ": " : "") + breve(b.nome), da);
+        moncone(b, cx(a), cy(a), (db.length ? db.join("/") + ": " : "") + breve(a.nome), db);
         continue;
       }
       const via = percorso(a, b);
       el("path", { d: via.d, class: tutti ? "" : "m-trat" }, gl);
-      if (tutti) continue;
+      if (tutti) {
+        if (lista.length === 1) freccia(via, true, b);
+        continue;
+      }
+      // Fra due luoghi vicini c'è posto solo a metà della linea: ogni etichetta
+      // ha una freccina con il verso in cui vale («O←»), e se i versi sono due
+      // stanno ai due lati della linea.
+      if (Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)) === 1) {
+        const [mx, my] = via.punto(0.5);
+        lista.forEach((p, i) => {
+          const da = dati.stanze[p.da], verso = dati.stanze[p.a];
+          const punta = ["↖↑↗", "← →", "↙↓↘"][verso.y - da.y + 1][verso.x - da.x + 1];
+          const lato = lista.length === 1 ? 0 : i ? 1 : -1;
+          const oriz = a.y === b.y;
+          etichette.push([mx + (oriz ? 0 : lato * 15), my + 4 + (oriz ? lato * 9 : 0), p.dir, null, punta]);
+        });
+        continue;
+      }
       // L'etichetta appena fuori dal riquadro di partenza.
       const t = 0.5 / Math.max(1, Math.abs(a.x - b.x), Math.abs(a.y - b.y));
       for (const p of lista) {
@@ -242,8 +292,17 @@ function creaMappa(svg, fisse = {}, stile = "") {
       });
       el("title", {}, g).textContent = s.nome;
     }
-    // Le etichette dei passaggi sopra i riquadri, per non esserne coperte.
-    for (const [x, y, s] of etichette) el("text", { x, y, class: "m-etich" }, svg).textContent = s;
+    // Frecce ed etichette dei passaggi sopra i riquadri, per non esserne coperte.
+    for (const d of frecce) el("path", { d, class: "m-freccia" }, svg);
+    for (const [x, y, s, lato, punta] of etichette) {
+      const t = el("text", { x, y, class: "m-etich" }, svg);
+      t.textContent = s;
+      if (lato) t.style.textAnchor = lato;
+      if (punta) el("tspan", { class: "m-punta" }, t).textContent = punta;
+    }
+    svg.setAttribute("viewBox", `${sinistra} ${sopra} ${destra - sinistra} ${fondo - sopra}`);
+    svg.setAttribute("width", destra - sinistra); svg.setAttribute("height", fondo - sopra);
+    margine = [-sinistra, -sopra];
     ricentra();
   }
 
@@ -252,7 +311,8 @@ function creaMappa(svg, fisse = {}, stile = "") {
     const s = dati.stanze[dati.qui], box = svg.parentElement;
     if (!s || !box) return;
     const xs = Object.values(dati.stanze).map((t) => t.x), ys = Object.values(dati.stanze).map((t) => t.y);
-    const x = (s.x - Math.min(...xs)) * CELLA_X + CELLA_X / 2, y = (s.y - Math.min(...ys)) * CELLA_Y + CELLA_Y / 2;
+    const x = (s.x - Math.min(...xs)) * CELLA_X + CELLA_X / 2 + margine[0];
+    const y = (s.y - Math.min(...ys)) * CELLA_Y + CELLA_Y / 2 + margine[1];
     box.scrollTo({ left: x - box.clientWidth / 2, top: y - box.clientHeight / 2, behavior: "smooth" });
   }
 

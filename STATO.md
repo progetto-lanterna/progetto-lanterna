@@ -8,13 +8,20 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   la prima della zona 4 (chat nuova di Gemini, con `ravine-ledge.png` come riferimento).
 - **Il sito le legge**: `costruisci.sh` copia `web/illustrazioni/<gioco>/`; `posizioni.py`
   scrive nel JSON il nome con la sottocartella (`zork2/foot-bridge`) e legge gli alias da lì.
-  `lanterna.js` non è cambiato. Provato in locale, **non ancora pubblicato**: con un push
-  vanno online anche le immagini fatte finora.
+  `lanterna.js` non è cambiato. Pubblicato il 25/12 con le prime 16 immagini;
+  i luoghi senza immagine non mostrano il riquadro.
 - **Prompt**: prima di darli vanno controllati con la bussola del gioco. Nel brief destra e
   sinistra erano invertite in `topiary-room` e `stream-path`; quelli usati davvero erano
   corretti in chat, nel brief è rimasto il testo vecchio.
 - Luoghi bui con i bordi già scuri nel sorgente: `lanterna=0.4` in `parametri.txt`.
-- **Da guardare**: possibile bug in Zork I, segnalato da un giocatore e verificato da Cristian.
+- **Mappa, segnalazione di un giocatore** (nel labirinto «est» non riporta indietro): il gioco è
+  giusto, le uscite dei 110 luoghi di Zork I sono identiche all'originale. Era la mappa a
+  ingannare. Ora (`web/mappa.js`, vale per tutti e due i giochi): freccia sulla linea
+  continua finché si è percorso un verso solo; fra riquadri vicini le etichette dei due versi
+  sono separate e con la freccina («O←», «N→»), prima si coprivano; i rimandi ai luoghi
+  lontani escono dal lato della direzione presa. Spostati GRATING-ROOM, SMALL-CAVE e
+  TOPIARY-ROOM; gli altri disallineamenti sono quasi tutti contraddizioni del gioco.
+  Spiegazione aggiunta in `come-si-gioca.html`.
 
 ## 19/12/2026: ritocchi al sito, nuova grafica Facebook, post su Zork II
 
