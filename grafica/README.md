@@ -5,6 +5,10 @@ Qui ci sono gli strumenti pratici.
 
 ## Cartelle
 
+Gli originali in alta risoluzione (`grafica/sorgenti/`) non sono pubblici: stanno in un
+repository privato, clonato in quella cartella. Il sito si costruisce anche senza: servono
+solo per rifare le conversioni.
+
 - `grafica/sorgenti/<luogo>.png`: immagine originale del generatore AI (1536x1024).
   Il nome è quello ZIL del luogo, in minuscolo (WEST-OF-HOUSE → `west-of-house`).
 - `grafica/sorgenti/parametri.txt`: correzioni per singola immagine (es. il ritaglio).

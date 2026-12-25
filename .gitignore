@@ -19,6 +19,10 @@ dist/
 Thumbs.db
 .vscode/
 
+# Originali delle illustrazioni: stanno in un repository privato a parte,
+# clonato in questa cartella (vedi grafica/README.md)
+grafica/sorgenti/
+
 # Python
 __pycache__/
 

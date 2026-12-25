@@ -15,7 +15,7 @@ In breve, si possono condividere:
 
 ## Quali immagini
 
-- le illustrazioni dei luoghi: `web/illustrazioni/` e gli originali in `grafica/sorgenti/`;
+- le illustrazioni dei luoghi: `web/illustrazioni/`, e gli originali da cui derivano (non pubblicati);
 - la grafica per i social: `grafica/social/`;
 - il logo, le icone e le anteprime: `web/grafica/`.
 
