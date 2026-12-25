@@ -388,10 +388,14 @@ $("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); c
 // per i temi monocromatici). Al buio (variabile LIT a zero) niente immagine.
 const CHIAVE_GRAFICA = "lanterna:grafica";
 // Le varianti: {luogo: [variabile, immagine]}, l'immagine da usare quando la
-// variabile del gioco è vera (il ghiaccio sciolto in Zork II).
+// variabile del gioco è vera (il ghiaccio sciolto in Zork II), oppure
+// {luogo: [oggetto, immagine, attributo]}, quando l'oggetto ha quell'attributo
+// (la porta dell'indovinello aperta).
 let illustrazioni = null, varianti = {}, globaleLuce = -1;
 const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
 const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
+const varianteAttiva = (v) => !!v
+  && (v.length > 2 ? w.lt_object_attr(v[0], v[2]) : w.lt_global(v[0])) !== 0;
 function aggiornaIllustrazione() {
   const fig = $("illustrazione"), img = $("img-luogo");
   const attiva = illustrazioni && grafica() && w;
@@ -400,7 +404,7 @@ function aggiornaIllustrazione() {
   // illustrazione chiude il riquadro.
   const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
   const v = varianti[a];
-  const nome = attiva && !buio ? (v && w.lt_global(v[0]) !== 0 ? v[1] : illustrazioni[a]) : null;
+  const nome = attiva && !buio ? (varianteAttiva(v) ? v[1] : illustrazioni[a]) : null;
   fig.hidden = !(buio || nome);
   fig.classList.toggle("buio", !!buio);
   ridimensionaIllustrazione();

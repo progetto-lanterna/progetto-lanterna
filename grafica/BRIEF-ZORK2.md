@@ -276,7 +276,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: glacier-r
 Una grande sala di lava antica, scura, con le pareti levigate dal movimento di un ghiacciaio. Su un lato un'enorme massa di ghiaccio azzurro chiude un passaggio. Sull'altro un ampio passaggio esce dalla sala. In alto, in cima a un ammasso di rocce crollate, si apre l'imbocco di un condotto lavico che sale. Contrasto fra la roccia nera e il ghiaccio azzurro.
 ```
 
-### [ ] `lava-room`: Stanza della lava (buio: lanterna)
+### [x] `lava-room`: Stanza della lava (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: lava-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -291,7 +291,7 @@ Una piccola stanza le cui pareti sono formate da un'antica colata di lava solidi
 Il cuore del sotterraneo: la stanza circolare che gira, la cava del menhir, i corridoi
 delle ragnatele.
 
-### [ ] `carousel-room`: Stanza della giostra (buio: lanterna)
+### [x] `carousel-room`: Stanza della giostra (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: carousel-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -299,7 +299,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: carousel-
 Una grande stanza perfettamente circolare, di pietra, con il soffitto altissimo che si perde nell'oscurità. Tutto intorno, a distanze uguali, si aprono otto passaggi ad arco identici. Un leggero effetto di vertigine: la stanza sembra quasi ruotare (qualche linea di movimento appena accennata sul pavimento).
 ```
 
-### [ ] `menhir-room`: Stanza del menhir (buio: lanterna)
+### [x] `menhir-room`: Stanza del menhir (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: menhir-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -307,7 +307,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: menhir-ro
 Una grande stanza che un tempo era una cava di calcare: grossi blocchi sparsi alla rinfusa, alcuni grezzi, altri lisci e squadrati. Da un lato si cavavano blocchi da costruzione, dall'altro si producevano menhir. Contro una parete è appoggiato un menhir enorme, alto almeno sei metri, che chiude un'apertura buia; sulla sua faccia è scolpito un grande simbolo decorativo e arzigogolato. Due passaggi escono dalla stanza.
 ```
 
-### [ ] `kennel`: Canile (buio: lanterna)
+### [x] `kennel`: Canile (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: kennel. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -315,7 +315,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: kennel. S
 Una stanza di pietra che sembra un vecchio canile per un cane gigantesco: una ciotola enorme rovesciata, una catena spezzata fissata al muro e ossa grandissime, che andrebbero bene per un dinosauro. Tutto è coperto da uno spesso strato di polvere: nessuno ci viene da tempo. Una sola uscita in un angolo.
 ```
 
-### [ ] `cobwebby-corridor`: Corridoio delle ragnatele (buio: lanterna)
+### [x] `cobwebby-corridor`: Corridoio delle ragnatele (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cobwebby-corridor. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -323,7 +323,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cobwebby-
 Un corridoio tortuoso di roccia pieno di ragnatele, che brillano alla luce della lanterna. Alcune sono rotte e la polvere sul pavimento è smossa, come se qualcuno fosse passato di recente. In alto, su un lato di una curva, una stretta crepa nella roccia. Nessun ragno visibile.
 ```
 
-### [ ] `room-8`: Stanza 8 (buio: lanterna)
+### [x] `room-8`: Stanza 8 (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: room-8. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -331,7 +331,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: room-8. S
 Una piccola camera scavata nella roccia, in fondo a un breve cunicolo. Sulla parete di fondo è inciso rozzamente, grande, il numero 8 (solo la cifra, nient'altro). La stanza è vuota.
 ```
 
-### [ ] `riddle-room`: Stanza dell'indovinello (buio: lanterna)
+### [x] `riddle-room`: Stanza dell'indovinello (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: riddle-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -339,7 +339,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: riddle-ro
 Una stanza di pietra completamente spoglia. Sul fondo una grande porta di pietra chiusa, con sopra un'iscrizione incisa su più righe (segni illeggibili). In un angolo un'apertura nel pavimento con dei gradini che scendono.
 ```
 
-### [ ] `pearl-room`: Stanza della perla (buio: lanterna)
+### [x] `pearl-room`: Stanza della perla (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pearl-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -347,7 +347,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pearl-roo
 Un piccolo ripostiglio delle scope scavato nella roccia, con mensole vuote, qualche gancio alla parete e due uscite, una a destra e una a sinistra. Ironico e banale, in mezzo a tante sale grandiose. Nessuna scopa, nessun oggetto.
 ```
 
-### [ ] `lava-tube`: Condotto lavico (buio: lanterna)
+### [x] `lava-tube`: Condotto lavico (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: lava-tube. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -362,7 +362,7 @@ L'interno di uno stretto camino verticale di lava solidificata, visto da metà a
 Una zona fiabesca, un po' «Alice»: il pozzo di mattoni, la sala da tè dei matti, la
 stanza dei pali vista da piccolissimi, la pozza di acqua salata, poi i macchinari.
 
-### [ ] `well-bottom`: Stanza circolare (buio: lanterna)
+### [x] `well-bottom`: Stanza circolare (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: well-bottom. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -370,7 +370,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: well-bott
 Il fondo di un pozzo largo: una stanza circolare e umida con le pareti di mattoni e malta, che salgono nel buio senza che se ne veda la fine. Sulle pareti si intravedono delle incisioni. Da un lato un passaggio esce dalla stanza. Nessun secchio.
 ```
 
-### [ ] `well-top`: Cima del pozzo (buio: lanterna)
+### [x] `well-top`: Cima del pozzo (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: well-top. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -378,7 +378,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: well-top.
 La cima dello stesso pozzo di mattoni, vista dal bordo: sotto, il pozzo scende nel buio. Sulle pareti del pozzo ci sono delle incisioni. Sul pavimento, all'ingresso di una stanza laterale, una piccola crepa che si scavalca facilmente. Nessun secchio.
 ```
 
-### [ ] `tea-room`: Sala da tè (illuminato)
+### [x] `tea-room`: Sala da tè (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tea-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -386,7 +386,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tea-room.
 Una piccola stanza con un grande tavolo oblungo apparecchiato per il tè del pomeriggio in modo disordinato e un po' folle: teiere sbilenche, tazze spaiate, tovaglioli stropicciati, sedie diverse tra loro. Nessun dolce e nessun cibo. In un angolo, alla base del muro, un buchetto alto pochi centimetri. Due passaggi escono dalla stanza. Luce calda, atmosfera da fiaba strampalata.
 ```
 
-### [ ] `posts-room`: Stanza dei pali (illuminato)
+### [x] `posts-room`: Stanza dei pali (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: posts-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.

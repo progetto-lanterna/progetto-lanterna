@@ -193,6 +193,15 @@ pub extern "C" fn lt_global(n: u32) -> u32 {
     S.with(|s| s.borrow().m.as_ref().map_or(0, |m| u32::from(m.global(n as usize))))
 }
 
+/// 1 se l'oggetto `o` ha l'attributo `a` (es. una porta aperta), per le illustrazioni.
+#[no_mangle]
+pub extern "C" fn lt_object_attr(o: u32, a: u32) -> u32 {
+    S.with(|s| match s.borrow().m.as_ref() {
+        Some(m) if o <= 0xFFFF && a <= 0xFFFF => u32::from(m.object_attr(o as u16, a as u16)),
+        _ => 0,
+    })
+}
+
 /// Nome breve dell'oggetto `o` (es. il nome di un luogo).
 #[no_mangle]
 pub extern "C" fn lt_object_name(o: u32) -> usize {

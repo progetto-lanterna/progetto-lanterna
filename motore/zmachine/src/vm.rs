@@ -735,6 +735,14 @@ impl Machine {
         if g + 1 < self.mem.len() { self.word(g) } else { 0 }
     }
 
+    /// Vero se l'oggetto `o` ha l'attributo `a` (es. una porta aperta). Falso
+    /// anche per numeri fuori dai limiti: serve ai frontend, non al gioco.
+    pub fn object_attr(&self, o: u16, a: u16) -> bool {
+        let max = if self.version <= 3 { 32 } else { 48 };
+        let Ok(ad) = self.obj_addr(o) else { return false };
+        o > 0 && a < max && self.mem.get(ad + a as usize / 8).is_some_and(|b| b & (0x80 >> (a % 8)) != 0)
+    }
+
     pub fn object_name(&self, o: u16) -> Result<String, String> {
         let t = self.prop_table(o)?;
         if self.mem[t] == 0 {

@@ -253,6 +253,27 @@
 		<COND (<L? <SETG P-LEN <- ,P-LEN 1>> 0>
 		       <SETG QUOTE-FLAG <>>
 		       <RETURN>)
+		      ;"L'indovinello di Zork II accetta la risposta anche senza
+			virgolette (rispondi pozzo): il resto della frase viene
+			trattato come se fosse fra virgolette."
+		      %<COND (<==? ,ZORK-NUMBER 2>
+			      <ITA (<AND <EQUAL? .VERB ,ACT?ANSWER ,ACT?SAY>
+					 <EQUAL? ,HERE ,RIDDLE-ROOM>
+					 <EQUAL? ,WINNER ,PLAYER>
+					 <NOT ,QUOTE-FLAG>
+					 <ZERO? ,P-NCN>
+					 <NOT ,WAND-ON>
+					 <NOT <FSET? ,RIDDLE-DOOR ,OPENBIT>>
+					 <NOT <EQUAL? <GET ,P-LEXV .PTR>
+						      ,W?QUOTE ,W?PERIOD ,W?THEN>>
+					 <NOT <EQUAL? <GET ,P-LEXV .PTR> ,W?COMMA>>
+					 <NOT <TIPO? <GET ,P-LEXV .PTR>
+						     ,PS?PREPOSITION>>>
+				    <SETG QUOTE-FLAG T>
+				    <SETG P-CONT .PTR>
+				    <PUTB ,P-LEXV ,P-LEXWORDS <+ ,P-LEN 1>>
+				    <RETURN>)>)
+			     (T #SPLICE ())>
 		      (<OR <SET WRD <GET ,P-LEXV .PTR>>
 			   <SET WRD <NUMBER? .PTR>>>
 		       <COND (<ZERO? ,P-LEN> <SET NW 0>)

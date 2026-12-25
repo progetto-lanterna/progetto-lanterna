@@ -1,3 +1,6 @@
 # Immagini che cambiano quando cambia il luogo (letto da web/mappe/posizioni.py).
 # Formato: <luogo> <VARIABILE GLOBALE> <immagine da usare quando è vera>
+# Al posto della variabile: <OGGETTO>:<ATTRIBUTO>, es. RIDDLE-DOOR:OPENBIT (porta aperta).
 glacier-room ICE-MELTED glacier-room-sciolta   # il drago scioglie il ghiaccio
+menhir-room MENHIR-POSITION menhir-room-fluttua   # incantesimo «fluttua»; finito quello, torna a terra
+riddle-room RIDDLE-DOOR:OPENBIT riddle-room-aperta   # indovinello risolto

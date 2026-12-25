@@ -2027,7 +2027,8 @@ pass this door without solving this riddle:|
 		       <COND (<FSET? ,RIDDLE-DOOR ,OPENBIT>
 			      <RFALSE>)
 			     (<OR <EQUAL? <GET ,P-LEXV ,P-CONT> ,W?WELL %<ITA ,W?POZZO>>
-				  <EQUAL? <GET ,P-LEXV <+ ,P-CONT 2>> ,W?WELL %<ITA ,W?POZZO>>>
+				  <EQUAL? <GET ,P-LEXV <+ ,P-CONT 2>> ,W?WELL %<ITA ,W?POZZO>>
+				  %<ITA <EQUAL? <GET ,P-LEXV <+ ,P-CONT 4>> ,W?POZZO>>>	;"è un pozzo"
 			      <TELL
 %<TRAD "Si sente un tuono assordante e la porta di pietra si apre silenziosa, rivelando un passaggio." "There is a deafening clap of thunder and the stone door
 quietly swings open to reveal a passageway beyond."> CR>

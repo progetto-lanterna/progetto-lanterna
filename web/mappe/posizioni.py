@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 zap, txt, here = sys.argv[1], Path(sys.argv[2]), int(sys.argv[3])
-numeri, globali = {}, []
+numeri, globali, attributi = {}, [], {}
 for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines():
     m = re.match(r"\s*\.OBJECT ([A-Z0-9?-]+),", riga)
     if m:
@@ -21,6 +21,10 @@ for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines()
     m = re.match(r"\s*\.GVAR ([A-Z0-9?-]+)=", riga)
     if m:
         globali.append(m.group(1))
+    # Gli attributi: «OPENBIT=7», con accanto «FX?OPENBIT=256» (la maschera).
+    m = re.match(r"\s*([A-Z0-9-]+BIT)=(\d+)\s*$", riga)
+    if m:
+        attributi[m.group(1)] = int(m.group(2))
 dati = {"here": here}
 if "LIT" in globali:
     dati["lit"] = globali.index("LIT")
@@ -68,6 +72,7 @@ if cartella and cartella.is_dir():
     prefisso = "" if cartella.name == "illustrazioni" else cartella.name + "/"
     # varianti.txt: «<luogo> <VARIABILE> <immagine>», l'immagine che prende il
     # posto di quella del luogo quando la variabile globale del gioco è vera.
+    # Al posto della variabile può esserci «OGGETTO:ATTRIBUTO» (RIDDLE-DOOR:OPENBIT).
     varianti, nomi_varianti = {}, set()
     elenco_varianti = cartella / "varianti.txt"
     if elenco_varianti.exists():
@@ -75,11 +80,15 @@ if cartella and cartella.is_dir():
             p = riga.split("#")[0].split()
             if not p:
                 continue
-            if len(p) != 3 or p[0].upper() not in numeri or p[1] not in globali:
+            ogg, _, attr = p[1].partition(":") if len(p) == 3 else ("", "", "")
+            nota = ogg in numeri and attr in attributi if attr else ogg in globali
+            if p[0].upper() not in numeri or not nota:
                 sys.exit(f"{elenco_varianti}:{n}: riga non valida")
             if not (cartella / f"{p[2]}-colore.webp").exists():
                 sys.exit(f"{elenco_varianti}:{n}: manca l'immagine {p[2]}")
-            varianti[numeri[p[0].upper()]] = [globali.index(p[1]), prefisso + p[2]]
+            varianti[numeri[p[0].upper()]] = (
+                [numeri[ogg], prefisso + p[2], attributi[attr]] if attr
+                else [globali.index(ogg), prefisso + p[2]])
             nomi_varianti.add(p[2])
     for f in sorted(cartella.glob("*-colore.webp")):
         if f.name.startswith("_"):   # immagini speciali (es. _buio), non luoghi

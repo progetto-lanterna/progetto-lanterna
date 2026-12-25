@@ -4,11 +4,16 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 25/12/2026: illustrazioni di Zork II nel sito, zone 1-3 finite
 
-- **Illustrazioni di Zork II: 23 su 68** (zone 1, 2 e 3 complete; della 4 manca solo
-  `lava-room`, che è la prossima). Una chat nuova di Gemini per ogni zona.
+- **Illustrazioni di Zork II: 36 su 68** (zone 1-5 complete, 6 iniziata;
+  prossima `pool-room`). Una chat nuova di Gemini per ogni zona.
 - **Immagini che cambiano**: `web/illustrazioni/zork2/varianti.txt` («luogo VARIABILE
   immagine»); `posizioni.py` le mette nel JSON e `lanterna.js` le usa quando la globale del
-  gioco è vera. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.
+  gioco è vera. Vale anche «OGGETTO:ATTRIBUTO» (`lt_object_attr`), per le porte aperte. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.
+- **Indovinello di Zork II**: accetta la risposta anche senza virgolette (`rispondi pozzo`,
+  `rispondi è un pozzo`, `di' pozzo`); clausola in `gparser.zil`, solo Zork II e solo v5.
+- **Numero di serie fisso** in `web/costruisci.sh` (`SERIE`): prima era la data della
+  build, e ogni pubblicazione in un giorno nuovo annullava i salvataggi. Ora si perdono solo
+  quando il gioco cambia davvero; in quel caso aggiornare `SERIE` di quel gioco.
 - **Il sito le legge**: `costruisci.sh` copia `web/illustrazioni/<gioco>/`; `posizioni.py`
   scrive nel JSON il nome con la sottocartella (`zork2/foot-bridge`) e legge gli alias da lì.
   `lanterna.js` non è cambiato. Pubblicato il 25/12;

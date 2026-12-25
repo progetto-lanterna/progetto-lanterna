@@ -42,7 +42,18 @@ for G in $GIOCHI; do
   rm -rf "$DIR" && mkdir -p "$DIR" && cp -r giochi/comune/. "$DIR" && cp -r "giochi/$G/." "$DIR"
   sed -i 's/^<VERSION ZIP>/<VERSION XZIP>/' "$DIR/$G.zil"
   ( cd "$DIR" && "$ZILF_BIN/zilf" "$G.zil" > zilf.log 2>&1 ) || { cat "$DIR/zilf.log"; exit 1; }
-  cp "$DIR/$G.z5" "dist/giochi/$G.z5"
+  # Il numero di serie (6 cifre, aammgg) è fisso: ZILF ci scrive la data di oggi, e
+  # un salvataggio vale solo per lo stesso numero, quindi ogni pubblicazione li
+  # renderebbe inutili. Va aggiornato solo quando cambia il gioco (i salvataggi
+  # vecchi vengono comunque rifiutati, per il checksum). Sta nell'intestazione, ai
+  # byte 18-23, che nel checksum non contano.
+  case $G in
+    zork1) SERIE=261225 ;;
+    zork2) SERIE=261225 ;;
+    *) echo "costruisci.sh: manca il numero di serie di $G"; exit 1 ;;
+  esac
+  "$PY" -c "import sys; d = bytearray(open(sys.argv[1], 'rb').read()); d[18:24] = sys.argv[3].encode('ascii'); assert len(sys.argv[3]) == 6; open(sys.argv[2], 'wb').write(d)" \
+    "$DIR/$G.z5" "dist/giochi/$G.z5" "$SERIE"
   # Dati per la mappa: il numero della variabile globale HERE (il luogo del
   # giocatore), contando le .GVAR nell'ordine in cui ZILF le dichiara.
   N=$(grep -E '^\s*\.GVAR ' "$DIR/${G}_data.zap" | grep -n -E '\.GVAR HERE=' | cut -d: -f1)
