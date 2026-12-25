@@ -1,6 +1,8 @@
-"""Immagine del post Facebook che presenta Zork II (1280x720).
+"""Immagini col titolo del gioco: il post Facebook che presenta Zork II (1280x720)
+e le anteprime social (Open Graph) delle pagine di ogni gioco (1200x630), in
+web/grafica/icone/<gioco>-anteprima.png.
 
-Il titolo scolpito «ZORK II» delle copertine del sito (web/grafica/copertina-zork2.svg),
+Il titolo scolpito delle copertine del sito (web/grafica/copertina-<gioco>.svg),
 il sottotitolo nel font 5x7 di genera.py, il cielo blu notte con le stelle e la
 cornice oro e blu della nuova immagine del profilo. In basso la lanterna e il sito.
 
@@ -14,9 +16,9 @@ from PIL import Image, ImageDraw
 
 RADICE = Path(__file__).resolve().parents[2]
 GRAFICA = RADICE / "web" / "grafica"
-USCITA = Path(__file__).resolve().parent / "post" / "zork2-1-titolo.png"
+POST = Path(__file__).resolve().parent / "post"
 
-W, H, P = 1280, 720, 4          # P: un «pixel» del fondo e della cornice
+P = 4          # un «pixel» del fondo e della cornice
 BLU, BLU2, ORO, ORO_SCURO = "#0f1a3d", "#2a3c7a", "#c8902c", "#8a5a14"
 CREMA, STELLA, STELLA_BLU = "#ffe9a8", "#fff1b8", "#6f86c8"
 
@@ -75,66 +77,73 @@ def disegno(d, rett, x0, y0, k, colore=None):
                     fill=colore or f)
 
 
-img = Image.new("RGB", (W, H), BLU)
-d = ImageDraw.Draw(img)
+def genera(gioco, sotto, W, H, uscita):
+    dy = (720 - H) * 2 // 5     # le altezze sono pensate per 720: quanto alzare tutto se è più bassa
+    img = Image.new("RGB", (W, H), BLU)
+    d = ImageDraw.Draw(img)
 
-# Stelle, sempre le stesse (seme fisso), lontane dalle scritte.
-rnd = random.Random(1981)
-for _ in range(70):
-    x, y = rnd.randrange(18, W // P - 18), rnd.randrange(18, H // P - 18)
-    if 90 < y * P < 420 and 240 < x * P < 1040:     # titolo e sottotitolo
-        continue
-    if 440 < y * P < 600 and 420 < x * P < 1020:    # lanterna e sito
-        continue
-    col = rnd.choice([STELLA, STELLA_BLU, STELLA_BLU, "#3a4c8a"])
-    d.rectangle([x * P, y * P, x * P + P - 1, y * P + P - 1], fill=col)
+    # Stelle, sempre le stesse (seme fisso), lontane dalle scritte.
+    rnd = random.Random(1981)
+    for _ in range(70):
+        x, y = rnd.randrange(18, W // P - 18), rnd.randrange(18, H // P - 18)
+        if 90 < y * P + dy < 420 and 240 < x * P < 1040:     # titolo e sottotitolo
+            continue
+        if 440 < y * P + dy < 600 and 420 < x * P < 1020:    # lanterna e sito
+            continue
+        col = rnd.choice([STELLA, STELLA_BLU, STELLA_BLU, "#3a4c8a"])
+        d.rectangle([x * P, y * P, x * P + P - 1, y * P + P - 1], fill=col)
 
-# Cornice: oro, blu, oro sottile, con gli angoli smussati a gradini.
-for spess, rientro, col in ((3, 6, ORO), (2, 10, BLU2), (1, 13, ORO_SCURO)):
-    a, b = rientro, rientro + spess
-    for x0, y0, x1, y1 in (
-        (a + 4, a, W // P - a - 4, b), (a + 4, H // P - b, W // P - a - 4, H // P - a),
-        (a, a + 4, b, H // P - a - 4), (W // P - b, a + 4, W // P - a, H // P - a - 4),
-    ):
-        d.rectangle([x0 * P, y0 * P, x1 * P - 1, y1 * P - 1], fill=col)
-    for cx, cy, sx, sy in ((a, a, 1, 1), (W // P - a, a, -1, 1), (a, H // P - a, 1, -1),
-                           (W // P - a, H // P - a, -1, -1)):
-        for t in range(4):   # gradini dell'angolo
-            for s in range(spess):
-                x, y = cx + sx * (t + s), cy + sy * (4 - t - 1 + s)
-                X, Y = (x if sx > 0 else x - 1) * P, (y if sy > 0 else y - 1) * P
-                d.rectangle([X, Y, X + P - 1, Y + P - 1], fill=col)
+    # Cornice: oro, blu, oro sottile, con gli angoli smussati a gradini.
+    for spess, rientro, col in ((3, 6, ORO), (2, 10, BLU2), (1, 13, ORO_SCURO)):
+        a, b = rientro, rientro + spess
+        for x0, y0, x1, y1 in (
+            (a + 4, a, W // P - a - 4, b), (a + 4, H // P - b, W // P - a - 4, H // P - a),
+            (a, a + 4, b, H // P - a - 4), (W // P - b, a + 4, W // P - a, H // P - a - 4),
+        ):
+            d.rectangle([x0 * P, y0 * P, x1 * P - 1, y1 * P - 1], fill=col)
+        for cx, cy, sx, sy in ((a, a, 1, 1), (W // P - a, a, -1, 1), (a, H // P - a, 1, -1),
+                               (W // P - a, H // P - a, -1, -1)):
+            for t in range(4):   # gradini dell'angolo
+                for s in range(spess):
+                    x, y = cx + sx * (t + s), cy + sy * (4 - t - 1 + s)
+                    X, Y = (x if sx > 0 else x - 1) * P, (y if sy > 0 else y - 1) * P
+                    d.rectangle([X, Y, X + P - 1, Y + P - 1], fill=col)
 
-# Titolo scolpito, 82x16 ingrandito 9 volte (738x144), centrato.
-k = 9
-x0 = (W - 82 * k) // 2
-disegno(d, rettangoli("copertina-zork2.svg"), x0 + k, 120 + k, k, "#05080f")   # ombra
-disegno(d, rettangoli("copertina-zork2.svg"), x0, 120, k)
+    # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
+    k = 9
+    titolo = rettangoli(f"copertina-{gioco}.svg")
+    x0 = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
+    disegno(d, titolo, x0 + k, 120 - dy + k, k, "#05080f")   # ombra
+    disegno(d, titolo, x0, 120 - dy, k)
 
-# Sottotitolo e riga «in italiano».
-sotto = "LO STREGONE DI FROBOZZ"
-k2 = 5
-testo(d, sotto, (W - larghezza(sotto) * k2) // 2, 318, k2, CREMA, ombra="#05080f")
-riga = "IN ITALIANO"
-k3 = 3
-testo(d, riga, (W - larghezza(riga) * k3) // 2, 382, k3, ORO)
+    # Sottotitolo e riga «in italiano».
+    k2 = 5
+    testo(d, sotto, (W - larghezza(sotto) * k2) // 2, 318 - dy, k2, CREMA, ombra="#05080f")
+    riga = "IN ITALIANO"
+    k3 = 3
+    testo(d, riga, (W - larghezza(riga) * k3) // 2, 382 - dy, k3, ORO)
 
-# In basso: lanterna con l'alone e il sito.
-k4 = 6
-blocco = 12 * k4 + 40 + larghezza("> PROGETTOLANTERNA.COM") * 3
-lx, ly = (W - blocco) // 2, 470
-cx, cy = lx + 6 * k4, ly + 9 * k4
-for r, col in ((9, "#16295c"), (7, "#203a78"), (5, "#2c4a94")):
-    for gy in range(-r, r + 1):
-        for gx in range(-r, r + 1):
-            if (gx + .5) ** 2 + (gy + .5) ** 2 < r * r:
-                X, Y = cx + gx * k4, cy + gy * k4
-                d.rectangle([X, Y, X + k4 - 1, Y + k4 - 1], fill=col)
-disegno(d, [(x, y, w, h, "#120c06" if f == "#3a2a14" else f)
-            for x, y, w, h, f in rettangoli("lanterna.svg")], lx, ly, k4)
-testo(d, "> PROGETTOLANTERNA.COM", lx + 12 * k4 + 40, 512, 3, CREMA)
-testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, 550, 3, STELLA_BLU)
+    # In basso: lanterna con l'alone e il sito.
+    k4 = 6
+    blocco = 12 * k4 + 40 + larghezza("> PROGETTOLANTERNA.COM") * 3
+    lx, ly = (W - blocco) // 2, 470 - dy
+    cx, cy = lx + 6 * k4, ly + 9 * k4
+    for r, col in ((9, "#16295c"), (7, "#203a78"), (5, "#2c4a94")):
+        for gy in range(-r, r + 1):
+            for gx in range(-r, r + 1):
+                if (gx + .5) ** 2 + (gy + .5) ** 2 < r * r:
+                    X, Y = cx + gx * k4, cy + gy * k4
+                    d.rectangle([X, Y, X + k4 - 1, Y + k4 - 1], fill=col)
+    disegno(d, [(x, y, w, h, "#120c06" if f == "#3a2a14" else f)
+                for x, y, w, h, f in rettangoli("lanterna.svg")], lx, ly, k4)
+    testo(d, "> PROGETTOLANTERNA.COM", lx + 12 * k4 + 40, 512 - dy, 3, CREMA)
+    testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, 550 - dy, 3, STELLA_BLU)
 
-USCITA.parent.mkdir(exist_ok=True)
-img.save(USCITA)
-print(USCITA)
+    img.save(uscita)
+    print(uscita)
+
+
+GIOCHI = {"zork1": "IL GRANDE IMPERO SOTTERRANEO", "zork2": "LO STREGONE DI FROBOZZ"}
+for gioco, sottotitolo in GIOCHI.items():
+    genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
+genera("zork2", GIOCHI["zork2"], 1280, 720, POST / "zork2-1-titolo.png")

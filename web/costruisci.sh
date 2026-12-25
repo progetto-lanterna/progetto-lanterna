@@ -78,6 +78,8 @@ for G in $GIOCHI; do
   # finiscono in un'espressione di sed.
   TITOLO="Gioca a $BREVE in italiano nel browser · Progetto Lanterna"
   DESCRIZIONE="Gioca gratis a $NOME in italiano, nel browser o come app, con mappa e salvataggi. Traduzione amatoriale non ufficiale."
+  # L'anteprima social di ogni gioco (grafica/social/post_zork2.py): una per gioco, sempre.
+  [ -f "web/grafica/icone/$G-anteprima.png" ] || { echo "costruisci.sh: manca l'anteprima social di $G"; exit 1; }
   mkdir -p "dist/$G"
   sed -e "s#^<html lang=\"it\"#& data-gioco=\"$G\" data-sw=\"$G/sw.js\"#" \
       -e 's#^<meta charset="utf-8">#&\n<base href="../">#' \
@@ -89,6 +91,7 @@ for G in $GIOCHI; do
       -e "s#^<meta property=\"og:description\" content=\"[^\"]*\">#<meta property=\"og:description\" content=\"Gioca a $BREVE in italiano nel browser, su telefono e tablet. Gratis.\">#" \
       -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
       -e "s#grafica/icone/apple-touch-icon.png#grafica/icone/$G-apple-touch-icon.png#" \
+      -e "s#grafica/icone/anteprima.png#grafica/icone/$G-anteprima.png#" \
       web/gioca.html > "dist/$G/index.html"
   sed -e "s/__GIOCO__/$G/g" -e "s/__NOME__/$NOME/g" -e "s/__BREVE__/$BREVE/g" \
       web/gioco.webmanifest > "dist/$G/manifest.webmanifest"

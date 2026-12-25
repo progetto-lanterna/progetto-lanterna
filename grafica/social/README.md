@@ -9,6 +9,6 @@ Immagini per le pagine social del Progetto Lanterna.
 | `copertina-illustrazioni.png` | copertina precedente, fatta con le illustrazioni del sito (casa + fiume) | 1640×624 |
 | `copertina.py` | rigenera `copertina-illustrazioni.png` | `py grafica/social/copertina.py` |
 | `post/` | immagini dei post | |
-| `post_zork2.py` | genera `post/zork2-1-titolo.png` (presentazione di Zork II) | `py grafica/social/post_zork2.py` |
+| `post_zork2.py` | genera `post/zork2-1-titolo.png` (presentazione di Zork II) e le anteprime social dei giochi, `web/grafica/icone/<gioco>-anteprima.png` (1200×630) | `py grafica/social/post_zork2.py` |
 
 Pagina Facebook: https://www.facebook.com/progettolanterna

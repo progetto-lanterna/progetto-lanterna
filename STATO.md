@@ -7,6 +7,9 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - **Illustrazioni di Zork II: complete, 92 immagini.** Tutti gli 86 luoghi ne hanno una;
   18 immagini sono varianti che compaiono quando cambia la storia (`varianti.txt`).
 - Scheda di Zork II, diario («Il regalo: Zork II, tutto illustrato»), README e sitemap aggiornati.
+- **Anteprime social (Open Graph) per gioco**: `web/grafica/icone/<gioco>-anteprima.png`, da
+  `grafica/social/post_zork2.py`; usate da `zorkN.html` e `/zorkN/`. Le altre pagine tengono il
+  logo. Per Zork III: aggiungerlo a `GIOCHI` nello script.
 - **Immagine promozionale per i social (Zork II)**: `wizards-quarters-5`, la stanza di nuvole
   (`grafica/sorgenti/zork2/wizards-quarters-5.png`, piena risoluzione). Scelta da Cristian.
 - **Immagini che cambiano**: `web/illustrazioni/zork2/varianti.txt` («luogo VARIABILE
