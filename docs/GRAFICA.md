@@ -37,6 +37,7 @@ i dettagli che servono alla coerenza ("è la stessa casa a due piani della prima
 Fino al 18/12 la versione a colori era EGA (16 colori fissi, molto dithering). Dal 19/12,
 dopo un confronto su sei luoghi, si passa allo stile Amiga: niente palette fissa, ogni
 immagine sceglie i suoi colori (median cut) fra i 4096 della macchina (12 bit).
+- **Zork III: VGA, fino a 256 colori** per immagine, scelti fra i 262144 della scheda (18 bit).
 - **Zork I: 32 colori** (modo normale dell'Amiga). Riconvertite tutte dai sorgenti.
 - **Zork II: 64 colori** (Extra Half-Brite, semplificato: 64 colori liberi).
 - Dithering più leggero (forza 0.5), saturazione 1.2, contrasto 1.1. Le correzioni

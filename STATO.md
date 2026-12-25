@@ -2,6 +2,22 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 26/12/2026: illustrazioni di Zork III iniziate, feed e licenza delle immagini
+
+- **Illustrazioni di Zork III: 8 su 61**, prima zona completa (Scala Infinita, Incrocio, Cunicolo
+  sinistro, Stanza nebbiosa, Strettoia, Grotta di cristallo, Passaggio umido, Vicolo cieco). Lista,
+  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: `shadow-1`** (Terra delle Ombre), prompt
+  già scritto nel brief, da allegare `foggy-room.png`.
+- **Stile VGA a 256 colori** (`pixelizza.py --tutto --gioco zork3`). I posti che il median cut lascia
+  vuoti nella palette vanno ai colori resi peggio: prima i riflessi colorati diventavano grigi.
+  Vale solo per la VGA: le immagini di controllo di Zork I e II restano identiche.
+- **Già online, su `main`** (questo ramo non le contiene ancora, vanno unite prima di pubblicare
+  Zork III): voce del diario del 26/12, feed Atom (`web/feed.py`), licenza CC BY-NC-ND delle immagini
+  con metadati (`web/marchia.py`), blocco dei bot AI in `robots.txt`.
+- **Originali delle immagini**: ora in un repository privato, clonato in `grafica/sorgenti/`. Mai nel
+  pubblico; la cronologia pubblica è stata riscritta, quindi non unire rami con quella vecchia.
+- **Rimandati**: nuovo layout del sito e parte mobile (insieme, per ultimi), blog.
+
 ## 25/12/2026 (sera): inizia Zork III (ramo `zork3`, solo locale)
 
 - **Zork III compila in v3 e in v5.** Aggiunti a `zork3.zil` vocabolario, normalizzatore e
