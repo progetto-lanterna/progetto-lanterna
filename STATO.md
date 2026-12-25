@@ -2,6 +2,20 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 25/12/2026: illustrazioni di Zork II nel sito, zone 1-3 finite
+
+- **Illustrazioni di Zork II: 16 su 68** (zone 1, 2 e 3 complete). Prossima: `ledge-tunnel`,
+  la prima della zona 4 (chat nuova di Gemini, con `ravine-ledge.png` come riferimento).
+- **Il sito le legge**: `costruisci.sh` copia `web/illustrazioni/<gioco>/`; `posizioni.py`
+  scrive nel JSON il nome con la sottocartella (`zork2/foot-bridge`) e legge gli alias da lì.
+  `lanterna.js` non è cambiato. Provato in locale, **non ancora pubblicato**: con un push
+  vanno online anche le immagini fatte finora.
+- **Prompt**: prima di darli vanno controllati con la bussola del gioco. Nel brief destra e
+  sinistra erano invertite in `topiary-room` e `stream-path`; quelli usati davvero erano
+  corretti in chat, nel brief è rimasto il testo vecchio.
+- Luoghi bui con i bordi già scuri nel sorgente: `lanterna=0.4` in `parametri.txt`.
+- **Da guardare**: possibile bug in Zork I, segnalato da un giocatore e verificato da Cristian.
+
 ## 19/12/2026: ritocchi al sito, nuova grafica Facebook, post su Zork II
 
 - **Mappa di Zork II**: l'ombra dei riquadri è sempre `--tenue`, anche sul luogo

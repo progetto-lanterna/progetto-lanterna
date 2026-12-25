@@ -382,7 +382,8 @@ $("b-chiudi").addEventListener("click", () => mostraMappa(false));
 $("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); comando.focus(); });
 
 // ---- illustrazioni ---------------------------------------------------------
-// Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco), in due
+// Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco, con la
+// sottocartella per i giochi dopo Zork I: «zork2/foot-bridge»), in due
 // versioni: «colore» e «mono» (4 grigi, ricolorata dai filtri SVG di gioca.html
 // per i temi monocromatici). Al buio (variabile LIT a zero) niente immagine.
 const CHIAVE_GRAFICA = "lanterna:grafica";

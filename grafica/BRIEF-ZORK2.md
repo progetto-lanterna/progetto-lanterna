@@ -110,7 +110,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shallow-f
 Il margine di una grande caverna di calcare. Davanti a chi guarda un torrente poco profondo si attraversa a guado su sassi piatti; oltre il guado si apre una galleria buia, che un tempo è stata allargata e levigata dall'uomo: le pareti all'imbocco sono lisce e squadrate. Alle spalle stalagmiti e la luce fioca dei muschi luminosi.
 ```
 
-### [ ] `dark-tunnel`: Galleria buia (buio: lanterna)
+### [x] `dark-tunnel`: Galleria buia (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dark-tunnel. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -126,7 +126,7 @@ Un giardino all'italiana dentro una caverna: siepi alte che nascondono le pareti
 luce da giornata nuvolosa che viene da una distesa di muschi luminosi sulla volta. Tutta
 la zona ha la stessa luce.
 
-### [ ] `garden-north`: Giardino, lato nord (illuminato)
+### [x] `garden-north`: Giardino, lato nord (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: garden-north. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -134,7 +134,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: garden-no
 L'estremità nord di un giardino all'italiana, dentro una caverna: alte siepi nascondono le pareti di roccia, e se non si guarda in alto sembra di essere all'aperto in una giornata nuvolosa. La luce bianca e diffusa viene da una grande distesa di muschi luminosi sulla volta della grotta, appena visibile in alto. Al centro, in mezzo a un'aiuola di rose, un piccolo gazebo aperto dipinto di bianco. Un sentiero curatissimo di ghiaia bianca va verso chi guarda. Sul fondo un varco nella siepe, quasi coperto dalla vegetazione.
 ```
 
-### [ ] `gazebo-room`: Gazebo (illuminato)
+### [x] `gazebo-room`: Gazebo (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: gazebo-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -142,7 +142,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: gazebo-ro
 L'interno di un piccolo gazebo di legno dipinto di bianco, con colonnine sottili e il tetto a cupola, in mezzo a un giardino all'italiana. Al centro un tavolino da tè rotondo, vuoto, con una tovaglia. Fra le colonnine si vedono siepi e rose, e la stessa luce bianca e diffusa del giardino. Fresco e riposante.
 ```
 
-### [ ] `formal-garden`: Giardino all'italiana (illuminato)
+### [x] `formal-garden`: Giardino all'italiana (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: formal-garden. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -150,7 +150,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: formal-ga
 La parte centrale dello stesso giardino all'italiana sotterraneo. Un sentiero di piccoli sassi bianchi frantumati serpeggia fra cespugli e aiuole fiorite, chiuso fra alte siepi. Lontano, sul fondo, si intravede il gazebo bianco. Dall'altra parte si scorgono cespugli dalle forme bizzarre. In una siepe laterale c'è un piccolo varco. Stessa luce bianca e diffusa, dall'alto.
 ```
 
-### [ ] `topiary-room`: Siepi scolpite (illuminato)
+### [x] `topiary-room`: Siepi scolpite (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: topiary-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -165,7 +165,7 @@ L'estremità sud del giardino all'italiana sotterraneo: siepi potate a forma di 
 Il fondo di una gola profonda, buio, con il torrente gelido. Lo stanzino e la stanza tetra
 sono i due lati della stessa porta.
 
-### [ ] `stream-path`: Sentiero lungo il torrente (buio: lanterna)
+### [x] `stream-path`: Sentiero lungo il torrente (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stream-path. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -173,7 +173,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stream-pa
 Un sentiero che corre sul bordo di una gola profonda, sottoterra; sul fondo della gola scorre un torrente. A destra un antico arco di pietra in rovina, soffocato da radici e vegetazione pallida. A sinistra una galleria che si restringe fino a diventare un cunicolo angusto.
 ```
 
-### [ ] `marble-hall`: Salone di marmo (buio: lanterna)
+### [x] `marble-hall`: Salone di marmo (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: marble-hall. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -181,7 +181,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: marble-ha
 Un salone a volta di marmo pregiato, bianco e venato, sottoterra. In primo piano il salone finisce di colpo su un torrente: qui il pavimento di marmo è crepato e spezzato, come dopo un'alluvione o un crollo. Sul fondo il salone si apre su una grande stanza buia. Grandioso ma in rovina.
 ```
 
-### [ ] `deep-ford`: Guado profondo (buio: lanterna)
+### [x] `deep-ford`: Guado profondo (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: deep-ford. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -189,7 +189,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: deep-ford
 Chi guarda è in mezzo a un torrente gelido, con l'acqua alta fino alla vita, sul fondo di una gola profonda. Le pareti di roccia salgono a destra e a sinistra. Lungo una parete corre una piccola sporgenza. Davanti, sulla riva, l'ingresso di un salone di marmo ben costruito ma un po' in rovina.
 ```
 
-### [ ] `ravine-ledge`: Sporgenza nella gola (buio: lanterna)
+### [x] `ravine-ledge`: Sporgenza nella gola (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ravine-ledge. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -197,7 +197,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ravine-le
 Una stretta sporgenza di roccia sulla parete di una gola profonda, poco sopra il torrente. La sporgenza prosegue verso sinistra lungo la parete. Più in alto, raggiungibile solo con un'arrampicata rischiosa, si vede un'altra sporgenza minuscola. Sotto, a pochi metri, l'acqua scura del torrente.
 ```
 
-### [ ] `tiny-room`: Stanzino (buio: lanterna)
+### [x] `tiny-room`: Stanzino (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tiny-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -205,7 +205,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tiny-room
 Uno stanzino scavato nella parete di una gola, appena largo per una persona. Sul fondo una massiccia porta di legno con una finestrella sbarrata da grate di ferro; nello stipite una robusta serratura a catenaccio, con il buco della serratura coperto da un sottile coperchio di metallo. Da dietro la finestrella filtra una luce rossastra.
 ```
 
-### [ ] `dreary-room`: Stanza tetra (illuminato)
+### [x] `dreary-room`: Stanza tetra (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dreary-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.

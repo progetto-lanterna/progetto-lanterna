@@ -28,6 +28,13 @@ mkdir -p dist/grafica/icone && cp web/grafica/*.svg web/grafica/*.txt dist/grafi
 cp web/grafica/icone/*.png dist/grafica/icone/
 # Illustrazioni dei luoghi: si scaricano solo quando servono (vedi sw.js).
 mkdir -p dist/illustrazioni && cp web/illustrazioni/*.webp dist/illustrazioni/
+# Quelle di Zork I (e _buio, comune a tutti) stanno nella cartella principale,
+# quelle degli altri giochi in una sottocartella con il loro nome.
+for G in $GIOCHI; do
+  if [ -d "web/illustrazioni/$G" ]; then
+    mkdir -p "dist/illustrazioni/$G" && cp "web/illustrazioni/$G"/*.webp "dist/illustrazioni/$G/"
+  fi
+done
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do
@@ -43,8 +50,8 @@ for G in $GIOCHI; do
   # Le posizioni dei luoghi (web/mappe/<gioco>.txt) e i suggerimenti
   # (web/aiuti/<gioco>.txt) indicano i luoghi per nome ZIL: diventano numeri di
   # oggetto, cioè l'ordine delle .OBJECT nel file di dati di ZILF.
-  # Le illustrazioni in web/illustrazioni sono per ora tutte di Zork I.
-  ILL=web/illustrazioni; [ "$G" = zork1 ] || ILL=nessuna
+  # Le illustrazioni: Zork I in web/illustrazioni, gli altri in una sottocartella.
+  ILL=web/illustrazioni; [ "$G" = zork1 ] || ILL="web/illustrazioni/$G"
   "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" "$ILL" > "dist/giochi/$G.json"
 
   # Ogni gioco è un'app installabile a sé, che si apre sul gioco: /zork1/ con la

@@ -59,17 +59,20 @@ if aiuti and aiuti.exists():
         else:
             sys.exit(f"{aiuti}:{n}: riga non valida")
     dati["aiuti"] = elenco
-# Illustrazioni: web/illustrazioni/<luogo>-colore.webp (nome ZIL in minuscolo).
+# Illustrazioni: web/illustrazioni/<luogo>-colore.webp (nome ZIL in minuscolo),
+# oppure in una sottocartella per gioco (web/illustrazioni/zork2/): in quel caso
+# il nome scritto nel JSON comprende la sottocartella («zork2/foot-bridge»).
 cartella = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 if cartella and cartella.is_dir():
     ill = {}
+    prefisso = "" if cartella.name == "illustrazioni" else cartella.name + "/"
     for f in sorted(cartella.glob("*-colore.webp")):
         if f.name.startswith("_"):   # immagini speciali (es. _buio), non luoghi
             continue
         nome = f.name[: -len("-colore.webp")]
         if nome.upper() not in numeri:
             sys.exit(f"{f}: luogo sconosciuto {nome.upper()}")
-        ill[numeri[nome.upper()]] = nome
+        ill[numeri[nome.upper()]] = prefisso + nome
     # alias.txt: «<luogo> <luogo-con-immagine>», per i luoghi quasi uguali.
     alias = cartella / "alias.txt"
     if alias.exists():
@@ -81,6 +84,6 @@ if cartella and cartella.is_dir():
                 sys.exit(f"{alias}:{n}: riga non valida")
             if not (cartella / f"{p[1]}-colore.webp").exists():
                 sys.exit(f"{alias}:{n}: manca l'immagine di {p[1]}")
-            ill[numeri[p[0].upper()]] = p[1]
+            ill[numeri[p[0].upper()]] = prefisso + p[1]
     dati["illustrazioni"] = ill
 print(json.dumps(dati, separators=(",", ":")))
