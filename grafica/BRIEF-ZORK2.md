@@ -47,7 +47,7 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 
 ## Riepilogo
 
-71 immagini per 86 luoghi (gli altri sono alias). Spunta `[x]` quando l'immagine è in
+75 immagini per 86 luoghi (gli altri sono alias). Spunta `[x]` quando l'immagine è in
 `grafica/sorgenti/zork2/`.
 
 | Zona | Immagini |
@@ -60,7 +60,7 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 | 6. Il pozzo e la sala da tè | 9 |
 | 7. Il vulcano | 8 |
 | 8. La Banca | 7 |
-| 9. Lo Stregone e la cripta | 13 |
+| 9. Lo Stregone e la cripta | 17 |
 | 10. Le stanze della nebbia | 2 |
 
 ---
@@ -509,7 +509,7 @@ Modifica l'immagine di safe-room: stessa stanza e stessa inquadratura, ma lo spo
 La banca più grande del regno sotterraneo, sfarzosa ma saccheggiata: marmo, ottone,
 legni scuri, tutto rovinato.
 
-### [ ] `bank-entrance`: Ingresso della banca (buio: lanterna)
+### [x] `bank-entrance`: Ingresso della banca (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: bank-entrance. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -517,7 +517,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: bank-entr
 L'atrio sfarzoso di una grande banca antica, sotterranea: pavimento di marmo, colonne, ottoni. Quasi tutto il mobilio è stato devastato da saccheggiatori: banconi rovesciati, sedie rotte, carte sparse. Negli angoli di fondo due cartelli con frecce che indicano due passaggi (scritte illeggibili). L'uscita, sfarzosa ma di buon gusto, è alle spalle.
 ```
 
-### [ ] `teller-west`: Sportello (buio: lanterna; vale anche per `teller-east`)
+### [x] `teller-west`: Sportello (buio: lanterna; `teller-east` è la stessa specchiata)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: teller-west. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -525,7 +525,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: teller-we
 Una stanzetta dietro lo sportello di una banca antica, usata dagli impiegati per andare a prendere le cassette di sicurezza dei clienti. Un vecchio bancone di legno scuro con la grata d'ottone, una porta aperta con un cartello sopra e un altro cartello su un'altra parete (scritte illeggibili). Polvere, cassetti vuoti.
 ```
 
-### [ ] `viewing-west`: Sala consultazione (buio: lanterna; vale anche per `viewing-east`)
+### [x] `viewing-west`: Sala consultazione (buio: lanterna; vale anche per `viewing-east`)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: viewing-west. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -533,7 +533,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: viewing-w
 Una saletta privata di una banca antica, dove i clienti esaminavano il contenuto delle cassette di sicurezza: un tavolino, una sedia imbottita consunta, pareti rivestite di legno scuro. Su una parete un cartello incorniciato con un lungo testo (illeggibile). Un'uscita.
 ```
 
-### [ ] `depository`: Deposito di sicurezza (illuminato)
+### [x] `depository`: Deposito di sicurezza (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: depository. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -541,7 +541,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: depositor
 Una grande stanza rettangolare: le pareti laterali sono piene di nicchie vuote, da cui le cassette di sicurezza sono state asportate. La parete di fondo non è un muro ma una cortina di luce scintillante, che illumina tutta la stanza. Al centro un grande cubo di pietra di circa tre metri di lato, con una scritta incisa su un lato (illeggibile). Aperture ai lati.
 ```
 
-### [ ] `small-room`: Stanzetta (buio: lanterna)
+### [x] `small-room`: Stanzetta (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: small-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -549,7 +549,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: small-roo
 Una stanzetta di pietra completamente spoglia e senza uscite visibili: quattro pareti lisce, pavimento e soffitto. Nient'altro. Un senso di trappola silenziosa.
 ```
 
-### [ ] `vault`: Caveau (buio: lanterna)
+### [x] `vault`: Caveau (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: vault. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -557,7 +557,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: vault. Se
 Il caveau di una grande banca antica: una stanza blindata con pareti di acciaio rivettato e pietra, che non ha nessuna porta. Scaffali metallici vuoti. Freddo e opprimente. Nessun denaro, nessun oggetto.
 ```
 
-### [ ] `office`: Ufficio del presidente (buio: lanterna)
+### [x] `office`: Ufficio del presidente (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: office. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -572,7 +572,7 @@ L'ufficio del presidente di una grande banca antica, ampiamente vandalizzato: un
 La parte più profonda: la scalinata di marmo, le stanze dagli angoli strani, la cripta dei
 re e il laboratorio dello Stregone, pieno di magia e cianfrusaglie.
 
-### [ ] `stairway-top`: Scalinata (buio: lanterna)
+### [x] `stairway-top`: Scalinata (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stairway-top. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -580,15 +580,29 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stairway-
 La cima di un'ampia scalinata di marmo bianco che scende nell'oscurità. Alle spalle di chi guarda, un passaggio nella roccia. Solenne e misterioso.
 ```
 
-### [ ] `diamond-1`: Stanze dagli angoli strani (buio: lanterna; vale per `diamond-1`…`diamond-9`)
+### [x] `diamond-1`: Stanze dagli angoli strani (buio: lanterna; vale per `diamond-1`…`diamond-9`, tranne `diamond-5`)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: diamond-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
 
-Una piccola stanza di pietra con pareti dagli angoli strani, a forma di rombo, che fanno perdere l'orientamento. Da ogni lato e da ogni angolo partono passaggi in tutte le direzioni. Pavimento polveroso e scuro. Un senso di labirinto geometrico.
+Una piccola stanza con pareti di una sostanza vetrosa e scura, dagli angoli strani, a forma di rombo, che fanno perdere l'orientamento. Da ogni lato e da ogni angolo partono passaggi in tutte le direzioni. Al centro del pavimento una minuscola finestra a forma di diamante, debolmente luminosa. Un senso di labirinto geometrico.
 ```
 
-### [ ] `cerberus-room`: Stanza di Cerbero (buio: lanterna)
+### [x] `diamond-5`: Stanza centrale dagli angoli strani (buio: lanterna)
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: diamond-5. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
+
+La stanza centrale dello stesso labirinto vetroso: stesse pareti e passaggi in tutte le direzioni, ma senza finestra nel pavimento. Una scalinata di marmo bianco sale verso l'alto. Il pavimento ai suoi piedi è chiuso.
+```
+
+### [x] `diamond-5-aperta`: Stanza centrale con il passaggio segreto (variante, buio: lanterna)
+
+```
+Modifica l'immagine di diamond-5: stessa stanza e stessa inquadratura, ma ai piedi della scalinata il pavimento si è abbassato e rivela un passaggio che scende nel buio assoluto.
+```
+
+### [x] `cerberus-room`: Stanza di Cerbero (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cerberus-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -596,7 +610,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cerberus-
 L'ingresso di un'enorme cripta reale: un grande arco di marmo scolpito, da cui sale una scalinata di marmo. Il pavimento davanti all'arco è segnato da graffi di grossi artigli. Nessuna creatura. Solenne e minaccioso.
 ```
 
-### [ ] `crypt-anteroom`: Anticamera della cripta (buio: lanterna)
+### [x] `crypt-anteroom`: Anticamera della cripta (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: crypt-anteroom. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -604,7 +618,13 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: crypt-ant
 Una grande anticamera vuota, di marmo. Sulle pareti bassorilievi di marmo raffigurano re dalla testa curiosamente piatta, nei loro giorni gloriosi e in un aldilà molto ottimista. Sul fondo un'enorme porta di marmo chiusa, con sopra una breve iscrizione (illeggibile). Un'uscita laterale.
 ```
 
-### [ ] `crypt-room`: Cripta (buio: lanterna)
+### [x] `crypt-anteroom-aperta`: Anticamera con la porta aperta (variante, buio: lanterna)
+
+```
+Modifica l'immagine di crypt-anteroom: stessa stanza e stessa inquadratura, ma l'enorme porta di marmo è aperta verso l'interno e oltre la soglia si vede solo il buio.
+```
+
+### [x] `crypt-room`: Cripta (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: crypt-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -612,7 +632,13 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: crypt-roo
 La cripta dei re: una sala di marmo dove, invece di urne e sarcofagi, ci sono dodici teste di pietra piuttosto piatte, ognuna fissata in cima a un palo, in fila. Grottesco ma comico, non macabro. Su una parete una scritta scolpita (illeggibile). Sul fondo la porta di marmo aperta verso l'anticamera.
 ```
 
-### [ ] `zork3`: Pianerottolo (illuminato)
+### [x] `crypt-room-segreta`: Cripta con la porta segreta (variante)
+
+```
+Modifica l'immagine di crypt-room: stessa stanza e stessa inquadratura, ma quasi al buio. Sulla parete di fondo un debole rettangolo di luce, come se filtrasse attorno a una porta, con al centro una lettera F che brilla debolmente.
+```
+
+### [x] `zork3`: Pianerottolo (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: zork3. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -707,12 +733,10 @@ L'interno della stessa sfera di cristallo, ma piena di una nebbia nera, densa, a
 vair-2 vair-1
 vair-3 vair-1
 vair-4 vair-1
-teller-east teller-west
 viewing-east viewing-west
 diamond-2 diamond-1
 diamond-3 diamond-1
 diamond-4 diamond-1
-diamond-5 diamond-1
 diamond-6 diamond-1
 diamond-7 diamond-1
 diamond-8 diamond-1

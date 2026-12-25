@@ -7,3 +7,6 @@ menhir-room MENHIR-POSITION menhir-room-fluttua   # incantesimo «fluttua»; fin
 riddle-room RIDDLE-DOOR:OPENBIT riddle-room-aperta   # indovinello risolto
 pool-room !CANDY:INVISIBLE pool-room-svuotata   # la torta rossa fa evaporare la pozza
 safe-room SAFE-FLAG safe-room-esplosa   # il mattone esplode nel buco della cassaforte
+diamond-5 DIAMOND-SOLVE diamond-5-aperta   # labirinto risolto: si apre il passaggio segreto
+crypt-anteroom CRYPT-DOOR:OPENBIT crypt-anteroom-aperta   # la porta della cripta si apre e si chiude
+crypt-room !DIM-DOOR:INVISIBLE crypt-room-segreta   # al buio appare la porta segreta con la F

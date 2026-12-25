@@ -4,8 +4,8 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 25/12/2026: illustrazioni di Zork II nel sito, zone 1-3 finite
 
-- **Illustrazioni di Zork II: 49 su 71** (zone 1-7 complete;
-  prossima `bank-entrance`). Una chat nuova di Gemini per ogni zona.
+- **Illustrazioni di Zork II: 66 su 75** (zone 1-8 complete, 9 iniziata;
+  prossima `guardian-room`). Una chat nuova di Gemini per ogni zona.
 - **Immagini che cambiano**: `web/illustrazioni/zork2/varianti.txt` («luogo VARIABILE
   immagine»); `posizioni.py` le mette nel JSON e `lanterna.js` le usa quando la globale del
   gioco è vera. Vale anche «OGGETTO:ATTRIBUTO» (`lt_object_attr`), per le porte aperte. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.

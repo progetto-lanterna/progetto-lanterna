@@ -3,3 +3,11 @@
 vair-2 vair-1
 vair-3 vair-1
 vair-4 vair-1
+viewing-east viewing-west
+diamond-2 diamond-1
+diamond-3 diamond-1
+diamond-4 diamond-1
+diamond-6 diamond-1
+diamond-7 diamond-1
+diamond-8 diamond-1
+diamond-9 diamond-1
