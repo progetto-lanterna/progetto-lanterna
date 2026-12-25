@@ -1,5 +1,18 @@
 User-agent: *
 Allow: /
 
+# I bot che raccolgono dati per addestrare le AI: il testo sì, le immagini no.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: Diffbot
+Disallow: /illustrazioni/
+Disallow: /grafica/
+
 Sitemap: https://progettolanterna.com/sitemap.xml
 Sitemap: https://progettolanterna.com/feed.xml

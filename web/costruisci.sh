@@ -36,6 +36,7 @@ for G in $GIOCHI; do
     mkdir -p "dist/illustrazioni/$G" && cp "web/illustrazioni/$G"/*.webp "dist/illustrazioni/$G/"
   fi
 done
+"$PY" web/marchia.py dist   # autore e licenza dentro le immagini
 cp motore/target/wasm32-unknown-unknown/release/lanterna_web.wasm dist/lanterna.wasm
 
 for G in $GIOCHI; do

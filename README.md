@@ -49,6 +49,7 @@ cd dist && python -m http.server 8000     # poi http://localhost:8000
 ## Licenze
 
 Codice del progetto: MIT. Sorgenti dei giochi: MIT, Copyright (c) 2025 Microsoft.
+Immagini: CC BY-NC-ND 4.0, **non** MIT (vedi [LICENSE-IMMAGINI.md](LICENSE-IMMAGINI.md)).
 Dettagli e limiti (marchi e grafica originale esclusi) in [NOTICE.md](NOTICE.md).
 
 Progetto amatoriale, non ufficiale e non affiliato a Microsoft, Activision o Infocom.

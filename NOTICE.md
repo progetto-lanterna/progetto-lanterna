@@ -29,6 +29,13 @@ ufficiale. "Zork" è un marchio dei rispettivi proprietari.
 Interprete, frontend, strumenti e traduzioni: licenza MIT (vedi `LICENSE` nella
 radice), Copyright (c) 2026 Cristian Castellari.
 
+## Immagini
+
+Illustrazioni, logo e grafica del progetto non sono coperti dalla licenza MIT: licenza
+CC BY-NC-ND 4.0, Copyright (c) 2026 Cristian Castellari. Condizioni ed elenco in
+[LICENSE-IMMAGINI.md](LICENSE-IMMAGINI.md). Le illustrazioni sono generate con l'AI e poi
+rielaborate.
+
 ## Componenti di terzi
 
 - Compilatore ZILF (https://github.com/taradinoc/zilf): usato solo come strumento
