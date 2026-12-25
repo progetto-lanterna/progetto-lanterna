@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://progettolanterna.com/sitemap.xml
+Sitemap: https://progettolanterna.com/feed.xml
