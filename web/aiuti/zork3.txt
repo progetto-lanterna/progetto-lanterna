@@ -1,0 +1,203 @@
+# Progetto Lanterna: suggerimenti per Zork III.
+#
+# @ LUOGO LUOGO...  i luoghi (nomi ZIL) che fanno comparire le domande che
+#                   seguono: basta averne visitato uno. «@ *» = sempre.
+# ? domanda
+# - indizio         dal più vago alla soluzione; si scoprono uno alla volta.
+#
+# Testi originali del progetto. I comandi suggeriti sono quelli della
+# soluzione in test/zork3-soluzione-it.txt.
+
+@ *
+? Come si gioca? Cosa posso scrivere?
+- Scrivi cosa vuoi fare con frasi semplici, in italiano: PRENDI LA LANTERNA, SPINGI LA PARETE SUD, VAI A SUD.
+- Per muoverti bastano le direzioni (NORD o N, SUD, EST, OVEST, SU, GIÙ...). AIUTO mostra l'elenco dei comandi.
+- SALVA e CARICA salvano la partita nel browser. Qui salva spesso: ci sono cose che si possono fare una volta sola.
+
+? Cosa devo fare, in generale?
+- Non è una caccia al tesoro. Qualcuno ti osserva e vuole vedere come ti comporti, non quanto ti arricchisci.
+- Il sogno all'inizio e il vecchio che incontri quando muori ti danno un'idea: guarda bene com'è vestito e cosa porta con sé.
+- Devi presentarti a lui con le stesse cose: cappuccio, mantello, amuleto, anello, libro, bastone e chiave.
+
+? Ho 7 punti su 7, ma il gioco non è finito.
+- Qui il punteggio è il tuo «potenziale»: dice quante prove hai affrontato, non se le hai superate bene.
+- Si può averne 7 e aver perso per strada qualcosa di indispensabile. Conta quello che hai con te.
+
+? Il terreno ha tremato! Cosa è successo?
+- Dopo un certo numero di mosse, fra 70 e 140, arriva un terremoto. Non si può evitare, e cambia due luoghi.
+- Uno si apre: torna davanti alla grande porta di ferro, a sud della Sala reale.
+- Uno si chiude: crolla un'arcata dell'acquedotto. Se devi ancora passare di lì (dal luogo buio al di là del lago), conviene ricominciare e andarci subito.
+
+@ ZORK2-STAIR JUNCTION
+? Da dove comincio?
+- PRENDI LA LANTERNA e ACCENDI LA LANTERNA, poi vai a sud.
+- C'è una cosa che va fatta presto, prima che il terreno tremi: quello che si trova al di là del lago. Comincia da lì.
+
+? Non riesco a prendere la spada nella roccia.
+- Non insistere: non si lascia estrarre.
+- Quando ne avrai davvero bisogno sarà lei a venire da te, nella Terra delle Ombre.
+
+@ LAKE-SHORE FOGGY-ROOM
+? Come attraverso il lago?
+- Non c'è una barca. Bisogna bagnarsi: ENTRA NEL LAGO.
+- L'acqua gelida ti fa cadere tutto quello che hai in mano, e la lanterna bagnata non funziona più. Prima POSA LA LANTERNA sulla riva.
+- Nell'acqua hai pochi turni. Dal centro del lago: O per la riva ovest, S per la riva sud.
+
+@ ON-LAKE IN-LAKE
+? C'è qualcosa in fondo al lago?
+- Immergiti (GIÙ) e guarda la sabbia: ogni tanto qualcosa luccica.
+- PRENDI L'AMULETO. Può sfuggirti di mano: riprova, tornando su a respirare quando serve.
+- Non trattenerti: il freddo, un pesce enorme e un roc non perdonano. Salva prima di tuffarti.
+
+@ VIEW-ROOM FAR-SHORE
+? A cosa serve il tavolo della Vista Panoramica?
+- Guardalo bene: ESAMINA IL TAVOLO. L'immagine cambia insieme al numero sull'indicatore.
+- TOCCA IL TAVOLO ti porta per qualche turno nel posto che si vede, poi torni qui da solo. Con il IV stai lontano: è un posto da cui non si torna.
+- Con il II arrivi nella Stanza 8: PRENDI IL REPELLENTE.
+- Con il III arrivi nel Passaggio umido, che è dalla parte asciutta: POSA LA TORCIA lì. Attraversando il lago si spegnerebbe, e così la ritrovi più tardi.
+
+@ SOUTH-SHORE DARK-1 DARK-2
+? A sud del lago è tutto buio e ci sono i grue.
+- La lanterna non può passare il lago, e nemmeno una torcia accesa. Ma i grue si possono tenere lontani anche senza luce.
+- Ti serve il repellente per grue: si trova passando dal tavolo della Vista Panoramica.
+- Il repellente nel lago ti cade: tuffati (GIÙ), riprendilo e poi vai a S. Sulla riva sud: SPRUZZA IL REPELLENTE SU DI ME, e subito S, S, E. L'effetto dura solo qualche turno.
+
+@ KEY-ROOM
+? Come esco dalla stanza della chiave?
+- Prima di tutto PRENDI LA CHIAVE. Poi guarda bene il pavimento.
+- SPOSTA IL TOMBINO e scendi (GIÙ): sei sull'acquedotto. Da lì vai sempre a nord.
+- Se l'arcata è già crollata non si passa più: è l'effetto del terremoto.
+
+@ AQ-VIEW
+? Come arrivo sull'acquedotto?
+- Da qui si può solo guardarlo. L'ingresso è dall'altra parte del lago.
+- Bisogna passare per la stanza della chiave, a sud del lago, prima che il terremoto faccia crollare un'arcata.
+
+@ CLIFF CLEARING
+? C'è un pane sulla scogliera: lo mangio?
+- Non hai bisogno di mangiare. A qualcun altro farebbe più comodo.
+- PRENDI IL PAN DI VIA e tienilo da parte. Nell'acqua si scioglie, quindi portalo via solo quando hai finito con il lago.
+
+@ CLIFF CLIFF-LEDGE CLIFF-BASE
+? Il forziere sulla sporgenza è chiuso a chiave.
+- Non lo puoi aprire tu. Dalla scogliera scendi con la corda (GIÙ) e aspetta: qualcuno si farà vivo.
+- L'uomo non ispira fiducia, ma ha la chiave. Prova a fare come dice.
+- LEGA IL FORZIERE ALLA CORDA, poi resta lì e ASPETTA, anche se sembra un imbroglio.
+- Quando la corda torna giù: PRENDI LA CORDA. Lui ti tira su e ti dà un bastone, che vale più di tutto il resto.
+
+@ SHADOW-1 SHADOW-2 SHADOW-3 SHADOW-4 SHADOW-5 SHADOW-6 SHADOW-7 SHADOW-8
+? Una figura incappucciata mi sbarra la strada.
+- La spada ti compare in mano: è il momento di usarla. ATTACCA LA FIGURA CON LA SPADA. Se sei ferito, DIAGNOSI ti dice come stai.
+- Guarda come reagisce: quando sei disarmato, ti restituisce la spada. Forse non è lì per ucciderti, e forse non devi farlo nemmeno tu.
+- Fermati quando è «gravemente ferita e indifesa»: PRENDI IL CAPPUCCIO. Poi PRENDI IL MANTELLO.
+- Se la uccidi, il cappuccio e il mantello spariscono con lei: ricarica.
+
+? Sento dei passi nella Terra delle Ombre, ma non c'è nessuno.
+- Qualcuno ti segue. Resta nei paraggi, oppure aspetta: prima o poi si fa vedere.
+
+@ FLATHEAD-OCEAN
+? C'è qualcosa da fare sulla riva dell'oceano?
+- Aspetta un po': prima o poi passa una nave. Passa una volta sola e resta poco, quindi salva quando arrivi.
+- Il marinaio aspetta da tre ere un saluto famoso, che negli altri Zork non serviva a niente.
+- Appena vedi la nave, senza aspettare: CIAO MARINAIO. Poi PRENDI LA FIALA.
+- Il liquido nella fiala ti rende invisibile per tre turni. Non è indispensabile, ma c'è chi è meglio che non ti veda.
+
+@ MUSEUM-ANTE WIDE-HALL
+? La grande porta di ferro è bloccata dalla ruggine.
+- Non la apri né con la forza né con una chiave. Ci pensa la natura.
+- Dopo il terremoto, accanto alla porta si apre una fenditura: vai a E. Se non è ancora successo, aspetta (ASPETTA) o torna più tardi.
+
+@ CP-ANTE CP
+? Come funziona il Puzzle Reale?
+- Si entra dal buco (GIÙ). Dentro, le pareti di arenaria (AA) si spingono, quelle di marmo (MM) no: SPINGI LA PARETE SUD.
+- Una parete si muove solo se dietro c'è una casella libera, e tu la segui. In diagonale si passa se almeno una delle due caselle accanto è libera.
+- Devi fare due cose: prendere un libro e poi portare una parete con una scala a pioli sotto il buco da cui sei entrato. Salva prima di entrare: ci si può bloccare.
+
+? Dov'è il libro nel puzzle? (la soluzione, parte prima)
+- È in un angolo a sud. Appena entrato, la prima parete da spingere è quella a sud.
+- Dall'ingresso: SPINGI SUD, N, SPINGI EST, S, SE, NE, N, SPINGI EST, SO, S, SPINGI SUD, PRENDI IL LIBRO. (SPINGI SUD sta per SPINGI LA PARETE SUD, e così via.)
+
+? Come esco dal puzzle? (la soluzione, parte seconda)
+- La scala a pioli è attaccata a una delle pareti di arenaria. Va portata accanto alla casella sotto il buco.
+- Dopo aver preso il libro: SPINGI SUD, E, NE, N, N, SPINGI OVEST, NO, poi SPINGI SUD tre volte, SPINGI EST, S, S, SPINGI OVEST, SPINGI NORD, NE.
+- Poi SPINGI OVEST due volte, SE, SPINGI OVEST due volte, SPINGI NORD tre volte, NO e SU.
+
+? La porta d'acciaio nel puzzle si apre se metto il libro nella fessura.
+- Sì, ma è un pedaggio: il libro sparisce, e ti serve.
+- L'altra uscita è quella da cui sei entrato: ci vuole la scala a pioli.
+
+@ TECH-MUSEUM MUSEUM-ENTRANCE JEWEL-ROOM
+? A cosa servono le macchine del museo?
+- La targa è illeggibile e due macchine sono arrugginite. La terza, quella d'oro, sembra ancora in buono stato: ESAMINA LA MACCHINA D'ORO.
+- La macchina d'oro viaggia nel tempo. SIEDITI NELLA MACCHINA D'ORO, GIRA LA MANOPOLA SU un anno, PREMI IL PULSANTE.
+- La macchina si può anche spostare, una stanza alla volta: SPINGI LA MACCHINA D'ORO A SUD (le porte vanno aperte prima).
+
+? Come prendo l'anello dalla gabbia?
+- Oggi la gabbia è chiusa e non si rompe. Ma non c'è sempre stata.
+- Leggi la targa di bronzo: dice in che anno è stata inaugurata. L'anno prima i gioielli erano già lì, senza gabbia.
+- Bisogna arrivarci stando nella Sala dei gioielli: porta lì la macchina d'oro. SPINGI LA MACCHINA D'ORO A SUD, APRI LA PORTA DI PIETRA, SPINGI LA MACCHINA D'ORO A EST. Lascia le tue cose nell'ingresso: non viaggiano con te.
+- SIEDITI NELLA MACCHINA D'ORO, GIRA LA MANOPOLA SU 776, PREMI IL PULSANTE. ASPETTA che le guardie se ne vadano, poi PRENDI L'ANELLO. Solo l'anello: il resto non ti serve.
+
+@ OLD-JEWEL-ROOM OLD-MUSEUM-ENTRANCE OLD-TECH-MUSEUM
+? Sono nel 776 e ho l'anello. Come torno?
+- La macchina non è venuta con te, ma in quest'anno ce n'è già una: APRI LA PORTA DI PIETRA, O, APRI LA PORTA DI LEGNO, N.
+- Quello che hai addosso non viaggia nel tempo. Però puoi lasciarlo in un posto dove nessuno guarderà per secoli.
+- METTI L'ANELLO SOTTO IL SEDILE, SIEDITI NELLA MACCHINA D'ORO, GIRA LA MANOPOLA SU 948, PREMI IL PULSANTE.
+- Tornato nel presente: GUARDA SOTTO IL SEDILE. L'anello è ancora lì.
+
+@ MSTAIRS DEAD-END
+? Cosa c'è da fare nella stanza delle incisioni?
+- Non c'è sempre: se non lo trovi, esci e rientra, anche più volte.
+- Ci dorme un vecchio. SVEGLIA IL VECCHIO: è debole e stanco: cosa gli farebbe bene?
+- DAI IL PAN DI VIA AL VECCHIO, subito, prima che si riaddormenti. Ti indica una porta segreta a nord: APRI LA PORTA SEGRETA.
+
+@ MR-ANTE MREYE
+? Premo il pulsante e fa solo clic.
+- Il pulsante da solo non basta. Nella stanza accanto c'è un raggio di luce, vicino al pavimento.
+- Il raggio va interrotto con qualcosa che puoi lasciare lì.
+- METTI LA SPADA NEL RAGGIO, torna a S e PREMI IL PULSANTE. Poi vai subito a nord: lo specchio resta aperto solo per qualche turno.
+
+@ MRA MRB MRC IN-MIRROR
+? Un grande specchio chiude il corridoio.
+- Non è una parete: è il lato di una grande scatola che si può spostare. Bisogna entrarci.
+- Lo specchio si apre con il pulsante della stanza a sud, se il raggio è interrotto.
+
+@ IN-MIRROR
+? Come si guida la struttura di specchi?
+- Il palo corto la blocca o la libera. Alzato, la struttura gira; abbassato nel canale, scorre dritta.
+- I pannelli rosso e giallo la fanno girare in un senso, bianco e nero nell'altro. Il pannello di mogano la fa scivolare, quello di pino è l'uscita.
+- Bisogna andare a nord, scorrendo con il palo abbassato, e uscire dall'altra parte.
+- ALZA IL PALO CORTO, SPINGI IL PANNELLO ROSSO due volte, ABBASSA IL PALO CORTO, SPINGI IL PANNELLO DI MOGANO tre volte, ALZA IL PALO CORTO, SPINGI IL PANNELLO ROSSO quattro volte, APRI IL PANNELLO DI PINO, N.
+
+@ MRC MRD MRG IN-MIRROR
+? I Guardiani di Zork mi fanno a pezzi.
+- Colpiscono chiunque vedano passare. Con loro non si combatte.
+- Dentro la struttura non ti vedono, se è tutta chiusa, ben dritta e con il palo corto abbassato nel canale: da fuori mostra solo specchi.
+- Aspetta che lo specchio si sia richiuso prima di passare in mezzo a loro. Oppure passa a piedi da invisibile, se hai trovato la fiala.
+
+@ FRONT-DOOR
+? La porta con lo spioncino non si apre.
+- Si fa come con tutte le porte di casa: BUSSA ALLA PORTA.
+- Il vecchio ti fa entrare solo se hai tutto quello che ha lui: cappuccio, mantello, amuleto, anello, libro, bastone e chiave.
+- Se ti manca qualcosa ti rimanda indietro. Quando sei pronto vai alla Stanza delle incisioni e scrivi DICI "FROTZ OZMOO", con le virgolette: ti ritrovi qui davanti.
+
+@ BEHIND-DOOR SOUTH-CORRIDOR NORTH-CORRIDOR PARAPET CELL
+? Cosa faccio con il Signore del Sotterraneo?
+- Ti segue ed esegue gli ordini: si parla con lui scrivendo SIGNORE, una virgola e il comando. SIGNORE, RESTA. SIGNORE, SEGUIMI.
+- Non entra nelle celle, ma può fare qualcosa per te mentre tu sei dentro.
+
+? A cosa serve la meridiana sul parapetto?
+- Ci sono otto celle, e quella che si vede dal corridoio cambia: la freccia sceglie il numero, il pulsante la porta al suo posto.
+- Visitale: una sola ha una seconda porta, di bronzo. È la numero 4.
+- La porta di bronzo dal corridoio a sud non si raggiunge. Bisogna entrare nella cella 4 e farla spostare con te dentro. Chi può premere il pulsante?
+- Al parapetto: GIRA LA FRECCIA SU 4, PREMI IL PULSANTE, S, APRI LA PORTA DELLA CELLA, S. Poi SIGNORE, VAI AL PARAPETTO. SIGNORE, GIRA LA FRECCIA SU 1. SIGNORE, PREMI IL PULSANTE.
+
+@ GOOD-CELL
+? La cella si è spostata. E adesso?
+- Sei davanti alla porta di bronzo, e hai una strana chiave.
+- SBLOCCA LA PORTA DI BRONZO CON LA CHIAVE, APRI LA PORTA DI BRONZO e vai a S. Fine della trilogia!
+
+@ PRISON-CELL
+? Sono chiuso in una cella senza uscita.
+- Questa non è la cella giusta: solo la numero 4 ha una seconda porta.
+- Da qui non si esce più: ricarica una partita salvata.

@@ -47,12 +47,21 @@ if [ -n "$AGGIORNA" ]; then
   cp "$DIR/uscita.txt" "$ATTESO"
   echo "aggiornato $ATTESO"
 fi
-# Il punteggio massimo: 350 in Zork I, 400 in Zork II. Zork I lo scrive con
-# "is", Zork II (che chiude da solo la partita) con "would be".
-case "$GIOCO" in zork2) MAX=400 ;; *) MAX=350 ;; esac
+# Il punteggio massimo: 350 in Zork I, 400 in Zork II, 7 in Zork III. Zork I lo
+# scrive con "is", Zork II (che chiude da solo la partita) con "would be"; Zork
+# III lo chiama "potential", con una frase sua.
+case "$GIOCO" in zork2) MAX=400 ;; zork3) MAX=7 ;; *) MAX=350 ;; esac
 grep -q -e "Your score \(is\|would be\) $MAX (total of $MAX points)" \
-        -e "punteggio \(è\|sarebbe\) $MAX (su un totale di $MAX punti)" "$DIR/uscita.txt" \
+        -e "punteggio \(è\|sarebbe\) $MAX (su un totale di $MAX punti)" \
+        -e "Your potential is $MAX of a possible $MAX," \
+        -e "potenziale è $MAX su un massimo di $MAX," "$DIR/uscita.txt" \
   || { echo "ERRORE: la soluzione non arriva a $MAX punti"; exit 1; }
+# In Zork III i 7 punti si prendono anche senza finire il gioco: si controlla
+# di essere arrivati alla Tesoreria.
+if [ "$GIOCO" = zork3 ]; then
+  grep -q -e "^Treasury of Zork" -e "^Tesoreria di Zork" "$DIR/uscita.txt" \
+    || { echo "ERRORE: la soluzione non arriva alla fine"; exit 1; }
+fi
 diff -u "$ATTESO" "$DIR/uscita.txt" > "$DIR/differenze.txt" \
   || { echo "ERRORE: l'output è cambiato, vedi $DIR/differenze.txt"; exit 1; }
 echo "ok: $GIOCO $VER ($STORY) arriva a $MAX punti e l'output è quello atteso"

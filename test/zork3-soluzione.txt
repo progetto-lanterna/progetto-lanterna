@@ -1,0 +1,240 @@
+# Soluzione completa di Zork III (7 punti su 7), per i test di non regressione.
+# Va eseguita con un seme fisso: vedi test/README.md. Dipendono dal caso il
+# duello con la figura incappucciata, il terremoto, il vecchio e il lago: con
+# un altro seme, o cambiando anche un solo comando, va ritoccata.
+
+# --- La lampada e il lago
+take lamp
+turn on lamp
+s
+s
+s
+s
+drop lamp
+enter lake
+w
+s
+
+# --- Il tavolo delle vedute: lo spray nella stanza 8, la torcia nel passaggio umido
+take torch
+wait
+wait
+wait
+wait
+wait
+touch table
+take repellent
+wait
+wait
+touch table
+drop torch
+wait
+n
+enter lake
+d
+take repellent
+take amulet
+s
+
+# --- Il luogo buio, la chiave e l'acquedotto (va passato prima del terremoto)
+spray repellent on me
+s
+s
+e
+take key
+move cover
+d
+n
+n
+n
+take torch
+w
+w
+w
+
+# --- La scogliera: il pane, il forziere e il bastone
+take bread
+d
+wait
+wait
+tie chest to rope
+wait
+wait
+wait
+take rope
+e
+e
+
+# --- La Terra delle Ombre: la spada, il cappuccio e il mantello
+drop staff
+drop bread
+drop key
+drop repellent
+s
+sw
+look
+look
+look
+look
+look
+look
+look
+look
+look
+look
+attack figure with sword
+attack figure with sword
+attack figure with sword
+take hood
+take cloak
+
+# --- La porta grande: si aspetta il terremoto
+e
+e
+e
+s
+s
+wait
+wait
+wait
+wait
+wait
+wait
+wait
+e
+s
+d
+
+# --- Il Puzzle Reale: il libro, e si esce dalla scala
+push south wall
+n
+push east wall
+s
+se
+ne
+n
+push east wall
+sw
+s
+push south wall
+take book
+push south wall
+e
+ne
+n
+n
+push west wall
+nw
+push south wall
+push south wall
+push south wall
+push east wall
+s
+s
+push west wall
+push north wall
+ne
+push west wall
+push west wall
+se
+push west wall
+push west wall
+push north wall
+push north wall
+push north wall
+nw
+u
+n
+drop all
+n
+
+# --- La macchina del tempo e l'anello
+push gold machine south
+open stone door
+push gold machine east
+sit in gold machine
+turn dial to 776
+push button
+wait
+wait
+wait
+wait
+take ring
+open stone door
+w
+open wooden door
+n
+put ring under seat
+sit in gold machine
+turn dial to 948
+push button
+look under seat
+stand
+open wooden door
+s
+take all
+w
+n
+n
+w
+w
+n
+
+# --- Il vecchio e la porta segreta
+take staff
+take key
+take bread
+e
+ne
+se
+nw
+se
+nw
+se
+nw
+wake man
+give bread to man
+open secret door
+n
+n
+
+# --- Il raggio, il pulsante e la struttura di specchi
+put sword in beam
+s
+push red button
+n
+n
+n
+raise short pole
+push red panel
+push red panel
+lower short pole
+push mahogany panel
+push mahogany panel
+push mahogany panel
+raise short pole
+push red panel
+push red panel
+push red panel
+push red panel
+open pine panel
+n
+
+# --- Il Signore del Sotterraneo e le celle
+knock on door
+n
+e
+n
+n
+turn dial to 4
+push button
+s
+open cell door
+s
+tell dungeon master "go to parapet"
+tell dungeon master "turn dial to 1"
+tell dungeon master "push button"
+unlock bronze door with key
+open bronze door
+s
+quit

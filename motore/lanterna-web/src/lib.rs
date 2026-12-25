@@ -202,6 +202,15 @@ pub extern "C" fn lt_object_attr(o: u32, a: u32) -> u32 {
     })
 }
 
+/// Il parente dell'oggetto `o`: 0 = contenitore, 1 = fratello, 2 = primo contenuto.
+#[no_mangle]
+pub extern "C" fn lt_object_relative(o: u32, quale: u32) -> u32 {
+    S.with(|s| match s.borrow().m.as_ref() {
+        Some(m) if o <= 0xFFFF => u32::from(m.object_relative(o as u16, quale as usize)),
+        _ => 0,
+    })
+}
+
 /// Nome breve dell'oggetto `o` (es. il nome di un luogo).
 #[no_mangle]
 pub extern "C" fn lt_object_name(o: u32) -> usize {

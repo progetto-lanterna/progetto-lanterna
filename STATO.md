@@ -2,6 +2,62 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 25/12/2026 (sera): inizia Zork III (ramo `zork3`, solo locale)
+
+- **Zork III compila in v3 e in v5.** Aggiunti a `zork3.zil` vocabolario, normalizzatore e
+  libreria italiana; in v5 corretti i `GETB` sulle uscite e le parole troncate a 6 lettere.
+  La v3 è identica byte per byte prima e dopo le correzioni v5 (87840 byte).
+- **Soluzione completa inglese**: `test/zork3-soluzione.txt`, 7 punti su 7, 247 mosse. Va su
+  v3, v5 e sull'originale (`riferimento/zork3.z3`). `verifica.sh`, README e workflow estesi.
+- **Zork III è tradotto per intero** (oggetti, luoghi e testi): la v3
+  resta identica. La soluzione arriva alla Tesoreria con 7 su 7 in 247 mosse, e
+  `test/zork3-soluzione-it.txt` dà le stesse risposte dell'inglese. Glossario aggiornato.
+- **Parser**: in `normalizza.zil`, solo per Zork III (Zork I e II restano identici byte per
+  byte), «spingi la macchina sud» tiene la direzione e «su 776» funziona. In fondo a
+  `3actions.zil`: gira/imposta la manopola su N, di' al Signore «...», togli il cappuccio.
+- `verifica.sh` per zork3 controlla anche l'arrivo alla Tesoreria: i 7 punti si prendono
+  pure senza finire il gioco.
+- **Introduzione**: dopo il sogno `ATTENDI-TASTO` (solo v5) aspetta un tasto, pulisce lo schermo e
+  poi escono titolo e resto. Con `--script` il terminale risponde Invio da solo. Nel sito i testi
+  più lunghi dello schermo si fermano sulla prima riga nuova (`scorri()` in `lanterna.js`), e la
+  fascia del titolo si stringe se manca spazio.
+- **Mappa nuova, per tutti e tre i giochi** (i giochi non cambiano, `web/mappa.js` + `web/lanterna.js`):
+  - *Stile «pietra»*: lastre in rilievo, corridoi larghi, scalette per i passaggi irregolari, lanterna
+    su «sei qui» (spenta al buio). Zone a retino con nome, che compaiono entrandoci: righe
+    `@ retino Nome: LUOGHI` in `web/mappe/zork3.txt`.
+  - *Clicca e vai* (`CAMMINO`): cammina un comando alla volta, per passaggi già percorsi in
+    quel verso; se non bastano prova il ritorno nella direzione opposta («ritorno mai provato»,
+    tratteggiato), e si ricorda se non va. Non entra mai nei luoghi delle righe `! LUOGHI` in
+    `web/mappe/zork3.txt` (il lago fa perdere tutto). Si ferma se il passaggio è chiuso, se finisce altrove, al buio, se il gioco scrive una
+    riga mai vista in quel luogo, o a un tasto. Parte solo dal prompt normale (a una domanda «s»
+    varrebbe «sì»). Sul touch: tocco, poi «Vai».
+  - *Oggetti visti* (`OGGETTI`): un rombo per oggetto, i nomi nella riga sotto la mappa. È l'ultimo
+    posto in cui si sono visti, non dove sono davvero. Usa la nuova `lt_object_relative`.
+  - Vale per tutti i giochi: una morte non viene più segnata come passaggio.
+  - Col mouse su un rombo (o toccandolo) si legge il nome di quell'oggetto.
+  - Estesa a Zork I e II il 25/12: zone e righe `! LUOGHI` in `web/mappe/zork1.txt` e `zork2.txt`
+    (non entra da solo in gas, torrente, fiume, acquario, pianerottolo finale). Un gioco nuovo va
+    aggiunto a `CAMMINO` e `OGGETTI`. Provate circa 550 camminate a caso nei tre giochi, senza morti.
+  - Salvataggi fatti con la versione online: si riprendono con la loro mappa; gli oggetti compaiono
+    ripassando nei luoghi, e la prima volta il testo di un luogo non conta come «nuovo».
+  - Da fare: zoom e trascinamento; prova su un telefono vero; etichette «attraversa» sovrapposte
+    nella Banca di Zork II (c'erano già).
+- **Titolo**: `TITOLO-ZORK` in `3actions.zil` (solo v5), stampato dopo il sogno iniziale e
+  subito prima di «ZORK III: …», perché il sito prende da lì il sottotitolo. Titolo in pixel
+  art per tutti i temi (`genera.py`, `web/grafica/zork3*`, misure in `stile.css`).
+- **Mappa** (`web/mappe/zork3.txt`): tutti gli 89 luoghi, Incrocio al centro, stile «ombra»
+  come Zork II. Il museo del passato sta in due blocchi a parte a est.
+- **Suggerimenti** (`web/aiuti/zork3.txt`): 35 domande. Provati in gioco anche marinaio e
+  fiala, FROTZ OZMOO e cella sbagliata.
+- **Sito**: `web/zork3.html`, scheda «Disponibile» e riga Novità in home, Domande, link da
+  Zork II, sitemap, README, icona (`icone.py`), anteprima social (`post_zork2.py`);
+  `costruisci.sh` conosce zork3 (serie 261225, da aggiornare se il gioco cambia dopo la
+  pubblicazione). Provato in locale; i file di Zork I e II sono identici a quelli online.
+- **Piantina del Puzzle Reale**: in v5 `FIXED-FONT-ON/OFF` usano HLIGHT 8, che il sito
+  mostra a larghezza fissa. Allineata anche su telefono.
+- **Prossimo passo**: rilettura di Cristian in locale, poi diario, date della sitemap e
+  pubblicazione (merge in `main`), solo su sua richiesta. Dopo, le illustrazioni.
+
 ## 25/12/2026: illustrazioni di Zork II finite
 
 - **Illustrazioni di Zork II: complete, 92 immagini.** Tutti gli 86 luoghi ne hanno una;

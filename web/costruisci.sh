@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
-GIOCHI="zork1 zork2"
+GIOCHI="zork1 zork2 zork3"
 # Su Windows il primo "python" può essere l'alias del Microsoft Store, che non
 # funziona: si prende il primo che parte davvero.
 PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/dev/null && { command -v "$p"; break; }; done)
@@ -50,6 +50,7 @@ for G in $GIOCHI; do
   case $G in
     zork1) SERIE=261225 ;;
     zork2) SERIE=261225 ;;
+    zork3) SERIE=261225 ;;
     *) echo "costruisci.sh: manca il numero di serie di $G"; exit 1 ;;
   esac
   "$PY" -c "import sys; d = bytearray(open(sys.argv[1], 'rb').read()); d[18:24] = sys.argv[3].encode('ascii'); assert len(sys.argv[3]) == 6; open(sys.argv[2], 'wb').write(d)" \
@@ -71,6 +72,7 @@ for G in $GIOCHI; do
   case $G in
     zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
     zork2) NOME="Zork II: Lo Stregone di Frobozz"; BREVE="Zork II" ;;
+    zork3) NOME="Zork III: Il Signore del Sotterraneo"; BREVE="Zork III" ;;
     *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
   esac
   # Titolo e descrizione della pagina di gioco: dicono che lì si gioca, per

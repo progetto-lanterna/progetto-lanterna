@@ -50,11 +50,15 @@ body {
   mask: url("grafica/scritta.svg") center / contain no-repeat;
 }
 
+/* Testo a larghezza fissa (stile 8), come la piantina del Puzzle Reale di Zork III:
+   i temi hanno già tutti un carattere a larghezza fissa, qui lo si garantisce. */
+.s-fisso { font-family: var(--carattere), monospace; }
+
 /* Titolo del gioco in pixel art, al posto di quello fatto di # (stile 8). */
 .titolo-gioco { display: block; text-align: center; margin: .8em 0 1.6em; }
-.titolo-gioco .t-ombra { display: inline-block; filter: drop-shadow(5px 5px 0 var(--tenue)); }
+.titolo-gioco .t-ombra { display: inline-block; max-width: 100%; box-sizing: border-box; filter: drop-shadow(5px 5px 0 var(--tenue)); }
 .titolo-gioco .t-logo {
-  display: block; width: 370px; max-width: 80vw; aspect-ratio: 74 / 14; background: var(--testo);
+  display: block; width: 370px; max-width: min(80vw, 100%); aspect-ratio: 74 / 14; background: var(--testo);
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
 }
 .titolo-gioco .t-sotto { display: block; margin-top: .9em; letter-spacing: .08em; }
@@ -86,6 +90,12 @@ body {
 .titolo-gioco[data-gioco="zork2"] .t-v-blocchi { font-size: min(22px, 3.4vw); }
 .titolo-gioco[data-gioco="zork2"] .t-v-dos { font-size: min(9px, 1.7vw); }
 .tema-spectrum .titolo-gioco[data-gioco="zork2"] .t-ombra { padding: 45px 50px; }
+/* ZORK III è largo 94 pixel (47 caratteri a blocchi, 94 in DOS); la fascia
+   Spectrum è di 14 quadretti. */
+.titolo-gioco[data-gioco="zork3"] .t-logo { width: 470px; aspect-ratio: 94 / 14; }
+.titolo-gioco[data-gioco="zork3"] .t-v-blocchi { font-size: min(22px, 3vw); }
+.titolo-gioco[data-gioco="zork3"] .t-v-dos { font-size: min(9px, 1.52vw); }
+.tema-spectrum .titolo-gioco[data-gioco="zork3"] .t-ombra { padding: 45px 45px; }
 .tema-spectrum .titolo-gioco .t-logo { background: #ffffff; }
 /* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
 .tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
@@ -243,6 +253,41 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-stanza text { fill: var(--testo); font-size: 12px; text-anchor: middle; }
 #mappa .m-qui rect { fill: var(--barra); stroke: var(--testo); stroke-width: 2.5; }
 #mappa .m-qui text { fill: var(--barra-testo); font-weight: bold; }
+/* Stile «pietra» (Zork III): lastre in rilievo, corridoi e zone a retino. Solo i
+   colori del tema: le macchine d'epoca non ne avrebbero altri. */
+#mappa.m-pietra { --pietra: var(--tenue); --velo: 45%; }
+.tema-c64 #mappa.m-pietra { --pietra: #7869c4; }
+.tema-amiga #mappa.m-pietra { --velo: 35%; }
+#mappa.m-pietra path, #mappa.m-pietra rect { shape-rendering: crispEdges; }
+#mappa.m-pietra .m-passaggi path { stroke-linecap: butt; }
+#mappa.m-pietra .m-passaggi .m-muro { stroke: var(--pietra); stroke-width: 18; }
+#mappa.m-pietra .m-passaggi .m-pavimento { stroke: var(--sfondo); stroke-width: 14; }
+#mappa.m-pietra .m-passaggi .m-scala { stroke: var(--pietra); stroke-width: 14; stroke-dasharray: 3 4; }
+#mappa.m-pietra .m-stanza rect { stroke: var(--testo); }
+#mappa.m-pietra .m-fronte { fill: var(--pietra); stroke: var(--testo); stroke-width: 1; }
+#mappa.m-pietra .m-fianco { fill: color-mix(in srgb, var(--pietra) 55%, #000000); stroke: var(--testo); stroke-width: 1; }
+#mappa .m-lume { image-rendering: pixelated; }
+#mappa .m-oggetto { fill: var(--cmd, var(--barra-testo)); stroke: var(--sfondo); stroke-width: 2; }
+.tema-carta #mappa .m-oggetto { fill: var(--cmd); }
+#mappa .m-zona { opacity: var(--velo); }
+#mappa .m-retino-p { fill: var(--pietra); }
+#mappa .m-retino-l { fill: none; stroke: var(--pietra); stroke-width: 1; }
+#mappa .m-zona-bordo { fill: none; stroke: var(--pietra); stroke-width: 2; }
+#mappa .m-nome-zona {
+  fill: var(--testo); font-size: 12px; font-weight: bold; pointer-events: none;
+  stroke: var(--sfondo); stroke-width: 7px; paint-order: stroke;
+}
+/* «Clicca e vai»: la strada in evidenza e la riga sotto la mappa. */
+#mappa.m-cliccabile .m-stanza { cursor: pointer; }
+#mappa .m-passaggi path.m-rotta { stroke: var(--testo); stroke-width: 5; }
+#mappa.m-pietra .m-passaggi path.m-rotta { stroke: var(--testo); stroke-width: 14; }
+#mappa .m-passaggi path.m-rotta.m-forse { stroke-dasharray: 10 7; }
+#mappa .m-stanza.m-rotta rect:not(.m-ombra) { stroke: var(--testo); stroke-width: 4; }
+#m-piede {
+  display: flex; justify-content: space-between; align-items: center; gap: .8em;
+  min-height: 2.6em; padding: .3em .8em; font-size: 13px; border-top: 1px solid var(--tenue);
+}
+#m-piede[hidden] { display: none; }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
 /* Stile «ombra» (Zork II): riquadri squadrati con l'ombra piena, come i menu. */
 /* L'ombra è sempre --tenue (come il box-shadow dei menu): con --testo il riquadro

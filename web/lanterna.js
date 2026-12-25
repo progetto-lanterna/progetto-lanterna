@@ -37,9 +37,35 @@ const nomeOggetto = (o) => leggiTesto(w.lt_object_name(o));
 function aggiornaMappa() {
   if (!mappa) return;
   const a = qui();
-  mappa.mossa(ultimoComando, partenza, a, nomeOggetto(a));
+  const buio = globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
+  // Chi muore si risveglia altrove, ma quello non è un passaggio.
+  const morto = /\*{4}\s+Sei morto/.test(uscita);
+  mappa.mossa(morto ? null : ultimoComando, partenza, a, nomeOggetto(a), buio);
+  if (OGGETTI && attr) {
+    const addosso = contenuto(io, true);
+    // Al buio non si vede niente: resta quello che si ricordava.
+    mappa.oggetti(buio ? mappa.oggettiIn(a).filter((o) => !addosso.includes(o)) : contenuto(a), addosso);
+  }
   ultimoComando = null;
   if (!$("pannello-aiuti").hidden) disegnaAiuti();
+}
+
+// Gli oggetti sulla mappa: quelli che si possono prendere e che si vedono in un
+// luogo (o addosso, «tutto»), anche dentro ai contenitori aperti o trasparenti.
+const OGGETTI = ["zork1", "zork2", "zork3"].includes(GIOCO);
+let io = 0, attr = null;      // il giocatore e i numeri degli attributi, dal JSON
+function contenuto(dove, tutto = false) {
+  const out = [];
+  const visita = (o, livello) => {
+    for (let f = w.lt_object_relative(o, 2), n = 0; f && n < 300; f = w.lt_object_relative(f, 1), n++) {
+      const ha = (a) => w.lt_object_attr(f, attr[a]) !== 0;
+      if (f === io || (!tutto && ha("INVISIBLE"))) continue;
+      if (ha("TAKEBIT") && (tutto || !ha("NDESCBIT"))) out.push(f);
+      if (livello < 5 && !ha("ACTORBIT") && (tutto || ha("OPENBIT") || ha("TRANSBIT"))) visita(f, livello + 1);
+    }
+  };
+  visita(dove, 0);
+  return out;
 }
 
 // ---- scambio di dati con il modulo -----------------------------------------
@@ -74,7 +100,7 @@ function stampa(s, classe) {
 const STILI = [[1, "s-inv"], [2, "s-gr"], [4, "s-cor"], [8, "s-fisso"]];
 
 // Giochi con il titolo in pixel art (web/grafica/<gioco>.svg).
-const TITOLI = { zork1: "ZORK I", zork2: "ZORK II" };
+const TITOLI = { zork1: "ZORK I", zork2: "ZORK II", zork3: "ZORK III" };
 let titolo = null;   // il riquadro del titolo, in attesa del sottotitolo
 
 // Il titolo fatto di # (testo a spaziatura fissa, stile 8) diventa un titolo
@@ -117,6 +143,9 @@ function sottotitolo(s) {
   return s;
 }
 
+// Il testo uscito dopo l'ultimo comando (serve al «clicca e vai»).
+let uscita = "";
+
 // Testo con stili: pezzi [stile u8][lunghezza u32 LE][UTF-8] (vedi lt_output_styled).
 function stampaConStili(b) {
   const dv = new DataView(b.buffer);
@@ -129,6 +158,7 @@ function stampaConStili(b) {
       continue;
     }
     if (titolo && s.trim()) s = sottotitolo(s);
+    uscita += s;
     stampa(s, STILI.filter(([bit]) => st & bit).map(([, c]) => c).join(" "));
   }
 }
@@ -141,6 +171,21 @@ function rigaStato(luogo, destra) {
   dx.className = "s-punti"; dx.textContent = destra;
   barra.append(sx, dx);
 }
+
+// Dopo ogni risposta si scorre in fondo, ma senza mai far uscire dall'alto
+// l'inizio del testo nuovo: se è più lungo dello schermo (l'introduzione di
+// Zork III) si resta sulla sua prima riga, e il resto si scorre leggendo.
+let inizioNuovo = null;
+function segnaInizio() {
+  inizioNuovo = testo.appendChild(document.createElement("span"));
+}
+function scorri() {
+  let y = 0;
+  if (inizioNuovo && inizioNuovo.isConnected)
+    y = inizioNuovo.getBoundingClientRect().top - schermo.getBoundingClientRect().top + schermo.scrollTop - 8;
+  schermo.scrollTop = y;   // oltre il fondo ci pensa il browser a fermarsi
+}
+const inFondo = () => { schermo.scrollTop = schermo.scrollHeight; };
 
 function aggiornaSchermo() {
   if (w.lt_cleared()) testo.textContent = "";
@@ -158,7 +203,7 @@ function aggiornaSchermo() {
     if (m) rigaStato(m[1], m[2].replace(/\s{2,}/g, "  "));
     else barra.textContent = righe.join("\n").trim() ? righe.join("\n") : "";
   }
-  schermo.scrollTop = schermo.scrollHeight;
+  scorri();
 }
 
 // ---- salvataggi ---------------------------------------------------------------
@@ -255,16 +300,19 @@ function gira() {
         aggiornaIllustrazione();
         attesa = "riga";
         comando.disabled = false;
-        comando.focus();
+        comando.focus({ preventScroll: true });
+        dopoIlPasso();
         return;
       case STATO.NEED_CHAR:
+        cammino = null;
         attesa = "tasto";
         comando.disabled = false;
         // Sul touch non c'è un «tasto qualsiasi» comodo: un pulsante grande.
         $("b-avanti").hidden = !touch;
-        if (!touch) comando.focus();
+        if (!touch) comando.focus({ preventScroll: true });
         return;
       case STATO.QUIT:
+        cammino = null;
         attesa = null;
         comando.disabled = true;
         stampa("\n[Partita terminata. Ricarica la pagina per ricominciare.]\n", "cmd");
@@ -285,6 +333,7 @@ function tasto(codice) {
   attesa = null;
   $("b-avanti").hidden = true;
   comando.value = "";
+  segnaInizio();
   w.lt_provide_char(codice);
   gira();
 }
@@ -294,9 +343,11 @@ $("riga").addEventListener("submit", (e) => {
   e.preventDefault();
   if (attesa === "tasto") { tasto(10); return; }
   if (attesa !== "riga") return;
+  cammino = null;
   const riga = comando.value;
   comando.value = "";
   attesa = null;
+  segnaInizio();
   stampa(riga + "\n", "cmd");
   // SUGGERIMENTO apre il pannello: non arriva al gioco, che resta in attesa.
   if (aiuti.length && /^\s*(suggeriment[oi]|suggerisci|indizio|indizi|hints?)[.!?]*\s*$/i.test(riga)) {
@@ -305,19 +356,28 @@ $("riga").addEventListener("submit", (e) => {
     attesa = "riga";
     return;
   }
-  ultimoComando = riga;
-  partenza = qui();
   if (riga.trim() && storia[storia.length - 1] !== riga) {
     storia.push(riga);
     if (storia.length > 200) storia.shift();
     localStorage.setItem(CHIAVE_STORIA, JSON.stringify(storia));
   }
   posStoria = storia.length;
-  w.lt_provide_line(...scrivi(utf8in.encode(riga)));
-  gira();
+  manda(riga);
 });
 
+// Un comando al gioco, scritto o deciso dalla mappa.
+function manda(riga) {
+  ultimoComando = riga;
+  partenza = qui();
+  uscita = "";
+  w.lt_provide_line(...scrivi(utf8in.encode(riga)));
+  gira();
+}
+
+// Appena si scrive (o si richiama un comando con le frecce) si torna alla riga.
+comando.addEventListener("input", inFondo);
 comando.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") inFondo();
   if (attesa === "tasto") {
     // Le tastiere virtuali di Android mandano spesso «Unidentified»: in quel
     // caso il carattere arriva con l'evento input, qui sotto.
@@ -355,7 +415,7 @@ if (window.visualViewport) {
   const adatta = () => {
     document.documentElement.style.setProperty("--alt", `${visualViewport.height}px`);
     if (document.activeElement === comando) scrollTo(0, 0);
-    schermo.scrollTop = schermo.scrollHeight;
+    if (touch) inFondo(); else scorri();
   };
   visualViewport.addEventListener("resize", adatta);
   adatta();
@@ -380,6 +440,135 @@ function mostraMappa(si, fuoco = true) {
 $("b-mappa").addEventListener("click", () => mostraMappa($("pannello-mappa").hidden));
 $("b-chiudi").addEventListener("click", () => mostraMappa(false));
 $("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); comando.focus(); });
+
+// ---- «clicca e vai» ----------------------------------------------------------
+// Un clic su un luogo della mappa ci porta: si mandano al gioco, uno alla volta,
+// i comandi già usati per fare quella strada; se non basta, si prova a tornare
+// indietro nella direzione opposta, dicendolo. Contano come mosse normali. Ci si
+// ferma se il passaggio è chiuso, se si finisce altrove, al buio, se il gioco
+// scrive qualcosa di mai visto in quel luogo, o se si preme un tasto.
+const CAMMINO = ["zork1", "zork2", "zork3"].includes(GIOCO);
+const PASSO_MS = 400;
+let cammino = null;      // { passi, fatti } mentre si cammina
+let scelto = 0;          // sul touch: il luogo toccato, in attesa di «Vai»
+
+const mosse = (n) => n === 1 ? "1 mossa" : `${n} mosse`;
+// Solo dal prompt normale, a inizio riga: a «Vuoi ricominciare? (S per sì): >»
+// un «s» per sud varrebbe come sì.
+const alPrompt = () => attesa === "riga" && /(^|\n)>\s*$/.test(uscita);
+
+function piedeMappa(info, vai = false) {
+  $("m-info").textContent = info || (touch ? "Tocca" : "Clicca") + " un luogo per andarci.";
+  $("b-vai").hidden = !vai;
+  $("b-ferma").hidden = !cammino;
+}
+
+// La strada verso un luogo: evidenziata sulla mappa e raccontata sotto.
+// Sopra un rombo si leggono solo gli oggetti di quel rombo.
+function mostraStrada(a, rombo = null) {
+  const passi = a && a !== qui() ? mappa.strada(a) : null;
+  mappa.evidenzia(passi || []);
+  const forse = !passi ? "" : passi.some((p) => p.chiuso) ? ", ma l'ultima volta non si passava"
+    : passi.some((p) => p.ritorno) ? ", ritorno mai provato" : "";
+  // La strada ci sarebbe, ma passa dove il cammino non va da solo (il lago).
+  const pericolo = a && !passi ? mappa.pericolo(a) : 0;
+  const no = !pericolo ? "da qui non conosci la strada." : pericolo === a ? "è un posto rischioso, lì vai tu."
+    : `la strada passa da «${nomeOggetto(pericolo)}», lì vai tu.`;
+  const cose = a ? (rombo || mappa.oggettiIn(a)).map(nomeOggetto).join(", ") : "";
+  if (rombo) { piedeMappa(`${nomeOggetto(a)}: qui hai visto ${cose}.`, !!passi && touch); return passi; }
+  piedeMappa(!a ? "" : (a === qui() ? "Sei qui." : passi ? `${nomeOggetto(a)}: ${mosse(passi.length)}${forse}.`
+    : `${nomeOggetto(a)}: ${no}`) + (cose ? ` Oggetti visti: ${cose}.` : ""), !!passi && touch);
+  return passi;
+}
+
+function vaiA(a) {
+  if (!alPrompt()) return;
+  const passi = mostraStrada(a);
+  scelto = 0;
+  if (!passi) return;
+  // Al buio pesto ogni passo può essere l'ultimo: quello lo decide il giocatore.
+  if (globaleLuce >= 0 && w.lt_global(globaleLuce) === 0) {
+    piedeMappa("Al buio non ci vado: prima fai luce.");
+    return;
+  }
+  // Sul telefono la mappa copre il testo: si chiude, per vedere cosa succede.
+  if (matchMedia("(max-width: 800px)").matches) mostraMappa(false, false);
+  // Copia: la mappa può cambiare i suoi passaggi mentre si cammina.
+  cammino = { passi: passi.map((p) => ({ ...p })), fatti: 0 };
+  passo();
+}
+
+function passo() {
+  if (!cammino || !alPrompt()) { cammino = null; mostraStrada(0); return; }
+  const { passi, fatti } = cammino;
+  piedeMappa(`Verso ${nomeOggetto(passi[passi.length - 1].a)}: ${fatti + 1} di ${passi.length}`);
+  attesa = null;
+  segnaInizio();
+  stampa(passi[fatti].via + "\n", "cmd");
+  manda(passi[fatti].via);
+}
+
+// Dopo ogni risposta del gioco: si continua a camminare, o ci si ferma.
+function dopoIlPasso() {
+  if (!CAMMINO || !mappa) return;
+  const nuovo = mappa.novita(uscita);
+  scelto = 0;
+  if (!cammino) { mostraStrada(0); return; }
+  const p = cammino.passi[cammino.fatti++];
+  const arrivato = cammino.fatti === cammino.passi.length;
+  let perche = "";
+  if (!alPrompt()) { cammino = null; mostraStrada(0); return; }
+  if (qui() !== p.a && (p.ritorno || qui() === p.da)) mappa.segnaChiuso(p);
+  if (qui() === p.da) perche = p.ritorno ? "di qui non si torna indietro" : "di qui non si passa più";
+  else if (qui() !== p.a) perche = p.ritorno ? "tornando indietro si finisce altrove" : "non è il posto che mi aspettavo";
+  else if (!arrivato && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0) perche = "è buio";
+  else if (!arrivato && nuovo) perche = "qui c'è qualcosa di nuovo";
+  if (perche || arrivato) { ferma(perche); return; }
+  const questo = cammino;
+  setTimeout(() => { if (cammino === questo) passo(); }, PASSO_MS);
+}
+
+function ferma(perche) {
+  if (!cammino) return;
+  cammino = null;
+  mostraStrada(0);
+  if (!perche) return;
+  // Il «>» già stampato si sposta sotto l'avviso.
+  const ultimo = testo.lastChild;
+  ultimo.textContent = ultimo.textContent.replace(/>\s*$/, "");
+  stampa(`[Mi fermo: ${perche}.]\n\n`, "cmd");
+  stampa(">");
+  scorri();
+}
+
+if (CAMMINO) {
+  const luogo = (e) => Number(e.target.closest("[data-luogo]")?.dataset.luogo || 0);
+  const rombo = (e) => e.target.dataset.oggetti?.split(" ").map(Number) || null;
+  const area = $("mappa");
+  area.classList.add("m-cliccabile");
+  $("m-piede").hidden = false;
+  piedeMappa("");
+  area.addEventListener("pointerover", (e) => {
+    if (e.pointerType === "mouse" && !cammino && mappa) mostraStrada(luogo(e), rombo(e));
+  });
+  area.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse" && !cammino && mappa) mostraStrada(0);
+  });
+  area.addEventListener("click", (e) => {
+    const a = luogo(e);
+    if (!mappa || !w) return;
+    if (cammino) { ferma("come vuoi tu"); return; }
+    // Col dito non c'è il passaggio del mouse: il primo tocco mostra la strada,
+    // e si parte con «Vai», così un tocco sbagliato non costa mosse.
+    if (touch) { scelto = mostraStrada(a, rombo(e)) ? a : 0; return; }
+    if (a) vaiA(a);
+    comando.focus({ preventScroll: true });
+  });
+  $("b-vai").addEventListener("click", () => { if (scelto) vaiA(scelto); });
+  $("b-ferma").addEventListener("click", () => { ferma("come vuoi tu"); comando.focus({ preventScroll: true }); });
+  // Qualunque tasto ferma il cammino; se è una lettera, finisce nella riga.
+  document.addEventListener("keydown", (e) => { if (cammino && !e.ctrlKey && !e.altKey && !e.metaKey) ferma("come vuoi tu"); }, true);
+}
 
 // ---- illustrazioni ---------------------------------------------------------
 // Un'immagine per luogo (web/illustrazioni, elenco nel JSON del gioco, con la
@@ -585,8 +774,9 @@ async function avvia() {
       const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
       if (Number.isInteger(info.here)) {
         globaleQui = info.here;
-        // Ogni gioco ha il suo stile di mappa (vedi creaMappa).
-        mappa = creaMappa($("mappa"), info.stanze, { zork2: "ombra" }[GIOCO] || "");
+        if (Number.isInteger(info.lit)) globaleLuce = info.lit;
+        mappa = creaMappa($("mappa"), info.stanze, "pietra", info.zone, info.evita);
+        if (info.attr) { io = info.io; attr = info.attr; }
         // Prima la mappa restava nel browser fra una visita e l'altra: ora
         // vale per la partita, e quella vecchia non serve più.
         localStorage.removeItem(`lanterna:${GIOCO}:mappa`);
@@ -600,7 +790,6 @@ async function avvia() {
         if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
           illustrazioni = info.illustrazioni;
           varianti = info.varianti || {};
-          if (Number.isInteger(info.lit)) globaleLuce = info.lit;
           $("b-grafica").hidden = false;
           $("b-grafica").setAttribute("aria-pressed", grafica());
         }

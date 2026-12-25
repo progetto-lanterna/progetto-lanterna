@@ -16,7 +16,7 @@ basata sui sorgenti originali pubblicati da Microsoft con licenza MIT nel 2025.
 |-----------|-----------------|-------|
 | Zork I: The Great Underground Empire | Zork I: Il Grande Impero Sotterraneo | tradotto e illustrato |
 | Zork II: The Wizard of Frobozz | Zork II: Lo Stregone di Frobozz | tradotto e illustrato |
-| Zork III: The Dungeon Master | Zork III: Il Signore del Sotterraneo | da tradurre |
+| Zork III: The Dungeon Master | Zork III: Il Signore del Sotterraneo | tradotto |
 
 ## Com'è fatto
 

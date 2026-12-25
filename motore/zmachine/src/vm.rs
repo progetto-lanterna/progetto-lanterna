@@ -743,6 +743,19 @@ impl Machine {
         o > 0 && a < max && self.mem.get(ad + a as usize / 8).is_some_and(|b| b & (0x80 >> (a % 8)) != 0)
     }
 
+    /// Il parente dell'oggetto `o` nell'albero: 0 = chi lo contiene, 1 = il
+    /// fratello successivo, 2 = il primo contenuto. 0 se non c'è o se i numeri
+    /// sono fuori dai limiti: serve ai frontend (es. gli oggetti sulla mappa).
+    pub fn object_relative(&self, o: u16, which: usize) -> u16 {
+        if o == 0 || which > 2 {
+            return 0;
+        }
+        match self.obj_addr(o) {
+            Ok(a) if a + 14 <= self.mem.len() => self.rel(o, which).unwrap_or(0),
+            _ => 0,
+        }
+    }
+
     pub fn object_name(&self, o: u16) -> Result<String, String> {
         let t = self.prop_table(o)?;
         if self.mem[t] == 0 {

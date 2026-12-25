@@ -23,17 +23,17 @@
 				      <SET T <GETPT ,HERE .P>>
 				      <SET L <PTSIZE .T>>
 				      <COND (<EQUAL? .L ,UEXIT ,CEXIT ,DEXIT>
-					     <COND (<INFESTED? <GETB .T 0>>
+					     <COND (<INFESTED? <GET/B .T ,REXIT>>
 						    <SET NG 1>
 						    <RETURN>)>)>)>>)>
 		<COND (<==? .NG ,SWORD-STATE> <RFALSE>)
 		      (<==? .NG 2>
-		       <TELL "Your sword has begun to glow very brightly." CR>)
+		       <TELL %<TRAD "La tua spada ha cominciato a brillare intensamente." "Your sword has begun to glow very brightly."> CR>)
 		      (<1? .NG>
-		       <TELL "Your sword is glowing with a faint blue glow."
+		       <TELL %<TRAD "La tua spada emana un debole bagliore azzurro." "Your sword is glowing with a faint blue glow.">
 			     CR>)
 		      (<0? .NG>
-		       <TELL "Your sword is no longer glowing." CR>)>
+		       <TELL %<TRAD "La tua spada non brilla più." "Your sword is no longer glowing."> CR>)>
 		<SETG SWORD-STATE .NG>
 		<RTRUE>)
 	       (ELSE <DISABLE .DEM> <RFALSE>)>>
@@ -51,10 +51,10 @@
 
 <GLOBAL YUKS
 	<LTABLE
-	 "A valiant attempt."
-	 "You can't be serious."
-	 "An interesting idea..."
-	 "What a concept!">>
+	 %<TRAD "Un tentativo coraggioso." "A valiant attempt.">
+	 %<TRAD "Non puoi dire sul serio." "You can't be serious.">
+	 %<TRAD "Un'idea interessante..." "An interesting idea...">
+	 %<TRAD "Che pensata!" "What a concept!">>>
 
 <ROUTINE FIND-WEAPON (O "AUX" W)
 	 <SET W <FIRST? .O>>
@@ -70,48 +70,48 @@
 		<COND (<VERB? TAKE MOVE>
 		       <COND (<PROB 10>
 			      <TELL
-"Who do you think you are? Arthur?" CR>)
+%<TRAD "Chi credi di essere? Artù?" "Who do you think you are? Arthur?"> CR>)
 			     (T <TELL
-"The sword is deeply imbedded in the rock. You can't budge it." CR>)>)>)
+%<TRAD "La spada è conficcata a fondo nella roccia. Non riesci a smuoverla." "The sword is deeply imbedded in the rock. You can't budge it."> CR>)>)>)
 	       (<AND <VERB? TAKE> <==? ,WINNER ,ADVENTURER>>
 		<ENABLE <QUEUE I-SWORD -1>>
 		<>)>>
 
 <GLOBAL LAMP-TABLE
 	<TABLE 300
-	       "The lamp appears a bit dimmer."
+	       %<TRAD "La lanterna sembra un po' più fioca." "The lamp appears a bit dimmer.">
 	       100
-	       "The lamp is definitely dimmer now."
+	       %<TRAD "La lanterna ora è decisamente più fioca." "The lamp is definitely dimmer now.">
 	       50
-	       "The lamp is nearly out."
+	       %<TRAD "La lanterna è quasi esaurita." "The lamp is nearly out.">
 	       0>>
 
 <ROUTINE LANTERN ()
 	 <COND (<VERB? THROW>
-		<TELL "The lamp smashes. The light is now out." CR>
+		<TELL %<TRAD "La lanterna va in frantumi. Ora la luce è spenta." "The lamp smashes. The light is now out."> CR>
 		<DISABLE <INT I-LANTERN>>
 		<REMOVE ,LAMP>
 		<SETG CURRENT-LAMP ,BROKEN-LAMP>
 		<MOVE ,BROKEN-LAMP ,HERE>)
 	       (<VERB? LAMP-ON>
 		<COND (<NOT <FSET? ,LAMP ,LIGHTBIT>>
-		       <TELL "A burned-out lamp won't light." CR>)
+		       <TELL %<TRAD "Una lanterna esaurita non si accende." "A burned-out lamp won't light."> CR>)
 		      (ELSE
 		       <ENABLE <INT I-LANTERN>>
 		       <>)>)
 	       (<VERB? LAMP-OFF>
 		<COND (<NOT <FSET? ,LAMP ,LIGHTBIT>>
-		       <TELL "The lamp has already burned out." CR>)
+		       <TELL %<TRAD "La lanterna si è già esaurita." "The lamp has already burned out."> CR>)
 		      (ELSE
 		       <DISABLE <INT I-LANTERN>>
 		       <>)>)
 	       (<VERB? EXAMINE>
 		<COND (<NOT <FSET? ,LAMP ,LIGHTBIT>>
-		       <TELL "The lamp has burned out.">)
+		       <TELL %<TRAD "La lanterna è esaurita." "The lamp has burned out.">>)
 		      (<FSET? ,LAMP ,ONBIT>
-		       <TELL "The lamp is on.">)
+		       <TELL %<TRAD "La lanterna è accesa." "The lamp is on.">>)
 		      (ELSE
-		       <TELL "The lamp is turned off.">)>
+		       <TELL %<TRAD "La lanterna è spenta." "The lamp is turned off.">>)>
 		<CRLF>)>>
 
 <ROUTINE LIGHT-INT (OBJ TBL TICK)
@@ -120,8 +120,8 @@
 		<FSET .OBJ ,RMUNGBIT>)>
 	 <COND (<OR <HELD? .OBJ> <IN? .OBJ ,HERE>>
 		<COND (<0? .TICK>
-		       <TELL
-"You'd better have more light than from the " D .OBJ "." CR>)
+		       %<TRAD '<TELL "Ti conviene avere un'altra luce oltre " AL .OBJ "." CR> '<TELL
+"You'd better have more light than from the " D .OBJ "." CR>>)
 		      (T
 		       <TELL <GET .TBL 1> CR>)>)>>
 
@@ -151,12 +151,12 @@
 	 <COND (<OR <VERB? LEAP>
 		    <AND <VERB? PUT> <==? ,PRSO ,ME>>>
 		<TELL
-"You look before leaping and realize you would never survive." CR>)
+%<TRAD "Guardi prima di saltare, e capisci che non sopravviveresti mai." "You look before leaping and realize you would never survive."> CR>)
 	       (<VERB? CROSS>
-		<TELL "You'll have to find a bridge." CR>)
+		<TELL %<TRAD "Dovrai trovare un ponte." "You'll have to find a bridge."> CR>)
 	       (<AND <VERB? PUT> <==? ,PRSI ,PSEUDO-OBJECT>>
-		<TELL
-"The " D ,PRSO " drops out of sight into the chasm." CR>
+		%<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "precipita" "precipitano"> " nel baratro e " <SP ,PRSO "scompare" "scompaiono"> " alla vista." CR> '<TELL
+"The " D ,PRSO " drops out of sight into the chasm." CR>>
 		<REMOVE ,PRSO>)>>
 
 <ROUTINE TUNNEL-OBJECT ()
@@ -245,14 +245,14 @@
 	       <COND (<==? ,CPHERE 1>
 		      <COND (<==? <GET ,CPTABLE 2> -2>
 			     <TELL
-"With the help of the ladder, you exit the puzzle." CR>
+%<TRAD "Con l'aiuto della scala esci dal puzzle." "With the help of the ladder, you exit the puzzle."> CR>
 			     ,CP-ANTE)
 			    (T
 			     <TELL
-			      "The exit is too far above your head." CR>
+			      %<TRAD "L'uscita è troppo in alto sopra la tua testa." "The exit is too far above your head."> CR>
 			     <RFALSE>)>)
 		     (T
-		      <TELL "There is no way up." CR>
+		      <TELL %<TRAD "Non c'è modo di salire." "There is no way up."> CR>
 		      <RFALSE>)>)
 	      (<AND <==? ,CPHERE 33>
 		    <==? ,PRSO ,P?WEST>
@@ -260,18 +260,18 @@
 	       <FCLEAR ,CP ,TOUCHBIT>
 	       ,CP-OUT)
 	      (<==? ,PRSO ,P?DOWN>
-	       <TELL "There's no way down here." CR>
+	       <TELL %<TRAD "Di qui non si scende." "There's no way down here."> CR>
 	       <RFALSE>)
 	      (<AND <==? ,CPHERE 33>
 		    <==? ,PRSO ,P?WEST>>
-	       <TELL "The metal door bars the way." CR>
+	       <TELL %<TRAD "La porta di metallo sbarra il passaggio." "The metal door bars the way."> CR>
 	       <RFALSE>)
 	      (T
 	       <SET FX <LKP ,PRSO ,CPEXITS>>
 	       <COND (<OR <G? <SET NFX <+ .FX ,CPHERE>> 36>
 			  <L? .NFX 0>
 			  <ILLCP ,CPHERE .FX>>
-		      <TELL "There is a wall there." CR>
+		      <TELL %<TRAD "Lì c'è una parete." "There is a wall there."> CR>
 		      <RFALSE>)
 		     (<EQUAL? <ABS .FX> 1 6>
 		      <CPMOVE .FX>)
@@ -286,7 +286,7 @@
 				   <GET ,CPTABLE <+ <+ ,CPHERE 6> .FX>>>>
 		      <CPMOVE .FX>)
 		     (T
-		      <TELL "There is a wall there." CR>)>
+		      <TELL %<TRAD "Lì c'è una parete." "There is a wall there."> CR>)>
 	       <RFALSE>)>>
 
 <GLOBAL MINUS-SEVEN -7>
@@ -306,11 +306,11 @@
 	 <COND (<0? <GET ,CPTABLE <SET FX <+ ,CPHERE .FX>>>>
 	        <CPGOTO .FX>)
 	       (T
-	        <TELL "There is a wall there." CR>)>>
+	        <TELL %<TRAD "Lì c'è una parete." "There is a wall there."> CR>)>>
 
 <ROUTINE CPENTER ()
 	<COND (<OR <NOT <==? ,YEAR ,YEAR-PRESENT>> ,CPBLOCK-FLAG>
-	       <TELL "The hole is blocked by sandstone." CR>
+	       <TELL %<TRAD "Il buco è bloccato dall'arenaria." "The hole is blocked by sandstone."> CR>
 	       <RFALSE>)
 	      (T
 	       <SETG CPHERE 1>
@@ -319,16 +319,16 @@
 <ROUTINE CPANT-ROOM (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"This is a small square room, in the middle of which is a round hole">
+%<TRAD "Questa è una piccola stanza quadrata, al centro della quale c'è un buco rotondo" "This is a small square room, in the middle of which is a round hole">>
 		<COND (<OR ,CPBLOCK-FLAG <NOT <==? ,YEAR ,YEAR-PRESENT>>>
 		       <TELL
-			" which is blocked by smooth sandstone." CR>)
+			%<TRAD " bloccato da una lastra liscia di arenaria." " which is blocked by smooth sandstone."> CR>)
 		      (T
 		       <TELL
-" through which you can discern the floor some ten feet below.
+%<TRAD " attraverso cui si intravede il pavimento, circa tre metri più in basso. La zona sotto il buco è buia, ma sembra completamente circondata dalla roccia. In ogni caso, non pare probabile che da lì si possa risalire. Le uscite sono a ovest e, su per qualche gradino, a nord." " through which you can discern the floor some ten feet below.
 The area under the hole is dark, but it appears to be completely enclosed
 in rock. In any event, it doesn't seem likely that you could climb back up.
-Exits are west and, up a few steps, north." CR>)>)>>
+Exits are west and, up a few steps, north."> CR>)>)>>
 
 <GLOBAL CPPUSH-FLAG <>>  
 
@@ -339,7 +339,7 @@ Exits are west and, up a few steps, north." CR>)>)>>
 		<CPLADDER-JUNK <>>)
 	       (<==? <GET ,CPTABLE <+ ,CPHERE 1>> -2>
 		<CPLADDER-JUNK T>)
-	       (T <TELL "You can't see any ladder here." CR>)>>
+	       (T <TELL %<TRAD "Qui non vedi nessuna scala." "You can't see any ladder here."> CR>)>>
 
 <ROUTINE CPLADDER-JUNK (FLG)
 	 <COND (<VERB? CLIMB-UP CLIMB-FOO>
@@ -348,48 +348,48 @@ Exits are west and, up a few steps, north." CR>)>)>>
 		       <GOTO ,CP-ANTE>)
 		      (T
 		       <TELL
-"You hit your head on the ceiling and fall off the ladder." CR>)>)
-	       (T <TELL "Come, come!" CR>)>> 
+%<TRAD "Sbatti la testa contro il soffitto e cadi dalla scala." "You hit your head on the ceiling and fall off the ladder."> CR>)>)
+	       (T <TELL %<TRAD "Suvvia!" "Come, come!"> CR>)>> 
 
 <ROUTINE CPWALL-OBJECT ("AUX" WL NWL NXT NNXT CNT TOP (SNAP <>))
 	#DECL ((NXT WL NNXT NWL) FIX (UVEC) <UVECTOR [REST FIX]>)
-	<COND (<VERB? MOVE> <TELL "You can't grab the wall to pull it." CR>)
+	<COND (<VERB? MOVE> <TELL %<TRAD "Non riesci ad afferrare la parete per tirarla." "You can't grab the wall to pull it."> CR>)
 	      (<VERB? PUSH>
 	       <SET NXT <CPNEXT ,CPHERE ,PRSO>>
 	       <COND (<0? .NXT>
-		      <TELL "The wall doesn't budge." CR>
+		      <TELL %<TRAD "La parete non si muove." "The wall doesn't budge."> CR>
 		      <RTRUE>)>
 	       <SET WL <GET ,CPTABLE .NXT>>
 	       <COND (<0? .WL>
-		      <TELL "There is only a passage in that direction." CR>)
+		      <TELL %<TRAD "In quella direzione c'è solo un passaggio." "There is only a passage in that direction."> CR>)
 		     (<1? .WL>
-		      <TELL "The wall doesn't budge." CR>)
+		      <TELL %<TRAD "La parete non si muove." "The wall doesn't budge."> CR>)
 		     (<0? <SET NNXT <CPNEXT .NXT ,PRSO>>>
-		      <TELL "The wall barely gives." CR>)
+		      <TELL %<TRAD "La parete cede appena." "The wall barely gives."> CR>)
 		     (<NOT <0? <SET NWL <GET ,CPTABLE .NNXT>>>>
-		      <TELL "The wall barely gives." CR>)
+		      <TELL %<TRAD "La parete cede appena." "The wall barely gives."> CR>)
 		     (T
 		      <TELL
-"The wall slides forward and you follow it">
-	   	      <COND (,CPPUSH-FLAG <TELL " to this position:" CR>)
+%<TRAD "La parete scivola in avanti e tu la segui" "The wall slides forward and you follow it">>
+	   	      <COND (,CPPUSH-FLAG <TELL %<TRAD " fino a questa posizione:" " to this position:"> CR>)
 			    (T
 			     <SETG SCORE <+ ,SCORE 1>>
 			     <TELL
-"....|
+%<TRAD "....|L'architettura di questa zona si fa complessa, perciò d'ora in poi le descrizioni saranno schemi delle immediate vicinanze, in una griglia 3x3. Qui le pareti sono di roccia, ma di due tipi diversi: arenaria e marmo. Si useranno questi simboli:|" "....|
 The architecture of this region is getting complex, so that further
 descriptions will be diagrams of the immediate vicinity in a 3x3
 grid. The walls here are rock, but of two different types - sandstone
 and marble. The following notations will be used:|
-">
+">>
 			     <FIXED-FONT-ON>
 			     <TELL
-"|
+%<TRAD "|  .. = la tua posizione (centro della griglia)|  MM = parete di marmo|  AA = parete di arenaria|  ?? = ignoto (nascosto dalle pareti)||" "|
   .. = your position (middle of grid)|
   MM = marble wall|
   SS = sandstone wall|
   ?? = unknown (blocked by walls)|
 |
-">
+">>
 			     <FIXED-FONT-OFF>)>
 		      <SETG CPPUSH-FLAG T>
 		      <PUT ,CPTABLE .NXT 0>
@@ -405,15 +405,16 @@ and marble. The following notations will be used:|
 					    <COND (<NOT .SNAP>
 						   <SET SNAP T>
 						   <TELL
-"You hear a soft \"snap\" from behind the wall you were pushing." CR>)>
+%<TRAD "Da dietro la parete che stavi spingendo senti un leggero \"crac\"." "You hear a soft \"snap\" from behind the wall you were pushing."> CR>)>
 					    <SET CNT <- .CNT 1>>)>>)>
 		      <COND (<==? .NNXT 1>
 			     <SETG CPBLOCK-FLAG T>)>
 		      <CPGOTO .NXT>)>)>>
 
-<ROUTINE FIXED-FONT-ON () <PUT 0 8 <BOR <GET 0 8> 2>>>
+"In v5 la larghezza fissa si chiede con HLIGHT 8 (la piantina del puzzle)."
+<ROUTINE FIXED-FONT-ON () %<ITA <HLIGHT 8>> <PUT 0 8 <BOR <GET 0 8> 2>>>
 
-<ROUTINE FIXED-FONT-OFF() <PUT 0 8 <BAND <GET 0 8> -3>>>
+<ROUTINE FIXED-FONT-OFF() %<ITA <HLIGHT 0>> <PUT 0 8 <BAND <GET 0 8> -3>>>
 
 "Flag for blocking of main entrance"
 
@@ -459,20 +460,20 @@ and marble. The following notations will be used:|
 
 <ROUTINE CPDOOR-F ()
 	 <COND (<AND <==? ,HERE ,CP> <NOT <==? ,CPHERE 33>>>
-		<TELL "You can't see any steel door here." CR>)
+		<TELL %<TRAD "Qui non vedi nessuna porta d'acciaio." "You can't see any steel door here."> CR>)
 	       (<VERB? OPEN>
-		<COND (,CP-FLAG <TELL "The steel door has already opened." CR>)
-		      (T <TELL "You can't force it open." CR>)>)
+		<COND (,CP-FLAG <TELL %<TRAD "La porta d'acciaio si è già aperta." "The steel door has already opened."> CR>)
+		      (T <TELL %<TRAD "Non riesci a forzarla." "You can't force it open."> CR>)>)
 	       (<VERB? CLOSE>
 		<COND (,CP-FLAG <TELL
-"There doesn't seem to be any way to close it." CR>)
-		      (T <TELL "Do you think it isn't already?" CR>)>)
+%<TRAD "Non sembra esserci modo di chiuderla." "There doesn't seem to be any way to close it."> CR>)
+		      (T <TELL %<TRAD "Perché, non ti sembra già chiusa?" "Do you think it isn't already?"> CR>)>)
 	       (<VERB? MUNG>
 		<TELL
-"The door is, to a first approximation, indestructible." CR>)
+%<TRAD "La porta è, in prima approssimazione, indistruttibile." "The door is, to a first approximation, indestructible."> CR>)
 	       (<VERB? KNOCK>
 		<TELL
-"Besides a great amount of reverberation, nothing happens." CR>)>>
+%<TRAD "A parte un gran rimbombo, non succede niente." "Besides a great amount of reverberation, nothing happens."> CR>)>>
 
 <ROUTINE CP-ROOM (RARG)
 	<COND (<==? .RARG ,M-ENTER>
@@ -483,8 +484,8 @@ and marble. The following notations will be used:|
 	       <COND (,CPPUSH-FLAG <CPWHERE>)
 		     (T
 		      <TELL
-"You are in a small square room bounded to the north and west with
-marble walls and to the east and south with sandstone walls." CR>)>)>>   
+%<TRAD "Sei in una piccola stanza quadrata, delimitata a nord e a ovest da pareti di marmo e a est e a sud da pareti di arenaria." "You are in a small square room bounded to the north and west with
+marble walls and to the east and south with sandstone walls."> CR>)>)>>   
 
 <ROUTINE CPNS (NUM)
 	 #DECL ((NUM) FIX)
@@ -509,11 +510,11 @@ marble walls and to the east and south with sandstone walls." CR>)>)>>
 	<TELL " ">
 	<CP-CORNER ,MINUS-FIVE .N .E>
 	<TELL "+" CR>
-	<TELL "West  +">			   ;"Middle Row"
+	<TELL %<TRAD "Ovest +" "West  +">>			   ;"Middle Row"
 	<CP-ORTHO .W>
 	<TELL " .. ">
 	<CP-ORTHO .E>
-	<TELL "+  East" CR>
+	<TELL %<TRAD "+  Est" "+  East"> CR>
 	<TELL "      +">			   ;"Bottom Row"
 	<CP-CORNER 5 .S .W>
 	<TELL " ">
@@ -524,24 +525,24 @@ marble walls and to the east and south with sandstone walls." CR>)>)>>
 	<FIXED-FONT-OFF>
 	<COND (<==? ,CPHERE 1>
 	       <TELL
-"In the ceiling above you is a large circular opening." CR>)
+%<TRAD "Nel soffitto sopra di te c'è una grande apertura circolare." "In the ceiling above you is a large circular opening."> CR>)
 	      (<==? ,CPHERE 22>
 	       <TELL
-"The center of the floor here is noticeably depressed." CR>)
+%<TRAD "Qui il centro del pavimento è visibilmente incavato." "The center of the floor here is noticeably depressed."> CR>)
 	      (<==? ,CPHERE 33>
 	       <TELL
-"In the center of the west wall is a steel door which is ">
-	       <COND (,CP-FLAG <TELL "open">)
-		     (T <TELL "closed">)>
+%<TRAD "Al centro della parete ovest c'è una porta d'acciaio, che è " "In the center of the west wall is a steel door which is ">>
+	       <COND (,CP-FLAG <TELL %<TRAD "aperta" "open">>)
+		     (T <TELL %<TRAD "chiusa" "closed">>)>
 	       <TELL
-".
-On one side of the door is a narrow slot." CR>)>
+%<TRAD ".|Su un lato della porta c'è una fessura stretta." ".
+On one side of the door is a narrow slot."> CR>)>
 	<COND (<==? .E -2>
 	       <TELL
-"There is a ladder here, firmly attached to the east wall." CR>)>
+%<TRAD "Qui c'è una scala a pioli, fissata saldamente alla parete est." "There is a ladder here, firmly attached to the east wall."> CR>)>
 	<COND (<==? .W -3>
 	       <TELL
-"There is a ladder here, firmly attached to the west wall." CR>)>>
+%<TRAD "Qui c'è una scala a pioli, fissata saldamente alla parete ovest." "There is a ladder here, firmly attached to the west wall."> CR>)>>
 
 "Show where the eight nearest neighbors are located" 
 
@@ -549,7 +550,7 @@ On one side of the door is a narrow slot." CR>)>
 	#DECL ((CONTENTS) FIX)
 	<COND (<0? .CONTENTS> <TELL "  ">)
 	      (<1? .CONTENTS> <TELL "MM">)
-	      (T <TELL "SS">)>>
+	      (T <TELL %<TRAD "AA" "SS">>)>>
 
 ;"Show an orthogonal neighbor"
 
@@ -563,37 +564,37 @@ On one side of the door is a narrow slot." CR>)>
 			      (T <GET ,CPTABLE .LOCN>)>>>
 	       <TELL "  ">)
 	      (<1? .COL> <TELL "MM">)
-	      (T <TELL "SS">)>>
+	      (T <TELL %<TRAD "AA" "SS">>)>>
 
 <ROUTINE CP-SLOT-FCN ()
 	<COND (<VERB? PUT>
 	       <COND (<G? <GETP ,PRSO ,P?SIZE> 10>
-		      <TELL "It doesn't fit." CR>
+		      <TELL %<TRAD "Non ci entra." "It doesn't fit."> CR>
 		      <RTRUE>)>
 	       <REMOVE ,PRSO>
 	       <COND (<==? ,PRSO ,LORE-BOOK>
 	       	      <SETG CP-FLAG T>
 	              <TELL
-"The book drops into the slot and vanishes. The metal door slides
+%<TRAD "Il libro cade nella fessura e svanisce. La porta di metallo si apre scorrendo e rivela un passaggio a ovest, mentre lampeggia una scritta:|    \"Pedaggio d'uscita del Puzzle Reale pagato|          Oggetto confiscato\"" "The book drops into the slot and vanishes. The metal door slides
 open, revealing a passageway to the west, and a sign flashes:|
     \"Royal Puzzle Exit Fee Paid|
-          Item Confiscated\"" CR>)
+          Item Confiscated\""> CR>)
 		     (<FSET? ,PRSO ,ACTORBIT>
 		      <TELL <PICK-ONE ,YUKS> CR>)
 		     (T
-		      <TELL
+		      %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "svanisce" "svaniscono"> " nella fessura. Un attimo dopo una scritta che non avevi notato lampeggia \"Spazzatura dentro, spazzatura fuori\", e la fessura sputa fuori " THE ,PRSO " (ora atomizzat" FIN ,PRSO ")." CR> '<TELL
 "The item vanishes into the slot. A moment later, a previously
 unseen sign flashes \"Garbage In, Garbage Out\" and spews out
-the " D ,PRSO " (now atomized)." CR>)>)>>
+the " D ,PRSO " (now atomized)." CR>>)>)>>
 	     
 <ROUTINE CPOUT-ROOM (RARG)
 	<COND (<==? .RARG ,M-LOOK>
 	       <TELL
-"You are in a narrow room, lit from above. A flight of steps leads up
-to the north, and a ">
-	       <COND (,CP-FLAG <TELL "passage">)
-		     (T <TELL "metal door">)>
-	       <TELL " leads to the east." CR>)>>
+%<TRAD "Sei in una stanza stretta, illuminata dall'alto. Una rampa di scale sale verso nord; a est c'è " "You are in a narrow room, lit from above. A flight of steps leads up
+to the north, and a ">>
+	       <COND (,CP-FLAG <TELL %<TRAD "un passaggio" "passage">>)
+		     (T <TELL %<TRAD "una porta di metallo" "metal door">>)>
+	       <TELL %<TRAD "." " leads to the east."> CR>)>>
 
 "Old end-game stuff"
 
@@ -622,7 +623,7 @@ to the north, and a ">
 	        <COND (<==? ,MLOC .TORM>
 		       <COND (<0? <MOD ,MDIR 180>>
 			      <TELL
- "There is a wooden wall blocking your way." CR>
+ %<TRAD "Una parete di legno ti sbarra la strada." "There is a wooden wall blocking your way."> CR>
 			      <RFALSE>)
 			     (<MIRIN <>> ,IN-MIRROR)
 			     (T <MIRBLOCK> <RFALSE>)>)
@@ -638,9 +639,9 @@ to the north, and a ">
 	        <SET MD <MOD <+ ,MDIR 180> 360>>)>
 	 <COND (<OR <AND <==? .MD 270> <NOT ,MR1-FLAG>>
 		    <AND <==? .MD 90> <NOT ,MR2-FLAG>>>
-	        <TELL "There is a large broken mirror blocking your way." CR>)
+	        <TELL %<TRAD "Un grande specchio rotto ti sbarra la strada." "There is a large broken mirror blocking your way."> CR>)
 	       (T
-	        <TELL "There is a large mirror blocking your way." CR>)>>
+	        <TELL %<TRAD "Un grande specchio ti sbarra la strada." "There is a large mirror blocking your way."> CR>)>>
 
 <ROUTINE GO-E-W (RM)
 	<COND (<EQUAL? ,PRSO ,P?NE ,P?SE>
@@ -661,19 +662,19 @@ to the north, and a ">
 	 <COND (<==? <+ ,MDIR <COND (.EAST? 0) (T 180)>> 180>
 		<SET M1? T>)>
 	 <COND (.M1? <SET MWIN ,MR1-FLAG>) (T <SET MWIN ,MR2-FLAG>)>
-	 <TELL "You are in a narrow room, whose "
-	       <COND (.EAST? "west") (T "east")>
-	       " wall is a large "
-	       <COND (.MWIN "mirror.")
-		     (T "wooden panel
-which once contained a mirror.")>
+	 <TELL %<TRAD "Sei in una stanza stretta. La parete " "You are in a narrow room, whose ">
+	       <COND (.EAST? %<TRAD "ovest" "west">) (T %<TRAD "est" "east">)>
+	       %<TRAD " è occupata da un grande " " wall is a large ">
+	       <COND (.MWIN %<TRAD "specchio." "mirror.">)
+		     (T %<TRAD "pannello di legno, che un tempo reggeva uno specchio." "wooden panel
+which once contained a mirror.">)>
 	       CR>
 	 <COND (<AND .M1? ,MIRROR-OPEN-FLAG>
 		<TELL <COND (.MWIN
-"The mirror is mounted on a panel which has been opened outward.")
-			    (T "The panel has been opened outward.")>
+%<TRAD "Lo specchio è montato su un pannello che è stato aperto verso l'esterno." "The mirror is mounted on a panel which has been opened outward.">)
+			    (T %<TRAD "Il pannello è stato aperto verso l'esterno." "The panel has been opened outward.">)>
 		      CR>)>
-	 <TELL "The opposite wall is solid rock." CR>>
+	 <TELL %<TRAD "La parete opposta è di roccia compatta." "The opposite wall is solid rock."> CR>>
 
 <GLOBAL GUARDIANS-SEEN <>>
 
@@ -681,67 +682,67 @@ which once contained a mirror.")>
 	 <COND (<==? .RARG ,M-LOOK>
 	        <EWTELL ,HERE>
 	        <SETG GUARDIANS-SEEN T>
-		<TELL "Somewhat to the south" ,GUARDSTR CR>)>>
+		<TELL %<TRAD "Un po' più a sud" "Somewhat to the south"> ,GUARDSTR CR>)>>
 
 <ROUTINE MRCEW ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-LOOK>
 	        <EWTELL ,HERE>
 	        <SETG GUARDIANS-SEEN T>
-		<TELL "Somewhat to the north" ,GUARDSTR CR>)>>
+		<TELL %<TRAD "Un po' più a nord" "Somewhat to the north"> ,GUARDSTR CR>)>>
 
 <ROUTINE MRBEW ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-LOOK>
 	        <EWTELL ,HERE>
-	        <TELL "To the north and south are large hallways." CR>)>>
+	        <TELL %<TRAD "A nord e a sud ci sono dei grandi corridoi." "To the north and south are large hallways."> CR>)>>
 
 <ROUTINE MRAEW ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-LOOK>
 	        <EWTELL ,HERE>
-	        <TELL "To the north is a large hallway." CR>)>>
+	        <TELL %<TRAD "A nord c'è un grande corridoio." "To the north is a large hallway."> CR>)>>
 
 <GLOBAL GUARDSTR
-", identical stone statues face each other from
+%<TRAD ", statue di pietra identiche si fronteggiano dai piedistalli ai due lati del corridoio. Le statue rappresentano i Guardiani di Zork, un ordine militare di antico lignaggio. Sono raffigurati come guerrieri in armatura pesante che stringono mazze formidabili." ", identical stone statues face each other from
 pedestals on opposite sides of the corridor. The statues represent
 Guardians of Zork, a military order of ancient lineage. They are
-portrayed as heavily armored warriors clasping formidable bludgeons.">
+portrayed as heavily armored warriors clasping formidable bludgeons.">>
 
 <ROUTINE LOOK-TO (RMN RMS "AUX" (NORTH? <>) (NTELL <>) (STELL <>)
 		  		MIR? (M1? <>) DIR)
 	 <COND (<NOT <EQUAL? ,HERE ,MREYE ,FRONT-DOOR>>
 		<TELL
-"This is a part of the long hallway. The east and west walls are
+%<TRAD "Questa è una parte del lungo corridoio. Le pareti est e ovest sono di pietra squadrata. Al centro del corridoio c'è un basso canale di pietra. Al centro della stanza il canale si allarga in un grande foro, intorno al quale è incisa una rosa dei venti." "This is a part of the long hallway. The east and west walls are
 dressed stone. In the center of the hall is a shallow stone channel.
 In the center of the room the channel widens into a large hole around
-which is engraved a compass rose." CR>)>
+which is engraved a compass rose."> CR>)>
 	 <COND (<==? ,HERE ,MRG>
 		<SETG GUARDIANS-SEEN T>
 		<TELL
-"On either side of you are identical stone statues holding bludgeons. They
-appear ready to strike, though, for the moment, they remain impassive." CR>)
+%<TRAD "Ai tuoi lati ci sono statue di pietra identiche, armate di mazze. Sembrano pronte a colpire, ma per il momento restano impassibili." "On either side of you are identical stone statues holding bludgeons. They
+appear ready to strike, though, for the moment, they remain impassive."> CR>)
 	       (<==? ,HERE ,MRC>
 	        <SETG GUARDIANS-SEEN T>
-		<TELL "Somewhat to the north" ,GUARDSTR CR>
+		<TELL %<TRAD "Un po' più a nord" "Somewhat to the north"> ,GUARDSTR CR>
 		<SET NTELL T>)
 	       (<==? ,HERE ,FRONT-DOOR>
 		<TELL
-"You are in a north-south hallway which ends, to the north, at a large wooden
-door." CR>
+%<TRAD "Sei in un corridoio nord-sud che finisce, a nord, davanti a una grande porta di legno." "You are in a north-south hallway which ends, to the north, at a large wooden
+door."> CR>
 		<SET NTELL T>)
 	       (<==? ,HERE ,MRD>
 	        <SETG GUARDIANS-SEEN T>
-		<TELL "Somewhat to the south" ,GUARDSTR CR>
+		<TELL %<TRAD "Un po' più a sud" "Somewhat to the south"> ,GUARDSTR CR>
 		<SET STELL T>)
 	       (<==? ,HERE ,MRA>
-		<TELL "The hallway continues to the south." CR>
+		<TELL %<TRAD "Il corridoio prosegue verso sud." "The hallway continues to the south."> CR>
 		<SET STELL T>)>
 	 <COND (<EQUAL? ,MLOC .RMN .RMS>
 	        <COND (<==? ,MLOC .RMN>
 		       <SET NORTH? T>
 		       <SET NTELL T>
-		       <SET DIR "nor">)
+		       <SET DIR %<TRAD "nord" "nor">>)
 		      (T
 		       <SET STELL T>
-		       <SET DIR "sou">)>
+		       <SET DIR %<TRAD "sud" "sou">>)>
 	        <SET MIR?
 		    <COND (<AND .NORTH? <G? ,MDIR 180> <L? ,MDIR 359>>
 			   <SET M1? T>
@@ -751,28 +752,28 @@ door." CR>
 			   ,MR1-FLAG)
 			  (T ,MR2-FLAG)>>
 	        <COND (<0? <MOD ,MDIR 180>>
-		       <TELL "The "
+		       <TELL %<TRAD "Il lato " "The ">
 			     .DIR
-"th side of the room is divided by a wooden wall into small
-hallways to the ">
-		       <TELL .DIR "theast and ">
-		       <TELL .DIR "thwest." CR>)
+%<TRAD " della stanza è diviso da una parete di legno, che lascia due piccoli corridoi a " "th side of the room is divided by a wooden wall into small
+hallways to the ">>
+		       <TELL .DIR %<TRAD "-est e a " "theast and ">>
+		       <TELL .DIR %<TRAD "-ovest." "thwest."> CR>)
 		      (T
-		       <TELL <COND (.MIR? "A large mirror fills the ")
-				   (T "A large panel fills the ")>
+		       <TELL <COND (.MIR? %<TRAD "Un grande specchio occupa il lato " "A large mirror fills the ">)
+				   (T %<TRAD "Un grande pannello occupa il lato " "A large panel fills the ">)>
 			     .DIR
-			     "th side of the hallway." CR>
+			     %<TRAD " del corridoio." "th side of the hallway."> CR>
 		       <COND (<AND .M1? ,MIRROR-OPEN-FLAG>
 			      <TELL <COND (.MIR?
-"The mirror is mounted on a panel which has been opened outward.")
+%<TRAD "Lo specchio è montato su un pannello che è stato aperto verso l'esterno." "The mirror is mounted on a panel which has been opened outward.">)
 					  (T
-"The panel has been opened outward.")> CR>)>)>)>
+%<TRAD "Il pannello è stato aperto verso l'esterno." "The panel has been opened outward.">)> CR>)>)>)>
 	 <COND (<AND <NOT .NTELL> <NOT .STELL>>
-		<TELL "The corridor continues north and south." CR>)
+		<TELL %<TRAD "Il corridoio prosegue verso nord e verso sud." "The corridor continues north and south."> CR>)
 	       (<NOT .NTELL>
-		<TELL "The corridor continues north." CR>)
+		<TELL %<TRAD "Il corridoio prosegue verso nord." "The corridor continues north."> CR>)
 	       (<NOT .STELL>
-		<TELL "The corridor continues south." CR>)>
+		<TELL %<TRAD "Il corridoio prosegue verso sud." "The corridor continues south."> CR>)>
 	 <RTRUE>>
 
 <ROUTINE MRDF ("OPTIONAL" (RARG <>))
@@ -798,38 +799,38 @@ hallways to the ">
 		      (T
 		       <EWTELL ,HERE>
 		       <TELL
-"To the east and west are the Guardians of Zork, in perfect symmetry.
-From here, it's hard to tell which of the two is a reflection!" CR>)>)
+%<TRAD "A est e a ovest ci sono i Guardiani di Zork, in perfetta simmetria. Da qui è difficile dire quale dei due sia un riflesso!" "To the east and west are the Guardians of Zork, in perfect symmetry.
+From here, it's hard to tell which of the two is a reflection!"> CR>)>)
 	       (<AND <==? .RARG ,M-ENTER> <NOT ,INVIS>>
 	        <JIGS-UP
-"The Guardians awake, and in perfect unison, pulverize you with
-their bludgeons. Satisfied, they resume their posts.">)
+%<TRAD "I Guardiani si destano e, all'unisono, ti polverizzano con le loro mazze. Soddisfatti, tornano ai loro posti." "The Guardians awake, and in perfect unison, pulverize you with
+their bludgeons. Satisfied, they resume their posts.">>)
 	       (<NOT <==? .RARG ,M-END>> <RFALSE>)
 	       (<VERB? EXAMINE>
 		<COND (<==? ,HERE ,IN-MIRROR>
-		       <TELL "You can't see them from here." CR>)
+		       <TELL %<TRAD "Da qui non li vedi." "You can't see them from here."> CR>)
 		      (T <TELL
-"The Guardians are quite impressive. I wouldn't get in their way if
-I were you!" CR>)>)
+%<TRAD "I Guardiani fanno una certa impressione. Se fossi in te non li intralcerei!" "The Guardians are quite impressive. I wouldn't get in their way if
+I were you!"> CR>)>)
 	       (<AND <VERB? THROW> <==? ,PRSI ,GUARDIAN>>
 		<COND (<EQUAL? ,PRSO ,ME>
-		       <TELL "You step">)
+		       <TELL %<TRAD "Ti metti" "You step">>)
 		      (T
-		       <TELL "The " D ,PRSO " falls">
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "cade" "cadono">> '<TELL "The " D ,PRSO " falls">>
 		       <REMOVE ,PRSO>)>
 		<TELL
-" in front of the Guardians, who ">
+%<TRAD " davanti ai Guardiani, che " " in front of the Guardians, who ">>
 		<COND (<EQUAL? ,PRSO ,ME>
-		       <TELL "decimate you">)
-		      (T <TELL "destroy it">)>
-		<TELL " in perfect
-unison. Satisfied, they resume their posts." CR>)
+		       <TELL %<TRAD "ti fanno a pezzi" "decimate you">>)
+		      (T %<TRAD '<TELL "l" FIN ,PRSO " distruggono"> '<TELL "destroy it">>)>
+		<TELL %<TRAD " all'unisono. Soddisfatti, tornano ai loro posti." " in perfect
+unison. Satisfied, they resume their posts."> CR>)
 	       (<VERB? ATTACK>
 	        <TELL
-"You aren't close enough, and even if you were, the fight
-would be a bit one-sided." CR>)
+%<TRAD "Non sei abbastanza vicino, e anche se lo fossi lo scontro sarebbe un po' impari." "You aren't close enough, and even if you were, the fight
+would be a bit one-sided."> CR>)
 	       (<VERB? HELLO>
-	        <TELL "The statues are impassive." CR>)>>
+	        <TELL %<TRAD "Le statue restano impassibili." "The statues are impassive."> CR>)>>
 
 <ROUTINE MIRROR-DIR? (DIR RM "AUX" TBL)
          <SET TBL <COND (<==? .DIR ,P?NORTH> ,R-NORTHS) (T ,R-SOUTHS)>>
@@ -850,8 +851,8 @@ would be a bit one-sided." CR>)
 		     <OR <MIRROR-DIR? ,P?NORTH ,HERE>
 			 <MIRROR-DIR? ,P?SOUTH ,HERE>>>
 		<COND (<VERB? PUSH>
-		       <TELL "The structure won't budge." CR>)>)
-	       (T <TELL "You can't see any wooden wall here." CR>)>>
+		       <TELL %<TRAD "La struttura non si muove." "The structure won't budge."> CR>)>)
+	       (T <TELL %<TRAD "Qui non vedi nessuna parete di legno." "You can't see any wooden wall here."> CR>)>>
 
 <ROUTINE MIRROR-HERE? (RM "AUX" TMP)
 	 <COND (<OR <EQUAL? ,HERE ,MRAE ,MRAW ,MRBE>
@@ -871,69 +872,69 @@ would be a bit one-sided." CR>)
 
 <ROUTINE MIRROR-FUNCTION ("AUX" MIRROR)
  	 <COND (<NOT <SET MIRROR <MIRROR-HERE? ,HERE>>>
-	        <TELL "You can't see any mirror here." CR>)
+	        <TELL %<TRAD "Qui non vedi nessuno specchio." "You can't see any mirror here."> CR>)
 	       (<VERB? OPEN MOVE>
 	        <TELL
-"You don't see a way to open the mirror here." CR>)
+%<TRAD "Qui non vedi modo di aprire lo specchio." "You don't see a way to open the mirror here."> CR>)
 	       (<VERB? LOOK-INSIDE>
 	        <COND (<OR <AND <==? .MIRROR 1> ,MR1-FLAG> ,MR2-FLAG>
 		       <COND (,INVIS
 			      <TELL
-"Amazingly, you have no reflection!" CR>)
+%<TRAD "Incredibile: non hai alcun riflesso!" "Amazingly, you have no reflection!"> CR>)
 			     (T
 			      <TELL
-"A disheveled adventurer stares back at you." CR>)>)
+%<TRAD "Un avventuriero scarmigliato ricambia il tuo sguardo." "A disheveled adventurer stares back at you."> CR>)>)
 		      (T
 		       <TELL
-"You have destroyed the mirror, or have you forgotten?" CR>)>)
+%<TRAD "Lo specchio l'hai distrutto, o te ne sei dimenticato?" "You have destroyed the mirror, or have you forgotten?"> CR>)>)
 	       (<VERB? MUNG>
 	        <COND (<1? .MIRROR>
 		       <COND (,MR1-FLAG
 			      <SETG MR1-FLAG <>>
 			      <TELL
-"The mirror breaks, revealing a wooden panel behind it. The glistening
-fragments of mirror quietly sparkle into nonexistance." CR>)
-			     (T <TELL "The mirror has already been broken."
+%<TRAD "Lo specchio si rompe e rivela un pannello di legno. I frammenti scintillanti dello specchio luccicano in silenzio, fino a svanire nel nulla." "The mirror breaks, revealing a wooden panel behind it. The glistening
+fragments of mirror quietly sparkle into nonexistance."> CR>)
+			     (T <TELL %<TRAD "Lo specchio è già rotto." "The mirror has already been broken.">
 				      CR>)>)
 		      (,MR2-FLAG
 		       <SETG MR2-FLAG <>>
 		       <TELL
-"The mirror breaks, revealing a wooden panel behind it. The glistening
-fragments of mirror quietly sparkle into nonexistance." CR>)
-		      (T <TELL "The mirror has already been broken." CR>)>)
+%<TRAD "Lo specchio si rompe e rivela un pannello di legno. I frammenti scintillanti dello specchio luccicano in silenzio, fino a svanire nel nulla." "The mirror breaks, revealing a wooden panel behind it. The glistening
+fragments of mirror quietly sparkle into nonexistance."> CR>)
+		      (T <TELL %<TRAD "Lo specchio è già rotto." "The mirror has already been broken."> CR>)>)
 	       (<OR <AND <==? .MIRROR 1> <NOT ,MR1-FLAG>> <NOT ,MR2-FLAG>>
 	        <TELL
-"There's no mirror left." CR>)
+%<TRAD "Dello specchio non è rimasto niente." "There's no mirror left."> CR>)
 	       (<VERB? PUSH>
 	        <TELL <COND (<==? .MIRROR 1>
-"The mirror is mounted on a wooden panel which moves slightly inward
-as you push, and back out when you let go. It feels fragile.")
+%<TRAD "Lo specchio è montato su un pannello di legno, che quando spingi rientra leggermente e quando lo lasci torna indietro. Al tatto sembra fragile." "The mirror is mounted on a wooden panel which moves slightly inward
+as you push, and back out when you let go. It feels fragile.">)
 			    (T
-"The mirror is unyielding, but seems fragile.")> CR>)>>
+%<TRAD "Lo specchio non cede, ma sembra fragile." "The mirror is unyielding, but seems fragile.">)> CR>)>>
 
 <ROUTINE PANEL-FUNCTION ("AUX" MIRROR)
  	 <COND (<NOT <SET MIRROR <MIRROR-HERE? ,HERE>>>
-	        <TELL "You can't see any panel here." CR>)
+	        <TELL %<TRAD "Qui non vedi nessun pannello." "You can't see any panel here."> CR>)
 	       (<VERB? OPEN MOVE>
-	        <TELL "You don't see a way to open the panel here." CR>)
+	        <TELL %<TRAD "Qui non vedi modo di aprire il pannello." "You don't see a way to open the panel here."> CR>)
 	       (<VERB? MUNG>
 	        <COND (<==? .MIRROR 1>
 		       <COND (,MR1-FLAG
 			      <TELL ,MIRROR-FIRST CR>)
 			     (T <TELL
-"The panel is not that easily destroyed." CR>)>)
+%<TRAD "Il pannello non si distrugge così facilmente." "The panel is not that easily destroyed."> CR>)>)
 		      (,MR2-FLAG
 		       <TELL ,MIRROR-FIRST CR>)
-		      (T <TELL "The panel is not that easily destroyed." CR>)>)
+		      (T <TELL %<TRAD "Il pannello non si distrugge così facilmente." "The panel is not that easily destroyed."> CR>)>)
 	       (<VERB? PUSH>
 	        <TELL <COND (<==? .MIRROR 1>
-"The wooden panel moves slightly inward as you push, and back out
-when you let go.")
+%<TRAD "Il pannello di legno rientra leggermente quando spingi, e torna indietro quando lo lasci." "The wooden panel moves slightly inward as you push, and back out
+when you let go.">)
 			    (T
-"The panel is unyielding.")> CR>)>>
+%<TRAD "Il pannello non cede." "The panel is unyielding.">)> CR>)>>
 
 <GLOBAL MIRROR-FIRST
-"To break the panel you would have to break the mirror first.">
+%<TRAD "Per rompere il pannello dovresti prima rompere lo specchio." "To break the panel you would have to break the mirror first.">>
 
 <GLOBAL DIRVEC <LTABLE P?NORTH 0 P?NE 45 P?EAST 90 P?SE 135
 		       P?SOUTH 180 P?SW 225 P?WEST 270 P?NW 315>>
@@ -948,24 +949,24 @@ when you let go.")
 			      <MIREW>)
 			     (T <MIRNS <L? ,MDIR 180> T>)>)
 		      (T
-		       <TELL "There's a wall there." CR>
+		       <TELL %<TRAD "Lì c'è una parete." "There's a wall there."> CR>
 		       <RFALSE>)>)
 	       (,WOOD-OPEN-FLAG
 	        <COND (<OR <==? .DIR 1>
 			   <==? <MOD <+ ,MDIR 180> 360> .DIR>>
 		       <COND (<0? ,MDIR> <SET RM <>>) (T <SET RM T>)>
 		       <COND (<SET RM <MIRNS .RM T>>
-		              <TELL "As you leave, the door swings shut." CR>
+		              <TELL %<TRAD "Mentre esci, la porta si richiude." "As you leave, the door swings shut."> CR>
 			      <SETG WOOD-OPEN-FLAG <>>
 			      .RM)
 			     (T
-			      <TELL "You can't go that way." CR>
+			      <TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR>
 			      <RFALSE>)>)
 		      (T
-		       <TELL "You would hit one of the panels." CR>
+		       <TELL %<TRAD "Sbatteresti contro uno dei pannelli." "You would hit one of the panels."> CR>
 		       <RFALSE>)>)
 	       (T
-		<TELL "You are inside a closed box!" CR>
+		<TELL %<TRAD "Sei dentro una scatola chiusa!" "You are inside a closed box!"> CR>
 		<RFALSE>)>>
 
 "MIRNS -- returns room in a given direction from the mirror (north or
@@ -981,7 +982,7 @@ are exiting, not moving the mirror, so don't worry about ends."
 	 <COND (<SET T <GETPT ,MLOC <COND (.NORTH? ,P?NORTH)
 					  (T ,P?SOUTH)>>>
 		<COND (<==? <SET S <PTSIZE .T>> ,UEXIT>
-		       <GETB .T 0>)
+		       <GET/B .T ,REXIT>)
 		      (.NORTH?
 		       <LKP ,MLOC ,R-NORTHS>)
 		      (T
@@ -997,10 +998,10 @@ are exiting, not moving the mirror, so don't worry about ends."
 	       (<NOT .VRB> <RFALSE>)
 	       (<==? <MIRROR-HERE? ,HERE> 1>
 	        <COND (<AND <NOT ,MIRROR-OPENED> ,MR1-FLAG>
-		       <TELL "A mirror blocks your way." CR>
+		       <TELL %<TRAD "Uno specchio ti sbarra la strada." "A mirror blocks your way."> CR>
 		       <RFALSE>)
-		      (T <TELL "The panel is closed." CR> <RFALSE>)>)
-	       (T <TELL "The structure blocks your way." CR> <RFALSE>)>>
+		      (T <TELL %<TRAD "Il pannello è chiuso." "The panel is closed."> CR> <RFALSE>)>)
+	       (T <TELL %<TRAD "La struttura ti sbarra la strada." "The structure blocks your way."> CR> <RFALSE>)>>
 
 <ROUTINE MREYE-ROOM ("OPTIONAL" (RARG <>) "AUX" O)
          <COND (<AND <==? .RARG ,M-BEG>
@@ -1008,17 +1009,17 @@ are exiting, not moving the mirror, so don't worry about ends."
 		     <IN? ,PRSO ,WINNER>
 		     <NOT <BEAM-STOPPED?>>>
 		<MOVE ,PRSO ,HERE>
-		<TELL
+		%<TRAD '<TELL "Lasci " THE ,PRSO " proprio nel punto giusto per interrompere il raggio di luce." CR> '<TELL
 "You conveniently drop the " D ,PRSO " in position to block the
-beam of light." CR>)
+beam of light." CR>>)
 	       (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are in the middle of a long north-south corridor whose walls are
+%<TRAD "Sei a metà di un lungo corridoio nord-sud dalle pareti di pietra levigata. All'estremità nord uno stretto raggio di luce rossa attraversa la stanza, a pochi centimetri dal pavimento." "You are in the middle of a long north-south corridor whose walls are
 polished stone. A narrow red beam of light crosses the room at the north
-end, inches above the floor." CR>
+end, inches above the floor."> CR>
 	        <COND (<SET O <BEAM-STOPPED?>>
-		       <TELL
-"The beam is blocked by a " D .O " lying on the floor." CR>)>
+		       %<TRAD '<TELL "Il raggio è interrotto da " A .O ", a terra." CR> '<TELL
+"The beam is blocked by a " D .O " lying on the floor." CR>>)>
 		<LOOK-TO ,MRA <>>)>>
 
 <ROUTINE BEAM-STOPPED? ("AUX" N)
@@ -1036,20 +1037,20 @@ end, inches above the floor." CR>
 <ROUTINE BEAM-FUNCTION ("AUX" PRO PRI)
 	 <COND (<VERB? LEAP>
 		<TELL
-"You jump over the beam and into the hallway." CR>
+%<TRAD "Salti oltre il raggio ed entri nel corridoio." "You jump over the beam and into the hallway."> CR>
 		<GOTO ,MRA>
 		<RTRUE>)
 	       (<VERB? FOLLOW>
 		<TELL 
-"It simply crosses the northern end of the room, so there's nowhere to
-follow it." CR>)
+%<TRAD "Attraversa semplicemente l'estremità nord della stanza, quindi non c'è un posto dove seguirlo." "It simply crosses the northern end of the room, so there's nowhere to
+follow it."> CR>)
 	       (<VERB? EXAMINE>
 		<TELL
-"The red beam of light crosses the north end of the room only an inch or so
-above the floor.">
+%<TRAD "Il raggio di luce rossa attraversa l'estremità nord della stanza, a pochi centimetri appena dal pavimento." "The red beam of light crosses the north end of the room only an inch or so
+above the floor.">>
 		<COND (<BEAM-STOPPED?>
-		       <TELL " The beam is broken by a " D ,BEAM-BREAKER
-			     " lying on the ground.">)>
+		       %<TRAD '<TELL " Il raggio è interrotto da " A ,BEAM-BREAKER ", a terra."> '<TELL " The beam is broken by a " D ,BEAM-BREAKER
+			     " lying on the ground.">>)>
 		<CRLF>)
 	       (<VERB? PUT MUNG>
 	        <COND (<VERB? PUT>
@@ -1062,44 +1063,44 @@ above the floor.">
 		      (<IN? .PRI ,WINNER>
 		       <MOVE .PRI ,HERE>
 		       <SETG BEAM-BREAKER .PRI>
-		       <TELL
-"The beam is now interrupted by a " D .PRI " lying on the floor." CR>)
+		       %<TRAD '<TELL "Ora il raggio è interrotto da " A .PRI ", a terra." CR> '<TELL
+"The beam is now interrupted by a " D .PRI " lying on the floor." CR>>)
 		      (<IN? .PRI ,HERE>
-		       <TELL
-"The " D .PRI " already breaks the beam." CR>)
+		       %<TRAD '<TELL CTHE .PRI " già " <SP .PRI "interrompe" "interrompono"> " il raggio." CR> '<TELL
+"The " D .PRI " already breaks the beam." CR>>)
 		      (<==? .PRI ,HANDS>
 		       <TELL
-"The beam is broken briefly as it passes through." CR>)
-		      (T <TELL
-"You're not holding the " D .PRI "." CR>)>)
+%<TRAD "Il raggio si interrompe per un attimo mentre lo attraversi." "The beam is broken briefly as it passes through."> CR>)
+		      (T %<TRAD '<TELL "Non hai " THE .PRI " con te." CR> '<TELL
+"You're not holding the " D .PRI "." CR>>)>)
 	       (<AND <VERB? TAKE> <==? ,PRSO ,BEAM>>
 	        <TELL
-"No doubt you have a bottle of moonbeams as well." CR>)>>
+%<TRAD "Scommetto che hai anche una bottiglia di raggi di luna." "No doubt you have a bottle of moonbeams as well."> CR>)>>
 
 <GLOBAL MIRROR-OPENED <>>
 
 <ROUTINE MRSWITCH ()
 	 <COND (<VERB? PUSH>
 	        <COND (,MRSWPUSH-FLAG
-		       <TELL "Click." CR>)
+		       <TELL %<TRAD "Clic." "Click."> CR>)
 		      (T
 		       <COND (<BEAM-STOPPED?>
-			      <TELL "Click. Snap!" CR>
+			      <TELL %<TRAD "Clic. Clac!" "Click. Snap!"> CR>
 			      <ENABLE <QUEUE I-MRINT 7>>
 			      <SETG MRSWPUSH-FLAG T>
 			      <SETG MIRROR-OPEN-FLAG T>
 			      <SETG MIRROR-OPENED T>
 			      <FCLEAR ,MRA ,TOUCHBIT>)
-			     (T <TELL "Click." CR>)>)>)>>
+			     (T <TELL %<TRAD "Clic." "Click."> CR>)>)>)>>
 
 <ROUTINE I-MRINT ()
 	 <SETG MRSWPUSH-FLAG <>>
 	 <SETG MIRROR-OPEN-FLAG <>>
 	 <COND (<OR <==? <MIRROR-HERE? ,HERE> 1>
 		    <==? ,HERE ,IN-MIRROR>>
-		<TELL "The mirror quietly swings shut." CR>)
+		<TELL %<TRAD "Lo specchio si richiude silenziosamente." "The mirror quietly swings shut."> CR>)
 	       (<==? ,HERE ,MR-ANTE>
-		<TELL "The button pops back to its original position." CR>)>>
+		<TELL %<TRAD "Il pulsante scatta di nuovo in fuori." "The button pops back to its original position."> CR>)>>
 
 <GLOBAL MDIR 270>
 
@@ -1112,7 +1113,7 @@ above the floor.">
 <ROUTINE MAGIC-MIRROR ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are inside a rectangular box of wood whose structure is rather
+%<TRAD "Sei dentro una scatola rettangolare di legno dalla struttura piuttosto complicata. I quattro lati e il tetto sono chiusi, il pavimento è aperto.||Guardando il lato opposto all'entrata, a sinistra e a destra hai due pareti corte di legno intagliato e lucidato: il pannello di sinistra è di mogano, quello di destra di pino. La parete che hai di fronte è rossa nella metà sinistra e nera nella destra. Dal lato dell'entrata, la parete è bianca di fronte alla parte rossa e gialla di fronte a quella nera. Le pareti dipinte sono lunghe almeno il doppio di quelle non dipinte. Il soffitto è dipinto di azzurro.||Nel pavimento c'è un canale di pietra largo una quindicina di centimetri e profondo una trentina, orientato in direzione nord-sud. Esattamente al centro della stanza il canale si allarga in una cavità circolare di una sessantina di centimetri. Nella pietra, tutt'intorno, è incisa una rosa dei venti.||Da una parete corta all'altra, all'altezza della vita, corre una barra di legno, intagliata e forata con cura. La barra ha due fori: il primo al centro (e quindi al centro della stanza), il secondo all'estremità sinistra della stanza (guardando il lato opposto all'entrata). In ogni foro passa un palo di legno.||Il palo all'estremità sinistra della barra è corto: sporge di una trentina di centimetri sopra la barra e finisce con un'impugnatura. Il palo " "You are inside a rectangular box of wood whose structure is rather
 complicated. Four sides and the roof are filled in, and the floor is
 open.|
 |
@@ -1138,44 +1139,44 @@ the center of the room). The second is at the left end of the room
 pole.|
 |
 The pole at the left end of the bar is short, extending about a foot
-above the bar, and ends in a hand grip. The pole ">
+above the bar, and ends in a hand grip. The pole ">>
 	        <COND (<AND <==? ,MLOC ,MRB> <==? ,MDIR 270>>
 		       <COND (<NOT <0? ,POLEUP-FLAG>>
 			      <TELL
-"has been lifted out
+%<TRAD "è stato sollevato da un buco scavato nel pavimento di pietra. A quanto pare c'è abbastanza attrito da impedirgli di ricadere giù." "has been lifted out
 of a hole carved in the stone floor. There is evidently enough
-friction to keep the pole from dropping back down.">)
+friction to keep the pole from dropping back down.">>)
 			     (T
-			      <TELL "has been dropped
-into a hole carved in the stone floor.">)>)
+			      <TELL %<TRAD "è stato calato in un buco scavato nel pavimento di pietra." "has been dropped
+into a hole carved in the stone floor.">>)>)
 		      (<EQUAL? ,MDIR 0 180>
 		       <COND (<NOT <0? ,POLEUP-FLAG>>
-			      <TELL "is positioned above
-the stone channel in the floor.">)
+			      <TELL %<TRAD "si trova sopra il canale di pietra nel pavimento." "is positioned above
+the stone channel in the floor.">>)
 			     (T
-			      <TELL "has been dropped
-into the stone channel incised in the floor.">)>)
+			      <TELL %<TRAD "è stato calato nel canale di pietra scavato nel pavimento." "has been dropped
+into the stone channel incised in the floor.">>)>)
 		      (T
-		       <TELL "is resting on the
-stone floor.">)>
+		       <TELL %<TRAD "poggia sul pavimento di pietra." "is resting on the
+stone floor.">>)>
 	       <TELL
-"|
+%<TRAD "||Il palo lungo al centro della barra scende dal soffitto, passa per la barra e arriva alla zona circolare del canale di pietra. L'estremità inferiore ha una barra a T lunga un po' meno di sessanta centimetri, su cui è incisa una freccia. La freccia e la barra a T puntano a " "|
 |
 The long pole at the center of the bar extends from the ceiling
 through the bar to the circular area in the stone channel. This
 bottom end of the pole has a T-bar a bit less than two feet long
 attached to it, and on the T-bar is carved an arrow. The arrow and
-T-bar are pointing "
+T-bar are pointing ">
 		     <GET ,LONGDIRS </ ,MDIR 45>>
 		     ".">
 	       <COND (,WOOD-OPEN-FLAG
 		      <TELL
-"|
-The pine panel has been opened outward.">)>
+%<TRAD "|Il pannello di pino è stato aperto verso l'esterno." "|
+The pine panel has been opened outward.">>)>
 	       <CRLF>)>>
 
-<GLOBAL LONGDIRS <TABLE "north" "northeast" "east" "southeast"
-			"south" "southwest" "west" "northwest">>
+<GLOBAL LONGDIRS <TABLE %<TRAD "nord" "north"> %<TRAD "nord-est" "northeast"> %<TRAD "est" "east"> %<TRAD "sud-est" "southeast">
+			%<TRAD "sud" "south"> %<TRAD "sud-ovest" "southwest"> %<TRAD "ovest" "west"> %<TRAD "nord-ovest" "northwest">>>
 
 ;"MOVEMENT"
 
@@ -1185,52 +1186,52 @@ The pine panel has been opened outward.">)>
 		       <COND (<==? ,MLOC ,MRG>
 			      <COND (,GUARDIANS-SEEN
 				     <JIGS-UP
-"The Guardians awake, and in perfect unison, utterly destroy you with
-their stone bludgeons. Satisfied, they resume their posts.">
+%<TRAD "I Guardiani si destano e, all'unisono, ti annientano con le loro mazze di pietra. Soddisfatti, tornano ai loro posti." "The Guardians awake, and in perfect unison, utterly destroy you with
+their stone bludgeons. Satisfied, they resume their posts.">>
 				     <RTRUE>)
 				    (T
 				     <JIGS-UP
-"All at once, two immense stone bludgeons come through the top of the
-structure, crushing you.">
+%<TRAD "Di colpo due immense mazze di pietra sfondano il tetto della struttura e ti schiacciano." "All at once, two immense stone bludgeons come through the top of the
+structure, crushing you.">>
 				     <RTRUE>)>)>
 		       <COND (<EQUAL? ,PRSO ,RED-PANEL ,YELLOW-PANEL>
 			      <SET MD <MOD <+ ,MDIR 45> 360>>
-			      <TELL "The structure rotates clockwise." CR>)
+			      <TELL %<TRAD "La struttura ruota in senso orario." "The structure rotates clockwise."> CR>)
 			     (T
 			      <SET MD <MOD <+ ,MDIR 315> 360>>
 			      <TELL
-"The structure rotates counterclockwise." CR>)>
-		       <TELL "The arrow on the compass rose now indicates "
+%<TRAD "La struttura ruota in senso antiorario." "The structure rotates counterclockwise."> CR>)>
+		       <TELL %<TRAD "Ora la freccia sulla rosa dei venti indica " "The arrow on the compass rose now indicates ">
 			     <GET ,LONGDIRS </ .MD 45>>
 			     "." CR>
 		       <COND (,WOOD-OPEN-FLAG
 			      <SETG WOOD-OPEN-FLAG <>>
-			      <TELL "The pine wall closes quietly." CR>)>
+			      <TELL %<TRAD "La parete di pino si chiude silenziosamente." "The pine wall closes quietly."> CR>)>
 		       <SETG MDIR .MD>
 		       <RTRUE>)
 		      (<0? <MOD ,MDIR 180>>
 		       <TELL
- "The short pole prevents the structure from rotating." CR>)
+ %<TRAD "Il palo corto impedisce alla struttura di ruotare." "The short pole prevents the structure from rotating."> CR>)
 		      (T
 		       <TELL
- "The structure shakes slightly but doesn't move." CR>)>)>>
+ %<TRAD "La struttura trema leggermente, ma non si muove." "The structure shakes slightly but doesn't move."> CR>)>)>>
 
 <ROUTINE MENDS ("AUX" RM)
-	 <COND (<VERB? CLOSE> <TELL "You can't do that to the panel." CR>)
+	 <COND (<VERB? CLOSE> <TELL %<TRAD "Con il pannello non puoi farlo." "You can't do that to the panel."> CR>)
 	       (<OR <VERB? PUSH>
 		    <AND <VERB? OPEN> <==? ,PRSO ,PINE-PANEL>>>
 	        <COND (<NOT <0? <MOD ,MDIR 180>>>
 		       <TELL
-"The structure rocks back and forth slightly but doesn't move." CR>)
+%<TRAD "La struttura oscilla leggermente avanti e indietro, ma non si muove." "The structure rocks back and forth slightly but doesn't move."> CR>)
 		      (<==? ,PRSO ,MAHOGANY-PANEL>
 		       <COND (<SET RM <MIRNS <L? ,MDIR 180>>>
 			      <MIRMOVE <0? ,MDIR> .RM>)
 			     (T
 			      <TELL
-"The structure has reached the end of the stone channel and won't
-budge." CR>)>)
+%<TRAD "La struttura è arrivata in fondo al canale di pietra e non si muove più." "The structure has reached the end of the stone channel and won't
+budge."> CR>)>)
 		      (T
-		       <TELL "The pine wall swings open." CR>
+		       <TELL %<TRAD "La parete di pino si spalanca." "The pine wall swings open."> CR>
 		       <COND (<OR <AND <==? ,MLOC ,MRD>
 				       <==? ,MDIR 0>>
 				  <AND <==? ,MLOC ,MRC>
@@ -1238,14 +1239,14 @@ budge." CR>)>)
 				  <==? ,MLOC ,MRG>>
 			      <COND (,GUARDIANS-SEEN
 				     <TELL
-"The pine door opens into the field of view of the Guardians." CR>)
+%<TRAD "La porta di pino si apre proprio davanti agli occhi dei Guardiani." "The pine door opens into the field of view of the Guardians."> CR>)
 				    (T
 				     <TELL
-"The pine door opens into the field of view of the Guardians of
-Zork, represented by two identical stone statues carrying bludgeons." CR>)>
+%<TRAD "La porta di pino si apre proprio davanti agli occhi dei Guardiani di Zork, due statue di pietra identiche armate di mazze." "The pine door opens into the field of view of the Guardians of
+Zork, represented by two identical stone statues carrying bludgeons."> CR>)>
 			      <JIGS-UP
-"The Guardians awake, and in perfect unison, utterly destroy you with
-their stone bludgeons. Satisfied, they resume their posts.">
+%<TRAD "I Guardiani si destano e, all'unisono, ti annientano con le loro mazze di pietra. Soddisfatti, tornano ai loro posti." "The Guardians awake, and in perfect unison, utterly destroy you with
+their stone bludgeons. Satisfied, they resume their posts.">>
 			      <RTRUE>)>
 		       <SETG WOOD-OPEN-FLAG T>
 		       <ENABLE <QUEUE I-PININ 5>>)>)>>
@@ -1253,14 +1254,14 @@ their stone bludgeons. Satisfied, they resume their posts.">
 <ROUTINE I-PININ ()
 	 <COND (,WOOD-OPEN-FLAG
 		<SETG WOOD-OPEN-FLAG <>>
-		<TELL "The pine wall closes quietly." CR>)>>
+		<TELL %<TRAD "La parete di pino si chiude silenziosamente." "The pine wall closes quietly."> CR>)>>
 
 <ROUTINE MIRMOVE (NORTH? RM "AUX" (PU? <>) (LOSE <>))
 	 <COND (<NOT <0? ,POLEUP-FLAG>> <SET PU? T>)>
-	 <TELL <COND (.PU? "The structure sways unsteadily ")
-		     (T "The structure slides ")>
-	       <COND (.NORTH? "north") (T "south")>
-	       " and stops over another compass rose." CR>
+	 <TELL <COND (.PU? %<TRAD "La struttura ondeggia malferma verso " "The structure sways unsteadily ">)
+		     (T %<TRAD "La struttura scivola verso " "The structure slides ">)>
+	       <COND (.NORTH? %<TRAD "nord" "north">) (T %<TRAD "sud" "south">)>
+	       %<TRAD " e si ferma sopra un'altra rosa dei venti." " and stops over another compass rose."> CR>
 	 <SETG MLOC .RM>
 	 <COND (<AND <==? .RM ,MRG> <==? ,HERE ,IN-MIRROR>>
 	        <COND (.PU?
@@ -1272,40 +1273,40 @@ their stone bludgeons. Satisfied, they resume their posts.">
 	        <COND (.LOSE
 		       <COND (,GUARDIANS-SEEN
 			      <JIGS-UP
-"Suddenly the Guardians realize someone is trying to sneak by them in
+%<TRAD "All'improvviso i Guardiani si accorgono che qualcuno sta cercando di passare di nascosto nella struttura. Si destano e, all'unisono, riducono in poltiglia a mazzate il contenuto della scatola (cioè te). Poi tornano ai loro posti, soddisfatti." "Suddenly the Guardians realize someone is trying to sneak by them in
 the structure. They awake and, in perfect unison, hammer the contents
 of the box (in other words you) to pulp. They then resume their posts,
-satisfied.">)
+satisfied.">>)
 			     (T
 			      <JIGS-UP
-"Suddenly, two identical stone bludgeons come through the roof and
-hammer the contents of the box to pulp. That includes you.">)>)>
+%<TRAD "All'improvviso due mazze di pietra identiche sfondano il tetto e riducono in poltiglia il contenuto della scatola. Te compreso." "Suddenly, two identical stone bludgeons come through the roof and
+hammer the contents of the box to pulp. That includes you.">>)>)>
 		<RTRUE>)>
 	 T>	
 
 <ROUTINE SHORT-POLE-F ()
          <COND (<VERB? RAISE MOVE>
 	        <COND (<==? ,POLEUP-FLAG 2>
-		       <TELL "The pole cannot be raised further." CR>)
+		       <TELL %<TRAD "Il palo non si può alzare di più." "The pole cannot be raised further."> CR>)
 		      (T
 		       <SETG POLEUP-FLAG 2>
-		       <TELL "The pole is now slightly above the floor." CR>)>)
+		       <TELL %<TRAD "Ora il palo è un po' sollevato dal pavimento." "The pole is now slightly above the floor."> CR>)>)
 	       (<OR <AND <VERB? PUT> <==? ,PRSI ,CHANNEL>>
 		    <VERB? PUSH LOWER>>
 	        <COND (<0? ,POLEUP-FLAG>
-		       <TELL "The pole cannot be lowered further." CR>)
+		       <TELL %<TRAD "Il palo non si può abbassare di più." "The pole cannot be lowered further."> CR>)
 		      (<0? <MOD ,MDIR 180>>
-		       <TELL "The pole is lowered into the channel." CR>
+		       <TELL %<TRAD "Il palo viene calato nel canale." "The pole is lowered into the channel."> CR>
 		       <SETG POLEUP-FLAG 0>
 		       T)
 		      (<AND <==? ,MDIR 270> <==? ,MLOC ,MRB>>
 		       <SETG POLEUP-FLAG 0>
-		       <TELL "The pole is lowered into the stone hole." CR>)
+		       <TELL %<TRAD "Il palo viene calato nel buco nella pietra." "The pole is lowered into the stone hole."> CR>)
 		      (<==? ,POLEUP-FLAG 1>
-		       <TELL "The pole is already resting on the floor." CR>)
+		       <TELL %<TRAD "Il palo poggia già sul pavimento." "The pole is already resting on the floor."> CR>)
 		      (T
 		       <SETG POLEUP-FLAG 1>
-		       <TELL "The pole now rests on the stone floor." CR>)>)>>
+		       <TELL %<TRAD "Ora il palo poggia sul pavimento di pietra." "The pole now rests on the stone floor."> CR>)>)>>
 
 \
 
@@ -1316,77 +1317,77 @@ hammer the contents of the box to pulp. That includes you.">)>)>
 		       <COND (<IN? ,DUNGEON-MASTER <LOC ,PLAYER>>
 			      <ENABLE <QUEUE I-FOLIN -1>>
 			      <TELL
-"The dungeon master answers, \"I will follow.\"" CR>)
+%<TRAD "Il Signore del Sotterraneo risponde: \"Ti seguirò.\"" "The dungeon master answers, \"I will follow.\""> CR>)
 			     (T
 			      <TELL
-"The dungeon master's voice replies, \"You must come here first!\"" CR>)>)
+%<TRAD "La voce del Signore del Sotterraneo risponde: \"Prima devi venire qui!\"" "The dungeon master's voice replies, \"You must come here first!\""> CR>)>)
 		      (<VERB? STAY WAIT>
 		       <QUEUE I-FOLIN 0>
 		       <TELL
-"The dungeon master answers, \"I will stay.\"" CR>)
+%<TRAD "Il Signore del Sotterraneo risponde: \"Resterò qui.\"" "The dungeon master answers, \"I will stay.\""> CR>)
 		      (<VERB? WALK>
 		       <COND (<AND <EQUAL? ,PRSO ,P?SOUTH ,P?ENTER>
 				   <==? ,HERE ,NORTH-CORRIDOR>>
 			      <TELL
-"\"I am not permitted to enter the prison cell.\"" CR>)
+%<TRAD "\"Non mi è permesso entrare nella cella.\"" "\"I am not permitted to enter the prison cell.\""> CR>)
 			     (<AND <==? ,PRSO ,P?NORTH>
 				   <==? ,HERE ,NORTH-CORRIDOR>>
 			      <MOVE ,DUNGEON-MASTER ,PARAPET>
 			      <SETG HERE ,PARAPET>
 			      <TELL
-"\"Very well. I am at the parapet!\"" CR>
+%<TRAD "\"Molto bene. Sono al parapetto!\"" "\"Very well. I am at the parapet!\""> CR>
 			      <QUEUE I-FOLIN 0>)
 			     (<AND <EQUAL? ,PRSO ,P?NORTH ,P?ENTER>
 				   <==? ,HERE ,SOUTH-CORRIDOR>>
 			      <TELL
-"\"I am not permitted to enter the prison cell.\"" CR>)
+%<TRAD "\"Non mi è permesso entrare nella cella.\"" "\"I am not permitted to enter the prison cell.\""> CR>)
 			     (T
 			      <TELL
-"\"I prefer to stay where I am, thank you.\"" CR>)>)
+%<TRAD "\"Preferisco restare dove sono, grazie.\"" "\"I prefer to stay where I am, thank you.\""> CR>)>)
 		      (<AND <VERB? WALK-TO> <==? ,PRSO ,PARAPET-OBJ>>
 		       <MOVE ,DUNGEON-MASTER ,PARAPET>
 		       <SETG HERE ,PARAPET>
 		       <QUEUE I-FOLIN 0>
 		       <TELL
-"\"Very well!\"" CR>)
+%<TRAD "\"Molto bene!\"" "\"Very well!\""> CR>)
 		      (<VERB? TAKE>
 		       <TELL
-"\"I will have no use for that, I am afraid.\"" CR>)
+%<TRAD "\"Temo che non mi servirebbe a niente.\"" "\"I will have no use for that, I am afraid.\""> CR>)
 		      (<AND <VERB? OPEN>
 			    <==? ,PRSO ,DUNGEON-DOOR>
 			    ,IN-DUNGEON>
 		       <TELL
-"The dungeon master appears angered. \"Do not run from your quest: you are
-nearing the end!\"" CR>)
+%<TRAD "Il Signore del Sotterraneo sembra adirato. \"Non fuggire dalla tua impresa: sei quasi alla fine!\"" "The dungeon master appears angered. \"Do not run from your quest: you are
+nearing the end!\""> CR>)
 		      (<VERB? PUSH TURN SPIN FOLLOW STAY OPEN CLOSE WAIT
 			      ATTACK WALK-TO>
 		       <COND (<VERB? STAY FOLLOW WAIT> T)
-			     (T <TELL "\"If you wish,\" he replies." CR>)>
+			     (T <TELL %<TRAD "\"Se così desideri\" risponde." "\"If you wish,\" he replies."> CR>)>
 		       <RFALSE>)
 		      (T <TELL
-"\"Do not be foolish! Consider the end of your quest!\"" CR>)>)
+%<TRAD "\"Non essere sciocco! Pensa alla fine della tua impresa!\"" "\"Do not be foolish! Consider the end of your quest!\""> CR>)>)
 	       (<VERB? EXAMINE>
 		<TELL
-"He is dressed simply in a hood and cloak, wearing an amulet and ring,
+%<TRAD "Indossa semplicemente un cappuccio e un mantello, porta un amuleto e un anello, tiene sotto il braccio un vecchio libro e si appoggia a un bastone di legno. Dalla cintura gli pende una sola chiave, come quella di una cella." "He is dressed simply in a hood and cloak, wearing an amulet and ring,
 carrying an old book under one arm, and leaning on a wooden staff. A single
-key, as if to a prison cell, hangs from his belt." CR>)
+key, as if to a prison cell, hangs from his belt."> CR>)
 	       (<VERB? ATTACK MUNG>
 		<REALLY-DEAD
-"The dungeon master is taken by surprise. He dodges your blow, and
+%<TRAD "Il Signore del Sotterraneo è colto di sorpresa. Schiva il colpo e, con un'espressione delusa sul volto, traccia con il bastone un disegno complicato nell'aria. Ti sbricioli in polvere." "The dungeon master is taken by surprise. He dodges your blow, and
 with a disappointed expression on his face, traces a complicated
-pattern in the air with his staff. You crumble into dust.">)
+pattern in the air with his staff. You crumble into dust.">>)
 	       (<VERB? TAKE>
 		<TELL
-"\"I'm willing to accompany you, but not ride in your pocket!\"" CR>)
+%<TRAD "\"Sono disposto ad accompagnarti, ma non a viaggiare nella tua tasca!\"" "\"I'm willing to accompany you, but not ride in your pocket!\""> CR>)
 	       (<AND <VERB? GIVE> <==? ,PRSI ,DUNGEON-MASTER>>
 		<TELL
-"\"I have no need for those things.\"" CR>)>>
+%<TRAD "\"Non ho bisogno di quelle cose.\"" "\"I have no need for those things.\""> CR>)>>
 
 <ROUTINE MASTER-F () 
 	 <COND (<EQUAL? ,HERE ,PRISON-CELL ,GOOD-CELL>
 		<COND (<HELLO? ,MASTER>
-		       <TELL "He can't hear you." CR>)
-		      (T <TELL "He is not here." CR>)>)
+		       <TELL %<TRAD "Non può sentirti." "He can't hear you."> CR>)
+		      (T <TELL %<TRAD "Qui non c'è." "He is not here."> CR>)>)
 	       (<VERB? TELL>
 		<COND (,IN-DUNGEON
 		       <SETG PRSO ,DUNGEON-MASTER>
@@ -1394,15 +1395,15 @@ pattern in the air with his staff. You crumble into dust.">)
 		      (ELSE
 		       <SETG P-CONT <>>
 		       <SETG QUOTE-FLAG <>>
-		       <TELL "The dungeon master isn't here." CR>)>)
+		       <TELL %<TRAD "Il Signore del Sotterraneo non è qui." "The dungeon master isn't here."> CR>)>)
 	       (<AND <VERB? GIVE SGIVE> <IN? ,DUNGEON-MASTER ,HERE>>
 		<TELL
-"He politely refuses your offer." CR>)
+%<TRAD "Rifiuta cortesemente la tua offerta." "He politely refuses your offer."> CR>)
 	       (<AND <VERB? EXAMINE>
 		     <EQUAL? ,HERE ,CELL ,NORTH-CORRIDOR>
 		     <IN? ,DUNGEON-MASTER ,PARAPET>>
-		<TELL "The dungeon master is standing on the parapet." CR>)
-	       (T <TELL "The dungeon master isn't here." CR>)>>
+		<TELL %<TRAD "Il Signore del Sotterraneo è in piedi sul parapetto." "The dungeon master is standing on the parapet."> CR>)
+	       (T <TELL %<TRAD "Il Signore del Sotterraneo non è qui." "The dungeon master isn't here."> CR>)>>
 
 <GLOBAL DM-SEEN <>>
 
@@ -1412,8 +1413,8 @@ pattern in the air with his staff. You crumble into dust.">)
 		<SETG DM-SEEN T>)
 	       (<==? .RARG ,M-LOOK>
 		<TELL
-"You are in a narrow north-south corridor. At the south end is a door
-and at the north end is an east-west corridor. The door is ">
+%<TRAD "Sei in uno stretto corridoio nord-sud. All'estremità sud c'è una porta e a quella nord un corridoio est-ovest. La porta è " "You are in a narrow north-south corridor. At the south end is a door
+and at the north end is an east-west corridor. The door is ">>
 		<DPR ,DUNGEON-DOOR>)>>
 
 <ROUTINE FRONT-DOOR-F ("OPTIONAL" (RARG <>))
@@ -1422,8 +1423,8 @@ and at the north end is an east-west corridor. The door is ">
 	       (<==? .RARG ,M-LOOK>
 		<LOOK-TO <> ,MRD>
 		<TELL
-"The wooden door has a barred panel in it at about head height. The
-door itself is ">
+%<TRAD "La porta di legno ha uno spioncino con le sbarre più o meno all'altezza della testa. La porta è " "The wooden door has a barred panel in it at about head height. The
+door itself is ">>
 	        <DPR ,DUNGEON-DOOR>)>>
 
 <ROUTINE LOOK-LIKE-DM? ()
@@ -1437,24 +1438,24 @@ door itself is ">
 
 <ROUTINE DUNGEON-PANEL-F ()
 	 <COND (<VERB? OPEN>
-		<TELL "You can't open the panel. It's set into the door." CR>)
+		<TELL %<TRAD "Lo spioncino non si può aprire: fa parte della porta." "You can't open the panel. It's set into the door."> CR>)
 	       (<VERB? LOOK-INSIDE>
-		<TELL "There's not much to be seen." CR>)>>
+		<TELL %<TRAD "Non c'è molto da vedere." "There's not much to be seen."> CR>)>>
 
 <ROUTINE DUNGEON-DOOR-F ()
     	 <COND (<VERB? OPEN CLOSE>
-		<TELL "The door won't budge." CR>)
+		<TELL %<TRAD "La porta non si muove." "The door won't budge."> CR>)
 	       (<AND <VERB? KNOCK> <EQUAL? ,HERE ,FRONT-DOOR>>
 		<TELL
-"The knock reverberates along the hall. For a time it seems there
+%<TRAD "I colpi rimbombano nel corridoio. Per un po' sembra che non risponderà nessuno. Poi senti qualcuno che toglie il chiavistello allo spioncino. Attraverso le sbarre della grande porta compare il volto rugoso di un vecchio." "The knock reverberates along the hall. For a time it seems there
 will be no answer. Then you hear someone unlatching the small
 panel. Through the bars of the great door, the wrinkled
-face of an old man appears.">
+face of an old man appears.">>
 		<COND (,INVIS
-		       <TELL " He seems not to notice you
-for a brief moment, then recovers.">)>
+		       <TELL %<TRAD " Per un attimo sembra non accorgersi di te, poi si riprende." " He seems not to notice you
+for a brief moment, then recovers.">>)>
 		<COND (<LOOK-LIKE-DM?>
-		       <TELL " He starts to smile broadly and opens the
+		       <TELL %<TRAD " Il vecchio si apre in un largo sorriso e spalanca la porta massiccia senza un rumore. Ti fa un cenno, e ti senti attirare verso di lui.|\"Io sono il Signore del Sotterraneo!\" tuona. \"Ti ho osservato attentamente durante il tuo viaggio nel Grande Impero Sotterraneo. Sì!\" dice, come ricordando un tempo quasi dimenticato, \"ci siamo già incontrati, anche se forse non ho lo stesso aspetto di allora.\" Guardi da vicino quel viso segnato da rughe profonde e ci vedi i volti del vecchio accanto alla porta segreta, del tuo \"amico\" sulla scogliera e della figura incappucciata. \"Hai mostrato gentilezza verso il vecchio e compassione verso l'incappucciato. Hai dato prova di pazienza nel puzzle e di fiducia alla scogliera. Hai dimostrato forza, ingegno e valore. Ma un'ultima prova ti attende. Ora comandami come vuoi, e porta a termine la tua impresa!\"|" " He starts to smile broadly and opens the
 massive door without a sound. The old man motions and you feel yourself
 drawn toward him.|
 \"I am the Master of the Dungeon!\" he booms. \"I have been watching
@@ -1466,31 +1467,31 @@ secret door, your \"friend\" at the cliff, and the hooded figure. \"You have
 shown kindness to the old man, and compassion toward the hooded one. You
 displayed patience in the puzzle and trust at the cliff. You have
 demonstrated strength, ingenuity, and valor. However, one final test awaits
-you. Now! Command me as you will, and complete your quest!\"|" CR>
+you. Now! Command me as you will, and complete your quest!\"|"> CR>
 		       <GOTO ,BEHIND-DOOR>
 		       <SETG IN-DUNGEON T>)
 		      (T
-		       <TELL " He looks you over with a piercing gaze
-and then speaks gravely. \"I have been waiting a long time for you, ">
+		       <TELL %<TRAD " Ti squadra con uno sguardo penetrante, poi parla con voce grave. \"Ti aspetto da tanto tempo, " " He looks you over with a piercing gaze
+and then speaks gravely. \"I have been waiting a long time for you, ">>
 		       <TELL <GET ,DM-REASONS <DMISH>>>
-		       <TELL "
+		       <TELL %<TRAD " Io resterò qui. Quando ti sentirai pronto, vai alla porta segreta e 'DICI \"FROTZ OZMOO\"'! Vai, ora!\" Agita un dito in segno di avvertimento. \"Non dimenticare le virgolette doppie!\" Un attimo dopo ti ritrovi nella Stanza del pulsante." "
 I will remain here. When you feel you are ready, go to the
 secret door and 'SAY \"FROTZ OZMOO\"'! Go, now!\" He wags his finger
 in warning. \"Do not forget the double
-quotes!\" A moment later, you find yourself in the Button Room." CR>
+quotes!\" A moment later, you find yourself in the Button Room."> CR>
 		       <GOTO ,MR-ANTE <>>
 		       <RTRUE>)>)>>
 
 <GLOBAL IN-DUNGEON <>>
 
 <GLOBAL DM-REASONS <TABLE
-"but I fear my waiting may be in vain."
-"but you have far to go before you are ready."
-"and you seem to have made slight some progress."
-"and your journey is half complete. Be of good cheer!"
-"and you are nearing the end of your long quest!"
-"and it will not be long before you are ready!"
-"and you are nearly ready for the last test!">>
+%<TRAD "ma temo di aver aspettato invano." "but I fear my waiting may be in vain.">
+%<TRAD "ma hai ancora molta strada da fare prima di essere pronto." "but you have far to go before you are ready.">
+%<TRAD "e sembra che tu abbia fatto qualche piccolo progresso." "and you seem to have made slight some progress.">
+%<TRAD "e il tuo viaggio è a metà. Fatti animo!" "and your journey is half complete. Be of good cheer!">
+%<TRAD "e ti avvicini alla fine della tua lunga impresa!" "and you are nearing the end of your long quest!">
+%<TRAD "e non ci vorrà molto prima che tu sia pronto!" "and it will not be long before you are ready!">
+%<TRAD "e sei quasi pronto per l'ultima prova!" "and you are nearly ready for the last test!">>>
 
 <ROUTINE DMISH ("AUX" (CNT 0))
 	 <COND (<IN? ,AMULET ,WINNER> <SET CNT <+ .CNT 1>>)>
@@ -1508,17 +1509,17 @@ quotes!\" A moment later, you find yourself in the Button Room." CR>
 	 <COND (<IN? ,DUNGEON-MASTER ,HERE> <RFALSE>)
 	       (<AND <EQUAL? ,HERE ,PRISON-CELL ,CELL> ,FOLFLAG>
 		<TELL
-"You notice that the dungeon master doesn't follow you." CR>
+%<TRAD "Ti accorgi che il Signore del Sotterraneo non ti segue." "You notice that the dungeon master doesn't follow you."> CR>
 		<SETG FOLFLAG <>>
 		<RTRUE>)
 	       (<EQUAL? <LOC ,PLAYER> ,PRISON-CELL ,CELL> <RFALSE>)
 	       (<NOT ,FOLFLAG>
 		<SETG FOLFLAG T>
-		<TELL "The dungeon master rejoins you." CR>
+		<TELL %<TRAD "Il Signore del Sotterraneo ti raggiunge di nuovo." "The dungeon master rejoins you."> CR>
 		<MOVE ,DUNGEON-MASTER ,HERE>
 		<RTRUE>)
 	       (T
-		<TELL "The dungeon master follows you." CR>
+		<TELL %<TRAD "Il Signore del Sotterraneo ti segue." "The dungeon master follows you."> CR>
 		<MOVE ,DUNGEON-MASTER ,HERE>
 		<RTRUE>)>>
 
@@ -1585,7 +1586,7 @@ quotes!\" A moment later, you find yourself in the Button Room." CR>
 <ROUTINE PARAPET-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are standing behind a stone retaining wall which rims a parapet
+%<TRAD "Sei dietro un muretto di pietra che orla un parapetto affacciato su una voragine infuocata. È difficile vedere attraverso il fumo e le fiamme che la riempiono, ma sembra senza fondo. La voragine è circolare, ha un diametro di una sessantina di metri ed è di pietra grezza. Le fiamme sprigionano un gran calore, e stare qui è piuttosto spiacevole.|C'è un oggetto che somiglia a una meridiana, con una freccia che gira intorno a un grosso pulsante. Sul quadrante ci sono i numeri da 1 a 8. La freccia indica il numero " "You are standing behind a stone retaining wall which rims a parapet
 overlooking a fiery pit. It is difficult to see through the
 smoke and flame which fills the pit, but it seems to be bottomless.
 The pit itself is circular, about two hundred feet in diameter,
@@ -1593,33 +1594,33 @@ and is fashioned of roughly hewn stone. The flames generate considerable
 heat, so it is rather uncomfortable standing here.|
 There is an object here which looks like a sundial. On it are an
 indicator arrow surrounding a large button. On the face of
-the dial are numbers 1 through 8. The indicator points to the number "
+the dial are numbers 1 through 8. The indicator points to the number ">
 N ,PNUMB "." CR>
 		<TELL
-"To the south, across a narrow corridor, is a prison cell." CR>)>>
+%<TRAD "A sud, al di là di uno stretto corridoio, c'è una cella." "To the south, across a narrow corridor, is a prison cell."> CR>)>>
 
 <ROUTINE DIAL ("AUX" N)
 	 <COND (<VERB? EXAMINE>
-		<TELL "The dial points to " N ,PNUMB "." CR>)
+		<TELL %<TRAD "La freccia indica il numero " "The dial points to "> N ,PNUMB "." CR>)
 	       (<VERB? TURN>
 	        <COND (<==? ,PRSI ,INTNUM>
 		       <COND (<OR <0? ,P-NUMBER>
 				  <G? ,P-NUMBER 8>>
-			      <TELL "There is no such setting." CR>
+			      <TELL %<TRAD "Quel numero sul quadrante non c'è." "There is no such setting."> CR>
 			      <RTRUE>)>
 		       <SETG PNUMB ,P-NUMBER>
 		       <COND (<==? ,WINNER ,PLAYER>
 			      <TELL
-"The dial now points to " N ,PNUMB "." CR>)>
+%<TRAD "Ora la freccia indica il numero " "The dial now points to "> N ,PNUMB "." CR>)>
 		       <RTRUE>)
 		      (<NOT ,PRSI>
-		       <TELL "You must specify what to set the dial to." CR>)
-		      (T <TELL "The dial face only contains numbers." CR>)>)
+		       <TELL %<TRAD "Devi dire su quale numero metterla." "You must specify what to set the dial to."> CR>)
+		      (T <TELL %<TRAD "Sul quadrante ci sono solo numeri." "The dial face only contains numbers."> CR>)>)
 	       (<VERB? SPIN>
 	        <SETG PNUMB <RANDOM 8>>
 	        <COND (<==? ,WINNER ,PLAYER>
 		       <TELL
-"The dial spins and comes to a stop pointing at " N ,PNUMB ".">)>
+%<TRAD "La freccia gira e si ferma sul numero " "The dial spins and comes to a stop pointing at "> N ,PNUMB ".">)>
 		<RTRUE>)>>
 
 <ROUTINE DIALBUTTON ("AUX" C)
@@ -1628,66 +1629,66 @@ N ,PNUMB "." CR>
 	 <COND (<VERB? PUSH>
 	        <COND (<==? ,WINNER ,PLAYER>
 		       <TELL
-"The button depresses with a slight click, and pops back." CR>)>
+%<TRAD "Il pulsante si abbassa con un lieve scatto e torna su." "The button depresses with a slight click, and pops back."> CR>)>
 		<CELL-MOVE>
 		<COND (.C <TELL
-"You notice that the cell door is now closed." CR>)>
+%<TRAD "Ti accorgi che ora la porta della cella è chiusa." "You notice that the cell door is now closed."> CR>)>
 		<RTRUE>)>>
 
 <ROUTINE CELL-ROOM (RARG)
          <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are in a featureless prison cell. You can see ">
+%<TRAD "Sei in una cella senza nulla di particolare. " "You are in a featureless prison cell. You can see ">>
 		<COND (<FSET? ,CELL-DOOR ,OPENBIT>
-		       <TELL "an east-west
+		       <TELL %<TRAD "Fuori dalla porta vedi un corridoio est-ovest, e più in là il parapetto e una grande voragine infuocata." "an east-west
 corridor outside the cell door. Your view also takes in the parapet and
-a large, fiery pit." CR>)
+a large, fiery pit."> CR>)
 		      (T
-		       <TELL "through the small window
+		       <TELL %<TRAD "Dalla finestrella della porta chiusa vedi il parapetto e, più dietro, il fumo e le fiamme che salgono da una voragine infuocata." "through the small window
 in the closed door the parapet, and, behind that,
-smoke and flames rising from a fiery pit." CR>)>
+smoke and flames rising from a fiery pit."> CR>)>
 		<COND (<IN? ,DUNGEON-MASTER ,PARAPET>
 		       <TELL
-"The dungeon master is at the parapet, leaning on his
+%<TRAD "Il Signore del Sotterraneo è al parapetto, appoggiato al suo bastone. Il suo sguardo acuto è fisso su di te e sembra teso, come se aspettasse che succeda qualcosa." "The dungeon master is at the parapet, leaning on his
 staff. His keen gaze is fixed on you and he looks tense,
-as if waiting for something to happen." CR>)> 
+as if waiting for something to happen."> CR>)> 
 	        <COND (<==? ,LCELL 4>
 		       <TELL
-"Behind you, to the south, is a bronze door which is ">
+%<TRAD "Dietro di te, a sud, c'è una porta di bronzo, che è " "Behind you, to the south, is a bronze door which is ">>
 		       <DPR ,BRONZE-DOOR>)>
 		<RTRUE>)>>
 		
 <ROUTINE NCELL-ROOM (RARG)
          <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are in a bare prison cell. Its wooden door is securely fastened,
+%<TRAD "Sei in una cella spoglia. La porta di legno è ben chiusa, e dalla finestrella si vedono solo fiamme e fumo. Sulla parete sud c'è una porta di bronzo, che sembra " "You are in a bare prison cell. Its wooden door is securely fastened,
 and you can see only flames and smoke through its small window. On the
-south wall is a bronze door which seems to be ">
+south wall is a bronze door which seems to be ">>
 	        <DPR ,BRONZE-DOOR>)>>
 
 <ROUTINE DPR (OBJ)
-	 <COND (<FSET? .OBJ ,OPENBIT> <TELL "open." CR>)
-	       (T <TELL "closed." CR>)>>
+	 <COND (<FSET? .OBJ ,OPENBIT> <TELL %<TRAD "aperta." "open."> CR>)
+	       (T <TELL %<TRAD "chiusa." "closed."> CR>)>>
 
 <ROUTINE NORTH-CORRIDOR-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"This is a wide east-west corridor which opens onto a northern
+%<TRAD "Questo è un ampio corridoio est-ovest che al centro si apre a nord su un parapetto. Guardando verso il parapetto vedi fiamme e fumo. Il corridoio piega a sud a entrambe le estremità, e al centro della parete sud c'è una pesante porta di legno con una finestrella a sbarre. La porta è " "This is a wide east-west corridor which opens onto a northern
 parapet at its center. You can see flames and smoke as you peer
 towards the parapet. The corridor turns south at either end, and in
 the center of the south wall is a heavy wooden door with a small
-barred window. The door is ">
+barred window. The door is ">>
 		<DPR ,CELL-DOOR>)>>
 
 <ROUTINE SOUTH-CORRIDOR-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 	        <TELL
-"You are in an east-west corridor which turns north at its eastern
+%<TRAD "Sei in un corridoio est-ovest che piega a nord alle estremità est e ovest. Le pareti sono del marmo più pregiato. Al centro del corridoio, un altro passaggio porta a sud." "You are in an east-west corridor which turns north at its eastern
 and western ends. The walls are made of the finest marble. Another
-hall leads south at the center of the corridor." CR>
+hall leads south at the center of the corridor."> CR>
 	       <COND (<==? ,LCELL 4>
 		      <TELL
-"In the center of the north wall is a bronze door which is ">
+%<TRAD "Al centro della parete nord c'è una porta di bronzo, che è " "In the center of the north wall is a bronze door which is ">>
 		      <DPR ,BRONZE-DOOR>)>
 	       <RTRUE>)>>
 
@@ -1699,16 +1700,16 @@ hall leads south at the center of the corridor." CR>
 		     <==? ,HERE ,GOOD-CELL>
 		     <NOT ,BRONZE-DOOR-LOCKED>>
 		<TELL
-"On the other side of the bronze door is a narrow passage which opens out
-into a larger area." CR>
+%<TRAD "Dall'altra parte della porta di bronzo c'è uno stretto passaggio, che si apre su un locale più grande." "On the other side of the bronze door is a narrow passage which opens out
+into a larger area."> CR>
 		<FSET ,BRONZE-DOOR ,OPENBIT>)
 	       (<AND <VERB? OPEN> ,BRONZE-DOOR-LOCKED>
 		<TELL
-"The bronze door is locked." CR>)>>
+%<TRAD "La porta di bronzo è chiusa a chiave." "The bronze door is locked."> CR>)>>
 
 <ROUTINE LOCKED-DOOR-F ()
 	 <COND (<VERB? OPEN UNLOCK>
-	        <TELL "The door is securely fastened." CR>)>>
+	        <TELL %<TRAD "La porta è ben chiusa." "The door is securely fastened."> CR>)>>
 
 \
 
@@ -1717,7 +1718,7 @@ into a larger area." CR>
 <ROUTINE NIRVANA-F (RARG)
 	 <COND (<==? .RARG ,M-END>
 	        <TELL
-"As you examine your new-found riches, the Dungeon Master
+%<TRAD "Mentre esamini le tue nuove ricchezze, il Signore del Sotterraneo si materializza accanto a te e dice: \"Ora che hai risolto tutti i misteri del Sotterraneo, è tempo che tu prenda il posto che ti sei meritato nell'ordine delle cose. A lungo ho atteso qualcuno capace di liberarmi dal mio fardello!\" Ti tocca leggermente la testa con il bastone, mormorando qualche incantesimo ben scelto, e senti che stai cambiando: diventi più vecchio e più curvo. Per un attimo ci sono due maghi identici in mezzo al tesoro, poi il tuo doppio si dissolve in una nebbia e scompare, con un ghigno sardonico sul volto.||Per un attimo provi sollievo, sicuro di aver finalmente portato a termine la tua impresa in ZORK. Cominci a sentire ai tuoi ordini un potere e un sapere immensi, e brami un'occasione per usarli.||" "As you examine your new-found riches, the Dungeon Master
 materializes beside you, and says, \"Now that you have solved all the
 mysteries of the Dungeon, it is time for you to assume your rightly earned
 place in the scheme of things. Long have I waited for one capable of
@@ -1731,17 +1732,17 @@ For a moment you are relieved, safe in the knowledge that you have
 at last completed your quest in ZORK. You begin to feel the vast powers
 and lore at your command and thirst for an opportunity to use them.|
 |
-">
+">>
 	       <FINISH>)>>
 
 <ROUTINE BRONZE-DOOR-EXIT ()
 	 <COND (<FSET? ,BRONZE-DOOR ,INVISIBLE>
-		<TELL "You can't go that way." CR>
+		<TELL %<TRAD "Di lì non si passa." "You can't go that way."> CR>
 		<RFALSE>)
 	       (<FSET? ,BRONZE-DOOR ,OPENBIT>
 		,CELL)
 	       (T
-		<TELL "The bronze door is closed." CR>
+		<TELL %<TRAD "La porta di bronzo è chiusa." "The bronze door is closed."> CR>
 		<RFALSE>)>>
 
 ;<ROUTINE MASTER-F ()
@@ -1752,12 +1753,12 @@ and lore at your command and thirst for an opportunity to use them.|
 <GLOBAL OLD-MAN-FED <>>
 
 <GLOBAL SECRET-DOOR-DESC
-"Beyond the secret door are dark, forbidding stairs leading down to
-a passage below. Flickering torchlight illuminates the passage.">
+%<TRAD "Oltre la porta segreta, scale buie e minacciose scendono verso un passaggio illuminato dalla luce tremolante delle torce." "Beyond the secret door are dark, forbidding stairs leading down to
+a passage below. Flickering torchlight illuminates the passage.">>
 
 <ROUTINE SECRET-DOOR-F ()
 	 <COND (<AND <VERB? OPEN> <NOT <FSET? ,SECRET-DOOR ,OPENBIT>>>
-		<TELL "The massive stone door opens noiselessly. "
+		<TELL %<TRAD "La massiccia porta di pietra si apre senza rumore. " "The massive stone door opens noiselessly. ">
 		      ,SECRET-DOOR-DESC CR>
 		<FSET ,SECRET-DOOR ,OPENBIT>)>>
 
@@ -1769,14 +1770,14 @@ a passage below. Flickering torchlight illuminates the passage.">
 		<MOVE ,OLD-MAN ,HERE>)
 	       (<==? .RARG ,M-LOOK>
 		<TELL
-"You are in a room with passages heading southwest and southeast. The
+%<TRAD "Sei in una stanza da cui partono passaggi verso sud-ovest e sud-est. La parete nord è riccamente scolpita e coperta di strane rune e di scritte in una lingua sconosciuta." "You are in a room with passages heading southwest and southeast. The
 north wall is ornately carved, filled with strange runes and writing in
-an unfamiliar language." CR>
+an unfamiliar language."> CR>
 		<COND (<FSET? ,SECRET-DOOR ,OPENBIT>
 		       <TELL ,SECRET-DOOR-DESC CR>)
 		      (<NOT <FSET? ,SECRET-DOOR ,INVISIBLE>>
 		       <TELL
-"The outline of a door is barely visible among the runes." CR>)>)>>
+%<TRAD "Fra le rune si distingue appena la sagoma di una porta." "The outline of a door is barely visible among the runes."> CR>)>)>>
 
 <ROUTINE HELLO? (WHO)
 	 <COND (<OR <==? ,WINNER .WHO>
@@ -1790,67 +1791,67 @@ an unfamiliar language." CR>
 	 <COND (<==? .RARG ,M-OBJDESC>
 		<COND (,OLD-MAN-AWAKE
 		       <TELL
-"There is an old man huddled in the corner, eyeing you cautiously.
-He looks weak and tired." CR>)
+%<TRAD "Rannicchiato nell'angolo c'è un vecchio che ti guarda con diffidenza. Sembra debole e stanco." "There is an old man huddled in the corner, eyeing you cautiously.
+He looks weak and tired."> CR>)
 		      (T
 		       <TELL
-"An old and wizened man is huddled, asleep, in the corner. He is snoring
-loudly, and looks quite weak and frail." CR>)>)
+%<TRAD "Rannicchiato nell'angolo dorme un vecchio tutto raggrinzito. Russa forte e sembra molto debole e fragile." "An old and wizened man is huddled, asleep, in the corner. He is snoring
+loudly, and looks quite weak and frail."> CR>)>)
 	       (<AND <VERB? GIVE> <==? ,PRSI ,OLD-MAN>>
 		<COND (,OLD-MAN-AWAKE
 		       <COND (<==? ,PRSO ,WAYBREAD>
 			      <REMOVE ,WAYBREAD>
 			      <TELL
-"He looks up at you and takes the waybread. Slowly, he eats the
+%<TRAD "Alza lo sguardo e prende il pan di via. Lo mangia lentamente e, quando ha finito, si ferma un momento. Poi comincia a parlare: \"Forse quello che cerchi è di là!\" Indica la parete scolpita a nord, dove ora noti la sagoma appena visibile di una porta segreta. Quando ti volti, il vecchio non c'è più!" "He looks up at you and takes the waybread. Slowly, he eats the
 bread and pauses when he is finished. He starts to speak: \"Perhaps what you
 seek is through there!\" He points at the carved wall to the north, where you
 now notice the bare outline of a secret door. When you turn back, the old
-man is gone!" CR>
+man is gone!"> CR>
 			      <FCLEAR ,SECRET-DOOR ,INVISIBLE>
 			      <SETG OLD-MAN-GONE T>
 			      <REMOVE ,OLD-MAN>)
 			     (<IN? ,WAYBREAD ,WINNER>
 			      <TELL
-"He refuses your offer but motions with his arm to the waybread in your
-hand." CR>)
+%<TRAD "Rifiuta la tua offerta, ma con il braccio indica il pan di via che hai in mano." "He refuses your offer but motions with his arm to the waybread in your
+hand."> CR>)
 			     (T
-			      <TELL
-"The old man refuses the " D ,PRSO " with a wave of his hand." CR>)>)
-		      (T <TELL "He is asleep!" CR>)>)
+			      %<TRAD '<TELL "Il vecchio rifiuta " THE ,PRSO " con un gesto della mano." CR> '<TELL
+"The old man refuses the " D ,PRSO " with a wave of his hand." CR>>)>)
+		      (T <TELL %<TRAD "Sta dormendo!" "He is asleep!"> CR>)>)
 	       (<VERB? EXAMINE>
 		<COND (,OLD-MAN-AWAKE
 		       <TELL
-"The old man is barely awake and appears to nod off every few moments.
-He has bright eyes, which appear to see right through your body." CR>)
+%<TRAD "Il vecchio è appena sveglio e sembra appisolarsi ogni pochi istanti. Ha occhi luminosi, che sembrano guardarti attraverso." "The old man is barely awake and appears to nod off every few moments.
+He has bright eyes, which appear to see right through your body."> CR>)
 		      (T
 		       <TELL
-"The man is very, very old and wizened. He has a long, stringy
-beard and is snoring quite loudly." CR>)>)
+%<TRAD "L'uomo è vecchissimo e tutto raggrinzito. Ha una barba lunga e ispida e russa piuttosto forte." "The man is very, very old and wizened. He has a long, stringy
+beard and is snoring quite loudly."> CR>)>)
 	       (<VERB? LISTEN>
-		<COND (,OLD-MAN-AWAKE <TELL "He isn't talking." CR>)
+		<COND (,OLD-MAN-AWAKE <TELL %<TRAD "Non sta parlando." "He isn't talking."> CR>)
 		      (T
 		       <TELL
-"He is snoring like a buzz saw." CR>)>)
+%<TRAD "Russa come una segheria." "He is snoring like a buzz saw."> CR>)>)
 	       (<HELLO? ,OLD-MAN>
 		<COND (,OLD-MAN-AWAKE
 		       <TELL
-"He nods at you without seeming to have understood." CR>)
+%<TRAD "Ti fa un cenno con la testa, ma non sembra aver capito." "He nods at you without seeming to have understood."> CR>)
 		      (T
 		       <TELL
-"He is sleeping soundly and does not respond." CR>)>)
+%<TRAD "Dorme profondamente e non risponde." "He is sleeping soundly and does not respond."> CR>)>)
 	       (<VERB? SHAKE ALARM>
 		<TELL
-"The old man is roused to consciousness. He peers at you through eyes which
+%<TRAD "Il vecchio si ridesta. Ti scruta con occhi che sembrano molto più giovani e forti del suo corpo fragile, e resta in attesa, come se dovesse succedere qualcosa." "The old man is roused to consciousness. He peers at you through eyes which
 appear much younger and stronger than his frail body and waits, as if expecting
-something to happen." CR>
+something to happen."> CR>
 		<SETG OLD-MAN-AWAKE T>
 		<ENABLE <QUEUE I-OLD-MAN-SLEEPS 3>>)
 	       (<VERB? ATTACK MUNG>
 		<TELL
-"The attack seems to have left the old man unharmed! You watch in awe as he
+%<TRAD "L'attacco non sembra aver fatto alcun male al vecchio! Lo guardi sbigottito mentre si alza in piedi e sembra torreggiare su di te. Ti guarda dall'alto, prima minaccioso, poi triste e stanco. \"Non ancora\" si lamenta, e svanisce in una nuvola di fumo." "The attack seems to have left the old man unharmed! You watch in awe as he
 rises to his feet and seems to tower above you. He peers down menacingly,
 then sadly and wearily. \"Not yet,\" he mourns, and vanishes in a puff of
-smoke." CR>
+smoke."> CR>
 		<SETG OLD-MAN-GONE T>
 		<REMOVE ,OLD-MAN>)>>
 
@@ -1859,59 +1860,59 @@ smoke." CR>
 <ROUTINE I-OLD-MAN-SLEEPS ()
 	 <SETG OLD-MAN-AWAKE <>>
 	 <COND (<IN? ,OLD-MAN ,HERE>
-		<TELL "You notice that the old man has fallen asleep." CR>)>>
+		<TELL %<TRAD "Ti accorgi che il vecchio si è addormentato." "You notice that the old man has fallen asleep."> CR>)>>
 
 <ROUTINE RUNES-F ()
 	 <COND (<VERB? EXAMINE READ>
 		<TELL
-"The runes are in an ancient language. Some pictures among the runes depict
-flames, stone statues, and an old man." CR>)>>
+%<TRAD "Le rune sono in una lingua antica. Alcune figure in mezzo alle rune rappresentano fiamme, statue di pietra e un vecchio." "The runes are in an ancient language. Some pictures among the runes depict
+flames, stone statues, and an old man."> CR>)>>
 
 <ROUTINE T-BAR-F ()
 	 <COND (<VERB? TURN>
 		<TELL
-"You don't have enough leverage to turn the T-bar. You might be able
-to turn the whole structure, however." CR>)>>
+%<TRAD "Non hai abbastanza leva per girare la barra a T. Però potresti riuscire a girare tutta la struttura." "You don't have enough leverage to turn the T-bar. You might be able
+to turn the whole structure, however."> CR>)>>
 
 <ROUTINE FLAMING-PIT-F ()
 	 <COND (<VERB? EXAMINE>
 		<TELL
-"The flaming pit is a seemingly bottomless abyss filled with smoke and
-flame." CR>)
+%<TRAD "La voragine infuocata è un abisso apparentemente senza fondo, pieno di fumo e di fiamme." "The flaming pit is a seemingly bottomless abyss filled with smoke and
+flame."> CR>)
 	       (<AND <VERB? PUT> <==? ,PRSI ,FLAMING-PIT>>
 		<COND (<EQUAL? ,HERE ,PARAPET ,NORTH-CORRIDOR>
 		       <COND (<==? ,PRSO ,ME>
 			      <TELL
-"It would be a pity to end your life so near the end of your quest!" CR>)
+%<TRAD "Sarebbe un peccato finire i tuoi giorni proprio ora che sei quasi alla fine della tua impresa!" "It would be a pity to end your life so near the end of your quest!"> CR>)
 			     (T
-			      <TELL
-"You cast the " D ,PRSO " into the pit, where it is lost forever." CR>
+			      %<TRAD '<TELL "Getti " THE ,PRSO " nella voragine, dove " <SP ,PRSO "si perde" "si perdono"> " per sempre." CR> '<TELL
+"You cast the " D ,PRSO " into the pit, where it is lost forever." CR>>
 			      <REMOVE ,PRSO>)>)
-		      (T <TELL "You're not close enough." CR>)>)>>
+		      (T <TELL %<TRAD "Non sei abbastanza vicino." "You're not close enough."> CR>)>)>>
 
 <ROUTINE PARAPET-OBJ-F ()
 	 <COND (<VERB? EXAMINE>
 		<COND (<EQUAL? ,HERE ,CELL ,NORTH-CORRIDOR>
 		       <TELL
-"You can see the parapet and sundial from here.">
+%<TRAD "Da qui vedi il parapetto e la meridiana." "You can see the parapet and sundial from here.">>
 		       <COND (<IN? ,DUNGEON-MASTER ,PARAPET>
-			      <TELL " The dungeon master is there
-also, leaning on his staff.">)>
+			      <TELL %<TRAD " C'è anche il Signore del Sotterraneo, appoggiato al suo bastone." " The dungeon master is there
+also, leaning on his staff.">>)>
 		       <CRLF>)
 		      (T <V-LOOK>)>)>>
 
 <ROUTINE ROSE-F ()
 	  <COND (<VERB? TURN MOVE>
 		 <TELL
-"The compass rose is made of stone and is imbedded in the ground.
-You could not possibly turn it or move it." CR>)>>
+%<TRAD "La rosa dei venti è di pietra ed è incastonata nel terreno. Non potresti mai girarla o spostarla." "The compass rose is made of stone and is imbedded in the ground.
+You could not possibly turn it or move it."> CR>)>>
 
 <ROUTINE CELL-DOOR-F ()
 	 <COND (<AND <VERB? PUT> <==? ,PRSI ,CELL-DOOR>>
-		<TELL "You will have to enter the cell first." CR>)
+		<TELL %<TRAD "Prima dovrai entrare nella cella." "You will have to enter the cell first."> CR>)
 	       (<VERB? THROUGH>
 		<COND (<==? ,HERE ,CELL>
-		       <TELL "Look around." CR>)
+		       <TELL %<TRAD "Guardati intorno." "Look around."> CR>)
 		      (T
 		       <DO-WALK ,P?SOUTH>
 		       <RTRUE>)>)>>
@@ -1919,18 +1920,18 @@ You could not possibly turn it or move it." CR>)>>
 <ROUTINE LORE-BOOK-F ()
 	 <COND (<AND <VERB? BURN> <NOT <IN? ,LORE-BOOK ,WINNER>>>
 		<TELL
-"The book is consumed in a dazzling display of color." CR>
+%<TRAD "Il libro si consuma in un abbagliante spettacolo di colori." "The book is consumed in a dazzling display of color."> CR>
 		<REMOVE ,PRSO>
 		<RTRUE>)
 	       (<AND ,IN-DUNGEON <VERB? OPEN EXAMINE READ>>
 		<TELL
-"The book seems to will itself open to a specific page. It shows a picture of
+%<TRAD "Il libro sembra aprirsi da solo a una certa pagina. Mostra un disegno con otto piccole stanze disposte intorno a un grande cerchio di fuoco. Sono tutte identiche tranne una, che ha una porta di bronzo che dà su una stanza immersa in una luce dorata. Sotto il disegno, una didascalia dice: \"Le Segrete e la Tesoreria di Zork\"." "The book seems to will itself open to a specific page. It shows a picture of
 eight small rooms located around a great circle of flame. All are identical
 save one, which has a bronze door leading to a room bathed in golden light.
-A legend beneath the picture says \"The Dungeon and Treasury of Zork.\"" CR>)
+A legend beneath the picture says \"The Dungeon and Treasury of Zork.\""> CR>)
 	       (<VERB? OPEN>
 		<TELL
-"The book can be perused but not left open." CR>)>>
+%<TRAD "Il libro si può sfogliare, ma non resta aperto." "The book can be perused but not left open."> CR>)>>
 
 <ROUTINE CP-HOLE-F ()
 	 <COND (<VERB? THROUGH>
@@ -1938,7 +1939,7 @@ A legend beneath the picture says \"The Dungeon and Treasury of Zork.\"" CR>)
 		<RTRUE>)>>
 
 <ROUTINE TORCH-PSEUDO ()
-	 <TELL "The torches are out of reach." CR>>
+	 <TELL %<TRAD "Le torce sono fuori portata." "The torches are out of reach."> CR>>
 
 <ROUTINE WATER-FCN ("AUX" AV PI?)
 	 #DECL ((AV) <OR OBJECT FALSE> (PI?) <OR ATOM FALSE>)
@@ -1958,18 +1959,18 @@ A legend beneath the picture says \"The Dungeon and Treasury of Zork.\"" CR>)
 	 <COND (.PI? <SETG PRSI ,GLOBAL-WATER>)
 	       (T <SETG PRSO ,GLOBAL-WATER>)>
 	 <COND (<AND <VERB? TAKE PUT> <NOT .PI?>>
-		<TELL "The water slips through your fingers." CR>)
-	       (.PI? <TELL "You can't do that." CR>)
+		<TELL %<TRAD "L'acqua ti scivola tra le dita." "The water slips through your fingers."> CR>)
+	       (.PI? <TELL %<TRAD "Non puoi farlo." "You can't do that."> CR>)
 	       (<VERB? DROP GIVE THROW>
-		<TELL "You don't have any water." CR>)>>
+		<TELL %<TRAD "Non hai acqua con te." "You don't have any water."> CR>)>>
 
 <ROUTINE RANDOM-WALL ()
 	 <COND (<VERB? PUSH>
 		<COND (<==? ,HERE ,IN-MIRROR>
 		       <TELL
-"You should specify which panel you want to push." CR>)
+%<TRAD "Devi dire quale pannello vuoi spingere." "You should specify which panel you want to push."> CR>)
 		      (T <TELL
-"You can't budge it; at least from here." CR>)>)>>
+%<TRAD "Non riesci a smuoverla, almeno da qui." "You can't budge it; at least from here."> CR>)>)>>
 
 ^/L
 
@@ -1981,12 +1982,12 @@ A legend beneath the picture says \"The Dungeon and Treasury of Zork.\"" CR>)
 	 <TELL <GET ,DIAG ,P-STRENGTH> CR>>
 
 <GLOBAL DIAG <TABLE
-"You are dead."
-"You are very seriously wounded. One more wound would very likely do you in."
-"You are hurt quite badly. One major wound would probably kill you."
-"You have a few wounds, which do not seriously impair your strength."
-"You are wounded lightly. You have a good deal of strength in reserve."
-"You are in perfect health.">>
+%<TRAD "Sei morto." "You are dead.">
+%<TRAD "Sei ferito molto gravemente. Un'altra ferita, e con ogni probabilità sarebbe finita." "You are very seriously wounded. One more wound would very likely do you in.">
+%<TRAD "Sei ferito piuttosto male. Una ferita seria probabilmente ti ucciderebbe." "You are hurt quite badly. One major wound would probably kill you.">
+%<TRAD "Hai qualche ferita, che non riduce granché le tue forze." "You have a few wounds, which do not seriously impair your strength.">
+%<TRAD "Sei ferito leggermente. Hai ancora parecchie forze di riserva." "You are wounded lightly. You have a good deal of strength in reserve.">
+%<TRAD "Sei in perfetta salute." "You are in perfect health.">>>
 
 <ROUTINE JIGS-UP (DESC "OPTIONAL" (PLAYER? <>))
  	 #DECL ((DESC) STRING (PLAYER?) <OR ATOM FALSE>)
@@ -1996,28 +1997,28 @@ A legend beneath the picture says \"The Dungeon and Treasury of Zork.\"" CR>)
 	 <TELL .DESC CR>
 	 <COND (<NOT <==? ,YEAR ,YEAR-PRESENT>> <QUIT>)>
 	 <COND (<NOT <==? ,ADVENTURER ,WINNER>>
-		<TELL "
+		%<TRAD '<TELL "|    ****  " CTHE ,WINNER " è mort" FIN ,WINNER "  ****||"> '<TELL "
 |    ****  The " D ,WINNER " has died  ****
 |
-|">
+|">>
 		<REMOVE ,WINNER>
 		<SETG WINNER ,ADVENTURER>
 		<SETG HERE <LOC ,WINNER>>
 		<RFATAL>)>
-	 <TELL "|
+	 <TELL %<TRAD "|    ****  Sei morto  ****||" "|
     ****  You have died  ****|
 |
-">
+">>
 	 <COND (<G? <SETG DEATHS <+ ,DEATHS 1>> 3>
 		<TELL
-"You feel yourself disembodied in a deep blackness. A voice from the void
+%<TRAD "Ti senti un'anima senza corpo in un'oscurità profonda. Dal vuoto una voce parla: \"Ho atteso te per lunghe ere, amico mio, ma forse era un altro quello che cercavo. Buonanotte, o degno avventuriero!\" Sono le ultime parole che senti." "You feel yourself disembodied in a deep blackness. A voice from the void
 speaks:  \"I have waited a long age for you, my friend, but perhaps it has been
 another that I have been seeking. Good night, oh worthy adventurer!\" It is
-the last you hear." CR>
+the last you hear."> CR>
 		<QUIT>)
 	       (T
 		<TELL
-"You find yourself deep within the earth in a barren prison cell.
+%<TRAD "Ti ritrovi nelle profondità della terra, in una cella spoglia. Dalla finestra con le sbarre di ferro vedi una grande voragine infuocata. Le fiamme si levano alte e quasi ti scottano la pelle. Dopo un po' si sentono dei passi in lontananza, poi più vicini, sempre più vicini.... La porta si spalanca ed entra un vecchio.||Indossa semplicemente un cappuccio e un mantello, porta un amuleto e un anello, tiene sotto il braccio un vecchio libro e si appoggia a un bastone di legno. Dalla cintura gli pende una sola chiave, come quella di una cella massiccia.||Alza il bastone verso di te e lo senti parlare, come in un sogno: \"Ti attendo, anche se il tuo viaggio sarà lungo e pieno di pericoli. Va', dunque, e non farmi aspettare a lungo!\" Senti crescere dentro di te un grande potere e cadi a terra. Un attimo dopo ti risvegli, come da un sonno profondo." "You find yourself deep within the earth in a barren prison cell.
 Outside the iron-barred window, you can see a great, fiery pit. Flames
 leap up and very nearly sear your flesh. After a while, footfalls can
 be heard in the distance, then closer and closer.... The door swings
@@ -2031,7 +2032,7 @@ He raises the staff toward you and you hear
 him speak, as if in a dream: \"I await you, though your journey be long
 and full of peril. Go then, and let me not wait long!\" You feel some
 great power well up inside you and you fall to the floor. The next
-moment, you are awakening, as if from a deep slumber." CR>)>
+moment, you are awakening, as if from a deep slumber."> CR>)>
 	 <MOVE ,CURRENT-LAMP ,ZORK2-STAIR>
 	 <COND (<AND <IN? ,KEY ,WINNER>
 		     <OR <EQUAL? ,HERE ,DARK-1 ,DARK-2 ,KEY-ROOM>
@@ -2067,10 +2068,10 @@ moment, you are awakening, as if from a deep slumber." CR>)>
 
 <ROUTINE V-SCORE ("OPTIONAL" (ASK? T))
 	 #DECL ((ASK?) <OR ATOM FALSE>)
-	 <TELL "Your potential is " N ,SCORE>
-	 <TELL " of a possible " N ,SCORE-MAX ", in ">
+	 <TELL %<TRAD "Il tuo potenziale è " "Your potential is "> N ,SCORE>
+	 <TELL %<TRAD " su un massimo di " " of a possible "> N ,SCORE-MAX %<TRAD ", in " ", in ">>
 	 <TELL N ,MOVES>
-	 <COND (<1? ,MOVES> <TELL " move.">) (ELSE <TELL " moves.">)>
+	 <COND (<1? ,MOVES> <TELL %<TRAD " mossa." " move.">>) (ELSE <TELL %<TRAD " mosse." " moves.">>)>
 	 <CRLF>
 	 ,SCORE>
 
@@ -2082,30 +2083,30 @@ moment, you are awakening, as if from a deep slumber." CR>)>
 
 <OBJECT VOICES
 	(IN GLOBAL-OBJECTS)
-	(DESC "voices")
-	(SYNONYM VOICE VOICES GUARDS OFFICI)
-	(ADJECTIVE ARMED)
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "voci" "voices">)
+	(SYNONYM VOICE VOICES GUARDS %<VERSION? (ZIP OFFICI) (T OFFICIALS)> %<ITA VOCE VOCI GUARDIE FUNZIONARI>)
+	(ADJECTIVE ARMED %<ITA ARMATE ARMATI>)
+	(FLAGS NDESCBIT %<ITA FEMBIT PLURALBIT>)
 	(ACTION VOICES-F)>
 
 <ROOM TIGHT-SQUEEZE
       (IN ROOMS)
-      (DESC "Tight Squeeze")
+      (DESC %<TRAD "Strettoia" "Tight Squeeze">)
       (LDESC
-"This is a very low and narrow passage leading east to west.")
+%<TRAD "Questo è un passaggio molto basso e stretto che va da est a ovest." "This is a very low and narrow passage leading east to west.">)
       (WEST TO CREEPY-CRAWL)
       (EAST TO ROCKY-ROOM)
       (FLAGS RLANDBIT)>
 
 <ROOM ROCKY-ROOM
       (IN ROOMS)
-      (DESC "Crystal Grotto")
+      (DESC %<TRAD "Grotta di cristallo" "Crystal Grotto">)
       (LDESC
-"This is a chamber of breathtaking beauty. Mighty stalagmites form
+%<TRAD "Questa è una sala di una bellezza mozzafiato. Possenti stalagmiti formano rocce incrostate di cristalli. Muschi fosforescenti, nutriti da un rivolo d'acqua che cade dall'alto, fanno brillare e scintillare i cristalli di tutti i colori dell'arcobaleno. A ovest c'è un'apertura, e verso sud parte un passaggio scavato dall'uomo." "This is a chamber of breathtaking beauty. Mighty stalagmites form
 crystalline-encrusted rock formations. Phosphorescent mosses, fed by
 a trickle of water from above, make the crystals glow and sparkle with
 every color of the rainbow. There is an opening to the west, and a
-man-made passage heads south.")
+man-made passage heads south.">)
       (SOUTH TO WIDE-HALL)
       (WEST TO TIGHT-SQUEEZE)
       (GLOBAL MOSS CRYSTALS)
@@ -2113,48 +2114,48 @@ man-made passage heads south.")
 
 <OBJECT CRYSTALS
 	(IN ROCKY-ROOM)
-	(DESC "rock structure")
-	(SYNONYM CRYSTAL STALAG)
-	(FLAGS NDESCBIT)>
+	(DESC %<TRAD "formazione rocciosa" "rock structure">)
+	(SYNONYM CRYSTAL %<VERSION? (ZIP STALAG) (T STALAGMITE)> %<ITA CRISTALLI CRISTALLO FORMAZIONE FORMAZIONI>)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)>
 
 <ROOM WIDE-HALL
       (IN ROOMS)
-      (DESC "Royal Hall")
+      (DESC %<TRAD "Sala reale" "Royal Hall">)
       (LDESC
-"This is the north end of a large hall with a vaulted ceiling. A long, tiled
+%<TRAD "Questa è l'estremità nord di una grande sala dal soffitto a volta. Un lungo corridoio piastrellato porta a nord attraverso un alto arco. Non è chiaro a cosa servisse la sala, ma sulla parete è scolpita una grande riproduzione del Sigillo Reale di Lord Stoltonio Testapiatta." "This is the north end of a large hall with a vaulted ceiling. A long, tiled
 hallway leads north through a tall arch. Although the purpose of
 this room is unclear, there is a large rendering of the Royal Seal of Lord
-Dimwit Flathead carved on the wall.")
+Dimwit Flathead carved on the wall.">)
       (NORTH TO ROCKY-ROOM)
       (SOUTH TO MUSEUM-ANTE)
       (FLAGS RLANDBIT)>     
 
 <OBJECT ROYAL-SEAL
 	(IN WIDE-HALL)
-	(DESC "Royal Seal of Dimwit Flathead")
-	(SYNONYM SEAL CARVIN RENDER)
-	(ADJECTIVE LARGE ROYAL)
+	(DESC %<TRAD "Sigillo Reale di Stoltonio Testapiatta" "Royal Seal of Dimwit Flathead">)
+	(SYNONYM SEAL %<VERSION? (ZIP CARVIN) (T CARVING)> %<VERSION? (ZIP RENDER) (T RENDERING)> %<ITA SIGILLO STEMMA INCISIONE>)
+	(ADJECTIVE LARGE ROYAL %<ITA GRANDE REALE>)
 	(FLAGS NDESCBIT READBIT)
 	(TEXT
-"The Seal is vintage Flathead, with signs of excess nearly everywhere.
+%<TRAD "Il Sigillo è un classico dei Testapiatta, con segni di eccesso quasi ovunque. Mostra una figura dalla testa curiosamente piatta che porta una corona pacchiana, circondata dai Gioielli della Corona dell'Impero." "The Seal is vintage Flathead, with signs of excess nearly everywhere.
 It shows a curiously flat-headed figure wearing a gaudy crown,
-surrounded by the Crown Jewels of the Empire.")> 
+surrounded by the Crown Jewels of the Empire.">)> 
 
 <ROOM MUSEUM-ANTE
       (IN ROOMS)
-      (DESC "Great Door")
+      (DESC %<TRAD "Grande porta" "Great Door">)
       (NORTH TO WIDE-HALL)
       (EAST TO MUSEUM-ENTRANCE
-       	    IF CLEFT-FLAG ELSE "The great iron door is rusted shut.")
+       	    IF CLEFT-FLAG ELSE %<TRAD "La grande porta di ferro è bloccata dalla ruggine." "The great iron door is rusted shut.">)
       (FLAGS RLANDBIT)
       (ACTION MUSEUM-ANTE-F)
       (GLOBAL IRON-DOOR CLEFT)>
 
 <ROOM MUSEUM-ENTRANCE
       (IN ROOMS)
-      (DESC "Museum Entrance")
+      (DESC %<TRAD "Ingresso del museo" "Museum Entrance">)
       (EAST TO JEWEL-ROOM IF JEWEL-DOOR IS OPEN)
-      (WEST TO MUSEUM-ANTE IF CLEFT-FLAG ELSE "The iron door is rusted shut.")
+      (WEST TO MUSEUM-ANTE IF CLEFT-FLAG ELSE %<TRAD "La porta di ferro è bloccata dalla ruggine." "The iron door is rusted shut.">)
       (SOUTH TO CP-ANTE)
       (DOWN TO CP-ANTE)
       (NORTH TO TECH-MUSEUM IF WOODEN-DOOR IS OPEN)
@@ -2164,14 +2165,14 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <OBJECT CLEFT
 	(IN LOCAL-GLOBALS)
-	(DESC "cleft")
-	(SYNONYM CLEFT)
+	(DESC %<TRAD "fenditura" "cleft">)
+	(SYNONYM CLEFT %<ITA FENDITURA SPACCATURA CREPA>)
 	(ACTION CLEFT-F)
-	(FLAGS DOORBIT OPENBIT INVISIBLE)>
+	(FLAGS DOORBIT OPENBIT INVISIBLE %<ITA FEMBIT>)>
 
 <ROOM JEWEL-ROOM
       (IN ROOMS)
-      (DESC "Jewel Room")
+      (DESC %<TRAD "Sala dei gioielli" "Jewel Room">)
       (WEST TO MUSEUM-ENTRANCE IF JEWEL-DOOR IS OPEN)
       (OUT TO MUSEUM-ENTRANCE IF JEWEL-DOOR IS OPEN)
       (FLAGS ONBIT RLANDBIT)
@@ -2180,7 +2181,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM TECH-MUSEUM
       (IN ROOMS)
-      (DESC "Technology Museum")
+      (DESC %<TRAD "Museo della Tecnologia" "Technology Museum">)
       (SOUTH TO MUSEUM-ENTRANCE IF WOODEN-DOOR IS OPEN)
       (OUT TO MUSEUM-ENTRANCE IF WOODEN-DOOR IS OPEN)
       (FLAGS RLANDBIT ONBIT)
@@ -2189,7 +2190,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM MID-CP-ANTE
       (IN ROOMS)
-      (DESC "Royal Puzzle Entrance")
+      (DESC %<TRAD "Ingresso del Puzzle Reale" "Royal Puzzle Entrance">)
       (WEST TO MID-CP-OUT)
       (NORTH TO MID-MUSEUM-ENTRANCE)
       (UP TO MID-MUSEUM-ENTRANCE)
@@ -2200,18 +2201,18 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM MID-CP-OUT
       (IN ROOMS)
-      (DESC "Side Room")
+      (DESC %<TRAD "Stanza laterale" "Side Room">)
       (NORTH TO MID-CP-ANTE)
-      (EAST "The steel door is closed.")
+      (EAST %<TRAD "La porta d'acciaio è chiusa." "The steel door is closed.">)
       (FLAGS RLANDBIT ONBIT)
       (ACTION CPOUT-ROOM)
       (GLOBAL CPDOOR STAIRS)>
 
 <ROOM MID-MUSEUM-ENTRANCE
       (IN ROOMS)
-      (DESC "Museum Entrance")
+      (DESC %<TRAD "Ingresso del museo" "Museum Entrance">)
       (EAST TO MID-JEWEL-ROOM IF JEWEL-DOOR IS OPEN)
-      (WEST "The iron door is rusted shut.")
+      (WEST %<TRAD "La porta di ferro è bloccata dalla ruggine." "The iron door is rusted shut.">)
       (SOUTH TO MID-CP-ANTE)
       (DOWN TO MID-CP-ANTE)
       (NORTH TO MID-TECH-MUSEUM IF WOODEN-DOOR IS OPEN)
@@ -2221,7 +2222,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM MID-JEWEL-ROOM
       (IN ROOMS)
-      (DESC "Jewel Room")
+      (DESC %<TRAD "Sala dei gioielli" "Jewel Room">)
       (WEST TO MID-MUSEUM-ENTRANCE IF JEWEL-DOOR IS OPEN)
       (OUT TO MID-MUSEUM-ENTRANCE IF JEWEL-DOOR IS OPEN)
       (FLAGS ONBIT RLANDBIT)
@@ -2230,7 +2231,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM MID-TECH-MUSEUM
       (IN ROOMS)
-      (DESC "Technology Museum")
+      (DESC %<TRAD "Museo della Tecnologia" "Technology Museum">)
       (SOUTH TO MID-MUSEUM-ENTRANCE IF WOODEN-DOOR IS OPEN)
       (OUT TO MID-MUSEUM-ENTRANCE IF WOODEN-DOOR IS OPEN)
       (FLAGS RLANDBIT ONBIT)
@@ -2239,7 +2240,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM OLD-TECH-MUSEUM
       (IN ROOMS)
-      (DESC "Technology Museum")
+      (DESC %<TRAD "Museo della Tecnologia" "Technology Museum">)
       (FLAGS ONBIT RLANDBIT)
       (ACTION OLD-TECH-MUSEUM-F)
       (SOUTH TO OLD-MUSEUM-ENTRANCE IF WOODEN-DOOR IS OPEN)
@@ -2248,7 +2249,7 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM OLD-JEWEL-ROOM
       (IN ROOMS)
-      (DESC "Jewel Room")
+      (DESC %<TRAD "Sala dei gioielli" "Jewel Room">)
       (FLAGS ONBIT RLANDBIT)
       (ACTION OLD-TECH-MUSEUM-F)
       (WEST TO OLD-MUSEUM-ENTRANCE IF JEWEL-DOOR IS OPEN)
@@ -2257,53 +2258,55 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <ROOM OLD-MUSEUM-ENTRANCE
       (IN ROOMS)
-      (DESC "Museum Entrance")
+      (DESC %<TRAD "Ingresso del museo" "Museum Entrance">)
       (FLAGS ONBIT RLANDBIT)
       (ACTION OLD-TECH-MUSEUM-F)
       (EAST TO OLD-JEWEL-ROOM IF JEWEL-DOOR IS OPEN)
-      (WEST "The guards locked the iron door behind them.")
+      (WEST %<TRAD "Le guardie hanno chiuso a chiave la porta di ferro dietro di sé." "The guards locked the iron door behind them.">)
       (NORTH TO OLD-TECH-MUSEUM IF WOODEN-DOOR IS OPEN)
-      (SOUTH "The stairs end blindly to the south.")
+      (SOUTH %<TRAD "A sud le scale non portano da nessuna parte." "The stairs end blindly to the south.">)
       (GLOBAL WOODEN-DOOR JEWEL-DOOR IRON-DOOR ROBOT)>
      
 <OBJECT TIME-MACHINE
 	(IN TECH-MUSEUM)
-	(DESC "gold machine")
-	(SYNONYM MACHINE TEMPORIZER)
-	(ADJECTIVE TIME GOLD GOLDEN)
-	(FLAGS VEHBIT OPENBIT CONTBIT)
+	(DESC %<TRAD "macchina d'oro" "gold machine">)
+	(SYNONYM MACHINE TEMPORIZER %<ITA MACCHINA TEMPORIZZATORE>)
+	(ADJECTIVE TIME GOLD GOLDEN %<ITA TEMPO ORO DORATA>)
+	(FLAGS VEHBIT OPENBIT CONTBIT %<ITA FEMBIT>)
 	(CAPACITY 100)
 	(DESCFCN TIME-MACHINE-F)
 	(ACTION TIME-MACHINE-F)>
 
 <OBJECT PRESSURIZER
 	(IN TECH-MUSEUM)
-	(DESC "grey machine")
-	(SYNONYM MACHINE DRYER PRESSURIZER)
-	(ADJECTIVE GRAY GREY WASHING)
+	%<ITA (FLAGS FEMBIT)>
+	(DESC %<TRAD "macchina grigia" "grey machine">)
+	(SYNONYM MACHINE DRYER PRESSURIZER %<ITA MACCHINA ASCIUGATRICE>)
+	(ADJECTIVE GRAY GREY WASHING %<ITA GRIGIA>)
 	(ACTION MUSEUM-PIECES)
 	(DESCFCN MUSEUM-PIECES)>
 
 <OBJECT SPINNER
 	(IN TECH-MUSEUM)
-	(DESC "black machine")
-	(SYNONYM MACHINE PIPES WIRES MOTORS)
-	(ADJECTIVE BLACK)
+	%<ITA (FLAGS FEMBIT)>
+	(DESC %<TRAD "macchina nera" "black machine">)
+	(SYNONYM MACHINE PIPES WIRES MOTORS %<ITA MACCHINA TUBI FILI MOTORI>)
+	(ADJECTIVE BLACK %<ITA NERA>)
 	(DESCFCN MUSEUM-PIECES)
 	(ACTION MUSEUM-PIECES)>
 
 <OBJECT TM-BUTTON
 	(IN TIME-MACHINE)
-	(DESC "button")
-	(SYNONYM BUTTON)
+	(DESC %<TRAD "pulsante" "button">)
+	(SYNONYM BUTTON %<ITA PULSANTE BOTTONE TASTO>)
 	(FLAGS NDESCBIT)
 	(ACTION TM-BUTTON-F)>
 
 <OBJECT TM-HOLLOW
 	(IN TIME-MACHINE)
-	(DESC "seat")
-	(SYNONYM AREA)
-	(ADJECTIVE SMALL HOLLOW)
+	(DESC %<TRAD "sedile" "seat">)
+	(SYNONYM AREA %<ITA CAVITÀ SPAZIO>)
+	(ADJECTIVE SMALL HOLLOW %<ITA PICCOLA PICCOLO CAVO>)
 	(FLAGS NDESCBIT OPENBIT CONTBIT)
 	(CAPACITY 20)
 	(ACTION TM-HOLLOW-F)>
@@ -2325,100 +2328,100 @@ surrounded by the Crown Jewels of the Empire.")>
 
 <OBJECT TM-SEAT
 	(IN TIME-MACHINE)
-	(DESC "seat")
-	(SYNONYM SEAT CHAIR)
+	(DESC %<TRAD "sedile" "seat">)
+	(SYNONYM SEAT CHAIR %<ITA SEDILE SEDIA POLTRONA>)
 	(FLAGS NDESCBIT OPENBIT CONTBIT SURFACEBIT)
 	(CAPACITY 20)
 	(ACTION TM-SEAT-F)>
 
 <OBJECT TM-DIAL
 	(IN TIME-MACHINE)
-	(DESC "dial")
-	(SYNONYM DIAL CONSOLE DISPLAY)
-	(FLAGS NDESCBIT TURNBIT)
+	(DESC %<TRAD "manopola" "dial">)
+	(SYNONYM DIAL CONSOLE DISPLAY %<ITA MANOPOLA QUADRANTE>)
+	(FLAGS NDESCBIT TURNBIT %<ITA FEMBIT>)
 	(ACTION TM-DIAL-F)>
 
 <OBJECT IRON-DOOR
 	(IN LOCAL-GLOBALS)
-	(DESC "iron door")
-	(SYNONYM DOOR)
-	(ADJECTIVE IRON)
-	(FLAGS DOORBIT CONTBIT)
+	(DESC %<TRAD "porta di ferro" "iron door">)
+	(SYNONYM DOOR %<ITA PORTA>)
+	(ADJECTIVE IRON %<ITA FERRO>)
+	(FLAGS DOORBIT CONTBIT %<ITA FEMBIT>)
 	(ACTION IRON-DOOR-F)>
 
 <OBJECT JEWEL-DOOR
 	(IN LOCAL-GLOBALS)
-	(DESC "stone door")
-	(SYNONYM DOOR)
-	(ADJECTIVE STONE EAST)
+	(DESC %<TRAD "porta di pietra" "stone door">)
+	(SYNONYM DOOR %<ITA PORTA>)
+	(ADJECTIVE STONE EAST %<ITA PIETRA EST>)
 	(ACTION JEWEL-DOOR-F)
-	(FLAGS DOORBIT CONTBIT)>
+	(FLAGS DOORBIT CONTBIT %<ITA FEMBIT>)>
 
 <OBJECT WOODEN-DOOR
 	(IN LOCAL-GLOBALS)
-	(DESC "wooden door")
-	(SYNONYM DOOR)
-	(ADJECTIVE WOODEN WOOD NORTH)
-	(FLAGS DOORBIT CONTBIT OPENBIT)
+	(DESC %<TRAD "porta di legno" "wooden door">)
+	(SYNONYM DOOR %<ITA PORTA>)
+	(ADJECTIVE WOODEN WOOD NORTH %<ITA LEGNO NORD>)
+	(FLAGS DOORBIT CONTBIT OPENBIT %<ITA FEMBIT>)
 	(ACTION WOODEN-DOOR-F)>
 
 <OBJECT SCEPTRE
 	(IN PEDESTAL)
-	(DESC "sceptre")
-	(SYNONYM SCEPTRE JEWELS)
-	(ADJECTIVE CROWN)
+	(DESC %<TRAD "scettro" "sceptre">)
+	(SYNONYM SCEPTRE JEWELS %<ITA SCETTRO GIOIELLI>)
+	(ADJECTIVE CROWN %<ITA CORONA REALE>)
 	(FLAGS TAKEBIT NDESCBIT TRYTAKEBIT)
 	(SIZE 30)
 	(ACTION CROWN-JEWELS-F)>
 
 <OBJECT JEWELLED-KNIFE
 	(IN PEDESTAL)
-	(DESC "jewelled knife")
-	(SYNONYM KNIFE JEWELS)
-	(ADJECTIVE JEWELLED CROWN)
+	(DESC %<TRAD "pugnale ingioiellato" "jewelled knife">)
+	(SYNONYM KNIFE JEWELS %<ITA PUGNALE COLTELLO GIOIELLI>)
+	(ADJECTIVE JEWELLED CROWN %<ITA INGIOIELLATO CORONA>)
 	(FLAGS TAKEBIT NDESCBIT TRYTAKEBIT)
 	(SIZE 20)
 	(ACTION CROWN-JEWELS-F)>
 
 <OBJECT RING
 	(IN PEDESTAL)
-	(DESC "golden ring")
-	(SYNONYM RING JEWELS)
-	(ADJECTIVE GOLDEN CROWN)
+	(DESC %<TRAD "anello d'oro" "golden ring">)
+	(SYNONYM RING JEWELS %<ITA ANELLO GIOIELLI>)
+	(ADJECTIVE GOLDEN CROWN %<ITA ORO CORONA>)
 	(FLAGS TAKEBIT NDESCBIT TRYTAKEBIT WEARBIT)
 	(SIZE 5)
 	(ACTION CROWN-JEWELS-F)>
 
 <OBJECT PEDESTAL
 	(IN JEWEL-ROOM)
-	(DESC "pedestal")
-	(SYNONYM PEDESTAL)
+	(DESC %<TRAD "piedistallo" "pedestal">)
+	(SYNONYM PEDESTAL %<ITA PIEDISTALLO>)
 	(FLAGS NDESCBIT OPENBIT CONTBIT SURFACEBIT)
 	(CAPACITY 50)
 	(ACTION PEDESTAL-F)>
 
 <OBJECT CAGE
 	(IN JEWEL-ROOM)
-	(DESC "steel cage")
-	(SYNONYM CAGE)
-	(ADJECTIVE STEEL)
-	(FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT)
+	(DESC %<TRAD "gabbia d'acciaio" "steel cage">)
+	(SYNONYM CAGE %<ITA GABBIA>)
+	(ADJECTIVE STEEL %<ITA ACCIAIO>)
+	(FLAGS NDESCBIT CONTBIT OPENBIT SURFACEBIT %<ITA FEMBIT>)
 	(CAPACITY 5)
 	(ACTION CAGE-F)>
 
 <OBJECT TECH-PLAQUE
 	(IN TECH-MUSEUM)
-	(DESC "plaque")
-	(SYNONYM PLAQUE TEXT)
-	(FLAGS NDESCBIT READBIT)
+	(DESC %<TRAD "targa" "plaque">)
+	(SYNONYM PLAQUE TEXT %<ITA TARGA TESTO SCRITTA>)
+	(FLAGS NDESCBIT READBIT %<ITA FEMBIT>)
 	(ACTION TECH-PLAQUE-F)>
 
 <OBJECT PLAQUE
 	(IN CAGE)
-	(DESC "bronze plaque")
-	(SYNONYM PLAQUE TEXT)
-	(ADJECTIVE BRONZE)
-	(FLAGS NDESCBIT READBIT)
+	(DESC %<TRAD "targa di bronzo" "bronze plaque">)
+	(SYNONYM PLAQUE TEXT %<ITA TARGA TESTO SCRITTA>)
+	(ADJECTIVE BRONZE %<ITA BRONZO>)
+	(FLAGS NDESCBIT READBIT %<ITA FEMBIT>)
 	(ACTION PLAQUE-F)>
 
 ;"The present year using the GUE calendar."
@@ -2441,10 +2444,10 @@ surrounded by the Crown Jewels of the Empire.")>
 	 <COND (<VERB? OPEN UNLOCK THROUGH>
 	        <COND (<L? ,YEAR ,YEAR-PRESENT>
 		       <TELL
-"The iron door is locked from the outside." CR>)
+%<TRAD "La porta di ferro è chiusa a chiave dall'esterno." "The iron door is locked from the outside."> CR>)
 		      (T
 		       <TELL
-"The iron door is rusted shut and cannot be opened." CR>)>)>>
+%<TRAD "La porta di ferro è bloccata dalla ruggine e non si può aprire." "The iron door is rusted shut and cannot be opened."> CR>)>)>>
 
 <GLOBAL CLEFT-FLAG <>>
 
@@ -2452,25 +2455,25 @@ surrounded by the Crown Jewels of the Empire.")>
 	 <COND (<OR <EQUAL? ,HERE ,ZORK-IV ,ROOM-8 ,TIMBER-ROOM>
 		    <EQUAL? ,HERE ,LOWER-SHAFT ,LADDER-BOTTOM ,LADDER-TOP>>
 		<TELL
-"You feel a mild tremor from within the earth which passes quickly." CR>)
+%<TRAD "Senti un leggero tremito venire dalle viscere della terra, ma passa in fretta." "You feel a mild tremor from within the earth which passes quickly."> CR>)
 	       (T
 		<TELL
-"There is a great tremor from within the earth. The entire dungeon shakes
-violently and loose debris falls from above you." CR>)>
+%<TRAD "Dalle viscere della terra viene una scossa tremenda. L'intero sotterraneo trema con violenza e dall'alto ti piovono intorno dei detriti." "There is a great tremor from within the earth. The entire dungeon shakes
+violently and loose debris falls from above you."> CR>)>
 	 <COND (<==? ,HERE ,MUSEUM-ANTE>
 		<TELL
-"To the east, next to the great iron door, a cleft opens up,
-revealing an open area behind!" CR>)
+%<TRAD "A est, accanto alla grande porta di ferro, si apre una fenditura che rivela uno spazio aperto!" "To the east, next to the great iron door, a cleft opens up,
+revealing an open area behind!"> CR>)
 	       (<==? ,HERE ,AQ-VIEW>
 		<TELL
-"One of the giant pillars supporting the aqueduct collapses in a pile
-of smoke and rubble!" CR>)
+%<TRAD "Uno dei giganteschi pilastri che reggono l'acquedotto crolla in una nuvola di polvere e di macerie!" "One of the giant pillars supporting the aqueduct collapses in a pile
+of smoke and rubble!"> CR>)
 	       (<EQUAL? ,HERE ,AQ-2 ,AQ-3>
 		<TELL
-"The channel beneath your feet trembles. Then the channel just to the ">
-		<COND (<==? ,HERE ,AQ-2> <TELL "north">)
-		      (T <TELL "south">)>
-		<TELL " collapses and falls into the chasm!" CR>)>
+%<TRAD "Il canale sotto i tuoi piedi trema. Poi il tratto subito a " "The channel beneath your feet trembles. Then the channel just to the ">>
+		<COND (<==? ,HERE ,AQ-2> <TELL %<TRAD "nord" "north">>)
+		      (T <TELL %<TRAD "sud" "south">>)>
+		<TELL %<TRAD " crolla e precipita nel baratro!" " collapses and falls into the chasm!"> CR>)>
 	 <SETG CLEFT-FLAG T>
 	 <FCLEAR ,CLEFT ,INVISIBLE>
 	 <SETG AQ-FLAG <>>
@@ -2478,114 +2481,114 @@ of smoke and rubble!" CR>)
 
 <ROUTINE CLEFT-F ()
 	 <COND (<NOT <==? ,YEAR ,YEAR-PRESENT>>
-		<TELL "There is no cleft here." CR>)>>
+		<TELL %<TRAD "Qui non c'è nessuna fenditura." "There is no cleft here."> CR>)>>
 
 <ROUTINE MUSEUM-ANTE-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<COND (,CLEFT-FLAG
 		       <TELL
-"This is the south end of a monumental hall, full of debris from
+%<TRAD "Questa è l'estremità sud di una sala monumentale, piena di detriti per un terremoto recente. A est c'è una grande porta di ferro, bloccata dalla ruggine. Alla sua destra, però, la roccia è squarciata da una fenditura, dietro la quale c'è uno spazio sgombro." "This is the south end of a monumental hall, full of debris from
 a recent earthquake. To the east is a great iron door, rusted shut. To its
-right, however, is a gaping cleft in the rock and behind, a cleared area." CR>)
+right, however, is a gaping cleft in the rock and behind, a cleared area."> CR>)
 		      (T
 		       <TELL
-"You are in the southern half of a monumental hall. To the east lies
-a tremendous iron door which appears to be rusted shut." CR>)>)>>
+%<TRAD "Sei nella metà sud di una sala monumentale. A est c'è un'enorme porta di ferro, che sembra bloccata dalla ruggine." "You are in the southern half of a monumental hall. To the east lies
+a tremendous iron door which appears to be rusted shut."> CR>)>)>>
 		
 <ROUTINE DDESC (STR1 DOOR STR2)
 	 #DECL ((STR1) STRING (DOOR) OBJECT (STR2) <OR FALSE STRING>)
 	 <TELL .STR1>
-	 <COND (<FSET? .DOOR ,OPENBIT> <TELL "open">)
-	       (T <TELL "closed">)>
+	 <COND (<FSET? .DOOR ,OPENBIT> <TELL %<TRAD "aperta" "open">>)
+	       (T <TELL %<TRAD "chiusa" "closed">>)>
 	 <TELL .STR2 CR>>
 
 <ROUTINE MUSEUM-ENTRANCE-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<COND (<FSET? ,CAGE ,INVISIBLE>
 		       <TELL
-"This is an entrance hall of some sort, judging by the grand iron
+%<TRAD "Questo dev'essere una specie di atrio, a giudicare dalla grandiosa porta di ferro a ovest e dalle porte ornate, una di pietra e una di legno, che portano rispettivamente a est e a nord. Pochi gradini larghi scendono a sud." "This is an entrance hall of some sort, judging by the grand iron
 door to the west, and the ornate stone and wooden doors which lead to the east
-and north, respectively. A few wide steps lead south." CR>)
+and north, respectively. A few wide steps lead south."> CR>)
 		      (T
 		       <TELL
-"This is the entrance to the Royal Museum, the finest and grandest in the
+%<TRAD "Questo è l'ingresso del Museo Reale, il più bello e il più grandioso del Grande Impero Sotterraneo. A sud, giù per qualche gradino, c'è l'ingresso del Puzzle Reale e a est, oltre una porta di pietra, la Collezione Reale di Gioielli. A nord una porta di legno " "This is the entrance to the Royal Museum, the finest and grandest in the
 Great Underground Empire. To the south, down a few steps, is the entrance
 to the Royal Puzzle and to the east, through a stone door, is the Royal
-Jewel Collection. A wooden door to the north is ">
-		      <TELL <COND (<FSET? ,WOODEN-DOOR ,OPENBIT> "open")
-		                  (T "closed")> "
-and leads to the Museum of Technology. ">
+Jewel Collection. A wooden door to the north is ">>
+		      <TELL <COND (<FSET? ,WOODEN-DOOR ,OPENBIT> %<TRAD "aperta" "open">)
+		                  (T %<TRAD "chiusa" "closed">)> %<TRAD " conduce al Museo della Tecnologia. " "
+and leads to the Museum of Technology. ">>
 		      <COND (<==? ,YEAR ,YEAR-PRESENT>
 			     <TELL
-"To the west is a great iron door, rusted shut. To its left, however, is a
-cleft in the rock providing an exit from the museum." CR>)
+%<TRAD "A ovest c'è una grande porta di ferro, bloccata dalla ruggine. Alla sua sinistra, però, una fenditura nella roccia permette di uscire dal museo." "To the west is a great iron door, rusted shut. To its left, however, is a
+cleft in the rock providing an exit from the museum."> CR>)
 			    (<L? ,YEAR ,YEAR-PRESENT>
 			     <TELL
-"To the west is a great iron door, rusted shut." CR>)
+%<TRAD "A ovest c'è una grande porta di ferro, bloccata dalla ruggine." "To the west is a great iron door, rusted shut."> CR>)
 			    (T
 			     <TELL
-"To the west is a great iron door, rusted shut. The cleft in the rock,
-present when you started, has filled in with rubble." CR>)>)>)>>
+%<TRAD "A ovest c'è una grande porta di ferro, bloccata dalla ruggine. La fenditura nella roccia, che c'era quando sei partito, si è riempita di macerie." "To the west is a great iron door, rusted shut. The cleft in the rock,
+present when you started, has filled in with rubble."> CR>)>)>)>>
 
 <GLOBAL TM-YEAR 948>
 
 <ROUTINE TIME-MACHINE-F ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-OBJDESC>
 		<TELL
-"Directly in front of you is a large golden machine, which has a seat with a
+%<TRAD "Proprio davanti a te c'è una grande macchina dorata, con un sedile e un quadro di comando di fronte. Sul quadro ci sono un solo pulsante e una manopola collegata a un display a tre cifre, che segna " "Directly in front of you is a large golden machine, which has a seat with a
 console in front. On the console is a single button and a dial connected to
-a three-digit display which reads " N ,TM-YEAR
-". The machine is surprisingly shiny and shows few signs of age." CR>)
+a three-digit display which reads "> N ,TM-YEAR
+%<TRAD ". La macchina è sorprendentemente lucida e mostra pochi segni del tempo." ". The machine is surprisingly shiny and shows few signs of age."> CR>)
 	       (<==? .RARG ,M-BEG>
 		<COND (<VERB? MOVE>
 		       <TELL
-"You might be able to move the machine by pushing it." CR>)
+%<TRAD "Forse riusciresti a spostare la macchina spingendola." "You might be able to move the machine by pushing it."> CR>)
 		      (<AND <VERB? PUSH-TO>
 			    <==? ,PRSO ,TIME-MACHINE>>
 		       <TELL
-"That would be a good trick from inside it." CR>)
+%<TRAD "Bel trucco, standoci dentro." "That would be a good trick from inside it."> CR>)
 		      (<VERB? WALK>
 		       <TELL
-"You're not going anywhere in this heap." CR>)
+%<TRAD "Con questo catorcio non vai da nessuna parte." "You're not going anywhere in this heap."> CR>)
 		      (<AND <VERB? TAKE PUT MOVE PUSH OPEN CLOSE>
 			    <NOT <HELD? ,PRSO>>
 			    <NOT <IN? ,PRSO ,TIME-MACHINE>>>
 		       <TELL
-"You can't do that from inside the machine." CR>)>)
+%<TRAD "Da dentro la macchina non puoi farlo." "You can't do that from inside the machine."> CR>)>)
 	       (<NOT .RARG>
 		<COND (<AND <VERB? PUT> <==? ,PRSI ,TIME-MACHINE>>
 		       <TELL
-"You can't put anything on or inside the machine itself." CR>)
+%<TRAD "Non puoi mettere niente sopra o dentro la macchina." "You can't put anything on or inside the machine itself."> CR>)
 		      (<==? ,PRSO ,TIME-MACHINE>
 		       <COND (<VERB? OPEN CLOSE>
-			      <TELL "This is a machine, not a box." CR>)
+			      <TELL %<TRAD "È una macchina, non una scatola." "This is a machine, not a box."> CR>)
 			     (<VERB? EXAMINE>
 			      <TELL
-"The machine consists of a seat and a console containing one small button
-and a dial connected to a display which reads " N ,TM-YEAR "." CR>)
+%<TRAD "La macchina è composta da un sedile e da un quadro di comando, con un piccolo pulsante e una manopola collegata a un display che segna " "The machine consists of a seat and a console containing one small button
+and a dial connected to a display which reads "> N ,TM-YEAR "." CR>)
 			     (<AND <VERB? BOARD> <FIRST? ,TM-SEAT>>
 			      <TELL
-"That will be somewhat uncomfortable!" CR>)
+%<TRAD "Sarà un po' scomodo!" "That will be somewhat uncomfortable!"> CR>)
 			     (<VERB? TAKE RAISE>
 			      <TELL
-"The machine must weigh hundreds of pounds and cannot be carried." CR>)
+%<TRAD "La macchina peserà qualche quintale: non la si può portare via." "The machine must weigh hundreds of pounds and cannot be carried."> CR>)
 			     (<VERB? PUSH MOVE>
 			      <TELL
-"You should specify in which direction to push the machine." CR>)
+%<TRAD "Devi dire in quale direzione vuoi spingere la macchina." "You should specify in which direction to push the machine."> CR>)
 			     (<VERB? PUSH-TO>
 			      <COND (<NOT <==? <DO-WALK ,P-DIRECTION>
 					       ,M-FATAL>>
 				     <TELL
-"With some effort, you push the machine into the room with you." CR>
+%<TRAD "Con un certo sforzo, spingi la macchina nella stanza insieme a te." "With some effort, you push the machine into the room with you."> CR>
 				     <COND (<EQUAL? ,HERE
 						    ,CP-ANTE ,MID-CP-ANTE>
 					    <TELL
-"However, the machine seems to have sustained some damage as a result
-of going over the stairs." CR>
+%<TRAD "Però, scendendo i gradini, la macchina sembra essersi un po' danneggiata." "However, the machine seems to have sustained some damage as a result
+of going over the stairs."> CR>
 					    <SETG MACHINE-DAMAGED T>)
 					   (<==? ,HERE ,MUSEUM-ANTE>
 					    <TELL
-"Pushing the machine through the cleft seems to have damaged it." CR>
+%<TRAD "Passando dalla fenditura la macchina sembra essersi danneggiata." "Pushing the machine through the cleft seems to have damaged it."> CR>
 					    <SETG MACHINE-DAMAGED T>)>
 				     <MOVE ,TIME-MACHINE ,HERE>)>
 			      <RTRUE>)>)>)>>
@@ -2598,37 +2601,37 @@ of going over the stairs." CR>
 		<RTRUE>)
 	       (<AND <VERB? PUT-UNDER PUT-BEHIND> <==? ,PRSI ,TM-SEAT>>
 		<COND (<==? ,PRSO ,RING>
-		       <TELL "The ring is concealed underneath the seat." CR>
+		       <TELL %<TRAD "L'anello è nascosto sotto il sedile." "The ring is concealed underneath the seat."> CR>
 		       <SETG RING-CONCEALED T>
 		       <REMOVE ,RING>)
 		      (T
 		       <TELL
-"It's too big to hide under the seat." CR>)>)
+%<TRAD "È troppo grande per nasconderlo sotto il sedile." "It's too big to hide under the seat."> CR>)>)
 	       (<VERB? RUB>
-		<TELL "There's nothing odd about the feel of the seat." CR>)
+		<TELL %<TRAD "Al tatto il sedile non ha niente di strano." "There's nothing odd about the feel of the seat."> CR>)
 	       (<VERB? LOOK-UNDER RAISE MOVE>
 		<COND (,RING-CONCEALED
 		       <TELL
-"You find the ring under the seat and put it on your finger." CR>
+%<TRAD "Trovi l'anello sotto il sedile e te lo metti al dito." "You find the ring under the seat and put it on your finger."> CR>
 		       <MOVE ,RING ,WINNER>
 		       <SETG RING-CONCEALED <>>
 		       <RTRUE>)
 		      (T <TELL
-"You notice a small hollow area under the seat." CR>)>)>>
+%<TRAD "Sotto il sedile noti una piccola cavità." "You notice a small hollow area under the seat."> CR>)>)>>
 
 <ROUTINE TM-DIAL-F ()
 	 <COND (<VERB? EXAMINE>
-		<TELL "The dial is set to " N ,TM-YEAR "." CR>)
+		<TELL %<TRAD "La manopola è impostata su " "The dial is set to "> N ,TM-YEAR "." CR>)
 	       (<VERB? TURN>
 		<COND (<==? ,PRSI ,INTNUM>
 		       <COND (<G? ,P-NUMBER 999>
-			      <TELL "You can't set it beyond 999." CR>)
+			      <TELL %<TRAD "Non si può andare oltre 999." "You can't set it beyond 999."> CR>)
 			     (T
 			      <SETG TM-YEAR ,P-NUMBER>
-			      <TELL "The dial is set to " N ,TM-YEAR "." CR>)>)
+			      <TELL %<TRAD "La manopola è impostata su " "The dial is set to "> N ,TM-YEAR "." CR>)>)
 		      (<NOT ,PRSI>
-		       <TELL "You have to say what to turn it to!" CR>)
-		      (T <TELL "You can't do that!" CR>)>)>>
+		       <TELL %<TRAD "Devi dire su quale numero girarla!" "You have to say what to turn it to!"> CR>)
+		      (T <TELL %<TRAD "Non puoi farlo!" "You can't do that!"> CR>)>)>>
 
 <GLOBAL TM-POINT <>>
 
@@ -2639,26 +2642,26 @@ of going over the stairs." CR>
 		       <SETG TM-POINT T>)>
 		<COND (<OR ,MACHINE-DAMAGED
 		           <NOT <IN? ,WINNER ,TIME-MACHINE>>>
-		       <TELL "Nothing seems to have happened." CR>)
+		       <TELL %<TRAD "Non sembra essere successo niente." "Nothing seems to have happened."> CR>)
 		      (<L? ,TM-YEAR ,YEAR-BUILT>
 		       <REALLY-DEAD
-"You experience a period of disorientation. The area around you seems
+%<TRAD "Per un po' ti senti disorientato. Lo spazio intorno a te sembra solidificarsi! Le rocce ti si chiudono addosso e resti inghiottito nella pietra!" "You experience a period of disorientation. The area around you seems
 to be solidifying! Rock formations close in on you and you become
-engulfed in stone!">)
+engulfed in stone!">>)
 		      (<==? ,YEAR ,TM-YEAR>
-		       <TELL "Nothing seems to have happened." CR>)
+		       <TELL %<TRAD "Non sembra essere successo niente." "Nothing seems to have happened."> CR>)
 		      (<L? ,TM-YEAR ,YEAR-CLOSED>
 		       <TELL
-"You experience a brief period of disorientation. When your vision returns, ">
+%<TRAD "Per un attimo ti senti disorientato. Quando ti torna la vista, " "You experience a brief period of disorientation. When your vision returns, ">>
 		       <COND (<EQUAL? ,HERE ,MUSEUM-ENTRANCE
 				      ,MID-MUSEUM-ENTRANCE
 				      ,OLD-MUSEUM-ENTRANCE>
 			      <COND (<==? ,TM-YEAR ,YEAR-CAGED>
 				     <TELL
-"you are surrounded by a number of heavily armed guards, the dress and
+%<TRAD "ti ritrovi circondato da un gruppo di guardie armate fino ai denti, dagli abiti e dalla parlata strani e sconosciuti. Vicino a una porta a est scoppia un trambusto, e nella stanza irrompe un tizio dalla testa piatta, con una corona pacchiana e un mantello viola." "you are surrounded by a number of heavily armed guards, the dress and
 speech of which seem strange and unfamiliar. A commotion starts at a door
 to the east and a person with a flat head, wearing a gaudy crown and a purple
-robe, bursts into the room." CR>
+robe, bursts into the room."> CR>
 				     <FLATHEAD-SENTENCE>)
 				    (T
 				     <GUARDS-KILL>)>)
@@ -2666,10 +2669,10 @@ robe, bursts into the room." CR>
 				            ,OLD-JEWEL-ROOM>
 			      <COND (<==? ,TM-YEAR ,YEAR-CAGED>
 				     <TELL
-"you find yourself in the middle of some kind of ceremony, with a strange
+%<TRAD "ti ritrovi nel bel mezzo di una specie di cerimonia: uno strano uomo dalla testa piatta, in abiti regali, sta per rompere una bottiglia sulle sbarre di una gabbia di ferro che contiene dei gioielli magnifici. Sembra contento di vederti. " "you find yourself in the middle of some kind of ceremony, with a strange
 flat-headed man wearing royal vestments about to break a bottle on the bars
 of an iron cage containing magnificent jewels. He appears pleased
-by your presence. ">
+by your presence. ">>
 				     <FLATHEAD-SENTENCE>)
 				    (<G? ,TM-YEAR ,YEAR-CAGED>
 				     <GUARDS-KILL>)
@@ -2687,13 +2690,13 @@ by your presence. ">
 		       <HAPPY-NEW-YEAR>)>)>>
 
 <GLOBAL SURROUNDINGS-CHANGED
-"your surroundings appear to have changed. From outside the door
-you hear the sounds of guards talking.">
+%<TRAD "quello che ti circonda sembra cambiato. Da fuori della porta senti le voci delle guardie che parlano." "your surroundings appear to have changed. From outside the door
+you hear the sounds of guards talking.">>
 
 <ROUTINE HAPPY-NEW-YEAR ()
 	 <TELL
-"You experience a brief period of disorientation. When your vision returns,
-your surroundings appear somewhat altered." CR>
+%<TRAD "Per un attimo ti senti disorientato. Quando ti torna la vista, quello che ti circonda sembra un po' diverso." "You experience a brief period of disorientation. When your vision returns,
+your surroundings appear somewhat altered."> CR>
 	 <COND (<EQUAL? ,HERE ,OLD-JEWEL-ROOM ,MID-JEWEL-ROOM ,JEWEL-ROOM>
 		<COND (<L? ,TM-YEAR ,YEAR-PRESENT> <TGOTO ,MID-JEWEL-ROOM>)
 		      (T <TGOTO ,JEWEL-ROOM>)>)
@@ -2711,8 +2714,8 @@ your surroundings appear somewhat altered." CR>
 		<RFALSE>)>
 	 <SETG TM-YEAR ,YEAR-PRESENT>
 	 <TELL
-"You start to feel light-headed and quickly become completely disoriented.
-When your head clears, you realize that your surroundings have changed." CR>
+%<TRAD "Cominci a sentirti la testa leggera e in un attimo perdi del tutto l'orientamento. Quando la mente ti si schiarisce, ti accorgi che quello che ti circonda è cambiato." "You start to feel light-headed and quickly become completely disoriented.
+When your head clears, you realize that your surroundings have changed."> CR>
 	 <TGOTO ,SNAP-LOC T>>
 
 <ROUTINE MOVE-JEWELS ()
@@ -2796,7 +2799,7 @@ When your head clears, you realize that your surroundings have changed." CR>
 				 ,OLD-TECH-MUSEUM>>>
 		<COND (<NOT .SNAP>
 		       <TELL
-"You notice that the golden machine has disappeared!" CR>)>)
+%<TRAD "Ti accorgi che la macchina d'oro è scomparsa!" "You notice that the golden machine has disappeared!"> CR>)>)
 	       (T <MOVE ,WINNER ,TIME-MACHINE>)>
 	 <COND (,CLUMSY-ROBBERY <REMOVE ,TIME-MACHINE>)>
 	 <RTRUE>>
@@ -2810,7 +2813,7 @@ When your head clears, you realize that your surroundings have changed." CR>
 			      (<NOT .MFLG>
 			       <SET MFLG T>
 			       <TELL
-"You notice that everything in the machine is gone">)>
+%<TRAD "Ti accorgi che tutto quello che c'era nella macchina è sparito" "You notice that everything in the machine is gone">>)>
 			<SET N <NEXT? .F>>
 			<COND (<NOT <EQUAL? .F ,TM-DIAL ,TM-SEAT ,TM-BUTTON>>
 			       <MOVE .F ,HERE>)>
@@ -2822,10 +2825,10 @@ When your head clears, you realize that your surroundings have changed." CR>
 			<COND (<NOT .WFLG>
 			       <SET WFLG T>
 			       <COND (.MFLG
-				      <TELL ": come to mention
-it, everything you were holding has vanished too">)
+				      <TELL %<TRAD ": anzi, a pensarci bene, è svanito anche tutto quello che avevi in mano" ": come to mention
+it, everything you were holding has vanished too">>)
 				     (T <TELL
-"You notice that everything you were holding is gone">)>)>
+%<TRAD "Ti accorgi che tutto quello che avevi con te è sparito" "You notice that everything you were holding is gone">>)>)>
 			<SET N <NEXT? .F>>
 			<MOVE .F ,HERE>
 			<SET F .N>
@@ -2837,20 +2840,20 @@ it, everything you were holding has vanished too">)
 	 <REALLY-DEAD " ">>
 
 <GLOBAL GUARD-KILLERS <LTABLE 0
-"you are surrounded by heavily armed guards who seem awed by your presence.
+%<TRAD "ti ritrovi circondato da guardie armate fino ai denti, che sembrano sgomente per la tua presenza. Una di loro, dal quoziente d'intelligenza di forse 15, punta verso di te uno strano arnese simile a una cialda, e tutto diventa nero." "you are surrounded by heavily armed guards who seem awed by your presence.
 One, whose IQ might be 15, aims a strange waffle-like
-instrument in your direction and all goes black."
-"you are confronted with many particularly stupid-looking
+instrument in your direction and all goes black.">
+%<TRAD "ti trovi davanti un mucchio di gente dall'aria particolarmente stupida, vestita con uniformi bizzarre, che ti punta contro degli oggetti simili a cialde. Uno gira la sua cialda e tu ti accasci a terra, morto." "you are confronted with many particularly stupid-looking
 people dressed in peculiar uniforms and pointing waffle-like objects in
 your direction. One twists his waffle and you slump
-to the ground, dead."
-"you see a row of military people who, if appearances do not
+to the ground, dead.">
+%<TRAD "vedi una fila di militari che, se l'apparenza non inganna, hanno l'intelligenza complessiva di un pompelmo acerbo. Uno di loro ti punta contro un arnese a forma di cialda e tu ti senti intorpidito, poi paralizzato, poi morto." "you see a row of military people who, if appearances do not
 deceive, have the cumulative intelligence of an unripe grapefruit. One
 of them aims a waffle-shaped implement in your direction and you become numb
-and then paralyzed and then dead.">>
+and then paralyzed and then dead.">>>
 
 <ROUTINE FLATHEAD-SENTENCE ()
-	 <REALLY-DEAD "He speaks loudly, nearly deafening the poor civil
+	 <REALLY-DEAD %<TRAD "Parla a voce altissima, assordando quasi il povero funzionario che ha il compito di far eseguire i suoi ordini. \"Aha! Un ladro! Non vi avevo detto che ci voleva più sorveglianza? E invece no! Tutti a dire che la mia idea di costruire il museo sotto tre chilometri di montagna e circondarlo con centocinquanta metri d'acciaio era poco pratica! E ora, che ne facciamo di questo... intruso? Ci sono! Costruiremo una fortezza colossale sulla cima della montagna più alta, con una sola scala a pioli, stretta, che sale per migliaia di metri fino in vetta. E lì resterà per il resto dei suoi giorni!\" Il suo assistente, ormai rassegnato, esita. \"Vostra Signoria non trova che il piano sia un po', ecco, un po' esagerato?\" Testapiatta ci riflette per un secondo. \"No, non direi\" risponde, e ti portano via. Qualche anno dopo la tua prigione è pronta. Ti ci rinchiudono, e passi il resto della tua vita nell'infelicità." "He speaks loudly, nearly deafening the poor civil
 servant whose duty it is to see that his wishes are carried out. \"Aha! A
 thief! Didn't I tell you that we needed more security! But, no! You all
 said my idea to build the museum under two miles of mountain and surrounded
@@ -2861,14 +2864,14 @@ There he will stay for the rest of his life!\" His brow-beaten assistant
 hesitates. \"Don't you think, Your Lordship, that your plan is a bit, well,
 a bit much?\" Flathead gives it a second's thought. \"No, not really.\" he
 says, and you are led away. A few years later, your prison is finished. You
-are taken there, and spend the rest of your life in misery.">>
+are taken there, and spend the rest of your life in misery.">>>
 
 <ROUTINE REALLY-DEAD (STR)
-	 <TELL .STR "|
+	 <TELL .STR %<TRAD "||****  Sei morto  ****||" "|
 |
 ****  You have died  ****|
 |
-">
+">>
 	 <FINISH>>
 
 <GLOBAL FLATHEAD-HEARD <>>
@@ -2882,45 +2885,45 @@ are taken there, and spend the rest of your life in misery.">>
 <ROUTINE HEAR-FLATHEAD ()
 	 <SETG FLATHEAD-HEARD T>
 	 <TELL
-"One particularly loud and grating voice can be heard above the
+%<TRAD "Fra le altre, fuori dalla stanza, si distingue una voce particolarmente forte e sgradevole. \"Bello! Molto bello! Poca sorveglianza, ma molto bello! Ora, Lord Feepness, stammi a sentire! Stavo pensando che quello che ci serve è una diga, una diga immensa per controllare il Fiume Frigido, con migliaia di paratoie. La chiameremo... Diga di Contenimento n. 2. No, non va bene. Aha! Diga di Contenimento n. 3.\" \"Perdonate, mio Signore, ma non sarebbe un tantino eccessivo?\" \"Sciocchezze! E ora lascia che ti racconti la mia idea di svuotare i vulcani...\" Con queste parole le voci si perdono nel nulla." "One particularly loud and grating voice can be heard above the
 others outside the room. \"Very nice! Very nice! Not enough security, but
 very nice! Now, Lord Feepness, pay attention! I've been thinking that what
 we need is a dam, a tremendous dam to control the Frigid River, with
 thousands of gates. We shall call it ... Flood Control Dam #2. No, not
 quite right. Aha! Flood Control Dam #3.\" \"Pardon me, my Lord, but wouldn't
 that be just a tad excessive?\" \"Nonsense! Now, let me tell you my idea for
-hollowing out volcanoes...\" With that, the voices trail out nothingness." CR>>
+hollowing out volcanoes...\" With that, the voices trail out nothingness."> CR>>
 
 <ROUTINE OLD-TECH-MUSEUM-F (RARG)
 	 <COND (<AND <==? .RARG ,M-LOOK> <==? ,HERE ,OLD-JEWEL-ROOM>>
 		<TELL
-"You are in a high-ceilinged chamber, in the center of which
-is a pedestal which ">
+%<TRAD "Sei in una sala dal soffitto alto, al centro della quale c'è un piedistallo che " "You are in a high-ceilinged chamber, in the center of which
+is a pedestal which ">>
 		<COND (<NOT ,RING-STOLEN>
-		       <TELL "is the intended home of the Crown
+		       <TELL %<TRAD "è destinato a ospitare i Gioielli della Corona del Grande Impero Sotterraneo: un pugnale ingioiellato, un anello d'oro e lo scettro reale." "is the intended home of the Crown
 Jewels of the Great Underground Empire: a jewelled knife, a golden ring, and
-the royal sceptre.">
+the royal sceptre.">>
 		       <COND (<OR <NOT <IN? ,SCEPTRE ,PEDESTAL>>
 				  <NOT <IN? ,RING ,PEDESTAL>>
 				  <NOT <IN? ,JEWELLED-KNIFE ,PEDESTAL>>>
 			      <TELL
-" Not all of the jewels are in place, however.">)>)
-		      (T <TELL "is bare.">)>
-		<TELL "
-The room is, by appearances, unfinished." CR>
+%<TRAD " Non tutti i gioielli, però, sono al loro posto." " Not all of the jewels are in place, however.">>)>)
+		      (T <TELL %<TRAD "è vuoto." "is bare.">>)>
+		<TELL %<TRAD " A quanto pare, la stanza non è ancora finita." "
+The room is, by appearances, unfinished."> CR>
 		<COND (,GUARDS-PRESENT
 		       <TELL ,HEAR-VOICES CR>)>
 		<RTRUE>)
 	       (<==? .RARG ,M-LOOK>
 		<COND (<==? ,HERE ,OLD-TECH-MUSEUM>
 		       <TELL
-"You are in a large, unfinished room, probably intended to be a
-part of the Royal Museum." CR>)
+%<TRAD "Sei in una grande stanza non ancora finita, probabilmente destinata a far parte del Museo Reale." "You are in a large, unfinished room, probably intended to be a
+part of the Royal Museum."> CR>)
 		      (T
 		       <TELL
-"This appears to be an unfinished entranceway to the Royal Museum. There are
+%<TRAD "Questo sembra un ingresso non ancora finito del Museo Reale. Ci sono porte a est e a nord, e a sud una scala che non porta da nessuna parte. A ovest una pesante porta di ferro è chiusa a chiave." "This appears to be an unfinished entranceway to the Royal Museum. There are
 doors to the east and north, and a blind stairway to the south. A heavy iron
-door to the west is closed and locked." CR>)>
+door to the west is closed and locked."> CR>)>
 		<COND (,GUARDS-PRESENT
 		       <TELL ,HEAR-VOICES CR>)>
 		<RTRUE>)
@@ -2936,67 +2939,67 @@ door to the west is closed and locked." CR>)>
 		     <EQUAL? ,PRSO ,WOODEN-DOOR ,JEWEL-DOOR>
 		     ,GUARDS-PRESENT>
 		<TELL
-"You open the door ever so slightly and see dozens of armed officials.
+%<TRAD "Apri la porta appena uno spiraglio e vedi decine di funzionari armati. La richiudi in fretta: ti ucciderebbero all'istante se uscissi dalla stanza." "You open the door ever so slightly and see dozens of armed officials.
 You shut the door quickly, realizing that you would be killed
-in an instant if you left the room." CR>)
+in an instant if you left the room."> CR>)
 	       (<AND <==? .RARG ,M-BEG> ,GUARDS-PRESENT <PROB 3>>
 		<GUARD-CAUGHT>)>>
 
 <GLOBAL HEAR-VOICES
-"Through the door you can hear voices which, from their
-sound, belong to military or police personnel.">
+%<TRAD "Attraverso la porta senti delle voci che, dal suono, appartengono a militari o poliziotti." "Through the door you can hear voices which, from their
+sound, belong to military or police personnel.">>
 
 <ROUTINE I-GUARDS-LEAVE ()
 	 <SETG GUARDS-PRESENT <>>
 	 <TELL
-"You hear, from outside the door, guards marching away, their voices fading.
+%<TRAD "Da fuori della porta senti le guardie che si allontanano a passo di marcia, e le voci che svaniscono. Dopo qualche istante, uno schianto fragoroso segnala la chiusura di quella che dev'essere una porta enorme. Poi, silenzio." "You hear, from outside the door, guards marching away, their voices fading.
 After a few moments, a booming crash signals the close of what must be a
-tremendous door. Then there is silence." CR>>
+tremendous door. Then there is silence."> CR>>
 
 <ROUTINE GUARD-CAUGHT ()
 	 <REALLY-DEAD
-"A particularly vicious-looking guard enters the room and sees you.
+%<TRAD "Una guardia dall'aria particolarmente malvagia entra nella stanza e ti vede. Digrigna i denti in modo sgradevole, tira fuori una cialda dall'uniforme e ti vaporizza con un gesto del dito." "A particularly vicious-looking guard enters the room and sees you.
 He grinds his teeth unpleasantly, pulls a waffle out of his
-garment, and vaporizes you with a flick of his finger.">>
+garment, and vaporizes you with a flick of his finger.">>>
 
 <OBJECT ROBOT
 	(IN LOCAL-GLOBALS)
-	(DESC "robot")
-	(SYNONYM ROBOT DEVICE)
+	(DESC %<TRAD "robot" "robot">)
+	(SYNONYM ROBOT DEVICE %<ITA DISPOSITIVO>)
 	(ACTION ROBOT-F)>
 
 <ROUTINE ROBOT-F ()
 	 <COND (<VERB? FOLLOW>
-		<TELL "It moved quickly and left the door closed." CR>)
-	       (T <TELL "There is no robot here." CR>)>>
+		<TELL %<TRAD "È stato svelto, e si è chiuso la porta alle spalle." "It moved quickly and left the door closed."> CR>)
+	       (T <TELL %<TRAD "Qui non c'è nessun robot." "There is no robot here."> CR>)>>
 
 <ROUTINE JEWEL-ROOM-F (RARG)
 	 <COND (<AND <==? .RARG ,M-END>
 		     <IN? ,TIME-MACHINE ,HERE>
 		     <PROB 4>>
 		<TELL
-"An odd robot-like device glides in, dusting the floor as it moves. Its
+%<TRAD "Uno strano congegno simile a un robot entra scivolando, spolverando il pavimento al suo passaggio. La testa ruota per un momento mentre esamina la macchina. \"Vergogna. Vergogna\" dice con voce metallica. \"Qualcuno ha di nuovo toccato le macchine.\" Sei occhietti meccanici si fissano su di te, mentre il robot solleva la macchina d'oro. \"Giù le mani, avventuriero!\" dice uscendo dalla stanza, e si chiude la porta alle spalle." "An odd robot-like device glides in, dusting the floor as it moves. Its
 head gyrates briefly as it scans the machine. \"Shame. Shame,\"
 it says, rather tinnily. \"Someone has been tampering with the machines
 again.\" Six beady mechanical eyes focus on you as the robot picks up the
 gold machine. \"Hands off, adventurer!\" it says as it leaves the
-room, closing the door behind it." CR>
+room, closing the door behind it."> CR>
 		<FCLEAR ,JEWEL-DOOR ,OPENBIT>
 		<FCLEAR ,WOODEN-DOOR ,OPENBIT>
 		<MOVE ,TIME-MACHINE ,TECH-MUSEUM>)
 	       (<==? .RARG ,M-LOOK>
 		<TELL
-"You are in a high-ceilinged chamber">
+%<TRAD "Sei in una sala dal soffitto alto" "You are in a high-ceilinged chamber">>
 		<COND (<NOT <FSET? ,CAGE ,INVISIBLE>>
-		       <TELL " in the middle of which
+		       <TELL %<TRAD ", al centro della quale c'è un'alta gabbia rotonda d'acciaio, ben chiusa a chiave. Al centro della gabbia, su un piedistallo, sono posati i Gioielli della Corona del Grande Impero Sotterraneo: uno scettro, un pugnale ingioiellato e un anello d'oro. Sulla gabbia c'è una piccola targa di bronzo, ormai annerita." " in the middle of which
 sits a tall, round steel cage, which is securely locked. In the
 middle of the cage is a pedestal on which sit the Crown Jewels
 of the Great Underground Empire: a sceptre, a jewelled knife, and a golden
-ring. A small bronze plaque, now tarnished, is on the cage." CR>)
+ring. A small bronze plaque, now tarnished, is on the cage."> CR>)
 		      (T
-		       <TELL " in the middle of which is a bare
+		       <TELL %<TRAD ", al centro della quale c'è un piedistallo vuoto. La stanza non è finita e niente indica a cosa dovesse servire. A una parete è fissata una piccola targa." " in the middle of which is a bare
 pedestal. The room is unfinished with no
-indication of its purpose. A small plaque is fastened to a wall." CR>)>)>>
+indication of its purpose. A small plaque is fastened to a wall."> CR>)>)>>
 
 ;"You can take the jewels in YEAR-BUILT; otherwise, it is enclosed.
   If you take it, YEAR-CLOSED is updated to YEAR-CAGED (history changes)"
@@ -3010,44 +3013,44 @@ indication of its purpose. A small plaque is fastened to a wall." CR>)>)>>
 		       <RFALSE>)
 		      (T
 		       <TELL
-"The jewels are inside a locked cage." CR>)>)
+%<TRAD "I gioielli sono dentro una gabbia chiusa a chiave." "The jewels are inside a locked cage."> CR>)>)
 	       (<AND <VERB? PUT>
 		     <==? ,PRSI ,PEDESTAL>
 		     <IN? ,PRSO ,WINNER>>
-		<TELL "The " D ,PRSO " is now resting on the pedestal." CR>
+		%<TRAD '<TELL "Ora " THE ,PRSO " " <SP ,PRSO "è" "sono"> " sul piedistallo." CR> '<TELL "The " D ,PRSO " is now resting on the pedestal." CR>>
 		<MOVE ,PRSO ,PEDESTAL>
 		<FSET ,PRSO ,NDESCBIT>
 		<RTRUE>)
 	       (<AND <VERB? PUT> <NOT <HELD? ,PRSO>>>
-		<TELL "You don't have the " D ,PRSO "." CR>)>>
+		%<TRAD '<TELL "Non hai " THE ,PRSO " con te." CR> '<TELL "You don't have the " D ,PRSO "." CR>>)>>
 		
 <ROUTINE TECH-MUSEUM-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<COND (<FSET? ,CAGE ,INVISIBLE>
 		       <DDESC
-"This is an exhibit of Empire technology. A wooden door to the
-south is " ,WOODEN-DOOR ".">)
+%<TRAD "Questa è un'esposizione della tecnologia dell'Impero. A sud una porta di legno è " "This is an exhibit of Empire technology. A wooden door to the
+south is "> ,WOODEN-DOOR ".">)
 		      (T
 		       <DDESC
-"This is a large hall which hosted the technological exhibits of the
-Great Underground Empire. A door to the south is "
+%<TRAD "Questa è una grande sala che ospitava le collezioni tecnologiche del Grande Impero Sotterraneo. A sud una porta è " "This is a large hall which hosted the technological exhibits of the
+Great Underground Empire. A door to the south is ">
 ,WOODEN-DOOR ".">)>)>>
 		      
 <ROUTINE PLAQUE-F ()
 	 <COND (<VERB? EXAMINE READ>
 		<COND (,RING-STOLEN
 		       <TELL
-"The plaque explains that this room was to be the home of the Crown Jewels
+%<TRAD "La targa spiega che questa stanza avrebbe dovuto ospitare i Gioielli della Corona dell'Impero. Tuttavia, dopo la misteriosa scomparsa di un anello di valore inestimabile durante le ultime fasi della costruzione, Lord Testapiatta decise di sistemare gli altri gioielli in un luogo più sicuro. È interessante notare che il suo bene più prezioso, una corona incredibilmente pacchiana, lo mise in una cassaforte chiusa a chiave, dentro un vulcano svuotato apposta." "The plaque explains that this room was to be the home of the Crown Jewels
 of the Empire. However, following the unexplained disappearance of a
 priceless ring during the final stages of construction, Lord Flathead
 decided to place the remaining jewels in a safer location.
 Interestingly, he placed his most prized possesion, an incredibly gaudy
 crown, in a locked safe in a volcano specifically hollowed out for that
-purpose." CR>
+purpose."> CR>
 		       <RTRUE>)>
 		<FIXED-FONT-ON>
 		<TELL
-"|
+%<TRAD "|     Gioielli della Corona||     Donati al Museo Reale|      dal Benevolo Signore||     STOLTONIO TESTAPIATTA||          Inaugurato|         * 777 GIS *" "|
          Crown Jewels|
 |
   Presented To The Royal Museum|
@@ -3056,22 +3059,22 @@ purpose." CR>
         DIMWIT FLATHEAD|
 |
           Dedicated|
-         * 777 GUE *">
+         * 777 GUE *">>
 		<FIXED-FONT-OFF>
 		<COND (,CLUMSY-ROBBERY
 		       <TELL CR CR
-"Underneath the plaque, in small lettering, is a description of a clumsy
+%<TRAD "Sotto la targa, in caratteri piccoli, si racconta di un maldestro tentativo di rubare i gioielli con una macchina del tempo del Museo della Tecnologia, che con sorpresa dei curatori non era affatto un modello non funzionante. Dopo il tentativo, la macchina fu tolta dall'esposizione." "Underneath the plaque, in small lettering, is a description of a clumsy
 attempt to steal the jewels using a time machine from the Technological
 Museum which the curators were surprised to discover was not a nonworking
-model. After the attempt, the machine was removed from the exhibit.">)
+model. After the attempt, the machine was removed from the exhibit.">>)
 		      (,MYSTERY
 		       <TELL CR CR
-"Underneath the plaque, in small lettering, is a description of
+%<TRAD "Sotto la targa, in caratteri piccoli, si racconta di un fatto misterioso avvenuto durante le ultime fasi della costruzione del Museo: alcuni dei gioielli della corona furono trovati fuori posto. Per fortuna non mancava niente. Il mistero non fu mai risolto e il museo venne inaugurato, nonostante le proteste di Lord Testapiatta, secondo cui la sorveglianza era troppo scarsa." "Underneath the plaque, in small lettering, is a description of
 a mysterious happening during the final stages of construction of
 the Museum, in which some of the crown jewels were found displaced
 from their proper positions. Fortunately, nothing was missing.
 The mystery was never solved and the museum was opened despite the objections
-of Lord Flathead that security was too lax.">)>
+of Lord Flathead that security was too lax.">>)>
 		<CRLF>
 		<RTRUE>)>>
 
@@ -3081,7 +3084,7 @@ of Lord Flathead that security was too lax.">)>
 		<RTRUE>)
 	       (<AND <VERB? KNOCK> ,GUARDS-PRESENT>
 		<TELL
-"You realize that calling attention to yourself would be fatal." CR>)>>
+%<TRAD "Ti rendi conto che attirare l'attenzione su di te sarebbe fatale." "You realize that calling attention to yourself would be fatal."> CR>)>>
 
 <ROUTINE JEWEL-DOOR-F ()
 	 <COND (<AND <VERB? KNOCK> ,GUARDS-PRESENT>
@@ -3089,85 +3092,85 @@ of Lord Flathead that security was too lax.">)>
 		<RTRUE>)
 	       (<VERB? OPEN UNLOCK>
 		<COND (<FSET? ,JEWEL-DOOR ,OPENBIT>
-		       <TELL "It is already open." CR>)
+		       <TELL %<TRAD "È già aperta." "It is already open."> CR>)
 		      (<AND <==? ,YEAR ,YEAR-BUILT>
 			    <==? ,HERE ,OLD-MUSEUM-ENTRANCE>>
 		       <TELL
-"The door is locked, probably by the guards on their way out." CR>)
+%<TRAD "La porta è chiusa a chiave, probabilmente dalle guardie mentre uscivano." "The door is locked, probably by the guards on their way out."> CR>)
 		      (T
-		       <TELL "The door is now open." CR>
+		       <TELL %<TRAD "Ora la porta è aperta." "The door is now open."> CR>
 		       <FSET ,JEWEL-DOOR ,OPENBIT>)>)>>
 		
 
 <ROUTINE CAGE-F ()
-	 <COND (<VERB? OPEN> <TELL "The cage is locked." CR>)
-	       (<VERB? CLOSE> <TELL "The cage is already closed." CR>)>>
+	 <COND (<VERB? OPEN> <TELL %<TRAD "La gabbia è chiusa a chiave." "The cage is locked."> CR>)
+	       (<VERB? CLOSE> <TELL %<TRAD "La gabbia è già chiusa." "The cage is already closed."> CR>)>>
 
 <ROUTINE VOICES-F ()
 	 <COND (<AND ,GUARDS-PRESENT <==? ,YEAR ,YEAR-BUILT>>
 		<TELL
-"The voices are muffled by the door which (fortunately for you) separates
+%<TRAD "Le voci arrivano smorzate dalla porta, che (per tua fortuna) vi separa. Sembrano prese da un'accesa discussione. L'argomento: " "The voices are muffled by the door which (fortunately for you) separates
 you. They seem to be in heated debate on the topic of
-">
+">>
 		<TELL <PICK-ONE ,BLATHER> "." CR>)
-	       (T <TELL "Are you hearing things now?" CR>)>>
+	       (T <TELL %<TRAD "Adesso senti anche le voci?" "Are you hearing things now?"> CR>)>>
 
 <GLOBAL BLATHER
 	<LTABLE 0
-		"wage scales for guards"
-		"the excessive nature of the Royal Government"
-		"the soon to be constructed Royal Puzzle"
-		"the proper way to execute trespassers"
-		"torturing thieves"
-		"the banishment of the Wizard of Frobozz">>
+		%<TRAD "le paghe delle guardie" "wage scales for guards">
+		%<TRAD "la natura eccessiva del Governo Reale" "the excessive nature of the Royal Government">
+		%<TRAD "il Puzzle Reale di prossima costruzione" "the soon to be constructed Royal Puzzle">
+		%<TRAD "il modo corretto di giustiziare gli intrusi" "the proper way to execute trespassers">
+		%<TRAD "la tortura dei ladri" "torturing thieves">
+		%<TRAD "la messa al bando dello Stregone di Frobozz" "the banishment of the Wizard of Frobozz">>>
 
 <ROUTINE MUSEUM-PIECES ("OPTIONAL" (RARG <>))
 	 <COND (<==? .RARG ,M-OBJDESC>
 		<COND (<==? ,DESC-OBJECT ,SPINNER>
 		       <RTRUE>)>
 		<TELL
-"A strange grey machine, shaped somewhat like a clothes dryer, is on one side
+%<TRAD "Da un lato della stanza c'è una strana macchina grigia, che ricorda un po' un'asciugatrice. Dall'altro lato c'è una macchina nera dall'aria potente, un groviglio fitto di fili, tubi e motori.|Vicino alla porta è appesa una targa." "A strange grey machine, shaped somewhat like a clothes dryer, is on one side
 of the room. On the other side of the hall is a powerful-looking black
 machine, a tight tangle of wires, pipes, and motors.|
-A plaque is mounted near the door.">
+A plaque is mounted near the door.">>
 		<COND (<L? ,YEAR ,YEAR-CLOSED>
 		       <TELL
-" The grey machine, it turns out, is a Frobozz
+%<TRAD " La macchina grigia, a quanto pare, è un Pressurizzatore Magico Frobozz, usato nelle miniere di carbone dell'Impero. La macchina nera è un Girastanze Magico Frobozz. La macchina d'oro è chiamata Temporizzatore. Sono tutti modelli non funzionanti donati dal presidente della Frobozzco, John D. Testapiatta." " The grey machine, it turns out, is a Frobozz
 Magic Pressurizer, used in the coal mines of the Empire. The black machine is
 a Frobozz Magic Room Spinner. The golden machine is referred to as a
 Temporizer. All are nonworking models donated by Frobozzco president John
-D. Flathead." CR>)
+D. Flathead."> CR>)
 		      (T <TELL
-" The writing is faded, however, and cannot be
+%<TRAD " La scritta però è sbiadita e non si riesce a leggere. Le due macchine sembrano in cattivo stato, con parecchie chiazze di ruggine." " The writing is faded, however, and cannot be
 made out clearly. The two machines seem to be in bad shape, rusting in many
-spots." CR>)>)
+spots."> CR>)>)
 	       (<VERB? TAKE MOVE>
-		<TELL "It's massive and cannot even be moved." CR>)
+		<TELL %<TRAD "È massiccia, e non si riesce nemmeno a spostarla." "It's massive and cannot even be moved."> CR>)
 	       (<VERB? PUSH PUSH-TO>
-		<TELL "It's too heavy to be pushed." CR>)
+		<TELL %<TRAD "È troppo pesante da spingere." "It's too heavy to be pushed."> CR>)
 	       (<VERB? MUNG>
-		<TELL "It seems quite indestructible." CR>)
+		<TELL %<TRAD "Sembra del tutto indistruttibile." "It seems quite indestructible."> CR>)
 	       (<AND <VERB? PUT>
 		     <EQUAL? ,PRSI ,SPINNER ,PRESSURIZER>>
-		<TELL "There's no good place to put anything there." CR>)>>
+		<TELL %<TRAD "Lì non c'è un posto adatto per metterci qualcosa." "There's no good place to put anything there."> CR>)>>
 
 <ROUTINE TECH-PLAQUE-F ()
 	 <COND (<VERB? TAKE>
-		<TELL "It's bolted to the wall." CR>)
+		<TELL %<TRAD "È imbullonata alla parete." "It's bolted to the wall."> CR>)
 	       (<VERB? EXAMINE READ>
 		<COND (<L? ,YEAR ,YEAR-CLOSED>
 		       <TELL
-"The plaque merely identifies the machines and names their donor. They are
-nonworking models of existing state-of-the-art machinery." CR>)
-		      (T <TELL "The words cannot be made out." CR>)>)>>
+%<TRAD "La targa si limita a dire che macchine sono e chi le ha donate. Sono modelli non funzionanti di macchinari d'avanguardia già esistenti." "The plaque merely identifies the machines and names their donor. They are
+nonworking models of existing state-of-the-art machinery."> CR>)
+		      (T <TELL %<TRAD "Le parole non si riescono a leggere." "The words cannot be made out."> CR>)>)>>
 
 <ROUTINE PEDESTAL-F ()
 	 <COND (<VERB? EXAMINE LOOK-ON>
 		<COND (<FIRST? ,PEDESTAL>
 		       <TELL
-"The Royal Jewels are on the pedestal." CR>)>)
+%<TRAD "Sul piedistallo ci sono i Gioielli Reali." "The Royal Jewels are on the pedestal."> CR>)>)
 	       (<AND <VERB? PUT PUT-ON TAKE> <NOT <FSET? ,CAGE ,INVISIBLE>>>
-		<TELL "You can't reach it through the cage." CR>)>>
+		<TELL %<TRAD "Attraverso la gabbia non ci arrivi." "You can't reach it through the cage."> CR>)>>
 
 \
 
@@ -3175,10 +3178,10 @@ nonworking models of existing state-of-the-art machinery." CR>)
 
 <ROOM CREEPY-CRAWL
       (IN ROOMS)
-      (DESC "Creepy Crawl")
+      (DESC %<TRAD "Cunicolo sinistro" "Creepy Crawl">)
       (LDESC
-"You are in a dark and quite creepy crawlway with passages leaving to the
-north, east, south, and southwest.")
+%<TRAD "Sei in un cunicolo buio e piuttosto sinistro, da cui partono passaggi verso nord, est, sud e sud-ovest." "You are in a dark and quite creepy crawlway with passages leaving to the
+north, east, south, and southwest.">)
       (FLAGS RLANDBIT)
       (NORTH TO JUNCTION)
       (SOUTH TO FOGGY-ROOM)
@@ -3188,14 +3191,14 @@ north, east, south, and southwest.")
 
 <ROOM SHADOW-1
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are at the eastern end of a dark, featureless landscape of shallow
-hills. Paths to the east and southeast reenter the rock.")
+%<TRAD "Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia." "You are at the eastern end of a dark, featureless landscape of shallow
+hills. Paths to the east and southeast reenter the rock.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
-      (NE "Towering walls of rock bar your way.")
-      (NORTH "Towering walls of rock bar your way.")
+      (NE %<TRAD "Imponenti pareti di roccia ti sbarrano la strada." "Towering walls of rock bar your way.">)
+      (NORTH %<TRAD "Imponenti pareti di roccia ti sbarrano la strada." "Towering walls of rock bar your way.">)
       (SOUTH TO SHADOW-5)
       (EAST TO CREEPY-CRAWL)
       (NW TO SHADOW-2)
@@ -3205,17 +3208,17 @@ hills. Paths to the east and southeast reenter the rock.")
 
 <ROOM SHADOW-2
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are in a shadowy land of low, rolling hills stretching out to the west
+%<TRAD "Sei in una terra d'ombra fatta di basse colline ondulate che si estendono a ovest e a sud. A nord la terra è delimitata da un massiccio muro di pietra. Antico e consumato dalle intemperie, in un punto il muro si è sgretolato abbastanza da lasciar passare." "You are in a shadowy land of low, rolling hills stretching out to the west
 and south. The land is bordered to the north by a massive stone wall.
 Ancient and weathered, the wall has crumbled enough at one point to permit
-passage.")
+passage.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
-      (NE "A stone wall blocks the way.")
+      (NE %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks the way.">)
       (NORTH TO CLEARING)
-      (NW "A stone wall blocks the way.")
+      (NW %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks the way.">)
       (SE TO SHADOW-1)
       (SW TO SHADOW-7)
       (SOUTH TO SHADOW-3)
@@ -3225,14 +3228,14 @@ passage.")
 
 <ROOM SHADOW-3
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are in a dark and shadowy land. All around you are gentle hills and
+%<TRAD "Sei in una terra buia e piena d'ombre. Tutt'intorno ci sono dolci colline e ombre inquietanti. In alto, molto lontano, avvolto nella nebbia, distingui appena il soffitto dell'enorme caverna che sovrasta tutta questa terra." "You are in a dark and shadowy land. All around you are gentle hills and
 eerie shadows. Far above, shrouded in mist, you can barely make out the
-ceiling of the enormous cavern that spans this entire land.")
+ceiling of the enormous cavern that spans this entire land.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
-      (PSEUDO "MIST" MIST-PSEUDO)
+      (PSEUDO "MIST" MIST-PSEUDO %<ITA "NEBBIA" MIST-PSEUDO "FOSCHIA" MIST-PSEUDO>)
       (NW TO SHADOW-8)
       (NE TO SHADOW-1)
       (SE TO SHADOW-1)
@@ -3244,10 +3247,10 @@ ceiling of the enormous cavern that spans this entire land.")
 
 <ROOM SHADOW-4
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are in an ominously dark land of rolling hills. The ground becomes
-softer to the south.")
+%<TRAD "Sei in una terra di colline ondulate, di un buio minaccioso. Verso sud il terreno si fa più molle." "You are in an ominously dark land of rolling hills. The ground becomes
+softer to the south.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
       (NORTH TO SHADOW-3)
@@ -3255,37 +3258,37 @@ softer to the south.")
       (NE TO SHADOW-1)
       (SE TO SHADOW-5)
       (SOUTH TO SHADOW-5)
-      (SW "The ground becomes too soft to walk on in that direction.")
+      (SW %<TRAD "In quella direzione il terreno è troppo molle per camminarci." "The ground becomes too soft to walk on in that direction.">)
       (WEST TO SHADOW-6)
       (NW TO SHADOW-7)>
 
 <ROOM SHADOW-5
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are at the southern end of a shadowy land. The ground here is quite
+%<TRAD "Sei all'estremità sud di una terra d'ombra. Qui il terreno è molto molle, e la zona è circondata quasi da ogni lato dalle sabbie mobili. A nord ci sono delle basse colline." "You are at the southern end of a shadowy land. The ground here is quite
 soft, and the area is surrounded by quicksand on most sides. North of here
-is a terrain of shallow hills.")
+is a terrain of shallow hills.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
-      (PSEUDO "QUICKS" QUICKSAND-PSEUDO)
+      (PSEUDO %<VERSION? (ZIP "QUICKS") (T "QUICKSAND")> QUICKSAND-PSEUDO %<ITA "SABBIE" QUICKSAND-PSEUDO "SABBIA" QUICKSAND-PSEUDO>)
       (NORTH TO SHADOW-4)
       (NW TO SHADOW-6)
       (NE TO SHADOW-1)
-      (SE "The quicksand prevents movement in that direction.")
-      (WEST "The quicksand prevents movement in that direction.")
-      (SOUTH "The quicksand prevents movement in that direction.")
-      (SW "The quicksand prevents movement in that direction.")
-      (EAST "The quicksand prevents movement in that direction.")>
+      (SE %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (WEST %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (SOUTH %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (SW %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (EAST %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)>
 
 <ROOM SHADOW-6
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are near the southern end of the land of shadow. The ground here is
+%<TRAD "Sei vicino all'estremità sud della terra delle ombre. Qui il terreno è molle e spugnoso, e verso sud diventa sabbie mobili. A nord e a est ci sono dolci colline ondulate. Una leggera brezza di mare sale da un sentiero ripido a ovest." "You are near the southern end of the land of shadow. The ground here is
 soft and spongy, and it becomes quicksand to the south. North and east of here
 are gentle, rolling hills. A gentle sea breeze wafts over a steeply sloping
-path to the west.")
+path to the west.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
       (NORTH TO SHADOW-7)
@@ -3295,16 +3298,16 @@ path to the west.")
       (SE TO SHADOW-5)
       (EAST TO SHADOW-4)
       (NE TO SHADOW-3)
-      (SOUTH "The quicksand prevents movement in that direction.")
-      (SW "The quicksand prevents movement in that direction.")
-      (PSEUDO "QUICKS" QUICKSAND-PSEUDO)>
+      (SOUTH %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (SW %<TRAD "In quella direzione le sabbie mobili impediscono di passare." "The quicksand prevents movement in that direction.">)
+      (PSEUDO %<VERSION? (ZIP "QUICKS") (T "QUICKSAND")> QUICKSAND-PSEUDO %<ITA "SABBIE" QUICKSAND-PSEUDO "SABBIA" QUICKSAND-PSEUDO>)>
 
 <ROOM SHADOW-7
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are in a land of dark shadows and shallow hills, which stretch out in all
-directions. To the west, the land dips sharply.")
+%<TRAD "Sei in una terra di ombre scure e basse colline, che si estendono in ogni direzione. A ovest il terreno scende bruscamente." "You are in a land of dark shadows and shallow hills, which stretch out in all
+directions. To the west, the land dips sharply.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
       (NE TO SHADOW-2)
@@ -3319,15 +3322,15 @@ directions. To the west, the land dips sharply.")
 
 <ROOM SHADOW-8
       (IN ROOMS)
-      (DESC "Land of Shadow")
+      (DESC %<TRAD "Terra delle Ombre" "Land of Shadow">)
       (LDESC
-"You are standing atop a steep cliff, looking west over a vast ocean.
+%<TRAD "Sei in cima a una ripida scogliera, e guardi verso ovest su un vasto oceano. Molto più in basso, la risacca batte su una spiaggia sabbiosa. A sud e a est ci sono colline ondulate piene di ombre inquietanti. Un sentiero scavato nella parete della scogliera scende verso la spiaggia. A nord c'è un alto muro di pietra, che finisce sull'orlo della scogliera. È evidente che fu costruito molto tempo fa, e proprio a nord c'è un punto in cui si potrebbero scavalcare le macerie del muro in rovina." "You are standing atop a steep cliff, looking west over a vast ocean.
 Far below, the surf pounds at a sandy beach. To the south and east are
 rolling hills filled with eerie shadows. A path cut into the face of the
 cliff descends toward the beach. To the north is a tall stone wall,
 which ends at the cliff edge. It was obviously built long ago, and
 directly north is a spot where you could climb over the rubble of the
-decaying wall.")
+decaying wall.">)
       (FLAGS RLANDBIT)
       (ACTION SHADOW-ROOMS)
       (SOUTH TO SHADOW-7)
@@ -3335,54 +3338,54 @@ decaying wall.")
       (SE TO SHADOW-3)
       (SW TO FLATHEAD-OCEAN)
       (WEST TO FLATHEAD-OCEAN)
-      (NE "A stone wall blocks the way.")
-      (NW "A stone wall blocks the way.")
+      (NE %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks the way.">)
+      (NW %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks the way.">)
       (DOWN TO FLATHEAD-OCEAN)
       (NORTH TO CLIFF)
       (GLOBAL RUBBLE STONE-WALL)>
 
 <ROOM FLATHEAD-OCEAN
       (IN ROOMS)
-      (DESC "Flathead Ocean")
+      (DESC %<TRAD "Oceano Testapiatta" "Flathead Ocean">)
       (FLAGS RLANDBIT ONBIT)
       (NORTH TO CLIFF-BASE)
-      (ENTER"Between the rocks, wind, and waves, you wouldn't last a minute.")
-      (WEST "Between the rocks, wind, and waves, you wouldn't last a minute.")
-      (SW "Between the rocks, wind, and waves, you wouldn't last a minute.")
-      (NW "Between the rocks, wind, and waves, you wouldn't last a minute.")
+      (ENTER %<TRAD "Tra scogli, vento e onde, non dureresti un minuto." "Between the rocks, wind, and waves, you wouldn't last a minute.">)
+      (WEST %<TRAD "Tra scogli, vento e onde, non dureresti un minuto." "Between the rocks, wind, and waves, you wouldn't last a minute.">)
+      (SW %<TRAD "Tra scogli, vento e onde, non dureresti un minuto." "Between the rocks, wind, and waves, you wouldn't last a minute.">)
+      (NW %<TRAD "Tra scogli, vento e onde, non dureresti un minuto." "Between the rocks, wind, and waves, you wouldn't last a minute.">)
       (ACTION FLATHEAD-OCEAN-F)
       (SE TO SHADOW-6)
       (NE TO SHADOW-8)
       (EAST TO SHADOW-7)
-      (SOUTH "The quicksand prevents movement here.")
-      (PSEUDO "QUICKS" QUICKSAND-PSEUDO "MIST" MIST-PSEUDO)>
+      (SOUTH %<TRAD "Qui le sabbie mobili impediscono di passare." "The quicksand prevents movement here.">)
+      (PSEUDO %<VERSION? (ZIP "QUICKS") (T "QUICKSAND")> QUICKSAND-PSEUDO "MIST" MIST-PSEUDO %<ITA "SABBIE" QUICKSAND-PSEUDO "SABBIA" QUICKSAND-PSEUDO "NEBBIA" MIST-PSEUDO "FOSCHIA" MIST-PSEUDO>)>
 
 <OBJECT SHADOW
-	(DESC "hooded figure")
-	(SYNONYM SHADOW FIGURE MAN WOMAN)
-	(ADJECTIVE HOODED CLOAKED)
-	(FLAGS ACTORBIT TRANSBIT CONTBIT OPENBIT)
+	(DESC %<TRAD "figura incappucciata" "hooded figure">)
+	(SYNONYM SHADOW FIGURE MAN WOMAN %<ITA FIGURA OMBRA PERSONA UOMO DONNA>)
+	(ADJECTIVE HOODED CLOAKED %<ITA INCAPPUCCIATA>)
+	(FLAGS ACTORBIT TRANSBIT CONTBIT OPENBIT %<ITA FEMBIT>)
 	(ACTION SHADOW-F)
 	(DESCFCN SHADOW-F)>
 
 <OBJECT HOOD
 	(IN SHADOW)
-	(DESC "hood")
-	(SYNONYM HOOD)
+	(DESC %<TRAD "cappuccio" "hood">)
+	(SYNONYM HOOD %<ITA CAPPUCCIO>)
 	(FLAGS NDESCBIT TRYTAKEBIT TAKEBIT WEARBIT)
 	(ACTION HOOD-F)>
 
 <OBJECT CLOAK
 	(IN SHADOW)
-	(DESC "cloak")
-	(SYNONYM CLOAK)
+	(DESC %<TRAD "mantello" "cloak">)
+	(SYNONYM CLOAK %<ITA MANTELLO>)
 	(FLAGS NDESCBIT TRYTAKEBIT TAKEBIT WEARBIT)
 	(ACTION CLOAK-F)>
 	
 <GLOBAL DIRS
-	<LTABLE P?NORTH "north" P?SOUTH "south" P?EAST "east" P?WEST "west"
-		P?NW "northwest" P?NE "northeast" P?SE "southeast"
-		P?SW "southwest" P?UP "stairs" P?DOWN "stairs">>
+	<LTABLE P?NORTH %<TRAD "nord" "north"> P?SOUTH %<TRAD "sud" "south"> P?EAST %<TRAD "est" "east"> P?WEST %<TRAD "ovest" "west">
+		P?NW %<TRAD "nord-ovest" "northwest"> P?NE %<TRAD "nord-est" "northeast"> P?SE %<TRAD "sud-est" "southeast">
+		P?SW %<TRAD "sud-ovest" "southwest"> P?UP %<TRAD "le scale" "stairs"> P?DOWN %<TRAD "le scale" "stairs">>>
 
 <GLOBAL DIR-TBL <TABLE 0 0 0 0 0 0 0 0 0 0 0 0>>
 
@@ -3402,20 +3405,20 @@ decaying wall.")
 		<COND (<NOT ,BLOCKED-DIR>
 		       <SETG BLOCKED-DIR <PICK-DIRECTION ,HERE>>)>
 		<TELL
-"A cloaked and hooded person, carrying a sword not unlike your own,">
+%<TRAD "Una persona con mantello e cappuccio, armata di una spada non diversa dalla tua," "A cloaked and hooded person, carrying a sword not unlike your own,">>
 		<COND (<G? ,S-STRENGTH 3>
-		       <TELL "
-is standing blocking the way to the ">
+		       <TELL %<TRAD " sbarra la strada verso " "
+is standing blocking the way to the ">>
 		       <TELL <LKP ,BLOCKED-DIR ,DIRS> "." CR>)
-		      (T <TELL "
-is here." CR>)>
-		<TELL "The hooded figure" <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)
+		      (T <TELL %<TRAD " è qui." "
+is here."> CR>)>
+		<TELL %<TRAD "La figura incappucciata" "The hooded figure"> <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)
 	       (<AND <VERB? GIVE> <==? ,PRSI ,SHADOW>>
 		<TELL
-"The hooded figure isn't interested in your gifts." CR>)
+%<TRAD "La figura incappucciata non è interessata ai tuoi doni." "The hooded figure isn't interested in your gifts."> CR>)
 	       (<HELLO? ,SHADOW>
 		<TELL
-"The hooded figure does not respond to your words." CR>)
+%<TRAD "La figura incappucciata non risponde alle tue parole." "The hooded figure does not respond to your words."> CR>)
 	       (<AND <VERB? ATTACK> <==? ,PRSI ,SWORD>>
 		<COND (<NOT ,SHADOW-POINT-2>
 		       <SETG SCORE <+ ,SCORE 1>>
@@ -3423,7 +3426,7 @@ is here." CR>)>
 		<SHADOW-ATTACK>)
 	       (<VERB? ATTACK>
 		<TELL
-"The hooded figure ignores your feeble attack." CR>
+%<TRAD "La figura incappucciata ignora il tuo debole attacco." "The hooded figure ignores your feeble attack."> CR>
 		<SETG ATTACK-MODE T>
 		<ENABLE <QUEUE I-CURE 10>>
 		<ENABLE <QUEUE I-SHADOW-REPLY -1>>)>>
@@ -3431,11 +3434,11 @@ is here." CR>)>
 <GLOBAL SHADOW-DIAG
 	<TABLE
 "?"
-" appears to be badly hurt and defenseless."
-" is hurt, and its strength appears to be fading."
-" has some wounds and is probably not capable of hindering your movement."
-" has a light wound which hasn't affected its seemingly great strength."
-" has a great deal of strength, perhaps matching your own.">>
+%<TRAD " sembra gravemente ferita e indifesa." " appears to be badly hurt and defenseless.">
+%<TRAD " è ferita, e le forze sembrano venirle meno." " is hurt, and its strength appears to be fading.">
+%<TRAD " ha qualche ferita e probabilmente non è in grado di fermarti." " has some wounds and is probably not capable of hindering your movement.">
+%<TRAD " ha una ferita leggera, che non ha intaccato la sua forza, all'apparenza grande." " has a light wound which hasn't affected its seemingly great strength.">
+%<TRAD " ha una grande forza, forse pari alla tua." " has a great deal of strength, perhaps matching your own.">>>
 
 <GLOBAL P-STRENGTH 5>
 <GLOBAL S-STRENGTH 5>
@@ -3464,7 +3467,7 @@ is here." CR>)>
 			      <SHADOW-DIES>
 			      <RTRUE>)>
 		       <TELL <PICK-ONE ,P-HITS> CR>
-		       <TELL "The figure" <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)
+		       <TELL %<TRAD "La figura" "The figure"> <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)
 		      (T
 		       <SETG S-STRENGTH <- ,S-STRENGTH 2>>
 		       <COND (<0? ,S-STRENGTH> <SETG S-STRENGTH 1>)
@@ -3472,31 +3475,31 @@ is here." CR>)>
 			      <SHADOW-DIES>
 			      <RTRUE>)>
 		       <TELL
-"A sharp thrust and the hooded figure is badly wounded!" CR>
-		       <TELL "The figure" <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)>)
+%<TRAD "Un affondo preciso, e la figura incappucciata è gravemente ferita!" "A sharp thrust and the hooded figure is badly wounded!"> CR>
+		       <TELL %<TRAD "La figura" "The figure"> <GET ,SHADOW-DIAG ,S-STRENGTH> CR>)>)
 	       (T
 		<COND (<L? ,S-STRENGTH 2>
 		       <TELL
-"Your opponent blocks your attack with its sword." CR>)
+%<TRAD "La tua avversaria para il colpo con la spada." "Your opponent blocks your attack with its sword."> CR>)
 		      (T <TELL <PICK-ONE ,P-MISSES> CR>)>)>>
 
 <GLOBAL P-HITS <LTABLE 0
-"A good parry! Your sword wounds the hooded figure!"
-"A quick stroke catches the hooded figure off guard! Blood trickles
-down the figure's arm!"
-"The hooded figure is hit with a quick slash!">>
+%<TRAD "Bella parata! La tua spada ferisce la figura incappucciata!" "A good parry! Your sword wounds the hooded figure!">
+%<TRAD "Un colpo veloce coglie di sorpresa la figura incappucciata! Il sangue le cola lungo il braccio!" "A quick stroke catches the hooded figure off guard! Blood trickles
+down the figure's arm!">
+%<TRAD "La figura incappucciata è colpita da un rapido fendente!" "The hooded figure is hit with a quick slash!">>>
 
 <GLOBAL P-MISSES <LTABLE 0
-"Your move was not quick enough and misses the mark."
-"A quick stroke, but the hooded figure is on guard."
-"A good stroke, but it's too slow."
-"A good slash, but it misses by a mile."
-"You charge, but the hooded figure jumps nimbly aside.">>
+%<TRAD "Non sei stato abbastanza veloce, e manchi il bersaglio." "Your move was not quick enough and misses the mark.">
+%<TRAD "Un colpo veloce, ma la figura incappucciata è in guardia." "A quick stroke, but the hooded figure is on guard.">
+%<TRAD "Un buon colpo, ma troppo lento." "A good stroke, but it's too slow.">
+%<TRAD "Un bel fendente, ma manca il bersaglio di un chilometro." "A good slash, but it misses by a mile.">
+%<TRAD "Ti lanci alla carica, ma la figura incappucciata si scansa con agilità." "You charge, but the hooded figure jumps nimbly aside.">>>
 
 <GLOBAL S-HITS <LTABLE 0
-"The hooded figure catches you off guard and wounds you!"
-"You are wounded by a lightning thrust!"
-"Your quick reflexes cannot stop the hooded figure's stroke! You are hit!">>
+%<TRAD "La figura incappucciata ti coglie di sorpresa e ti ferisce!" "The hooded figure catches you off guard and wounds you!">
+%<TRAD "Un affondo fulmineo ti ferisce!" "You are wounded by a lightning thrust!">
+%<TRAD "I tuoi riflessi pronti non bastano a fermare il colpo della figura incappucciata! Sei ferito!" "Your quick reflexes cannot stop the hooded figure's stroke! You are hit!">>>
 
 <ROUTINE I-SHADOW-REPLY ()
 	 <COND (<OR <NOT ,ATTACK-MODE> <NOT <IN? ,SHADOW ,HERE>>>
@@ -3506,46 +3509,46 @@ down the figure's arm!"
 	 <COND (<NOT <IN? ,SWORD ,WINNER>>
 		<MOVE ,SWORD ,WINNER>
 		<TELL
-"Your sword, glowing wildly, leaps into your hand!" CR>)>
+%<TRAD "La tua spada, che brilla all'impazzata, ti balza in mano!" "Your sword, glowing wildly, leaps into your hand!"> CR>)>
 	 <COND (<AND <PROB <+ <* ,S-STRENGTH 10> 10>> <G? ,S-STRENGTH 1>>
 		<COND (<PROB 90>
 		       <COND (<L? <SETG P-STRENGTH <- ,P-STRENGTH 1>> 1>
 			      <SETG P-STRENGTH 1>
 			      <TELL
-"The hooded figure swings its sword and sends yours flying to the ground.
+%<TRAD "La figura incappucciata mena un colpo e fa volare a terra la tua spada. Sei indifeso, ma la figura raccoglie la tua arma e te la restituisce, con un cenno cupo del capo." "The hooded figure swings its sword and sends yours flying to the ground.
 Although you are defenseless, the figure reaches for your sword and hands it
-back to you, nodding grimly." CR>)
+back to you, nodding grimly."> CR>)
 			     (T
 			      <TELL <PICK-ONE ,S-HITS> CR>)>)
 		      (T
 		       <COND (<L? <SETG P-STRENGTH <- ,P-STRENGTH 2>> 1>
 			      <JIGS-UP
-"In your wounded state, you cannot defend yourself against your still-quick
+%<TRAD "Ferito come sei, non riesci a difenderti da un'avversaria ancora veloce. Con lentezza e cautela, la figura comincia a togliersi il cappuccio mentre tu cadi a terra, morto." "In your wounded state, you cannot defend yourself against your still-quick
 opponent. Slowly and carefully, the figure starts to remove its hood as you
-fall to the ground, dead.">)
+fall to the ground, dead.">>)
 			     (T
 			      <TELL
-"A brilliant feint puts you off guard, and the hooded figure slips its
-sword between your ribs. You are hurt very badly." CR>)>)>)
+%<TRAD "Una finta brillante ti fa abbassare la guardia, e la figura incappucciata ti infila la spada tra le costole. Sei ferito molto male." "A brilliant feint puts you off guard, and the hooded figure slips its
+sword between your ribs. You are hurt very badly."> CR>)>)>)
 	       (<L? ,S-STRENGTH 3>
 		<TELL
-"The hooded figure attempts a thrust, but its weakened state prevents
-hitting you." CR>)
+%<TRAD "La figura incappucciata tenta un affondo, ma è troppo indebolita per colpirti." "The hooded figure attempts a thrust, but its weakened state prevents
+hitting you."> CR>)
 	       (T
 		<TELL <PICK-ONE ,S-MISSES> CR>)>>
 
 <GLOBAL S-MISSES <LTABLE 0
-"The hooded figure stabs nonchalantly with its sword and misses."
-"You dodge as the hooded figure comes in low."
-"The hooded figure tries to sneak past your guard, but you twist away."
-"The hooded figure thrusts, but you fight back and send it
-flying to the ground!">>
+%<TRAD "La figura incappucciata tira un colpo svogliato e ti manca." "The hooded figure stabs nonchalantly with its sword and misses.">
+%<TRAD "Schivi la figura incappucciata, che attacca dal basso." "You dodge as the hooded figure comes in low.">
+%<TRAD "La figura incappucciata cerca di superare la tua guardia, ma ti scansi." "The hooded figure tries to sneak past your guard, but you twist away.">
+%<TRAD "La figura incappucciata affonda, ma tu reagisci e la mandi a gambe all'aria!" "The hooded figure thrusts, but you fight back and send it
+flying to the ground!">>>
 
 <ROUTINE SHADOW-DIES ()
 	 <TELL
-"The hooded figure, fatally wounded, slumps to the ground. It gazes up at
+%<TRAD "La figura incappucciata, ferita a morte, si accascia a terra. Alza una sola volta lo sguardo verso di te, e intravedi degli occhi profondi e pieni di dolore. Prima che tu possa reagire, la figura svanisce in una nuvola di vapore fetido." "The hooded figure, fatally wounded, slumps to the ground. It gazes up at
 you once, and you catch a brief glimpse of deep and sorrowful eyes. Before
-you can react, the figure vanishes in a cloud of fetid vapor." CR>
+you can react, the figure vanishes in a cloud of fetid vapor."> CR>
 	 <REMOVE ,SHADOW>
 	 <SETG SHADOW-GONE T>
 	 <SETG BLOCKED-DIR <>>>
@@ -3553,16 +3556,16 @@ you can react, the figure vanishes in a cloud of fetid vapor." CR>
 <ROUTINE HOOD-F ()
 	 <COND (<AND <VERB? LOOK-UNDER> <IN? ,HOOD ,SHADOW>>
 		<TELL
-"The figure's hood casts a dark shadow over its face. There is no way from
-where you stand to look beneath it." CR>)
+%<TRAD "Il cappuccio getta un'ombra scura sul volto della figura. Da dove sei non c'è modo di guardarci sotto." "The figure's hood casts a dark shadow over its face. There is no way from
+where you stand to look beneath it."> CR>)
 	       (<AND <VERB? TAKE PUT> <IN? ,HOOD ,SHADOW>>
 		<COND (<==? ,S-STRENGTH 1>
 		       <TELL
-"You slowly remove the hood from your badly wounded opponent and recoil
+%<TRAD "Togli lentamente il cappuccio alla tua avversaria, gravemente ferita, e indietreggi inorridito: il volto che vedi è il tuo, stanco e ferito. Sulle labbra affiora un debole sorriso, poi il volto comincia a cambiare, molto lentamente, in quello di una persona vecchia e raggrinzita. L'immagine svanisce, e con lei il corpo della tua avversaria. A terra resta il mantello." "You slowly remove the hood from your badly wounded opponent and recoil
 in horror at the sight of your own face, weary and wounded. A faint
 smile comes to the lips and then the face starts to change, very slowly,
 into that of an old, wizened person. The image fades and with it the body
-of your hooded opponent. The cloak remains on the ground." CR>
+of your hooded opponent. The cloak remains on the ground."> CR>
 		       <REMOVE ,SHADOW>
 		       <SETG SHADOW-GONE T>
 		       <MOVE ,HOOD ,WINNER>
@@ -3571,20 +3574,20 @@ of your hooded opponent. The cloak remains on the ground." CR>
 		       <FCLEAR ,CLOAK ,NDESCBIT>)
 		      (<==? ,S-STRENGTH 2>
 		       <TELL
-"The hooded figure, though recovering from wounds, is strong enough to
-force you back." CR>)
+%<TRAD "La figura incappucciata, anche se si sta riprendendo dalle ferite, è abbastanza forte da respingerti." "The hooded figure, though recovering from wounds, is strong enough to
+force you back."> CR>)
 		      (T
 		       <TELL
-"You cannot get close enough to the hooded figure to remove the hood." CR>)>)>>
+%<TRAD "Non riesci ad avvicinarti abbastanza alla figura incappucciata per toglierle il cappuccio." "You cannot get close enough to the hooded figure to remove the hood."> CR>)>)>>
 
 <ROUTINE CLOAK-F ()
 	 <COND (<AND <VERB? LOOK-UNDER> <IN? ,CLOAK ,SHADOW>>
 		<TELL
-"You cannot get close enough to look underneath the cloak." CR>)
+%<TRAD "Non riesci ad avvicinarti abbastanza per guardare sotto il mantello." "You cannot get close enough to look underneath the cloak."> CR>)
 	       (<AND <VERB? TAKE> <IN? ,CLOAK ,SHADOW>>
 		<TELL
-"The cloak is fastened around the neck of the hooded figure. It would be
-difficult to remove." CR>)>>
+%<TRAD "Il mantello è allacciato al collo della figura incappucciata. Sarebbe difficile toglierlo." "The cloak is fastened around the neck of the hooded figure. It would be
+difficult to remove."> CR>)>>
 
 <GLOBAL BLOCKED-DIR <>>
 
@@ -3592,7 +3595,7 @@ difficult to remove." CR>)>>
 	 <COND (<AND <==? .RARG ,M-BEG>
 		     <VERB? WALK>
 		     <==? ,PRSO ,BLOCKED-DIR>>
-		<TELL "Your way is blocked by the hooded figure." CR>)
+		<TELL %<TRAD "La figura incappucciata ti sbarra la strada." "Your way is blocked by the hooded figure."> CR>)
 	       (<==? .RARG ,M-END>
 		<COND (<NOT <IN? ,SHADOW ,HERE>>
 		       <SETG BLOCKED-DIR <>>
@@ -3605,15 +3608,15 @@ difficult to remove." CR>)>>
 			      <ENABLE <QUEUE I-SHADOW-REPLY -1>>)>)
 		      (<PROB 30>
 		       <TELL
-"You can hear quiet footsteps nearby." CR>)
+%<TRAD "Senti dei passi leggeri qui vicino." "You can hear quiet footsteps nearby."> CR>)
 		      (<AND <PROB 30> ,LIT <G? ,S-STRENGTH 3>>
 		       <SETG BLOCKED-DIR <PICK-DIRECTION ,HERE>>
 		       <TELL
-"Through the shadows, a cloaked and hooded figure appears before you,
-blocking the ">
+%<TRAD "Dalle ombre appare davanti a te una figura con mantello e cappuccio, che sbarra l'uscita verso " "Through the shadows, a cloaked and hooded figure appears before you,
+blocking the ">>
 		       <TELL <LKP ,BLOCKED-DIR ,DIRS>
-			     "ern exit from the room and carrying a
-brightly glowing sword." CR>
+			     %<TRAD " e impugna una spada che brilla intensamente." "ern exit from the room and carrying a
+brightly glowing sword."> CR>
 		       <SHADOW-ARRIVAL>
 		       <RTRUE>)>)>>
 
@@ -3626,11 +3629,11 @@ brightly glowing sword." CR>
 		<MOVE ,SWORD ,WINNER>
 		<COND (,SWORD-IN-STONE?
 		       <TELL
-"From nowhere, the sword from the junction appears in your hand, wildly
-glowing!" CR>)
+%<TRAD "Dal nulla, la spada dell'incrocio ti compare in mano, brillando all'impazzata!" "From nowhere, the sword from the junction appears in your hand, wildly
+glowing!"> CR>)
 		      (T
 		       <TELL
-"Your sword, glowing wildly, appears in your hand!" CR>)>
+%<TRAD "La tua spada, che brilla all'impazzata, ti compare in mano!" "Your sword, glowing wildly, appears in your hand!"> CR>)>
 		<SETG SWORD-IN-STONE? <>>)>>
 
 <GLOBAL SHADOW-POINT-1 <>>
@@ -3645,26 +3648,26 @@ glowing!" CR>)
 
 <ROOM ZORK2-STAIR
       (IN ROOMS)
-      (DESC "Endless Stair")
+      (DESC %<TRAD "Scala Infinita" "Endless Stair">)
       (LDESC
-"You are at the bottom of a seemingly endless stair, winding its way
+%<TRAD "Sei ai piedi di una scala che sembra infinita e si perde tortuosa verso l'alto, oltre la tua vista. Una luce misteriosa, che arriva da ogni parte, getta strane ombre sulle pareti. A sud c'è un sentiero buio e tortuoso." "You are at the bottom of a seemingly endless stair, winding its way
 upward beyond your vision. An eerie light, coming from all around you,
 casts strange shadows on the walls. To the south is a dark and winding
-trail.")
+trail.">)
       (FLAGS ONBIT RLANDBIT)
-      (NORTH "The stairs are endless.")
-      (UP "The stairs are endless.")
+      (NORTH %<TRAD "Le scale sono infinite." "The stairs are endless.">)
+      (UP %<TRAD "Le scale sono infinite." "The stairs are endless.">)
       (SOUTH TO JUNCTION)
       (GLOBAL STAIRS)>
 
 <ROOM JUNCTION
       (IN ROOMS)
-      (DESC "Junction")
+      (DESC %<TRAD "Incrocio" "Junction">)
       (LDESC
-"You are at the junction of a north-south passage and an east-west
+%<TRAD "Sei all'incrocio fra un passaggio nord-sud e uno est-ovest. A nord distingui i piedi di una scala. Le vie a est e a sud sono piuttosto anguste, ma un sentiero più largo porta a ovest." "You are at the junction of a north-south passage and an east-west
 passage. To the north, you can make out the bottom of a stairway. The
 ways to the east and south are relatively cramped, but a wider trail
-leads to the west.")
+leads to the west.">)
       (FLAGS RLANDBIT)
       (WEST TO CLEARING)
       (NORTH TO ZORK2-STAIR)
@@ -3673,32 +3676,32 @@ leads to the west.")
 
 <ROOM CLEARING
       (IN ROOMS)
-      (DESC "Barren Area")
+      (DESC %<TRAD "Landa desolata" "Barren Area">)
       (LDESC
-"You are west of the junction, where the rock-bound passage widens out
+%<TRAD "Sei a ovest dell'incrocio, dove il passaggio nella roccia si allarga in una grande zona pianeggiante. Qui la terra è brulla, ma a ovest si vede della vegetazione. A sud c'è un possente muro di pietra, antico e cadente. A sud-ovest il muro si è sgretolato abbastanza da formare un'apertura, da cui filtra una nebbia sottile. A nord-ovest un sentiero scende bruscamente su un terreno roccioso." "You are west of the junction, where the rock-bound passage widens out
 into a large, flat area. Although the land here is barren, you can see
 vegetation to the west. South of here is a mighty wall of stone, ancient
 and crumbling. To the southwest the wall has decayed enough to form an
 opening, through which seeps a thin mist. A trail dips sharply into
-rocky terrain to the northwest.")
+rocky terrain to the northwest.">)
       (FLAGS RLANDBIT)
       (SW TO SHADOW-2)
       (NW TO SLOPE)
-      (SOUTH "A stone wall blocks your way.")
-      (SE "A stone wall blocks your way.")
+      (SOUTH %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks your way.">)
+      (SE %<TRAD "Un muro di pietra ti sbarra la strada." "A stone wall blocks your way.">)
       (WEST TO CLIFF)
       (EAST TO JUNCTION)
       (GLOBAL RUBBLE STONE-WALL)
-      (PSEUDO "MIST" MIST-PSEUDO)>
+      (PSEUDO "MIST" MIST-PSEUDO %<ITA "NEBBIA" MIST-PSEUDO "FOSCHIA" MIST-PSEUDO>)>
 
 <ROOM SLOPE
       (IN ROOMS)
-      (DESC "Hairpin Loop")
+      (DESC %<TRAD "Tornante" "Hairpin Loop">)
       (LDESC
-"You are at a sharp turn on a narrow and steeply sloping path, strewn
+%<TRAD "Sei a una curva stretta di un sentiero angusto e molto ripido, cosparso di massi di varie dimensioni. Il sentiero sale bruscamente a sud-est verso una pianura desolata. A sud-ovest scende tortuoso fino alla base di una scogliera." "You are at a sharp turn on a narrow and steeply sloping path, strewn
 with boulders of various sizes. The path climbs sharply toward a
 desolate plain to the southeast. Southwest of here the path winds down
-to the base of a cliff.")
+to the base of a cliff.">)
       (SE TO CLEARING)
       (UP TO CLEARING)
       (SW TO CLIFF-BASE)
@@ -3708,14 +3711,14 @@ to the base of a cliff.")
 
 <ROOM CLIFF-BASE
       (IN ROOMS)
-      (DESC "Cliff Base")
+      (DESC %<TRAD "Base della scogliera" "Cliff Base">)
       (LDESC
-"You are at the base of a steep cliff. Directly above you is a wide
+%<TRAD "Sei alla base di una ripida scogliera. Proprio sopra di te c'è un'ampia sporgenza, e molto più in alto si vede un po' di luce del sole. A nord-est c'è un sentiero che sale ripido, mentre verso sud il terreno si fa sabbioso." "You are at the base of a steep cliff. Directly above you is a wide
 ledge and far above that some natural sunlight can be seen. To the
 northeast is a steeply climbing path and the ground becomes sandy toward
-the south.")
+the south.">)
       (FLAGS ONBIT RLANDBIT)
-      (UP "You can't get up the rock face.")
+      (UP %<TRAD "Non riesci a salire lungo la parete di roccia." "You can't get up the rock face.">)
       (SOUTH TO FLATHEAD-OCEAN)
       (NE TO SLOPE)
       (ACTION CLIFF-BASE-F)
@@ -3723,32 +3726,32 @@ the south.")
 
 <ROOM CLIFF
       (IN ROOMS)
-      (DESC "Cliff")
+      (DESC %<TRAD "Scogliera" "Cliff">)
       (FLAGS ONBIT RLANDBIT)
-      (DOWN TO CLIFF-LEDGE IF ROPE-FLAG ELSE "The drop would kill you.")
-      (UP "There's no tree here suitable for climbing.")
+      (DOWN TO CLIFF-LEDGE IF ROPE-FLAG ELSE %<TRAD "Il salto ti ucciderebbe." "The drop would kill you.">)
+      (UP %<TRAD "Qui non c'è nessun albero adatto per arrampicarsi." "There's no tree here suitable for climbing.">)
       (SW TO SHADOW-8)
       (EAST TO CLEARING)
       (ACTION CLIFF-F)
       (GLOBAL GLOBAL-MAN RUBBLE STONE-WALL CLIFF-OBJECT)
-      (PSEUDO "MIST" MIST-PSEUDO)>
+      (PSEUDO "MIST" MIST-PSEUDO %<ITA "NEBBIA" MIST-PSEUDO "FOSCHIA" MIST-PSEUDO>)>
 
 <ROOM CLIFF-LEDGE
       (IN ROOMS)
-      (DESC "Cliff Ledge")
+      (DESC %<TRAD "Sporgenza della scogliera" "Cliff Ledge">)
       (FLAGS ONBIT RLANDBIT)
-      (UP "You attempt the climb but slide back down.")
+      (UP %<TRAD "Provi ad arrampicarti, ma scivoli di nuovo giù." "You attempt the climb but slide back down.">)
       (DOWN TO CLIFF-BASE)
       (ACTION CLIFF-LEDGE-F)
       (GLOBAL RUBBLE GLOBAL-ROPE GLOBAL-MAN LEDGE CLIFF-OBJECT)>
 
 <ROOM FOGGY-ROOM
       (IN ROOMS)
-      (DESC "Foggy Room")
+      (DESC %<TRAD "Stanza nebbiosa" "Foggy Room">)
       (LDESC
-"You are in a dank passage filled with a wispy fog. A spooky passageway
+%<TRAD "Sei in un passaggio umido, pieno di una nebbia leggera. Un passaggio spettrale porta a nord e un sentiero più largo va verso sud. A ovest il sentiero lascia la roccia ed entra in una terra sinistra e piena d'ombre." "You are in a dank passage filled with a wispy fog. A spooky passageway
 leads north and a wider path heads off to the south. To the west, the
-path leaves the rock and enters an eerie, shadowy land.")
+path leaves the rock and enters an eerie, shadowy land.">)
       (NORTH TO CREEPY-CRAWL)
       (SOUTH TO LAKE-SHORE)
       (WEST TO SHADOW-1)
@@ -3756,52 +3759,52 @@ path leaves the rock and enters an eerie, shadowy land.")
 
 <ROOM LAKE-SHORE
       (IN ROOMS)
-      (DESC "Lake Shore")
+      (DESC %<TRAD "Riva del lago" "Lake Shore">)
       (LDESC
-"You are in a wide cavern on the north shore of a small lake. Some
+%<TRAD "Sei in un'ampia caverna, sulla riva nord di un laghetto. Dei gradini di pietra levigata scendono a sud-est, e una parete di roccia a picco impedisce di girare intorno al lago verso sud-ovest. Dall'alto arriva una luce fioca." "You are in a wide cavern on the north shore of a small lake. Some
 polished stone steps lead to the southeast and a sheer rock face
 prevents any movement around the lake to the southwest. The cavern is
-dimly lit from above.")
+dimly lit from above.">)
       (SE TO AQ-VIEW)
       (DOWN TO AQ-VIEW)
-      (SOUTH "If you really want to enter the lake, you should say so.")
-      (SW "The sheer rock face prevents movement along the lake shore.")
+      (SOUTH %<TRAD "Se vuoi davvero entrare nel lago, devi dirlo." "If you really want to enter the lake, you should say so.">)
+      (SW %<TRAD "La parete a picco impedisce di seguire la riva del lago." "The sheer rock face prevents movement along the lake shore.">)
       (NORTH TO FOGGY-ROOM)
       (FLAGS ONBIT RLANDBIT)
       (GLOBAL LAKE STAIRS)
-      (PSEUDO "SHORE" SHORE-PSEUDO "BEACH" SHORE-PSEUDO)>
+      (PSEUDO "SHORE" SHORE-PSEUDO "BEACH" SHORE-PSEUDO %<ITA "RIVA" SHORE-PSEUDO "SPIAGGIA" SHORE-PSEUDO>)>
 
 <ROOM AQ-VIEW
       (IN ROOMS)
-      (DESC "Aqueduct View")
+      (DESC %<TRAD "Vista sull'acquedotto" "Aqueduct View">)
       (LDESC
-"This is a small balcony carved into a near-vertical cliff. To the east,
+%<TRAD "Questo è un piccolo balcone scavato in una scogliera quasi verticale. A est, da nord a sud, si erge un acquedotto monumentale, sorretto da possenti pilastri di pietra, alcuni dei quali cominciano a sgretolarsi per l'età. Provi un senso di perdita e di tristezza pensando a questa costruzione un tempo superba, e alla caduta dell'Impero che creò questa e altre meraviglie dell'ingegneria. Dei gradini di pietra salgono a nord-ovest." "This is a small balcony carved into a near-vertical cliff. To the east,
 stretching from north to south, stands a monumental aqueduct supported by
 mighty stone pillars, some of which are starting to crumble from age. You
 feel a sense of loss and sadness as you ponder this once-proud structure and
 the failure of the Empire which created this and other engineering marvels.
-Some stone steps lead up to the northwest.")
+Some stone steps lead up to the northwest.">)
       (NW TO LAKE-SHORE)
       (UP TO LAKE-SHORE)
-      (DOWN "The drop would be fatal.")
+      (DOWN %<TRAD "Il salto sarebbe mortale." "The drop would be fatal.">)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL AQUEDUCT STAIRS)>
      
 <ROOM ON-LAKE
       (IN ROOMS)
-      (DESC "On the Lake")
+      (DESC %<TRAD "Nel lago" "On the Lake">)
       (LDESC
-"You are floating on the surface of the lake. The water is ice cold and
+%<TRAD "Galleggi sulla superficie del lago. L'acqua è gelida ed è molto dubbio che tu possa resistere a lungo. Nuotando verso nord torni al punto di partenza. A est la situazione è brutta: il lago diventa palude. Sulle rive ovest e sud, invece, si può camminare." "You are floating on the surface of the lake. The water is ice cold and
 your ability to survive here for long is very questionable. A swim north
 puts you at your starting point. Conditions to the east are poor where
 the lake turns into swamp. The west and south shores are suitable for
-walking, however.")
+walking, however.">)
       (NORTH TO LAKE-SHORE)
       (SOUTH TO SOUTH-SHORE)
-      (PSEUDO "SWAMP" SWAMP-PSEUDO)
-      (SE "The swamp is impassable.")
-      (EAST "The swamp is impassable.")
-      (NE "The swamp is impassable.")
+      (PSEUDO "SWAMP" SWAMP-PSEUDO %<ITA "PALUDE" SWAMP-PSEUDO>)
+      (SE %<TRAD "La palude è impraticabile." "The swamp is impassable.">)
+      (EAST %<TRAD "La palude è impraticabile." "The swamp is impassable.">)
+      (NE %<TRAD "La palude è impraticabile." "The swamp is impassable.">)
       (WEST TO FAR-SHORE)
       (NW TO FAR-SHORE)
       (SW TO SOUTH-SHORE)
@@ -3812,14 +3815,14 @@ walking, however.")
 
 <ROOM IN-LAKE
       (IN ROOMS)
-      (DESC "Underwater")
+      (DESC %<TRAD "Sott'acqua" "Underwater">)
       (LDESC
-"You are below the surface of the lake. It turns out that the lake is quite
+%<TRAD "Sei sotto la superficie del lago. A quanto pare il lago è piuttosto basso, e il fondo è appena un metro più giù. Vista la temperatura gelida dell'acqua, è meglio non pensare a un lungo soggiorno. Il fondo del lago è sabbioso, e ci vivono alcune piante e alghe resistenti." "You are below the surface of the lake. It turns out that the lake is quite
 shallow and the bottom is only a few feet below you. Considering the frigid
 temperature of the water, you should probably not plan an extended stay.
-The lake bottom is sandy and a few hearty plants and algae live there.")
+The lake bottom is sandy and a few hearty plants and algae live there.">)
       (UP TO ON-LAKE)
-      (DOWN "You are already at the bottom of the lake.")
+      (DOWN %<TRAD "Sei già sul fondo del lago." "You are already at the bottom of the lake.">)
       (NORTH TO IN-LAKE)
       (SOUTH TO IN-LAKE)
       (EAST TO IN-LAKE)
@@ -3834,27 +3837,27 @@ The lake bottom is sandy and a few hearty plants and algae live there.")
 
 <ROOM FAR-SHORE
       (IN ROOMS)
-      (DESC "Western Shore")
+      (DESC %<TRAD "Riva ovest" "Western Shore">)
       (LDESC
-"You are on the western shore of the lake. The ground here is quite
+%<TRAD "Sei sulla riva ovest del lago. Qui il terreno è piuttosto duro, ma vicino all'acqua riescono a crescere delle canne malaticce. L'unico sentiero entra nella roccia a sud." "You are on the western shore of the lake. The ground here is quite
 hard, but a few sickly reeds manage to grow near the water's edge. The
-only path leads into the rock to the south.")
-      (EAST "If you want to enter the lake, you should say so.")
+only path leads into the rock to the south.">)
+      (EAST %<TRAD "Se vuoi entrare nel lago, devi dirlo." "If you want to enter the lake, you should say so.">)
       (SOUTH TO VIEW-ROOM)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL LAKE)
-      (PSEUDO "SHORE" SHORE-PSEUDO "BEACH" SHORE-PSEUDO)>
+      (PSEUDO "SHORE" SHORE-PSEUDO "BEACH" SHORE-PSEUDO %<ITA "RIVA" SHORE-PSEUDO "SPIAGGIA" SHORE-PSEUDO>)>
 
 <OBJECT REEDS
       (IN FAR-SHORE)
-      (SYNONYM REEDS)
-      (ADJECTIVE SICKLY)
-      (DESC "reeds")
-      (FLAGS NDESCBIT)>
+      (SYNONYM REEDS %<ITA CANNE CANNA>)
+      (ADJECTIVE SICKLY %<ITA MALATICCE>)
+      (DESC %<TRAD "canne" "reeds">)
+      (FLAGS NDESCBIT %<ITA FEMBIT PLURALBIT>)>
 
 <ROOM VIEW-ROOM
       (IN ROOMS)
-      (DESC "Scenic Vista")
+      (DESC %<TRAD "Vista Panoramica" "Scenic Vista">)
       (LDESC "")
       (FLAGS ONBIT RLANDBIT)
       (NORTH TO FAR-SHORE)
@@ -3862,90 +3865,91 @@ only path leads into the rock to the south.")
 
 <OBJECT VIEWING-TABLE
 	(IN VIEW-ROOM)
-	(DESC "viewing table")
-	(SYNONYM TABLE SURFACE)
-	(ADJECTIVE VIEWING)
+	(DESC %<TRAD "tavolo panoramico" "viewing table">)
+	(SYNONYM TABLE SURFACE %<ITA TAVOLO SUPERFICIE>)
+	(ADJECTIVE VIEWING %<ITA PANORAMICO>)
 	(FLAGS NDESCBIT)
 	(ACTION VIEWING-TABLE-F)>
 
 <OBJECT TORCH
 	(IN VIEW-ROOM)
-	(DESC "torch")
+	(DESC %<TRAD "torcia" "torch">)
 	(FDESC
-"Mounted on one wall is a flaming torch, which fills the room with a flickering
-light.")
-	(SYNONYM TORCH)
-	(FLAGS LIGHTBIT TAKEBIT ONBIT FLAMEBIT)
+%<TRAD "A una parete è fissata una torcia accesa, che riempie la stanza di una luce tremolante." "Mounted on one wall is a flaming torch, which fills the room with a flickering
+light.">)
+	(SYNONYM TORCH %<ITA TORCIA FIACCOLA>)
+	(FLAGS LIGHTBIT TAKEBIT ONBIT FLAMEBIT %<ITA FEMBIT>)
 	(ACTION TORCH-F)>
 
 <OBJECT FRIED-TORCH
-	(DESC "burned-out torch")
-	(SYNONYM TORCH)
-	(ADJECTIVE BURNED DEAD)
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "torcia spenta" "burned-out torch">)
+	(SYNONYM TORCH %<ITA TORCIA FIACCOLA>)
+	(ADJECTIVE BURNED DEAD %<ITA SPENTA BAGNATA>)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(ACTION FRIED-TORCH-F)>
 
 <OBJECT CLIFF-OBJECT
 	(IN LOCAL-GLOBALS)
-	(DESC "cliff")
-	(SYNONYM CLIFF)
+	%<ITA (FLAGS FEMBIT)>
+	(DESC %<TRAD "scogliera" "cliff">)
+	(SYNONYM CLIFF %<ITA SCOGLIERA PRECIPIZIO RUPE>)
 	(ACTION CLIFF-OBJECT-F)>
 
 <OBJECT STONE-WALL
 	(IN LOCAL-GLOBALS)
-	(DESC "stone wall")
-	(SYNONYM WALL)
-	(ADJECTIVE STONE MASSIVE)
+	(DESC %<TRAD "muro di pietra" "stone wall">)
+	(SYNONYM WALL %<ITA MURO PARETE>)
+	(ADJECTIVE STONE MASSIVE %<ITA PIETRA MASSICCIO>)
 	(FLAGS NDESCBIT)>
 
 <OBJECT LAKE
 	(IN LOCAL-GLOBALS)
-	(DESC "lake")
-	(SYNONYM LAKE WATER SURFACE)
+	(DESC %<TRAD "lago" "lake">)
+	(SYNONYM LAKE WATER SURFACE %<ITA LAGO ACQUA SUPERFICIE>)
 	(ACTION LAKE-F)>
 
 <OBJECT AMULET
-	(DESC "golden amulet")
-	(SYNONYM AMULET OBJECT)
-	(ADJECTIVE GOLD GOLDEN SHINY)
+	(DESC %<TRAD "amuleto d'oro" "golden amulet">)
+	(SYNONYM AMULET OBJECT %<ITA AMULETO OGGETTO>)
+	(ADJECTIVE GOLD GOLDEN SHINY %<ITA ORO LUCCICANTE>)
 	(FLAGS TAKEBIT WEARBIT NDESCBIT)>
 
 <OBJECT SAND
 	(IN IN-LAKE)
-	(DESC "sand")
-	(SYNONYM SAND FLOOR BOTTOM)
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "sabbia" "sand">)
+	(SYNONYM SAND FLOOR BOTTOM %<ITA SABBIA FONDO FONDALE>)
+	(FLAGS NDESCBIT %<ITA FEMBIT MASSABIT>)
 	(ACTION SAND-F)>
 
 <OBJECT FRIED-LAMP
-	(DESC "lamp")
-	(SYNONYM LAMP LANTERN)
-	(ADJECTIVE BRASS)
-	(FLAGS TAKEBIT)
+	(DESC %<TRAD "lanterna" "lamp">)
+	(SYNONYM LAMP LANTERN %<ITA LANTERNA LAMPADA>)
+	(ADJECTIVE BRASS %<ITA OTTONE>)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(SIZE 10)
 	(ACTION FRIED-LAMP-F)>
 
 <OBJECT ALGAE
 	(IN IN-LAKE)
-	(DESC "plants and algae")
-	(SYNONYM PLANT PLANTS ALGAE)
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "piante e alghe" "plants and algae">)
+	(SYNONYM PLANT PLANTS ALGAE %<ITA PIANTA PIANTE ALGHE ALGA>)
+	(FLAGS NDESCBIT %<ITA FEMBIT PLURALBIT>)
 	(ACTION ALGAE-F)>
 
 <OBJECT SHINY-OBJECT
 	(IN IN-LAKE)
-	(DESC "shiny object")
-	(SYNONYM OBJECT AMULET)
-	(ADJECTIVE SHINY)
+	(DESC %<TRAD "oggetto luccicante" "shiny object">)
+	(SYNONYM OBJECT AMULET %<ITA OGGETTO AMULETO>)
+	(ADJECTIVE SHINY %<ITA LUCCICANTE>)
 	(FLAGS TRYTAKEBIT NDESCBIT)
 	(ACTION SHINY-OBJECT-F)>
 
 <OBJECT LEDGE
 	(IN LOCAL-GLOBALS)
-	(DESC "ledge")
-	(SYNONYM LEDGE)
-	(ADJECTIVE WIDE)
-	(FLAGS NDESCBIT)
+	(DESC %<TRAD "sporgenza" "ledge">)
+	(SYNONYM LEDGE %<ITA SPORGENZA CORNICE>)
+	(ADJECTIVE WIDE %<ITA LARGA>)
+	(FLAGS NDESCBIT %<ITA FEMBIT>)
 	(ACTION LEDGE-F)>
 
 <ROUTINE LEDGE-F ()
@@ -3953,21 +3957,21 @@ light.")
 		     <VERB? THROW-OFF>
 		     <==? ,PRSI ,LEDGE>>
 		<COND (<NOT <IN? ,PRSO ,WINNER>>
-		       <TELL "You're not holding that!" CR>
+		       <TELL %<TRAD "Non ce l'hai con te!" "You're not holding that!"> CR>
 		       <RTRUE>)>
 		<MOVE ,PRSO ,CLIFF-BASE>
-		<TELL
-"The " D ,PRSO " falls to the base of the cliff below." CR>)>> 
+		%<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "cade" "cadono"> " alla base della scogliera, più in basso." CR> '<TELL
+"The " D ,PRSO " falls to the base of the cliff below." CR>>)>> 
 
 <OBJECT WAYBREAD
 	(IN CLIFF)
-	(DESC "piece of waybread")
-	(LDESC "A piece of bread is on the ground here.")
+	(DESC %<TRAD "pezzo di pan di via" "piece of waybread">)
+	(LDESC %<TRAD "Per terra c'è un pezzo di pane." "A piece of bread is on the ground here.">)
 	(FDESC
-"It seems as if somebody has been here recently, as there is some fresh
-bread lying beneath one of the other trees.")
-	(SYNONYM BREAD WAYBREAD PIECE)
-	(ADJECTIVE WAY FRESH)
+%<TRAD "Sembra che qualcuno sia stato qui di recente: sotto uno degli altri alberi c'è del pane fresco." "It seems as if somebody has been here recently, as there is some fresh
+bread lying beneath one of the other trees.">)
+	(SYNONYM BREAD WAYBREAD PIECE %<ITA PANE PAN PEZZO>)
+	(ADJECTIVE WAY FRESH %<ITA VIA FRESCO>)
 	(FLAGS TAKEBIT FOODBIT)
 	(SIZE 3)
 	(ACTION WAYBREAD-F)>
@@ -3975,45 +3979,46 @@ bread lying beneath one of the other trees.")
 <ROUTINE WAYBREAD-F ()
 	 <COND (<AND <VERB? CUT> <==? ,PRSI ,SWORD>>
 		<TELL
-"The bread is crushed rather than cut by your sword, and the crumbs scatter to
-the wind." CR>
+%<TRAD "Più che tagliarlo, la spada schiaccia il pane, e le briciole si disperdono al vento." "The bread is crushed rather than cut by your sword, and the crumbs scatter to
+the wind."> CR>
 		<REMOVE ,WAYBREAD>)>>
 
 <OBJECT ROPE
 	(IN CLIFF)
-	(DESC "rope")
-	(SYNONYM ROPE)
-	(ADJECTIVE LONG)
-	(FLAGS NDESCBIT TRYTAKEBIT)
+	(DESC %<TRAD "corda" "rope">)
+	(SYNONYM ROPE %<ITA CORDA FUNE>)
+	(ADJECTIVE LONG %<ITA LUNGA>)
+	(FLAGS NDESCBIT TRYTAKEBIT %<ITA FEMBIT>)
 	(ACTION ROPE-F)>
 
 <OBJECT GLOBAL-ROPE
 	(IN LOCAL-GLOBALS)
-	(DESC "rope")
-	(SYNONYM ROPE)
-	(ADJECTIVE DANGLING)
+	%<ITA (FLAGS FEMBIT)>
+	(DESC %<TRAD "corda" "rope">)
+	(SYNONYM ROPE %<ITA CORDA FUNE>)
+	(ADJECTIVE DANGLING %<ITA PENZOLANTE LUNGA>)
 	(ACTION GLOBAL-ROPE-F)>
 
 <OBJECT TREE
 	(IN CLIFF)
-	(DESC "tree")
-	(SYNONYM TREE TREES)
-	(ADJECTIVE LARGE TALL)
+	(DESC %<TRAD "albero" "tree">)
+	(SYNONYM TREE TREES %<ITA ALBERO ALBERI>)
+	(ADJECTIVE LARGE TALL %<ITA GRANDE>)
 	(FLAGS NDESCBIT)
 	(ACTION TREE-F)>
 	
 <OBJECT STAFF
-	(DESC "wooden staff")
-	(SYNONYM STAFF)
-	(ADJECTIVE WOODEN)
+	(DESC %<TRAD "bastone di legno" "wooden staff">)
+	(SYNONYM STAFF %<ITA BASTONE>)
+	(ADJECTIVE WOODEN %<ITA LEGNO>)
 	(FLAGS TAKEBIT)
 	(SIZE 10)
 	(ACTION STAFF-F)>
 	
 <OBJECT BROKEN-STAFF
-	(DESC "broken staff")
-	(SYNONYM STAFF)
-	(ADJECTIVE BROKEN)
+	(DESC %<TRAD "bastone spezzato" "broken staff">)
+	(SYNONYM STAFF %<ITA BASTONE>)
+	(ADJECTIVE BROKEN %<ITA SPEZZATO ROTTO>)
 	(FLAGS TAKEBIT)
 	(SIZE 10)
 	(ACTION STAFF-F)>
@@ -4022,15 +4027,15 @@ the wind." CR>
 	 <COND (<AND <VERB? BURN> <==? ,PRSI ,TORCH>>
 		<REMOVE ,PRSO>
 		<JIGS-UP
-"The staff is instantly consumed in a ball of flame. You along with it.">)>>
+%<TRAD "Il bastone si consuma all'istante in una palla di fuoco. E tu con lui." "The staff is instantly consumed in a ball of flame. You along with it.">>)>>
 
 <OBJECT CHEST
 	(IN CLIFF-LEDGE)
-	(DESC "chest")
+	(DESC %<TRAD "forziere" "chest">)
 	(FDESC
-"A large chest, closed and locked, is lying among the boulders.")
-	(SYNONYM CHEST)
-	(ADJECTIVE LOCKED)
+%<TRAD "In mezzo ai massi c'è un grande forziere, chiuso a chiave." "A large chest, closed and locked, is lying among the boulders.">)
+	(SYNONYM CHEST %<ITA FORZIERE BAULE CASSA>)
+	(ADJECTIVE LOCKED %<ITA CHIUSO GRANDE>)
 	(FLAGS TAKEBIT CONTBIT)
 	(SIZE 40)
 	(CAPACITY 20)
@@ -4038,22 +4043,22 @@ the wind." CR>
 
 <OBJECT GLOBAL-MAN
 	(IN LOCAL-GLOBALS)
-	(DESC "man")
-	(SYNONYM MAN FRIEND)
+	(DESC %<TRAD "uomo" "man">)
+	(SYNONYM MAN FRIEND %<ITA UOMO AMICO>)
 	(FLAGS ACTORBIT)
 	(ACTION GLOBAL-MAN-F)>
 	
 <OBJECT VALUABLES
 	(IN MAN)
-	(DESC "pile of assorted valuables")
-       	(SYNONYM VALUABLES TREASURE PILE)
-	(ADJECTIVE ASSORTED)
+	(DESC %<TRAD "mucchio di oggetti preziosi" "pile of assorted valuables">)
+       	(SYNONYM VALUABLES TREASURE PILE %<ITA PREZIOSI TESORO MUCCHIO OGGETTI>)
+	(ADJECTIVE ASSORTED %<ITA PREZIOSI>)
 	(FLAGS NDESCBIT TAKEBIT)
 	(ACTION VALUABLES-F)>
 
 <OBJECT MAN
-	(SYNONYM MAN FRIEND)
-	(DESC "man")
+	(SYNONYM MAN FRIEND %<ITA UOMO AMICO>)
+	(DESC %<TRAD "uomo" "man">)
 	(FLAGS ACTORBIT OPENBIT CONTBIT)
 	(ACTION MAN-F)>
 
@@ -4066,11 +4071,11 @@ the wind." CR>
 	       (,CHEST-TIED
 		<SETG MAN-SEEN T>
 		<TELL
-"All at once, the chest is lifted from you. Looking up, you see a
+%<TRAD "All'improvviso il forziere ti viene sollevato via. Guardando in alto vedi un uomo in cima alla scogliera, tutto intento a tirare la corda. \"È straordinariamente gentile da parte tua, davvero!\" Ridacchia in modo sgradevole. \"Oh, sei rimasto bloccato, vero? Be', torno subito a prenderti!\" Scompare alla vista." "All at once, the chest is lifted from you. Looking up, you see a
 man at the top of the cliff, pulling intently at the rope. \"That is
 uncommonly good of you, I do say!\" He chuckles unpleasantly. \"Oh,
 you are stuck, aren't you. Well, I'll be right back to get you!\"
-He leaves your sight." CR>
+He leaves your sight."> CR>
 		<SETG CHEST-LIFTED T>
 		<MOVE ,CHEST ,MAN>
 		<FSET ,CHEST ,TOUCHBIT>
@@ -4080,11 +4085,11 @@ He leaves your sight." CR>
 		<RTRUE>)
 	       (T
 		<TELL
-"At the edge of the cliff above you, a man appears. He looks down at
+%<TRAD "Sull'orlo della scogliera, sopra di te, compare un uomo. Guarda giù e parla. \"Ehi, laggiù! Mi sa che hai un problema. Forse posso aiutarti.\" Ridacchia in modo inquietante. \"Se tu legassi quel forziere al capo della corda, magari potrei tirarlo su per te. Poi sarò più che felice di aiutarti a salire!\" Ride di nuovo." "At the edge of the cliff above you, a man appears. He looks down at
 you and speaks. \"Hello, down there! You seem to have a problem. Maybe I
 can help you.\" He chuckles in an unsettling sort of way. \"Perhaps if you
 tied that chest to the end of the rope I might be able to drag it up for you.
-Then, I'll be more than happy to help you up!\" He laughs again." CR>
+Then, I'll be more than happy to help you up!\" He laughs again."> CR>
 		<SETG MAN-FLAG T>
 		<SETG MAN-SEEN T>
 		<ENABLE <QUEUE I-MAN-PRESENT -1>>)>>
@@ -4100,8 +4105,8 @@ Then, I'll be more than happy to help you up!\" He laughs again." CR>
 		<RFALSE>)
 	       (<G? <SETG MAN-WAITING <+ ,MAN-WAITING 1>> 10>
 		<TELL
-"The man looks quite displeased. \"All right, then. I guess someone else
-can always help me! See you around, sport!\" He disappears." CR>
+%<TRAD "L'uomo sembra molto contrariato. \"E va bene. Vorrà dire che qualcun altro mi aiuterà! Ci si vede, campione!\" Scompare." "The man looks quite displeased. \"All right, then. I guess someone else
+can always help me! See you around, sport!\" He disappears."> CR>
 		<QUEUE I-MAN-PRESENT 0>
 		<SETG MAN-FLAG <>>
 		<RTRUE>)
@@ -4115,16 +4120,16 @@ can always help me! See you around, sport!\" He disappears." CR>
 		<QUEUE I-MAN-APPEARS 0>)>>
 
 <GLOBAL MAN-WAITS <LTABLE 0
-"The man appears to be getting somewhat impatient."
-"Your friend at the cliff top has started pacing nervously around."
-"\"Yoo hoo!\" calls the man at the brink of the cliff. \"Remember me?\""
-"The man on the cliff waves at you. \"It would just take a moment to tie that
+%<TRAD "L'uomo sembra diventare un po' impaziente." "The man appears to be getting somewhat impatient.">
+%<TRAD "Il tuo amico in cima alla scogliera ha cominciato a camminare nervosamente avanti e indietro." "Your friend at the cliff top has started pacing nervously around.">
+%<TRAD "\"Iuuu-uuu!\" chiama l'uomo dall'orlo della scogliera. \"Ti ricordi di me?\"" "\"Yoo hoo!\" calls the man at the brink of the cliff. \"Remember me?\"">
+%<TRAD "L'uomo sulla scogliera ti fa un cenno con la mano. \"Ci vorrebbe solo un attimo a legare quella corda al forziere. Te ne sarei molto grato, e potrebbe scapparci anche qualcosa per te!\"" "The man on the cliff waves at you. \"It would just take a moment to tie that
 rope to the chest. I'd be much obliged, and there might even be something in
-it for you!\""
-"A few small stones fall near your feet. You look up and see your friend
-waving. \"I haven't got all day, fella. Be a pal and pass up the chest!\""
-"The man on the cliff clears his throat loudly. \"I don't mean to be rushing
-you, but I do have some pressing engagements....\"">>
+it for you!\"">
+%<TRAD "Qualche sassolino cade vicino ai tuoi piedi. Alzi lo sguardo e vedi il tuo amico che fa cenni con la mano. \"Non ho mica tutto il giorno, bello. Fai il bravo e passami il forziere!\"" "A few small stones fall near your feet. You look up and see your friend
+waving. \"I haven't got all day, fella. Be a pal and pass up the chest!\"">
+%<TRAD "L'uomo sulla scogliera si schiarisce la gola rumorosamente. \"Non vorrei metterti fretta, ma avrei degli impegni urgenti....\"" "The man on the cliff clears his throat loudly. \"I don't mean to be rushing
+you, but I do have some pressing engagements....\"">>>
 
 <GLOBAL MAN-WAITING 0>
 <GLOBAL MAN-FLAG <>>
@@ -4137,7 +4142,7 @@ you, but I do have some pressing engagements....\"">>
 		     <IN? ,CHEST ,WINNER>
 		     ,CHEST-TIED>
 		<TELL
-"You can't go anywhere holding that chest. The rope is tied around it!" CR>)
+%<TRAD "Con quel forziere in mano non puoi andare da nessuna parte. È legato alla corda!" "You can't go anywhere holding that chest. The rope is tied around it!"> CR>)
 	       (<AND <==? .RARG ,M-ENTER>
 		     <NOT ,MAN-SEEN>
 		     <NOT ,MAN-FLAG>
@@ -4148,14 +4153,14 @@ you, but I do have some pressing engagements....\"">>
 		<ENABLE <QUEUE I-MAN-APPEARS 5>>)
 	       (<==? .RARG ,M-LOOK>
 		<TELL
-"This is a rock-strewn ledge near the base of a tall cliff. The bottom of the
+%<TRAD "Questa è una sporgenza cosparsa di rocce, vicino alla base di un'alta scogliera. Il fondo è ancora quattro o cinque metri più giù. Hai poche speranze di arrampicarti sulla parete, ma da qui potresti riuscire a calarti (anche se è dubbio che tu possa tornare)." "This is a rock-strewn ledge near the base of a tall cliff. The bottom of the
 cliff is another fifteen feet below. You have little hope of climbing up the
 cliff face, but you might be able to scramble down from here (though it's
-doubtful you could return)." CR>
+doubtful you could return)."> CR>
 		<COND (,ROPE-FLAG
 		       <TELL
-"A long piece of rope is dangling down from the top of the cliff and
-is within your reach." CR>)>
+%<TRAD "Dalla cima della scogliera penzola una lunga corda, a portata di mano." "A long piece of rope is dangling down from the top of the cliff and
+is within your reach."> CR>)>
 		<RTRUE>)>>
 
 <ROUTINE CLIFF-F (RARG)
@@ -4169,7 +4174,7 @@ is within your reach." CR>)>
 		<RFALSE>)
 	       (<==? .RARG ,M-LOOK>
 		<TELL
-"This is a remarkable spot in the dungeon. Perhaps two hundred feet above
+%<TRAD "Questo è un posto straordinario per un sotterraneo. A una sessantina di metri sopra di te c'è una voragine nella superficie della terra, da cui entra a fiotti la luce del sole! Alcuni germogli del mondo di sopra, nutriti dal sole e da qualche pioggia, sono diventati alberi giganteschi, e hanno fatto di questo posto una vera oasi nel deserto dell'Impero Sotterraneo. A ovest c'è un precipizio a picco, che scende per una quindicina di metri fino a rocce aguzze. La via a sud è sbarrata da un minaccioso muro di pietra, che si sgretola per l'età. A sud-ovest nel muro c'è un'apertura frastagliata, da cui filtra una nebbia sottile. A est la terra sembra brulla e senza vita." "This is a remarkable spot in the dungeon. Perhaps two hundred feet above
 you is a gaping hole in the earth's surface through which pours bright
 sunshine! A few seedlings from the world above, nurtured by the sunlight
 and occasional rains, have grown into giant trees, making this a virtual oasis
@@ -4177,56 +4182,56 @@ in the desert of the Underground Empire. To the west is a sheer precipice,
 dropping nearly fifty feet to jagged rocks below. The way south is barred by
 a forbidding stone wall, crumbling from age. There is a jagged opening in the
 wall to the southwest, through which leaks a fine mist. The land to the east
-looks lifeless and barren." CR>
+looks lifeless and barren."> CR>
 		<COND (,ROPE-FLAG
 		       <TELL
-"A rope is tied to one of the large trees here and is dangling over
-the side of the cliff, reaching down to the shelf below." CR>)>
+%<TRAD "A uno dei grandi alberi è legata una corda, che penzola oltre l'orlo della scogliera e arriva fino alla sporgenza sottostante." "A rope is tied to one of the large trees here and is dangling over
+the side of the cliff, reaching down to the shelf below."> CR>)>
 		<RTRUE>)
 	       (<AND <==? .RARG ,M-END>
 		     <PROB 15>
 		     <NOT <FSET? ,CLIFF-LEDGE ,TOUCHBIT>>>
 		<TELL
-"You catch, out of the corner of your eye, some movement among the
-trees." CR>)
+%<TRAD "Con la coda dell'occhio cogli un movimento fra gli alberi." "You catch, out of the corner of your eye, some movement among the
+trees."> CR>)
 	       (<AND <==? .RARG ,M-END>
 		     <PROB 20>>
 		<TELL
-"You seem to hear, from the southwest, the sounds of the sea." CR>)>>
+%<TRAD "Da sud-ovest ti sembra di sentire il rumore del mare." "You seem to hear, from the southwest, the sounds of the sea."> CR>)>>
 
 <ROUTINE GLOBAL-ROPE-F ()
 	 <COND (<NOT ,ROPE-FLAG>
-		<TELL "You can't see any rope here." CR>)
+		<TELL %<TRAD "Qui non vedi nessuna corda." "You can't see any rope here."> CR>)
 	       (<VERB? CLIMB-FOO>
 		<V-CLIMB-UP ,P?DOWN T>)
 	       (<VERB? TAKE MOVE CLIMB-ON>
 		<COND (<NOT ,MAN-FLAG>
 		       <TELL
-"A short tug on the rope convinces you that it is securely fastened
-from above." CR>)
+%<TRAD "Una breve tirata ti convince che la corda è ben fissata in alto." "A short tug on the rope convinces you that it is securely fastened
+from above."> CR>)
 		      (<IN? ,CHEST ,MAN>
 		       <SETG HOLDING-ROPE T>
 		       <TELL
-"You grab securely on to the rope." CR>)
+%<TRAD "Ti aggrappi saldamente alla corda." "You grab securely on to the rope."> CR>)
 		      (T
 		       <TELL
-"The man scowls. \"I may help you up, but not before I have that chest.\" He
-points to the chest near you on the ledge." CR>)>)
+%<TRAD "L'uomo aggrotta la fronte. \"Può darsi che ti aiuti a salire, ma non prima di avere quel forziere.\" Indica il forziere vicino a te sulla sporgenza." "The man scowls. \"I may help you up, but not before I have that chest.\" He
+points to the chest near you on the ledge."> CR>)>)
 	       (<VERB? CLIMB-UP>
 		<TELL
-"You try to climb the rope, but you cannot reach the top even with your best
-effort." CR>)
+%<TRAD "Provi ad arrampicarti sulla corda, ma per quanto ti sforzi non riesci ad arrivare in cima." "You try to climb the rope, but you cannot reach the top even with your best
+effort."> CR>)
 	       (<VERB? TIE>
 		<COND (<EQUAL? ,CHEST ,PRSO ,PRSI>
 		       <TELL
-"The chest is now tied to the rope." CR>
+%<TRAD "Ora il forziere è legato alla corda." "The chest is now tied to the rope."> CR>
 		       <SETG CHEST-TIED T>
 		       <COND (<AND ,MAN-FLAG <NOT ,MAN-GONE>>
 			      <TELL
-"The man above you looks pleased. \"Now there's a good friend! Thank
+%<TRAD "L'uomo sopra di te sembra contento. \"Ecco un vero amico! Grazie infinite, davvero!\" Tira la corda, e il forziere sale fino in cima alla scogliera e scompare alla vista. Con una breve risata, scompare anche lui. \"Torno fra poco!\" sono le sue ultime parole." "The man above you looks pleased. \"Now there's a good friend! Thank
 you very much, indeed!\" He pulls on the rope and the chest is lifted
 to the top of the cliff and out of sight. With a short laugh, he
-disappears. \"I'll be back in a short while!\" are his last words." CR>
+disappears. \"I'll be back in a short while!\" are his last words."> CR>
 			      <MOVE ,CHEST ,MAN>
 			      <FSET ,CHEST ,TOUCHBIT>
 			      <SETG CHEST-TIED <>>
@@ -4238,25 +4243,25 @@ disappears. \"I'll be back in a short while!\" are his last words." CR>
 		      (<EQUAL? ,ME ,PRSI ,PRSO>
 		       <COND (<AND ,MAN-FLAG <IN? ,CHEST ,MAN>>
 			      <TELL
-"\"Just grab onto it!\", the man bellows." CR>)
+%<TRAD "\"Aggrappati e basta!\" urla l'uomo." "\"Just grab onto it!\", the man bellows."> CR>)
 			     (,MAN-FLAG
 			      <TELL
-"The man looks cross. \"I want the chest, not you!\" he snaps. \"Now stop
-fooling around and pass it up!\"" CR>)
+%<TRAD "L'uomo sembra seccato. \"Voglio il forziere, non te!\" sbotta. \"Smettila di fare lo stupido e passamelo!\"" "The man looks cross. \"I want the chest, not you!\" he snaps. \"Now stop
+fooling around and pass it up!\""> CR>)
 			     (T
 			      <TELL
-"You're unable to tie the rope around yourself." CR>)>)
+%<TRAD "Non riesci a legarti la corda addosso." "You're unable to tie the rope around yourself."> CR>)>)
 		      (T
 		       <TELL
-"You're unable to tie the rope to that." CR>)>)
+%<TRAD "Lì non riesci a legare la corda." "You're unable to tie the rope to that."> CR>)>)
 	       (<VERB? UNTIE>
 		<COND (,CHEST-TIED
 		       <SETG CHEST-TIED <>>
 		       <TELL
-"The chest is now disconnected from the rope." CR>)
+%<TRAD "Ora il forziere è slegato dalla corda." "The chest is now disconnected from the rope."> CR>)
 		      (T
 		       <TELL
-"The rope isn't tied to anything." CR>)>)>>
+%<TRAD "La corda non è legata a niente." "The rope isn't tied to anything."> CR>)>)>>
 
 <GLOBAL CHEST-TIED <>>
 <GLOBAL HOLDING-ROPE <>>
@@ -4265,9 +4270,9 @@ fooling around and pass it up!\"" CR>)
 	 <SETG ROPE-FLAG T>
 	 <COND (<==? ,HERE ,CLIFF-LEDGE>
 		<TELL
-"A familiar voice calls down to you. \"Are you still there?\" he bellows with a
+%<TRAD "Una voce familiare ti chiama dall'alto. \"Sei ancora lì?\" tuona con una risata volgare. \"Be', allora aggrappati alla corda e vediamo che si può fare.\" La corda cade a portata di mano." "A familiar voice calls down to you. \"Are you still there?\" he bellows with a
 coarse laugh. \"Well, then, grab onto the rope and we'll see what we can do.\"
-The rope drops to within your reach." CR>
+The rope drops to within your reach."> CR>
 		<SETG MAN-FLAG T>
 		<ENABLE <QUEUE I-MAN-LIFT -1>>
 		<RTRUE>)>>
@@ -4284,12 +4289,12 @@ The rope drops to within your reach." CR>
 		<RFALSE>)
 	       (,HOLDING-ROPE
 		<TELL
-"The man starts to heave on the rope and within a few moments you arrive at
+%<TRAD "L'uomo comincia a tirare la corda, e in pochi istanti arrivi in cima alla scogliera. L'uomo toglie dal forziere gli ultimi oggetti preziosi e si prepara ad andarsene. \"Sei stato di parola! Ecco, prendi questo, per quello che vale! Io non credo che ne avrò bisogno!\" Ti porge un semplice bastone di legno preso dal fondo del forziere e si mette a esaminare i suoi tesori." "The man starts to heave on the rope and within a few moments you arrive at
 the top of the cliff. The man removes the last few valuables from the chest
 and prepares to leave. \"You've been a good sport! Here, take this, for
 whatever good it is! I can't see that I'll be needing one!\" He hands you a
 plain wooden staff from the bottom of the chest and begins examining his
-valuables." CR>
+valuables."> CR>
 		<QUEUE I-MAN-LIFT 0>
 		<MOVE ,STAFF ,WINNER>
 		<SETG HOLDING-ROPE <>>
@@ -4298,15 +4303,15 @@ valuables." CR>
 		<MOVE ,CHEST ,CLIFF>
 		<FSET ,CHEST ,OPENBIT>
 		<TELL
-"The chest, open and empty, is at your feet." CR>
+%<TRAD "Il forziere, aperto e vuoto, è ai tuoi piedi." "The chest, open and empty, is at your feet."> CR>
 		<SETG CHEST-OPENED T>
 		<MOVE ,MAN ,CLIFF>
 		<ENABLE <QUEUE I-MAN-LEAVES -1>>
 		<RTRUE>)
 	       (<G? <SETG LIFT-WAIT <+ ,LIFT-WAIT 1>> 4>
 		<TELL
-"\"Well, I don't have all day. See you around sometime.\" Showering you with
-gravel, he disappears from sight." CR>
+%<TRAD "\"Be', non ho tutto il giorno. Ci si vede.\" Facendoti piovere addosso della ghiaia, scompare alla vista." "\"Well, I don't have all day. See you around sometime.\" Showering you with
+gravel, he disappears from sight."> CR>
 		<SETG MAN-FLAG <>>
 		<MOVE ,CHEST ,CLIFF>
 		<FSET ,CHEST ,OPENBIT>
@@ -4314,30 +4319,30 @@ gravel, he disappears from sight." CR>
 		<QUEUE I-MAN-LIFT 0>)
 	       (T
 		<TELL
-"The man appears impatient. \"Are you coming up then, or not?\"" CR>)>>
+%<TRAD "L'uomo sembra impaziente. \"Allora, sali o no?\"" "The man appears impatient. \"Are you coming up then, or not?\""> CR>)>>
 
 <GLOBAL CHEST-OPENED <>>
 
 <ROUTINE CHEST-F ()
 	 <COND (,CHEST-OPENED
 		<COND (<AND <VERB? TIE> <==? ,ROPE ,PRSO ,PRSI>>
-		       <TELL "What's the point?" CR>)
+		       <TELL %<TRAD "E a che servirebbe?" "What's the point?"> CR>)
 		      (<AND <VERB? PUT> <EQUAL? ,PRSO ,STAFF ,LAMP ,TORCH>>
-		       <TELL "It doesn't fit.">
+		       <TELL %<TRAD "Non ci entra." "It doesn't fit.">>
 		       <COND (<EQUAL? ,PRSO ,STAFF>
 			      <TELL
-" Awfully peculiar, though, since it's where the staff came from.">)>
+%<TRAD " È davvero strano, però, visto che il bastone viene proprio da lì." " Awfully peculiar, though, since it's where the staff came from.">>)>
 		       <CRLF>)
 		      (T <RFALSE>)>)
 	       (<VERB? OPEN UNLOCK>
 		<COND (,MAN-FLAG
 		       <TELL
-"The man calls down to you. \"Is this what you're looking for?\" he cackles,
+%<TRAD "L'uomo ti chiama dall'alto. \"È questa che cerchi?\" ridacchia, agitando una piccola chiave sopra la testa. Provi ad aprire il forziere, ma è chiuso a chiave." "The man calls down to you. \"Is this what you're looking for?\" he cackles,
 waving a small key over his head. You try to open the chest, but it is
-locked." CR>)
+locked."> CR>)
 		      (T
 		       <TELL
-"The chest is locked and cannot be opened." CR>)>)>>
+%<TRAD "Il forziere è chiuso a chiave e non si può aprire." "The chest is locked and cannot be opened."> CR>)>)>>
 
 <GLOBAL ROPE-FLAG T>
 
@@ -4351,8 +4356,8 @@ locked." CR>)
 		<RFALSE>)
 	       (<PROB 40>
 		<TELL
-"Your \"friend\", moving quickly, dodges behind some trees and is lost from
-sight." CR>
+%<TRAD "Il tuo \"amico\", con mossa rapida, si infila dietro qualche albero e scompare alla vista." "Your \"friend\", moving quickly, dodges behind some trees and is lost from
+sight."> CR>
 		<REMOVE ,MAN>
 		<SETG MAN-FLAG <>>
 		<SETG MAN-GONE T>
@@ -4361,102 +4366,102 @@ sight." CR>
 		<RTRUE>)
 	       (T
 		<TELL
-"Your \"friend\" examines his valuables with great pride." CR>)>>
+%<TRAD "Il tuo \"amico\" esamina i suoi tesori con grande orgoglio." "Your \"friend\" examines his valuables with great pride."> CR>)>>
 
 <ROUTINE MAN-F ()
 	 <COND (<VERB? HELLO>
 		<TELL
-"He responds cheerfully. \"It is a wonderful day, isn't it?\"" CR>)
+%<TRAD "Risponde allegramente. \"È una splendida giornata, vero?\"" "He responds cheerfully. \"It is a wonderful day, isn't it?\""> CR>)
 	       (<HELLO? ,MAN>
 		<TELL
-"The man is thoroughly engrossed in the examination of his booty and
-doesn't seem to hear you." CR>)
+%<TRAD "L'uomo è tutto preso a esaminare il suo bottino e non sembra sentirti." "The man is thoroughly engrossed in the examination of his booty and
+doesn't seem to hear you."> CR>)
 	       (<VERB? EXAMINE>
 		<TELL
-"The man is stocky and of medium height, with several days' growth of stubble
+%<TRAD "L'uomo è tarchiato e di media statura, con la barba di qualche giorno. Sotto il braccio tiene un bel po' di oggetti preziosi, presumibilmente presi dal forziere, ora aperto." "The man is stocky and of medium height, with several days' growth of stubble
 on his face. He is carrying a number of valuables under his arm, presumably
-from the now-open chest." CR>)
+from the now-open chest."> CR>)
 	       (<VERB? ATTACK>
 		<COND (<==? ,PRSI ,SWORD>
 		       <TELL
-"The man is taken by surprise and is hit with the sword. He grabs you
-and throws you to the ground">
+%<TRAD "L'uomo è colto di sorpresa e la spada lo colpisce. Ti afferra e ti butta a terra" "The man is taken by surprise and is hit with the sword. He grabs you
+and throws you to the ground">>
 		       <COND (<EQUAL? <LOC ,STAFF> ,WINNER ,HERE>
-			      <TELL ", breaking the staff in the process">
+			      <TELL %<TRAD ", spezzando il bastone," ", breaking the staff in the process">>
 			      <REMOVE ,STAFF>
 			      <MOVE ,BROKEN-STAFF ,HERE>)>
-		       <TELL ", but you
+		       <TELL %<TRAD " ma tu lo finisci con un rapido affondo al petto. Muore, e scompare senza cerimonie, nel solito stile del Grande Impero Sotterraneo. Restano i suoi oggetti preziosi." ", but you
 finish him off with a quick thrust to the chest. He dies, and disappears
 without ceremony in the usual style of the Great Underground Empire.
-His assorted valuables remain behind." CR>
+His assorted valuables remain behind."> CR>
 		       <REMOVE ,MAN>
 		       <MOVE ,VALUABLES ,HERE>
 		       <FCLEAR ,VALUABLES ,NDESCBIT>
 		       <QUEUE I-MAN-LEAVES 0>
 		       <SETG MAN-GONE T>)
-		      (T <TELL "You wouldn't hurt him with that!" CR>)>)>>
+		      (T <TELL %<TRAD "Con quello non gli faresti alcun male!" "You wouldn't hurt him with that!"> CR>)>)>>
 
 <ROUTINE VALUABLES-F ()
 	 <COND (<AND <VERB? TAKE PUT MOVE> <IN? ,MAN ,CLIFF>>
 		<TELL
-"The man recoils sharply. \"These here things are mine. It's my chest and
+%<TRAD "L'uomo si ritrae di scatto. \"Questa è roba mia. Il forziere è mio e i preziosi sono miei. Ne hai di faccia tosta, a cercare di portarmeli via dopo che ti ho salvato così!\"" "The man recoils sharply. \"These here things are mine. It's my chest and
 they're my valuables. You've a lot of nerve trying to take them from me
-after me saving you like that!\"" CR>)
+after me saving you like that!\""> CR>)
 	       (<AND ,MAN-GONE <IN? ,VALUABLES ,MAN>>
 		<TELL
-"What valuables?" CR>)>>
+%<TRAD "Quali oggetti preziosi?" "What valuables?"> CR>)>>
 
 <ROUTINE ROPE-F ()
 	 <COND (<VERB? TAKE MOVE>
 		<COND (,ROPE-FLAG
 		       <TELL
-"The rope is tied to a tree." CR>)>)
+%<TRAD "La corda è legata a un albero." "The rope is tied to a tree."> CR>)>)
 	       (<VERB? CLIMB-FOO>
 		<V-CLIMB-UP ,P?DOWN T>)
 	       (<VERB? BURN>
 		<TELL
-"The rope won't catch fire." CR>)
+%<TRAD "La corda non prende fuoco." "The rope won't catch fire."> CR>)
 	       (<VERB? UNTIE>
 		<TELL
-"The rope is very securely tied and cannot be undone." CR>)
+%<TRAD "La corda è legata molto stretta e non si può sciogliere." "The rope is very securely tied and cannot be undone."> CR>)
 	       (<AND <VERB? CUT> <==? ,PRSI ,SWORD>>
 		<TELL
-"The rope is made of pretty tough stuff and won't cut." CR>)>>
+%<TRAD "La corda è fatta di roba piuttosto robusta e non si taglia." "The rope is made of pretty tough stuff and won't cut."> CR>)>>
 		     
 <ROUTINE GLOBAL-MAN-F ()
 	 <COND (<==? ,HERE ,CLIFF>
 		<COND (,MAN-GONE
 		       <TELL
-"You've lost him among the trees." CR>)
+%<TRAD "L'hai perso di vista fra gli alberi." "You've lost him among the trees."> CR>)
 		      (T
 		       <TELL
-"You can't see any man here." CR>)>)
+%<TRAD "Qui non vedi nessun uomo." "You can't see any man here."> CR>)>)
 	       (<NOT ,MAN-FLAG>
 		<TELL
-"You can't see any man here." CR>)
+%<TRAD "Qui non vedi nessun uomo." "You can't see any man here."> CR>)
 	       (<VERB? GIVE>
 		<TELL
-"You aren't even close to him!" CR>)
+%<TRAD "Non gli sei nemmeno vicino!" "You aren't even close to him!"> CR>)
 	       (<VERB? HELLO>
 		<TELL
-"The man waves back in a friendly way." CR>)
+%<TRAD "L'uomo ricambia il saluto con un cenno amichevole." "The man waves back in a friendly way."> CR>)
 	       (<HELLO? ,GLOBAL-MAN>
 		<TELL
-"He yells back, \"What's that you say? I can't hear you very well.">
+%<TRAD "Ti risponde urlando: \"Cosa hai detto? Non ti sento bene." "He yells back, \"What's that you say? I can't hear you very well.">>
 		<COND (<NOT ,CHEST-LIFTED>
 		       <TELL
-" Just tie the rope to the chest and we can chat afterwards!\" He smiles
-broadly.">)
+%<TRAD " Lega la corda al forziere e basta, poi potremo chiacchierare!\" Fa un gran sorriso." " Just tie the rope to the chest and we can chat afterwards!\" He smiles
+broadly.">>)
 		      (T <TELL "\"">)>
 		<CRLF>)
 	       (<VERB? ATTACK MUNG>
 		<TELL
-"It's unlikely you'll succeed at this distance." CR>)
+%<TRAD "A questa distanza è difficile che tu ci riesca." "It's unlikely you'll succeed at this distance."> CR>)
 	       (<AND <VERB? THROW> <==? ,PRSI ,GLOBAL-MAN> <IN? ,PRSO ,WINNER>>
-		<TELL
+		%<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "vola" "volano"> " verso l'alto, ma non abbastanza da colpire l'uomo. A lui però sembra divertente, soprattutto quando " <SP ,PRSO "ripassa" "ripassano"> " a pochi centimetri dalla tua testa. \"Stiamo perdendo tempo. Fai il bravo e lega la corda!\"" CR> '<TELL
 "The " D ,PRSO " flies upward, but not nearly far enough to hit the man. It
 does seem to amuse him, however, especially as it passes within inches of
-your head. \"We're wasting time now. Be a good fellow and tie the rope!\"" CR>
+your head. \"We're wasting time now. Be a good fellow and tie the rope!\"" CR>>
 		<MOVE ,PRSO ,HERE>)>>
 
 <ROUTINE LAKE-F ()
@@ -4466,13 +4471,13 @@ your head. \"We're wasting time now. Be a good fellow and tie the rope!\"" CR>
 		      (<==? ,HERE ,ON-LAKE>
 		       <GOTO ,IN-LAKE>)
 		      (T
-		       <TELL "Just where do you think you are?" CR>)>)
+		       <TELL %<TRAD "Ma dove credi di essere?" "Just where do you think you are?"> CR>)>)
 	       (<VERB? LOOK-UNDER>
 		<COND (<==? ,HERE ,ON-LAKE>
 		       <TELL
-"You can't quite make out the bottom of the lake from here..." CR>)
+%<TRAD "Da qui non riesci a distinguere bene il fondo del lago..." "You can't quite make out the bottom of the lake from here..."> CR>)
 		      (T <TELL
-"You can't see under the surface from here." CR>)>)>>
+%<TRAD "Da qui non riesci a vedere sotto la superficie." "You can't see under the surface from here."> CR>)>)>>
 
 <ROUTINE IN-LAKE-F (RARG)
 	 <COND (<==? .RARG ,M-ENTER>
@@ -4481,33 +4486,33 @@ your head. \"We're wasting time now. Be a good fellow and tie the rope!\"" CR>
 		     <VERB? TAKE>
 		     <NOT <EQUAL? ,PRSO ,SHINY-OBJECT>>>
 		<COND (<G? <WEIGHT ,WINNER> 25>
-		       <TELL "You can't carry that much underwater." CR>)
+		       <TELL %<TRAD "Non puoi portare così tanta roba sott'acqua." "You can't carry that much underwater."> CR>)
 		      (<NOT <FSET? ,PRSO ,TAKEBIT>>
-		       <TELL "You can't take that!" CR>)
+		       <TELL %<TRAD "Quello non puoi prenderlo!" "You can't take that!"> CR>)
 		      (<PROB 30>
-		       <TELL "The " D ,PRSO
-" is yours for a moment, but drops from your grasp." CR>)>)
+		       %<TRAD '<TELL "Per un attimo " THE ,PRSO " " <SP ,PRSO "è" "sono"> " in mano tua, ma poi ti " <SP ,PRSO "sfugge" "sfuggono"> "." CR> '<TELL "The " D ,PRSO
+" is yours for a moment, but drops from your grasp." CR>>)>)
 	       (<==? .RARG ,M-END>
 		<COND (<PROB 10>
 		       <TELL
-"A large and hungry-looking fish is swimming in the neighborhood." CR>)
+%<TRAD "Nei paraggi nuota un pesce grosso e dall'aria affamata." "A large and hungry-looking fish is swimming in the neighborhood."> CR>)
 		      (<AND <PROB 4> <NOT ,INVIS>>
 		       <QUEUE I-ROC 0>
 		       <QUEUE I-ON-LAKE 0>
 		       <JIGS-UP
-"Oh, no! A tremendous fish just swallowed you whole!">)
+%<TRAD "Oh, no! Un pesce enorme ti ha appena inghiottito in un boccone!" "Oh, no! A tremendous fish just swallowed you whole!">>)
 		      (<IN? ,SHINY-OBJECT ,HERE>
 		       <COND (<==? ,MOVES ,LAST-MOVES> <RTRUE>)
 			     (<PROB 40>
 			      <TELL
-"Out of the corner of your eye, a small, shiny object appears in the
-sand. A moment later, it is gone!" CR>)
+%<TRAD "Con la coda dell'occhio vedi comparire nella sabbia un piccolo oggetto luccicante. Un attimo dopo non c'è più!" "Out of the corner of your eye, a small, shiny object appears in the
+sand. A moment later, it is gone!"> CR>)
 			     (<PROB 70>
 			      <TELL
-"You catch a brief glimpse of something shiny in the sand." CR>)
+%<TRAD "Per un istante intravedi qualcosa che luccica nella sabbia." "You catch a brief glimpse of something shiny in the sand."> CR>)
 			     (T
 			      <TELL
-"Something sparkling in the sand catches your eye for a moment." CR>)>
+%<TRAD "Per un momento qualcosa che scintilla nella sabbia attira la tua attenzione." "Something sparkling in the sand catches your eye for a moment."> CR>)>
 		       <SETG LAST-MOVES ,MOVES>)>)>>
 
 <GLOBAL LAST-MOVES 0>
@@ -4515,7 +4520,7 @@ sand. A moment later, it is gone!" CR>)
 <ROUTINE I-IN-LAKE ()
 	 <COND (<==? ,HERE ,IN-LAKE>
 		<TELL
-"You run out of air and return to the surface." CR>
+%<TRAD "Resti senz'aria e torni in superficie." "You run out of air and return to the surface."> CR>
 		<GOTO ,ON-LAKE>)>>
 
 <GLOBAL LAKE-POINT <>>
@@ -4550,14 +4555,14 @@ sand. A moment later, it is gone!" CR>)
 			       <COND (<NOT .TOLD>
 				      <SET TOLD T>
 				      <TELL
-"The shock of entering the frigid water has made you drop all your
-possessions into the lake!" CR>)>)>
+%<TRAD "Lo shock dell'acqua gelida ti ha fatto cadere nel lago tutto quello che avevi!" "The shock of entering the frigid water has made you drop all your
+possessions into the lake!"> CR>)>)>
 			<COND (<NOT .N> <RETURN>)
 			      (T <SET F .N>)>>)>
 	 <COND (<NOT .TOLD>
 		<TELL
-"You are nearly paralyzed by the icy waters as you swim into the
-center of the lake." CR>)>
+%<TRAD "Sei quasi paralizzato dall'acqua gelida mentre nuoti verso il centro del lago." "You are nearly paralyzed by the icy waters as you swim into the
+center of the lake."> CR>)>
 	 <CRLF>
 	 <GOTO ,ON-LAKE>
 	 <SETG LAKE-TIME 0>
@@ -4569,8 +4574,8 @@ center of the lake." CR>)>
 	 <SETG LAKE-TIME <+ ,LAKE-TIME 1>>
 	 <COND (<AND <PROB 10> <==? ,HERE ,ON-LAKE> <NOT ,INVIS>>
 		<TELL
-"A giant roc, previously hidden among the rocks, is heading right toward you,
-its mouth gaping wide!" CR>
+%<TRAD "Un roc gigantesco, che era nascosto tra le rocce, punta dritto verso di te con le fauci spalancate!" "A giant roc, previously hidden among the rocks, is heading right toward you,
+its mouth gaping wide!"> CR>
 		<ENABLE <QUEUE I-ROC 2>>)
 	       (<NOT <EQUAL? ,HERE ,ON-LAKE ,IN-LAKE>>
 		<QUEUE I-ON-LAKE 0>
@@ -4579,25 +4584,25 @@ its mouth gaping wide!" CR>
 		<RFALSE>)
 	       (<==? ,LAKE-TIME 4>
 		<TELL
-"The icy waters are taking their toll. You will not be able to hold out
-much longer." CR>)
+%<TRAD "L'acqua gelida comincia a farsi sentire. Non potrai resistere ancora a lungo." "The icy waters are taking their toll. You will not be able to hold out
+much longer."> CR>)
 	       (<==? ,LAKE-TIME 6>
 		<TELL
-"You are becoming very weak. You had better leave the water before you
-drown!" CR>)
+%<TRAD "Stai diventando molto debole. Faresti meglio a uscire dall'acqua prima di annegare!" "You are becoming very weak. You had better leave the water before you
+drown!"> CR>)
 	       (<==? ,LAKE-TIME 8>
 		<QUEUE I-ON-LAKE 0>
 		<QUEUE I-IN-LAKE 0>
 		<QUEUE I-ROC 0>
 		<JIGS-UP
-"Your strength gives out, and you drown in the frigid waters.">)>>
+%<TRAD "Le forze ti abbandonano, e anneghi nell'acqua gelida." "Your strength gives out, and you drown in the frigid waters.">>)>>
 
 <ROUTINE I-ROC ()
 	 <COND (<AND <==? ,HERE ,ON-LAKE> <NOT ,INVIS>>
 		<QUEUE I-ON-LAKE 0>
 		<QUEUE I-IN-LAKE 0>
 		<JIGS-UP
-"The roc snatches you in its jaws and has you for lunch.">)>>
+%<TRAD "Il roc ti afferra fra le fauci e ti mangia per pranzo." "The roc snatches you in its jaws and has you for lunch.">>)>>
 
 <ROUTINE SHINY-OBJECT-F ()
 	 <COND (<AND <VERB? TAKE FIND> <NOT <IN? ,AMULET ,WINNER>>>
@@ -4607,34 +4612,34 @@ drown!" CR>)
 		       <THIS-IS-IT ,AMULET>
 		       <FCLEAR ,AMULET ,NDESCBIT>
 		       <TELL
-"You reach the shiny object. It is a simple golden amulet!" CR>)
+%<TRAD "Raggiungi l'oggetto luccicante. È un semplice amuleto d'oro!" "You reach the shiny object. It is a simple golden amulet!"> CR>)
 		      (T
 		       <TELL
-"The shiny object slips from your grasp and back onto the floor of
-the lake, where it is covered in sand." CR>)>)>>
+%<TRAD "L'oggetto luccicante ti sfugge di mano e ricade sul fondo del lago, dove la sabbia lo ricopre." "The shiny object slips from your grasp and back onto the floor of
+the lake, where it is covered in sand."> CR>)>)>>
 
 <ROUTINE SAND-F ()
 	 <COND (<VERB? DIG>
-		<TELL "You don't come across anything unusual." CR>)
+		<TELL %<TRAD "Non trovi niente di insolito." "You don't come across anything unusual."> CR>)
 	       (<VERB? EXAMINE>
 		<TELL
-"There is nothing notable on the floor of the lake, except some plants
-and algae." CR>)
+%<TRAD "Sul fondo del lago non c'è niente di notevole, a parte qualche pianta e un po' di alghe." "There is nothing notable on the floor of the lake, except some plants
+and algae."> CR>)
 	       (<VERB? TAKE>
-		<TELL "It slips through your fingers." CR>)>>
+		<TELL %<TRAD "Ti scivola tra le dita." "It slips through your fingers."> CR>)>>
 
 <ROUTINE ALGAE-F ()
-	 <COND (<VERB? EAT> <TELL "Yeecchhhh!" CR>)>>
+	 <COND (<VERB? EAT> <TELL %<TRAD "Bleeeah!" "Yeecchhhh!"> CR>)>>
 
 <ROUTINE FRIED-LAMP-F ()
 	 <COND (<VERB? LAMP-ON>
 		<TELL
-"The lamp isn't functioning (probably from having gotten wet)." CR>)>>
+%<TRAD "La lanterna non funziona (probabilmente perché si è bagnata)." "The lamp isn't functioning (probably from having gotten wet)."> CR>)>>
 
 <GLOBAL VIEW-POINT 1>
 
 <ROUTINE I-VIEW-SNAP ()
-	 <TELL "You suddenly find yourself back in the viewing room!" CR>
+	 <TELL %<TRAD "All'improvviso ti ritrovi di nuovo nella stanza del tavolo panoramico!" "You suddenly find yourself back in the viewing room!"> CR>
 	 <GOTO ,VIEW-ROOM <>>
 	 <RTRUE>>
 
@@ -4643,17 +4648,17 @@ and algae." CR>)
 		<SETG SCORE <+ ,SCORE ,VIEW-POINT>>
 		<SETG VIEW-POINT 0>
 		<TELL
-"You touch the table and are instantly transported to another place!" CR>
+%<TRAD "Tocchi il tavolo e all'istante vieni trasportato in un altro posto!" "You touch the table and are instantly transported to another place!"> CR>
 		<CRLF>
 		<ENABLE <QUEUE I-VIEW-SNAP 3>>
 		<GOTO <GET ,VIEW-ROOMS ,ACTIVE-VIEW>>
 		<RTRUE>)
 	       (<VERB? EXAMINE LOOK-INSIDE>
 		<TELL
-"The surface is pale and featureless, but slowly, an image takes shape!" CR>
+%<TRAD "La superficie è pallida e uniforme, ma lentamente prende forma un'immagine!" "The surface is pale and featureless, but slowly, an image takes shape!"> CR>
 	        <TELL <GET ,VIEWS ,ACTIVE-VIEW> CR>
 		<TELL
-"The image slowly fades." CR>)>>
+%<TRAD "L'immagine svanisce lentamente." "The image slowly fades."> CR>)>>
 
 <ROUTINE I-VIEW-CHANGE ()
 	 <SETG ACTIVE-VIEW <+ ,ACTIVE-VIEW 1>>
@@ -4661,19 +4666,19 @@ and algae." CR>)
 	 <QUEUE I-VIEW-CHANGE 4>
 	 <COND (<==? ,HERE ,VIEW-ROOM>
 		<TELL
-"The indicator above the table flickers briefly, then changes to \"">
+%<TRAD "L'indicatore sopra il tavolo lampeggia per un attimo, poi passa a \"" "The indicator above the table flickers briefly, then changes to \"">>
 		<TELL <GET ,VIEW-ROMANS ,ACTIVE-VIEW> "\"." CR>)>>
 
 <ROUTINE VIEW-ROOM-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"You are in a small chamber carved in the rock, with the sole exit to the
+%<TRAD "Sei in una piccola camera scavata nella roccia, con l'unica uscita a nord. A una parete è fissato un tavolo con la scritta \"Vista Panoramica\", la cui superficie uniforme è inclinata verso di te. Si direbbe che il tavolo servisse a indicare i punti interessanti del panorama, come quelli che si trovano in molti parchi. D'altra parte, il posto è tutt'altro che spazioso e nemmeno con la più fervida fantasia lo si potrebbe definire panoramico. Un indicatore sopra il tavolo segna \"" "You are in a small chamber carved in the rock, with the sole exit to the
 north. Mounted on one wall is a table labelled \"Scenic Vista,\" whose
 featureless surface is angled toward you. One might believe that the table
 was used to indicate points of interest in the view from this spot, like those
 found in many parks. On the other hand, your surroundings are far from
 spacious and by no stretch of the imagination could this spot be considered
-scenic. An indicator above the table reads \"">
+scenic. An indicator above the table reads \"">>
 		<TELL <GET ,VIEW-ROMANS ,ACTIVE-VIEW> "\"." CR>)>>
 		
 <GLOBAL VIEW-ROMANS <TABLE 0 "I" "II" "III" "IV">>
@@ -4683,39 +4688,39 @@ scenic. An indicator above the table reads \"">
 <GLOBAL VIEW-ROOMS <LTABLE TIMBER-ROOM ROOM-8 DAMP-PASSAGE ZORK-IV>>
 
 <GLOBAL VIEWS <LTABLE
-"You see a passage cluttered with broken timbers. An extremely narrow opening
-can be seen at the end of the room."
-"You see a tiny room with rough walls. Chiseled crudely on one wall is the
-number \"8\". The only apparent exit seems to be a blur."
-"You see a wide room with two nearly identical passages leading east and
+%<TRAD "Vedi un passaggio ingombro di travi spezzate. In fondo alla stanza si intravede un'apertura strettissima." "You see a passage cluttered with broken timbers. An extremely narrow opening
+can be seen at the end of the room.">
+%<TRAD "Vedi una stanzetta dalle pareti grezze. Su una parete è rozzamente scalpellato il numero \"8\". L'unica uscita visibile sembra una macchia sfocata." "You see a tiny room with rough walls. Chiseled crudely on one wall is the
+number \"8\". The only apparent exit seems to be a blur.">
+%<TRAD "Vedi un'ampia stanza da cui partono due passaggi quasi identici, verso est e verso nord-est. Un largo canale scende ripido nella stanza e sembra bloccato dalle macerie." "You see a wide room with two nearly identical passages leading east and
 northeast. A wide channel descends steeply into the room and seems to be
-blocked by rubble."
-"You see the interior of a huge temple rudely constructed of basalt blocks.
+blocked by rubble.">
+%<TRAD "Vedi l'interno di un enorme tempio, rozzamente costruito con blocchi di basalto. Torce tremolanti gettano una luce giallastra su un altare ancora bagnato del sangue di sacrifici umani, coperto di velluti macchiati e incrostati di sangue." "You see the interior of a huge temple rudely constructed of basalt blocks.
 Flickering torches cast a sallow illumination over an altar still wet with the
-blood of human sacrifice, its velvet covers stained and encrusted with gore.">>
+blood of human sacrifice, its velvet covers stained and encrusted with gore.">>>
 
 <ROUTINE CLIFF-OBJECT-F ()
 	 <COND (<==? ,HERE ,CLIFF>
 		<COND (<VERB? LEAP>
 		       <JIGS-UP
-"You should have looked before you leaped.">)
+%<TRAD "Avresti dovuto guardare, prima di saltare." "You should have looked before you leaped.">>)
 		      (<VERB? CLIMB-DOWN>
 		       <COND (,ROPE-FLAG
 			      <GOTO ,CLIFF-LEDGE>
 			      <RTRUE>)
-			     (T <TELL "The fall would kill you." CR>)>)
+			     (T <TELL %<TRAD "La caduta ti ucciderebbe." "The fall would kill you."> CR>)>)
 		      (<AND <VERB? THROW-OFF> <==? ,PRSI ,CLIFF-OBJECT>>
 		       <COND (<==? ,PRSO ,ROPE>
 			      <TELL
-"The rope is dangling over the side of the cliff already." CR>
+%<TRAD "La corda penzola già oltre l'orlo della scogliera." "The rope is dangling over the side of the cliff already."> CR>
 			      <RTRUE>)
 			     (<NOT <IN? ,PRSO ,WINNER>>
-			      <TELL
-"You aren't holding the " D ,PRSO "." CR>
+			      %<TRAD '<TELL "Non hai " THE ,PRSO " con te." CR> '<TELL
+"You aren't holding the " D ,PRSO "." CR>>
 			      <RTRUE>)>
 		       <MOVE ,PRSO ,CLIFF-LEDGE>
-		       <TELL
-"The " D ,PRSO " goes over the cliff and lands among the rocks below." CR>
+		       %<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "vola" "volano"> " giù dalla scogliera e " <SP ,PRSO "atterra" "atterrano"> " fra le rocce più in basso." CR> '<TELL
+"The " D ,PRSO " goes over the cliff and lands among the rocks below." CR>>
 		       <COND (<==? ,PRSO ,LAMP>
 			      <REMOVE ,PRSO>
 			      <MOVE ,BROKEN-LAMP ,CLIFF-LEDGE>
@@ -4725,68 +4730,68 @@ blood of human sacrifice, its velvet covers stained and encrusted with gore.">>
 			      <MOVE ,BROKEN-STAFF ,CLIFF-LEDGE>)>
 		       <RTRUE>)>)
 	       (<VERB? CLIMB-UP>
-		<TELL "You haven't enough strength to climb the cliff." CR>)
-	       (T <TELL "The cliff is above you!" CR>)>>
+		<TELL %<TRAD "Non hai abbastanza forza per scalare la scogliera." "You haven't enough strength to climb the cliff."> CR>)
+	       (T <TELL %<TRAD "La scogliera è sopra di te!" "The cliff is above you!"> CR>)>>
 
 <ROUTINE TREE-F ()
 	 <COND (<VERB? CLIMB-UP CLIMB-FOO>
-		<TELL "The trunks are too large for you to climb them." CR>)
+		<TELL %<TRAD "I tronchi sono troppo grossi per arrampicarsi." "The trunks are too large for you to climb them."> CR>)
 	       (<AND <VERB? EXAMINE LOOK-INSIDE> <NOT ,MAN-SEEN>>
 		<TELL
-"There seems to be nobody there, but it's hard to tell." CR>)
+%<TRAD "Non sembra esserci nessuno, ma è difficile dirlo." "There seems to be nobody there, but it's hard to tell."> CR>)
 	       (<VERB? BURN>
 		<JIGS-UP
-"Smokey the Bear puts out both the fire and you.">)>>
+%<TRAD "Accorre la Forestale, che spegne sia l'incendio sia te." "Smokey the Bear puts out both the fire and you.">>)>>
 
 <ROUTINE FRIED-TORCH-F ()
 	 <COND (<VERB? LAMP-ON>
-		<TELL "It's hopeless. The torch is wet." CR>)>>
+		<TELL %<TRAD "Non c'è speranza. La torcia è bagnata." "It's hopeless. The torch is wet."> CR>)>>
 
 <ROUTINE TORCH-F ()
 	 <COND (<VERB? LAMP-ON>
-		<COND (<FSET? ,TORCH ,ONBIT> <TELL "It's already lit." CR>)
-		      (T <TELL "You have nothing to light it with." CR>)>)
+		<COND (<FSET? ,TORCH ,ONBIT> <TELL %<TRAD "È già accesa." "It's already lit."> CR>)
+		      (T <TELL %<TRAD "Non hai niente per accenderla." "You have nothing to light it with."> CR>)>)
 	       (<VERB? LAMP-OFF>
 		<COND (<FSET? ,TORCH ,ONBIT>
-		       <TELL "You manage to extinguish the flame." CR>
+		       <TELL %<TRAD "Riesci a spegnere la fiamma." "You manage to extinguish the flame."> CR>
 		       <FCLEAR ,TORCH ,ONBIT>)
-		      (T <TELL "It has already been extinguished." CR>)>)>>
+		      (T <TELL %<TRAD "È già spenta." "It has already been extinguished."> CR>)>)>>
 
 ;"Here's some ZORK I"
 
 <OBJECT TIMBERS	;"was OTIMB"
 	(IN TIMBER-ROOM)
-	(SYNONYM TIMBERS PILE)
-	(ADJECTIVE WOODEN BROKEN)
-	(DESC "broken timber")
-	(FLAGS TAKEBIT)
+	(SYNONYM TIMBERS PILE %<ITA TRAVI TRAVE MUCCHIO LEGNAME>)
+	(ADJECTIVE WOODEN BROKEN %<ITA LEGNO SPEZZATA SPEZZATE>)
+	(DESC %<TRAD "trave spezzata" "broken timber">)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(SIZE 50)>
 
 <ROOM LADDER-TOP	;"was TLADD"
       (IN ROOMS)
       (LDESC
-"This is a very small room. In the corner is a rickety wooden
+%<TRAD "Questa è una stanza molto piccola. In un angolo c'è una scala a pioli di legno, traballante, che scende. Forse si può scendere senza pericolo. C'è anche una scalinata che sale." "This is a very small room. In the corner is a rickety wooden
 ladder, leading downward. It might be safe to descend. There is
-also a staircase leading upward.")
-      (DESC "Ladder Top")
+also a staircase leading upward.">)
+      (DESC %<TRAD "Cima della scala" "Ladder Top">)
       (DOWN TO LADDER-BOTTOM)
       (FLAGS RLANDBIT)
       (GLOBAL LADDER STAIRS)>
 
 <OBJECT LADDER
 	(IN LOCAL-GLOBALS)
-	(SYNONYM LADDER)
-	(ADJECTIVE WOODEN RICKETY NARROW)
-	(DESC "wooden ladder")
-	(FLAGS NDESCBIT CLIMBBIT)>
+	(SYNONYM LADDER %<ITA SCALA>)
+	(ADJECTIVE WOODEN RICKETY NARROW %<ITA LEGNO TRABALLANTE STRETTA>)
+	(DESC %<TRAD "scala di legno" "wooden ladder">)
+	(FLAGS NDESCBIT CLIMBBIT %<ITA FEMBIT>)>
 
 <ROOM LADDER-BOTTOM	;"was BLADD"
       (IN ROOMS)
       (LDESC
-"This is a rather wide room. On one side is the bottom of a
+%<TRAD "Questa è una stanza piuttosto ampia. Da un lato c'è il fondo di una stretta scala a pioli di legno. A ovest e a sud ci sono passaggi che escono dalla stanza." "This is a rather wide room. On one side is the bottom of a
 narrow wooden ladder. To the west and the south are passages
-leaving the room.")
-      (DESC "Ladder Bottom")
+leaving the room.">)
+      (DESC %<TRAD "Fondo della scala" "Ladder Bottom">)
       (SOUTH TO DEAD-END-5)
       (WEST TO TIMBER-ROOM)
       (UP TO LADDER-TOP)
@@ -4795,30 +4800,30 @@ leaving the room.")
 
 <ROOM DEAD-END-5	;"was DEAD7"
       (IN ROOMS)
-      (DESC "Dead End")
-      (LDESC "You have come to a dead end in the mine.|
-There is a small pile of coal here.")
+      (DESC %<TRAD "Vicolo cieco" "Dead End">)
+      (LDESC %<TRAD "Sei arrivato a un vicolo cieco nella miniera.|Qui c'è un mucchietto di carbone." "You have come to a dead end in the mine.|
+There is a small pile of coal here.">)
       (NORTH TO LADDER-BOTTOM)
       (FLAGS RLANDBIT)>
 
 <ROOM TIMBER-ROOM	;"was TIMBE"
       (IN ROOMS)
       (LDESC
-"This is a long and narrow passage, which is cluttered with broken
+%<TRAD "Questo è un passaggio lungo e stretto, ingombro di travi spezzate. Un passaggio largo arriva da est e, all'estremità ovest della stanza, diventa un passaggio strettissimo. Da ovest arriva una forte corrente d'aria." "This is a long and narrow passage, which is cluttered with broken
 timbers. A wide passage comes from the east and turns at the
 west end of the room into a very narrow passageway. From the west
-comes a strong draft.")
-      (DESC "Timber Room")
+comes a strong draft.">)
+      (DESC %<TRAD "Stanza delle travi" "Timber Room">)
       (EAST TO LADDER-BOTTOM)
       (WEST TO LOWER-SHAFT
        IF EMPTY-HANDED
-       ELSE "You cannot fit through this passage with that load.")
+       ELSE %<TRAD "Con quel carico non puoi entrare in questo passaggio." "You cannot fit through this passage with that load.">)
       (ACTION NO-OBJS)
       (FLAGS RLANDBIT)>
 
 <ROOM LOWER-SHAFT	;"was BSHAF"
       (IN ROOMS)
-      (DESC "Drafty Room")
+      (DESC %<TRAD "Stanza degli spifferi" "Drafty Room">)
       (SOUTH TO MACHINE-ROOM)
       (OUT TO TIMBER-ROOM)
       (EAST TO TIMBER-ROOM)
@@ -4827,7 +4832,7 @@ comes a strong draft.")
 
 <ROOM MACHINE-ROOM
       (IN ROOMS)
-      (DESC "Machine Room")
+      (DESC %<TRAD "Sala macchine" "Machine Room">)
       (FLAGS RLANDBIT)>
 
 <GLOBAL EMPTY-HANDED <>>
@@ -4849,74 +4854,74 @@ comes a strong draft.")
 <ROOM ROOM-8
       (IN ROOMS)
       (LDESC
-"This is a small chamber carved out of the rock at the end of a short crawl.
+%<TRAD "Questa è una piccola camera scavata nella roccia, alla fine di un breve cunicolo. Su una parete è rozzamente scalpellato il numero \"8\". L'unica uscita visibile, a est, sembra una macchia sfocata, e nella roccia risuona un ronzio fortissimo." "This is a small chamber carved out of the rock at the end of a short crawl.
 On the wall is crudely chiseled the number \"8\". The only apparent exit,
 to the east, seems to be a blur and a loud, whirring sound resounds through
-the rock.")
-      (DESC "Room 8")
+the rock.">)
+      (DESC %<TRAD "Stanza 8" "Room 8">)
       (FLAGS RLANDBIT)
-      (EAST "You are repelled from the exit by a fierce wind.")>
+      (EAST %<TRAD "Un vento feroce ti respinge dall'uscita." "You are repelled from the exit by a fierce wind.">)>
 
 <OBJECT REPELLENT
 	(IN ROOM-8)
-	(SYNONYM REPELLENT CAN)
-	(ADJECTIVE GRUE MAGIC)
-	(DESC "Frobozz Magic Grue Repellent")
+	(SYNONYM REPELLENT CAN %<ITA BOMBOLETTA SPRAY>)
+	(ADJECTIVE GRUE MAGIC %<ITA MAGICO>)
+	(DESC %<TRAD "Repellente Magico per Grue Frobozz" "Frobozz Magic Grue Repellent">)
 	(FLAGS TAKEBIT READBIT)
 	(ACTION REPELLENT-FCN)
 	(FDESC
-"A spray can is in the corner. In large type is the legend \"Frobozz Magic
-Grue Repellent.\"")
+%<TRAD "In un angolo c'è una bomboletta spray. A grandi lettere c'è scritto «Repellente Magico per Grue Frobozz»." "A spray can is in the corner. In large type is the legend \"Frobozz Magic
+Grue Repellent.\"">)
 	(TEXT
-"!!! FROBOZZ MAGIC GRUE REPELLENT !!!|
+%<TRAD "!!! REPELLENTE MAGICO PER GRUE FROBOZZ !!!||Istruzioni per l'uso: applicare abbondantemente sulla creatura da proteggere. La durata dell'effetto è imprevedibile. Da usare solo al posto della morte!||(Nessuna garanzia, né esplicita né implicita)" "!!! FROBOZZ MAGIC GRUE REPELLENT !!!|
 |
 Instructions for use: Apply liberally to creature to be protected.
 Duration of effect is unpredictable. Use only in place of death!|
 |
-(No warranty expressed or implied)")>
+(No warranty expressed or implied)">)>
 
 <ROUTINE REPELLENT-FCN ()
 	 <COND (<VERB? SHAKE>
-		<COND (,SPRAY-USED? <TELL "The can seems empty." CR>)
-		      (T <TELL "There is a sloshing sound from inside." CR>)>)
+		<COND (,SPRAY-USED? <TELL %<TRAD "La bomboletta sembra vuota." "The can seems empty."> CR>)
+		      (T <TELL %<TRAD "Da dentro viene uno sciacquio." "There is a sloshing sound from inside."> CR>)>)
 	       (<VERB? BURN>
 		<JIGS-UP
-"The can explodes and you die a horribly smelly death.">)
+%<TRAD "La bomboletta esplode e tu fai una morte orribilmente puzzolente." "The can explodes and you die a horribly smelly death.">>)
 	       (<AND <VERB? SPRAY PUT-ON> <==? ,PRSO ,REPELLENT>>
 		<COND (,SPRAY-USED?
 		       <TELL
-"The repellent is all gone." CR>)
+%<TRAD "Il repellente è finito." "The repellent is all gone."> CR>)
 		      (<NOT ,PRSI>
 		       <SETG SPRAY-USED? T>
 		       <TELL
-"The spray stinks amazingly for a few moments, then drifts away." CR>)
+%<TRAD "Per qualche istante lo spray puzza in modo incredibile, poi si disperde." "The spray stinks amazingly for a few moments, then drifts away."> CR>)
 		      (ELSE
 		       <COND (<==? ,PRSI ,ME>
 			      <ENABLE <QUEUE I-SPRAY 5>>
 			      <SETG SPRAYED? T>)>
 		       <SETG SPRAY-USED? T>
 		       <TELL
-"The spray smells like a mixture of old socks and burning rubber. If
-I were a grue I'd sure stay clear!" CR>)>)>>
+%<TRAD "Lo spray puzza di un misto di calzini vecchi e gomma bruciata. Se fossi un grue, starei di sicuro alla larga!" "The spray smells like a mixture of old socks and burning rubber. If
+I were a grue I'd sure stay clear!"> CR>)>)>>
 
 <GLOBAL SPRAY-USED? <>>
 
 <ROUTINE I-SPRAY ()
 	 <SETG SPRAYED? <>>
-	 <TELL "That horrible smell is much less pungent now." CR>>
+	 <TELL %<TRAD "Ora quell'odore orribile è molto meno pungente." "That horrible smell is much less pungent now."> CR>>
 
 ;"Stuff from ZORK IV"
 
 <ROOM ZORK-IV
       (IN ROOMS)
-      (DESC "Sacrificial Altar")
+      (DESC %<TRAD "Altare sacrificale" "Sacrificial Altar">)
       (FLAGS ONBIT RLANDBIT)
       (ACTION ZORK-IV-F)>
 
 <ROUTINE ZORK-IV-F (RARG)
 	 <COND (<==? .RARG ,M-ENTER>
 		<JIGS-UP
-"Sacrificial Altar|
+%<TRAD "Altare sacrificale|Questo è l'interno di un enorme tempio dalla costruzione primitiva. Poche torce tremolanti gettano una luce giallastra sull'altare, ancora intriso del sangue di sacrifici umani. Dietro l'altare c'è un'enorme statua di un demone, che sembra protendersi verso di te con zanne grondanti e artigli affilati come rasoi. Alle tue spalle si leva un brusio, e voltandoti vedi centinaia di sagome curve e pelose. Dalle loro gole esce un canto gutturale. Vicino a te c'è una figura avvolta in una veste nerissima, che brandisce una spada enorme. Il canto si fa più forte mentre la figura si avvicina all'altare. La grande figura ti vede e avanza minacciosa. Infila una mano nel mantello e ne estrae un grande pugnale lucente. Ti trascina sull'altare e, fra i mormorii di approvazione della folla, ti squarcia l'addome con un taglio netto." "Sacrificial Altar|
 This is the interior of a huge temple of primitive construction. A few
 flickering torches cast a sallow illumination over the altar, which is
 still drenched with the blood of human sacrifice. Behind the altar is an
@@ -4928,30 +4933,30 @@ robe of deepest black, brandishing a huge sword. The chant grows louder
 as the robed figure approaches the altar. The large figure spots you and
 approaches menacingly. It reaches into its cloak and pulls out a great,
 glowing dagger. It pulls you onto the altar and, with a murmur of
-approval from the throng, slices you neatly across your abdomen.">)>>
+approval from the throng, slices you neatly across your abdomen.">>)>>
 
 ;"Last Section"
 
 <ROOM SOUTH-SHORE
       (IN ROOMS)
-      (DESC "Southern Shore")
+      (DESC %<TRAD "Riva sud" "Southern Shore">)
       (LDESC
-"You are on the south shore of the lake. Rock formations prevent
+%<TRAD "Sei sulla riva sud del lago. A ovest le rocce impediscono di passare, e a est la palude sempre più fitta rende quasi impossibile proseguire. A sud, dove la spiaggia incontra le rocce, distingui un passaggio buio che sale ripido nella roccia." "You are on the south shore of the lake. Rock formations prevent
 movement to the west and thickening swamp to the east makes the going
 all but impossible. To the south, where the beach meets a rock
 formation, you can make out a dark passage sloping steeply upward into the
-rock.")
-      (EAST "The swamp is too thick.")
+rock.">)
+      (EAST %<TRAD "La palude è troppo fitta." "The swamp is too thick.">)
       (UP TO DARK-1)
-      (NORTH "If you want to go into the lake, you should say so.")
+      (NORTH %<TRAD "Se vuoi entrare nel lago, devi dirlo." "If you want to go into the lake, you should say so.">)
       (SOUTH TO DARK-1)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL LAKE)
-      (PSEUDO "BEACH" SHORE-PSEUDO "SWAMP" SWAMP-PSEUDO)>
+      (PSEUDO "BEACH" SHORE-PSEUDO "SWAMP" SWAMP-PSEUDO %<ITA "RIVA" SHORE-PSEUDO "SPIAGGIA" SHORE-PSEUDO "PALUDE" SWAMP-PSEUDO>)>
 
 <ROOM DARK-1
       (IN ROOMS)
-      (DESC "Dark Place")
+      (DESC %<TRAD "Luogo buio" "Dark Place">)
       (NORTH TO SOUTH-SHORE)
       (SOUTH TO DARK-2)
       (UP TO DARK-2)
@@ -4960,7 +4965,7 @@ rock.")
 
 <ROOM DARK-2
       (IN ROOMS)
-      (DESC "Dark Place")
+      (DESC %<TRAD "Luogo buio" "Dark Place">)
       (NORTH TO DARK-1)
       (EAST TO KEY-ROOM)
       (UP TO KEY-ROOM)
@@ -4969,122 +4974,123 @@ rock.")
 
 <ROOM KEY-ROOM
       (IN ROOMS)
-      (DESC "Key Room")
+      (DESC %<TRAD "Stanza della chiave" "Key Room">)
       (WEST TO DARK-2)
       (DOWN TO AQ-1 IF COVER-MOVED
-       		    ELSE "You can't walk through a piece of metal.")
+       		    ELSE %<TRAD "Non puoi passare attraverso un pezzo di metallo." "You can't walk through a piece of metal.">)
       (ACTION KEY-ROOM-F)
       (FLAGS RLANDBIT ONBIT)>
 
 <ROOM AQ-1
       (IN ROOMS)
-      (DESC "Aqueduct")
-      (UP "The hole is too far above your head.")
+      (DESC %<TRAD "Acquedotto" "Aqueduct">)
+      (UP %<TRAD "Il buco è troppo in alto sopra la tua testa." "The hole is too far above your head.">)
       (LDESC
-"You are in a wide stone channel, part of the water supply system for the
+%<TRAD "Sei in un largo canale di pietra, che faceva parte della rete idrica del Grande Impero Sotterraneo. L'acqua veniva da una cascata a sud, ormai prosciugata da tempo, e scorreva lungo l'acquedotto verso nord. Questa zona è illuminata dall'alto, anche se non si capisce da dove venga la luce." "You are in a wide stone channel, part of the water supply system for the
 Great Underground Empire. The source of water was a waterfall to the south,
 which has long since dried up. Water flowed along the aqueduct to the north.
-This region is lit from above, although the source of light is not apparent.")
-      (SOUTH "You can't climb the dried-up waterfall.")
+This region is lit from above, although the source of light is not apparent.">)
+      (SOUTH %<TRAD "Non puoi arrampicarti sulla cascata prosciugata." "You can't climb the dried-up waterfall.">)
       (NORTH TO AQ-2)
       (FLAGS RLANDBIT ONBIT)
       (GLOBAL AQUEDUCT WATER-CHANNEL MOSS)
-      (PSEUDO "WATERF" WATERFALL-PSEUDO)>
+      (PSEUDO %<VERSION? (ZIP "WATERF") (T "WATERFALL")> WATERFALL-PSEUDO %<ITA "CASCATA" WATERFALL-PSEUDO>)>
 
 <ROOM AQ-2
       (IN ROOMS)
-      (DESC "High Arch")
-      (NORTH TO AQ-3 IF AQ-FLAG ELSE "The arch before you is broken.")
+      (DESC %<TRAD "Arcata alta" "High Arch">)
+      (NORTH TO AQ-3 IF AQ-FLAG ELSE %<TRAD "L'arcata davanti a te è crollata." "The arch before you is broken.">)
       (SOUTH TO AQ-1)
-      (DOWN "It's a long way down....")
+      (DOWN %<TRAD "È una bella caduta...." "It's a long way down....">)
       (FLAGS RLANDBIT ONBIT)
       (ACTION AQ-2-F)
       (GLOBAL AQUEDUCT WATER-CHANNEL MOSS)
-      (PSEUDO "ARCH" ARCH-PSEUDO)>
+      (PSEUDO "ARCH" ARCH-PSEUDO %<ITA "ARCO" ARCH-PSEUDO "ARCATA" ARCH-PSEUDO "ARCATE" ARCH-PSEUDO>)>
 
 <ROOM AQ-3
       (IN ROOMS)
-      (DESC "Water Slide")
+      (DESC %<TRAD "Scivolo d'acqua" "Water Slide">)
       (NORTH TO DAMP-PASSAGE)
       (DOWN TO DAMP-PASSAGE)
-      (SOUTH TO AQ-2 IF AQ-FLAG ELSE "The arch to the south is broken.")
+      (SOUTH TO AQ-2 IF AQ-FLAG ELSE %<TRAD "L'arcata a sud è crollata." "The arch to the south is broken.">)
       (FLAGS RLANDBIT ONBIT)
       (ACTION AQ-3-F)
       (GLOBAL AQUEDUCT WATER-CHANNEL MOSS)
-      (PSEUDO "ARCH" ARCH-PSEUDO)>
+      (PSEUDO "ARCH" ARCH-PSEUDO %<ITA "ARCO" ARCH-PSEUDO "ARCATA" ARCH-PSEUDO "ARCATE" ARCH-PSEUDO>)>
 
 <OBJECT AQUEDUCT
 	(IN LOCAL-GLOBALS)
-	(DESC "aqueduct")
-	(SYNONYM AQUEDUCT DUCT CHASM)
-	(ADJECTIVE STONE)
+	(DESC %<TRAD "acquedotto" "aqueduct">)
+	(SYNONYM AQUEDUCT DUCT CHASM %<ITA ACQUEDOTTO BARATRO>)
+	(ADJECTIVE STONE %<ITA PIETRA>)
 	(ACTION AQUEDUCT-F)>
 
 <OBJECT WATER-CHANNEL
 	(IN LOCAL-GLOBALS)
-	(DESC "channel")
-	(SYNONYM CHANNEL)
-	(ADJECTIVE WATER)
+	(DESC %<TRAD "canale" "channel">)
+	(SYNONYM CHANNEL %<ITA CANALE>)
+	(ADJECTIVE WATER %<ITA ACQUA>)
 	(ACTION WATER-CHANNEL-F)>
 
 <OBJECT MOSS
 	(IN LOCAL-GLOBALS)
-	(DESC "moss and lichen")
-	(SYNONYM MOSS LICHEN)
+	%<ITA (FLAGS PLURALBIT)>
+	(DESC %<TRAD "muschi e licheni" "moss and lichen">)
+	(SYNONYM MOSS LICHEN %<ITA MUSCHIO MUSCHI LICHENE LICHENI>)
 	(ACTION MOSS-F)>
 
 <ROUTINE AQUEDUCT-F ()
 	 <COND (<VERB? EXAMINE>
 		<TELL
-"The aqueduct is large and impressive. It was probably the major method
-of water transport in the Empire." CR>)
+%<TRAD "L'acquedotto è grande e imponente. Probabilmente era il principale mezzo di trasporto dell'acqua nell'Impero." "The aqueduct is large and impressive. It was probably the major method
+of water transport in the Empire."> CR>)
 	       (<VERB? LEAP>
 		<JIGS-UP
-"You execute a perfect swan dive into the rocks below!">)>>
+%<TRAD "Ti esibisci in un perfetto tuffo ad angelo sulle rocce sottostanti!" "You execute a perfect swan dive into the rocks below!">>)>>
 
 <ROUTINE WATER-CHANNEL-F ()
 	 <COND (<VERB? EXAMINE>
 		<TELL
-"The channel is a few feet deep and ten feet wide, rounded on the bottom." CR>)
+%<TRAD "Il canale è profondo circa un metro e largo tre, con il fondo arrotondato." "The channel is a few feet deep and ten feet wide, rounded on the bottom."> CR>)
 	       (<VERB? BOARD>
 		<COND (<==? ,HERE ,DAMP-PASSAGE>
 		       <TELL
-"Getting into the channel wouldn't be of much use." CR>)
+%<TRAD "Entrare nel canale non servirebbe a molto." "Getting into the channel wouldn't be of much use."> CR>)
 		      (T
 		       <TELL
-"You're standing in it. Otherwise, you would be floating in midair above some
-very nasty rocks." CR>)>)>>
+%<TRAD "Ci sei già dentro. Altrimenti galleggeresti a mezz'aria sopra delle rocce molto cattive." "You're standing in it. Otherwise, you would be floating in midair above some
+very nasty rocks."> CR>)>)>>
 
 <ROUTINE MOSS-F ()
 	 <COND (<VERB? TAKE MOVE>
-		<TELL "Don't be silly." CR>)>>
+		<TELL %<TRAD "Non essere sciocco." "Don't be silly."> CR>)>>
 
 <ROUTINE AQ-2-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"You are now on one of the tallest arches of the aqueduct, hundreds of feet
+%<TRAD "Ora sei su una delle arcate più alte dell'acquedotto, decine e decine di metri sopra un baratro roccioso. Da qui si capisce quanto fosse colossale l'opera. Sostegni di pietra si alzano dal fondo roccioso e formano arcate massicce, che attraversano la regione da nord a sud. Qui il canale che portava l'acqua è largo e profondo. A ovest, molto più in basso, distingui un balcone che deve avere un'ampia vista sull'acquedotto." "You are now on one of the tallest arches of the aqueduct, hundreds of feet
 above a rocky chasm. The immensity of the aqueduct project is apparent from
 here. Stone supports rise from the rock floor to form massive arches, which
 traverse the region from north to south. The water-carrying channel here is
 wide and deep. To the west and far below, you can make out a balcony which
-must command a wide view of the aqueduct." CR>
+must command a wide view of the aqueduct."> CR>
 		<COND (<NOT ,AQ-FLAG>
 		       <TELL
-"The channel ends abruptly to your north where a supporting pillar has
-crumbled, casting the arch into the chasm." CR>)>)>> 
+%<TRAD "A nord il canale si interrompe di colpo: un pilastro di sostegno si è sbriciolato, facendo precipitare l'arcata nel baratro." "The channel ends abruptly to your north where a supporting pillar has
+crumbled, casting the arch into the chasm."> CR>)>)>> 
 
 <ROUTINE AQ-3-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"You are near the northern end of this segment of the aqueduct system. To the
+%<TRAD "Sei vicino all'estremità nord di questo tratto dell'acquedotto. A sud, un po' in salita, il grosso dell'acquedotto si staglia minaccioso, torreggiando sopra una gola. A nord il canale precipita ripidissimo ed entra in un buco nella roccia. Con quei muschi e licheni umidi, sarebbe di sicuro un viaggio di sola andata." "You are near the northern end of this segment of the aqueduct system. To the
 south and slightly uphill, the bulk of the aqueduct looms ominously, towering
 above a gorge. To the north, the water channel drops precipitously and enters
 a rocky hole. The damp moss and lichen would certainly make that a one-way
-trip." CR>
+trip."> CR>
 		<COND (<NOT ,AQ-FLAG>
 		       <TELL
-"The southern part of the aqueduct system is inaccessable due to the
-collapse of one of the water-bearing arches." CR>)>)>>
+%<TRAD "La parte sud dell'acquedotto è irraggiungibile, perché una delle arcate che portavano l'acqua è crollata." "The southern part of the aqueduct system is inaccessable due to the
+collapse of one of the water-bearing arches."> CR>)>)>>
 
 <GLOBAL AQ-FLAG T>
 
@@ -5092,43 +5098,43 @@ collapse of one of the water-bearing arches." CR>)>)>>
 
 <OBJECT COVER
 	(IN KEY-ROOM)
-	(DESC "manhole cover")
-	(SYNONYM COVER)
-	(ADJECTIVE MANHOLE LARGE)
+	(DESC %<TRAD "tombino" "manhole cover">)
+	(SYNONYM COVER %<ITA TOMBINO COPERCHIO>)
+	(ADJECTIVE MANHOLE LARGE %<ITA GRANDE TOMBINO>)
 	(FLAGS NDESCBIT)
 	(ACTION COVER-F)>
 
 <ROUTINE COVER-F ()
 	 <COND (<VERB? MOVE RAISE OPEN>
 		<TELL
-"The cover is moved a bit to one side, revealing a small hole leading into
-darkness." CR>
+%<TRAD "Il tombino si sposta un po' di lato, rivelando un piccolo buco che scende nel buio." "The cover is moved a bit to one side, revealing a small hole leading into
+darkness."> CR>
 		<SETG COVER-MOVED T>)
 	       (<VERB? TAKE>
 		<TELL
-"The cover is far too heavy to take." CR>)>>
+%<TRAD "Il tombino è decisamente troppo pesante da prendere." "The cover is far too heavy to take."> CR>)>>
 
 <ROUTINE KEY-ROOM-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"You are between some rock and a dark place. The room is lit dimly from
-above, revealing a lone, dark path sloping down to the west." CR>
+%<TRAD "Sei fra la roccia e il buio: come dire, fra l'incudine e il martello. Dall'alto una luce fioca illumina la stanza e rivela un solo sentiero buio, che scende a ovest." "You are between some rock and a dark place. The room is lit dimly from
+above, revealing a lone, dark path sloping down to the west."> CR>
 		<COND (,COVER-MOVED
 		       <TELL
-"A heavy manhole cover has been moved to reveal a dark passage below." CR>)
+%<TRAD "Un pesante tombino è stato spostato, rivelando un passaggio buio qui sotto." "A heavy manhole cover has been moved to reveal a dark passage below."> CR>)
 		      (T
 		       <TELL
-"To one side of the room is a large manhole cover." CR>)>)>>
+%<TRAD "Da un lato della stanza c'è un grande tombino." "To one side of the room is a large manhole cover."> CR>)>)>>
 
 <OBJECT KEY
 	(IN KEY-ROOM)
-	(DESC "strange key")
+	(DESC %<TRAD "strana chiave" "strange key">)
 	(FDESC
-"The light from above seems to be focused in the center of the room, where
-a single key is lying in the dust.")
-	(SYNONYM KEY)
-	(ADJECTIVE STRANGE RUSTY LONG SHORT HEAVY THIN SHARP POINTED)
-	(FLAGS TAKEBIT)
+%<TRAD "La luce dall'alto sembra concentrarsi al centro della stanza, dove nella polvere c'è una sola chiave." "The light from above seems to be focused in the center of the room, where
+a single key is lying in the dust.">)
+	(SYNONYM KEY %<ITA CHIAVE>)
+	(ADJECTIVE STRANGE RUSTY LONG SHORT HEAVY THIN SHARP POINTED %<ITA STRANA ARRUGGINITA LUNGA CORTA PESANTE SOTTILE APPUNTITA>)
+	(FLAGS TAKEBIT %<ITA FEMBIT>)
 	(SIZE 10)
 	(ACTION KEY-F)>
 
@@ -5137,41 +5143,41 @@ a single key is lying in the dust.")
 		<COND (<AND <==? ,PRSO ,BRONZE-DOOR> <==? ,HERE ,GOOD-CELL>>
 		       <COND (,BRONZE-DOOR-LOCKED
 			      <TELL
-"The key seems to mold itself to the shape of the lock. With a mere
-twist of your hand, the massive bolt gives way." CR>)
-			     (T <TELL "It already is." CR>)>
+%<TRAD "La chiave sembra adattarsi alla forma della serratura. Basta un piccolo giro della mano, e il massiccio chiavistello cede." "The key seems to mold itself to the shape of the lock. With a mere
+twist of your hand, the massive bolt gives way."> CR>)
+			     (T <TELL %<TRAD "Lo è già." "It already is."> CR>)>
 		       <SETG BRONZE-DOOR-LOCKED <>>
 		       <RTRUE>)
 		      (<==? ,PRSO ,BRONZE-DOOR>
 		       <TELL
-"The key molds itself to the lock but will not turn." CR>)
+%<TRAD "La chiave si adatta alla serratura, ma non gira." "The key molds itself to the lock but will not turn."> CR>)
 		      (<OR <EQUAL? ,PRSO ,CHEST>
 			   <FSET? ,PRSO ,DOORBIT>>
 		       <TELL
-"The key, which initially seemed certain to fit the lock, seems to change
-shape and will not enter the keyhole." CR>)>)
+%<TRAD "La chiave, che all'inizio sembrava perfetta per la serratura, pare cambiare forma e non entra nel buco." "The key, which initially seemed certain to fit the lock, seems to change
+shape and will not enter the keyhole."> CR>)>)
 	       (<VERB? EXAMINE>
 		<TELL <PICK-ONE ,KEY-DESCS> CR>
 		<TELL
-"Strange, though. The key seems to change shape constantly." CR>)>>
+%<TRAD "È strano, però: la chiave sembra cambiare forma in continuazione." "Strange, though. The key seems to change shape constantly."> CR>)>>
 
 <GLOBAL KEY-DESCS <LTABLE 0
-"The key is a long and heavy skeleton key."
-"The key is short and stubby, shaped like no lock you have ever seen."
-"The key is round and thin, more like a pencil than a key."
-"The key is shiny with many prongs."
-"The key is sharp as an awl, and rusted badly.">>
+%<TRAD "La chiave è lunga e pesante, un passe-partout." "The key is a long and heavy skeleton key.">
+%<TRAD "La chiave è corta e tozza, di una forma che non va bene per nessuna serratura che tu abbia mai visto." "The key is short and stubby, shaped like no lock you have ever seen.">
+%<TRAD "La chiave è rotonda e sottile, più simile a una matita che a una chiave." "The key is round and thin, more like a pencil than a key.">
+%<TRAD "La chiave è lucida e ha molti denti." "The key is shiny with many prongs.">
+%<TRAD "La chiave è affilata come una lesina, e molto arrugginita." "The key is sharp as an awl, and rusted badly.">>>
 
 <OBJECT VIEW-INDICATOR
 	(IN VIEW-ROOM)
-	(DESC "indicator")
-	(SYNONYM INDICATOR DIAL)
+	(DESC %<TRAD "indicatore" "indicator">)
+	(SYNONYM INDICATOR DIAL %<ITA INDICATORE QUADRANTE>)
 	(FLAGS NDESCBIT READBIT)
 	(ACTION VIEW-INDICATOR-F)>
 
 <ROUTINE VIEW-INDICATOR-F ()
 	 <COND (<VERB? EXAMINE READ>
-		<TELL "The indicator reads \""
+		<TELL %<TRAD "L'indicatore segna \"" "The indicator reads \"">
 		      <GET ,VIEW-ROMANS ,ACTIVE-VIEW>
 		      "\"." CR>)>>
 
@@ -5180,16 +5186,16 @@ shape and will not enter the keyhole." CR>)>)
 <ROUTINE FLATHEAD-OCEAN-F (RARG)
 	 <COND (<==? .RARG ,M-LOOK>
 		<TELL
-"You are at the shore of an amazing underground sea, the topic of many a
+%<TRAD "Sei sulla riva di uno straordinario mare sotterraneo, protagonista di molte leggende fra gli avventurieri. Si sa che pochi sono arrivati fin qui, e ancora meno sono tornati. La risacca è forte e verso terra soffia una brezza. A est la costa sale ripida, e a sud le sabbie mobili impediscono di passare. Una nebbia fitta copre l'oceano e si estende sulle colline a est. Un sentiero va a nord lungo la spiaggia." "You are at the shore of an amazing underground sea, the topic of many a
 legend among adventurers. Few were known to have arrived at this spot, and
 fewer to return. There is a heavy surf and a breeze is blowing onshore.
 The land rises steeply to the east and quicksand prevents movement to the
 south. A thick mist covers the ocean and extends over the hills to the east.
-A path heads north along the beach." CR>
+A path heads north along the beach."> CR>
 		<COND (<NOT <FSET? ,VIKING-SHIP ,INVISIBLE>>
 		       <TELL
-"An ancient Viking ship is passing along the shore, an old and crusty
-sailor at the helm." CR>)>
+%<TRAD "Un'antica nave vichinga sta passando lungo la costa, con un vecchio marinaio incartapecorito al timone." "An ancient Viking ship is passing along the shore, an old and crusty
+sailor at the helm."> CR>)>
 		<RTRUE>)
 	       (<AND <==? .RARG ,M-END>
 		     <PROB 20>
@@ -5198,9 +5204,9 @@ sailor at the helm." CR>)>
 		<SETG BOAT-SEEN T>
 		<ENABLE <QUEUE I-BOAT-DISAPPEAR 2>>
 		<TELL
-"Passing alongside the shore now is an old boat, reminiscent of an ancient
+%<TRAD "Lungo la costa ora passa una vecchia imbarcazione, che ricorda un'antica nave vichinga. In piedi sulla prua c'è un vecchio marinaio incartapecorito, che scruta l'oceano nella nebbia." "Passing alongside the shore now is an old boat, reminiscent of an ancient
 Viking ship. Standing on the prow of the ship is an old and crusty sailor,
-peering out over the misty ocean." CR>
+peering out over the misty ocean."> CR>
 		<FCLEAR ,VIKING-SHIP ,INVISIBLE>)>>
 
 <GLOBAL SHIP-GONE <>>
@@ -5210,28 +5216,28 @@ peering out over the misty ocean." CR>
 	 <SETG SHIP-GONE T>
 	 <COND (<==? ,HERE ,FLATHEAD-OCEAN>
 		<TELL
-"The boat sails silently through the mist and out of sight." CR>)>>
+%<TRAD "La nave scivola silenziosa nella nebbia e scompare alla vista." "The boat sails silently through the mist and out of sight."> CR>)>>
 
 <OBJECT VIKING-SHIP
 	(IN FLATHEAD-OCEAN)
-	(DESC "Viking Ship")
-	(FLAGS NDESCBIT INVISIBLE)
-	(ADJECTIVE VIKING)
-	(SYNONYM BOAT SHIP CRAFT)>
+	(DESC %<TRAD "nave vichinga" "Viking Ship">)
+	(FLAGS NDESCBIT INVISIBLE %<ITA FEMBIT>)
+	(ADJECTIVE VIKING %<ITA VICHINGA>)
+	(SYNONYM BOAT SHIP CRAFT %<ITA NAVE BARCA>)>
 
 <OBJECT VIAL
-	(DESC "vial")
-	(SYNONYM VIAL ODOR GIFT)
-	(FLAGS TAKEBIT CONTBIT)
+	(DESC %<TRAD "fiala" "vial">)
+	(SYNONYM VIAL ODOR GIFT %<ITA FIALA BOCCETTA ODORE DONO>)
+	(FLAGS TAKEBIT CONTBIT %<ITA FEMBIT>)
 	(SIZE 3)
 	(CAPACITY 3)
 	(ACTION VIAL-F)>
 
 <OBJECT POTION
 	(IN VIAL)
-	(DESC "heavy but invisible liquid")
-	(SYNONYM POTION LIQUID CONTENTS FLUID)
-	(ADJECTIVE HEAVY SWEET INVISIBLE SMELLING)
+	(DESC %<TRAD "liquido pesante ma invisibile" "heavy but invisible liquid">)
+	(SYNONYM POTION LIQUID CONTENTS FLUID %<ITA LIQUIDO POZIONE CONTENUTO FLUIDO>)
+	(ADJECTIVE HEAVY SWEET INVISIBLE SMELLING %<ITA PESANTE DOLCE INVISIBILE PROFUMATO>)
 	(SIZE 2)
 	(FLAGS)
 	(ACTION POTION-F)>
@@ -5240,8 +5246,8 @@ peering out over the misty ocean." CR>
 	 <SETG INVIS <>>
 	 <COND (<EQUAL? ,HERE ,MRG ,MRGE ,MRGW>
 		<JIGS-UP
-"One of the stone figures (or maybe both, it's hard to tell) suddenly springs
-to life and crushes you with his stone bludgeon.">)>
+%<TRAD "Una delle figure di pietra (o forse tutte e due, è difficile dirlo) si anima di colpo e ti schiaccia con la sua mazza di pietra." "One of the stone figures (or maybe both, it's hard to tell) suddenly springs
+to life and crushes you with his stone bludgeon.">>)>
 	 <RFALSE>>
 
 <ROUTINE POTION-F ()
@@ -5250,28 +5256,28 @@ to life and crushes you with his stone bludgeon.">)>
 		<SETG INVIS T>
 		<ENABLE <QUEUE I-VISIBLE 3>>
 		<TELL
-"You \"drink\" the contents in one gulp, but nothing unusual seems to have
-happened as a result." CR>)
+%<TRAD "\"Bevi\" il contenuto in un sorso, ma non sembra succedere niente di insolito." "You \"drink\" the contents in one gulp, but nothing unusual seems to have
+happened as a result."> CR>)
 	       (<AND <VERB? POUR-ON> <==? ,PRSO ,POTION>>
 		<REMOVE ,POTION>
-		<TELL "It spills onto the " D ,PRSI " and vanishes." CR>)
+		%<TRAD '<TELL "Si versa " SUL ,PRSI " e svanisce." CR> '<TELL "It spills onto the " D ,PRSI " and vanishes." CR>>)
 	       (<VERB? EXAMINE>
 		<TELL
-"It feels like there's something inside, but you can't see anything even
-though the vial is transparent." CR>)
+%<TRAD "Sembra che dentro ci sia qualcosa, ma non vedi niente, anche se la fiala è trasparente." "It feels like there's something inside, but you can't see anything even
+though the vial is transparent."> CR>)
 	       (<VERB? SMELL>
 		<TELL
-"The vial (or something in it) smells sweet." CR>)
+%<TRAD "La fiala (o qualcosa al suo interno) ha un odore dolce." "The vial (or something in it) smells sweet."> CR>)
 	       (<VERB? DROP TAKE>
 		<TELL
-"Nothing seems to come out, although the sweet smell disappears from
-the vial, seeming to permeate the air briefly before fading entirely." CR>
+%<TRAD "Non sembra uscire niente, ma l'odore dolce lascia la fiala: per un momento sembra riempire l'aria, poi svanisce del tutto." "Nothing seems to come out, although the sweet smell disappears from
+the vial, seeming to permeate the air briefly before fading entirely."> CR>
 		<REMOVE ,POTION>)>>
 
 <GLOBAL INVIS <>>
 
 <ROUTINE VIAL-F ()
-	 <COND (<VERB? FILL> <TELL "You can't seem to put anything in it." CR>)
+	 <COND (<VERB? FILL> <TELL %<TRAD "Non riesci a metterci dentro niente." "You can't seem to put anything in it."> CR>)
 	       (<AND <VERB? DRINK-FROM> <IN? ,POTION ,VIAL>>
 		<PERFORM ,V?DRINK ,POTION>
 		<RTRUE>)
@@ -5280,51 +5286,51 @@ the vial, seeming to permeate the air briefly before fading entirely." CR>
 		<RTRUE>)
 	       (<AND <VERB? SHAKE> <IN? ,POTION ,VIAL> <FSET? ,VIAL ,OPENBIT>>
 		<TELL
-"Nothing seems to come out, although the vial is lighter now." CR>
+%<TRAD "Non sembra uscire niente, ma ora la fiala è più leggera." "Nothing seems to come out, although the vial is lighter now."> CR>
 		<REMOVE ,POTION>)
 	       (<VERB? OPEN>
 		<FSET ,VIAL ,OPENBIT>
 		<TELL
-"The vial is open.">
+%<TRAD "La fiala è aperta." "The vial is open.">>
 		<COND (<IN? ,POTION ,VIAL>
 		       <TELL
-" There is a sweet odor from within the vial, apparently coming from a heavy
-but invisible liquid.">)>
+%<TRAD " Dall'interno viene un odore dolce, a quanto pare di un liquido pesante ma invisibile." " There is a sweet odor from within the vial, apparently coming from a heavy
+but invisible liquid.">>)>
 		<CRLF>)
 	       (<VERB? EXAMINE>
-		<TELL "It is a small, transparent vial ">
+		<TELL %<TRAD "È una piccola fiala trasparente, " "It is a small, transparent vial ">>
 		<COND (<IN? ,POTION ,VIAL>
 		       <TELL
-"which looks empty but is strangely heavy." CR>)
+%<TRAD "che sembra vuota ma è stranamente pesante." "which looks empty but is strangely heavy."> CR>)
 		      (T
 		       <TELL
-"which is light and empty." CR>)>)>>
+%<TRAD "leggera e vuota." "which is light and empty."> CR>)>)>>
 
 <OBJECT OCEAN
 	(IN GLOBAL-OBJECTS)
-	(DESC "Flathead Ocean")
-	(SYNONYM OCEAN WATER)
-	(ADJECTIVE FLATHEAD)
+	(DESC %<TRAD "Oceano Testapiatta" "Flathead Ocean">)
+	(SYNONYM OCEAN WATER %<ITA OCEANO MARE ACQUA>)
+	(ADJECTIVE FLATHEAD %<ITA TESTAPIATTA>)
 	(FLAGS NDESCBIT)
 	(ACTION OCEAN-F)>
 
 <ROUTINE OCEAN-F ()
 	 <COND (<NOT <==? ,HERE ,FLATHEAD-OCEAN>>
-		<TELL "There is no ocean here." CR>)
+		<TELL %<TRAD "Qui non c'è nessun oceano." "There is no ocean here."> CR>)
 	       (<VERB? THROUGH BOARD>
-		<TELL "You would be killed by the pounding surf!" CR>)
+		<TELL %<TRAD "I colpi della risacca ti ucciderebbero!" "You would be killed by the pounding surf!"> CR>)
 	       (<AND <VERB? PUT THROW> <==? ,PRSI ,OCEAN>>
-		<TELL
-"The " D ,PRSO " falls into the ocean and is lost forever." CR>
+		%<TRAD '<TELL CTHE ,PRSO " " <SP ,PRSO "cade" "cadono"> " nell'oceano e " <SP ,PRSO "si perde" "si perdono"> " per sempre." CR> '<TELL
+"The " D ,PRSO " falls into the ocean and is lost forever." CR>>
 		<REMOVE ,PRSO>)>>
 
 <OBJECT STONE
-	(DESC "great rock")
-	(SYNONYM ROCK STONE)
-	(ADJECTIVE GREAT)
+	(DESC %<TRAD "grande roccia" "great rock">)
+	(SYNONYM ROCK STONE %<ITA ROCCIA PIETRA>)
+	(ADJECTIVE GREAT %<ITA GRANDE>)
 	(IN JUNCTION)
 	(DESCFCN STONE-DESC)
-	(FLAGS CONTBIT OPENBIT)
+	(FLAGS CONTBIT OPENBIT %<ITA FEMBIT>)
 	(CAPACITY 30)
 	(ACTION STONE-F)>
 
@@ -5332,67 +5338,96 @@ but invisible liquid.">)>
 
 <ROUTINE STONE-DESC (FOO)
 	 <TELL
-"Standing before you is a great rock.">
+%<TRAD "Davanti a te c'è una grande roccia." "Standing before you is a great rock.">>
 	 <COND (,SWORD-IN-STONE?
-		<TELL " Imbedded within it is an Elvish sword.">)>
+		<TELL %<TRAD " Conficcata nella roccia c'è una spada elfica." " Imbedded within it is an Elvish sword.">>)>
 	 <CRLF>>
 
 <ROUTINE STONE-F ()
 	 <COND (<VERB? OPEN CLOSE>
-		<TELL "You can't be serious." CR>)
+		<TELL %<TRAD "Non puoi dire sul serio." "You can't be serious."> CR>)
 	       (<AND <VERB? PUT> <==? ,PRSI ,STONE>>
-		<TELL "You can't force anything into the stone." CR>)
+		<TELL %<TRAD "Nella roccia non riesci a infilare niente." "You can't force anything into the stone."> CR>)
 	       (<AND <VERB? MOVE TAKE PUSH> <==? ,PRSO ,STONE>>
 		<TELL
-"The stone is far too massive to be moved." CR>)
+%<TRAD "La roccia è decisamente troppo massiccia per spostarla." "The stone is far too massive to be moved."> CR>)
 	       (<VERB? LOOK-UNDER>
 		<TELL
-"Since it can't be moved, it's hard to know what's there." CR>)>>
+%<TRAD "Visto che non si può spostare, è difficile sapere cosa ci sia sotto." "Since it can't be moved, it's hard to know what's there."> CR>)>>
 
 <OBJECT FISH
 	(IN LOCAL-GLOBALS)
-	(DESC "fish")
-	(SYNONYM FISH)
+	(DESC %<TRAD "pesce" "fish">)
+	(SYNONYM FISH %<ITA PESCE>)
 	(FLAGS NDESCBIT)
 	(ACTION FISH-F)>
 
 <ROUTINE FISH-F ()
-	 <TELL "There is no fish visible now." CR>>
+	 <TELL %<TRAD "Ora non si vedono pesci." "There is no fish visible now."> CR>>
 	 
 <ROUTINE QUICKSAND-PSEUDO ()
 	 <COND (<VERB? THROUGH LEAP>
 		<JIGS-UP
-"You enter the quicksand and slowly sink to a new low in adventuring.">)
+%<TRAD "Entri nelle sabbie mobili e sprofondi lentamente: mai un avventuriero era caduto così in basso." "You enter the quicksand and slowly sink to a new low in adventuring.">>)
 	       (<VERB? RUB>
-		<TELL "It's quicksand all right!" CR>)
+		<TELL %<TRAD "Sabbie mobili, non c'è dubbio!" "It's quicksand all right!"> CR>)
 	       (<VERB? LOOK-INSIDE>
-		<TELL "It's hard to tell what's in there." CR>)>>
+		<TELL %<TRAD "È difficile dire cosa ci sia là dentro." "It's hard to tell what's in there."> CR>)>>
 
 <ROUTINE SWAMP-PSEUDO ()
 	 <COND (<VERB? THROUGH>
-		<TELL "Yucko." CR>)>>
+		<TELL %<TRAD "Puah." "Yucko."> CR>)>>
 
 <ROUTINE MIST-PSEUDO ()
 	 <COND (<VERB? LOOK-INSIDE>
-		<TELL "You can't make anything out through the mist." CR>)
+		<TELL %<TRAD "Attraverso la nebbia non distingui niente." "You can't make anything out through the mist."> CR>)
 	       (<VERB? SMELL>
-		<TELL "It smells vaguely salty." CR>)>>
+		<TELL %<TRAD "Ha un vago odore di sale." "It smells vaguely salty."> CR>)>>
 
 <ROUTINE SHORE-PSEUDO ()
 	 <COND (<VERB? DIG>
-		<TELL "There's nothing there." CR>)>>
+		<TELL %<TRAD "Lì non c'è niente." "There's nothing there."> CR>)>>
 	       
 
 <ROUTINE WATERFALL-PSEUDO ()
 	 <COND (<VERB? CLIMB-UP>
-		<TELL "It's much too slippery." CR>)>>
+		<TELL %<TRAD "È decisamente troppo scivoloso." "It's much too slippery."> CR>)>>
 
 <ROUTINE ARCH-PSEUDO ()
 	 <COND (<VERB? EXAMINE>
 		<COND (,AQ-FLAG
 		       <TELL
-"The arches all show some signs of decay." CR>)
+%<TRAD "Le arcate mostrano tutte qualche segno di cedimento." "The arches all show some signs of decay."> CR>)
 		      (T
 		       <TELL
-"The arch before you is broken. The others show signs of decay." CR>)>)>>
+%<TRAD "L'arcata davanti a te è crollata. Le altre mostrano segni di cedimento." "The arch before you is broken. The others show signs of decay."> CR>)>)>>
 
+;"Lanterna, solo v5: il titolo in caratteri grandi all'avvio (scritta nuova,
+  niente grafica originale). HLIGHT 8 = carattere a spaziatura fissa.
+  Il sito lo sostituisce con il titolo in pixel art (web/grafica/zork3.svg)."
+<VERSION? (ZIP)
+ (T
+  ;"Dopo il sogno iniziale: si legge con calma, poi schermo pulito e titolo."
+  <ROUTINE ATTENDI-TASTO ()
+	<TELL "[Premi un tasto per continuare]" CR>
+	<INPUT 1>
+	<CLEAR 0>
+	<RTRUE>>
+
+  <ROUTINE TITOLO-ZORK ()
+	<HLIGHT 8>
+	<TELL CR
+" #######   ######   ######   ##   ##      ####  ####  ####" CR
+"     ##   ##    ##  ##   ##  ##  ##        ##    ##    ##" CR
+"   ##     ##    ##  ######   #####         ##    ##    ##" CR
+" ##       ##    ##  ##  ##   ##  ##        ##    ##    ##" CR
+" #######   ######   ##   ##  ##   ##      ####  ####  ####" CR CR>
+	<HLIGHT 0>>)>
+
+"Frasi italiane che servono solo a Zork III: gira la manopola su 776,
+ imposta la manopola su 776; di' al Signore del Sotterraneo '...'."
+%<ITA <SYNTAX TURN OBJECT (FIND TURNBIT) ON OBJECT = V-TURN PRE-TURN>>
+%<ITA <SYNONYM TURN IMPOSTA IMPOSTARE IMPOSTO>>
+%<ITA <SYNTAX SAY TO OBJECT (FIND ACTORBIT) (IN-ROOM) = V-TELL>>
+%<ITA <SYNONYM TAKE TOGLI TOGLIERE>>
+%<ITA <SYNTAX TAKE OBJECT (ON-GROUND IN-ROOM) TO OBJECT = V-TAKE PRE-TAKE>>

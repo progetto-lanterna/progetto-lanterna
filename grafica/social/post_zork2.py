@@ -143,7 +143,8 @@ def genera(gioco, sotto, W, H, uscita):
     print(uscita)
 
 
-GIOCHI = {"zork1": "IL GRANDE IMPERO SOTTERRANEO", "zork2": "LO STREGONE DI FROBOZZ"}
+GIOCHI = {"zork1": "IL GRANDE IMPERO SOTTERRANEO", "zork2": "LO STREGONE DI FROBOZZ",
+          "zork3": "IL SIGNORE DEL SOTTERRANEO"}
 for gioco, sottotitolo in GIOCHI.items():
     genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
 genera("zork2", GIOCHI["zork2"], 1280, 720, POST / "zork2-1-titolo.png")

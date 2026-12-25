@@ -71,11 +71,12 @@ FONT = {  # da genera.py
     'R': ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
     'Z': ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
 }
-GIOCHI = {"zork1": "I", "zork2": "II"}   # zork3 «III»: da disegnare
+GIOCHI = {"zork1": "I", "zork2": "II", "zork3": "III"}
 # Numeri romani disegnati a mano, quando ingranditi del doppio non ci stanno: alti
-# quanto la «I» grande (14 quadretti) e larghi al massimo 9, con le grazie unite.
+# quanto la «I» grande (14 quadretti) e larghi al massimo 10, con le grazie unite.
 NUMERI = {
     "II": ["111111111"] * 2 + ["011000110"] * 10 + ["111111111"] * 2,
+    "III": ["1111111111"] * 2 + ["0110110110"] * 10 + ["1111111111"] * 2,
 }
 
 
@@ -109,7 +110,8 @@ def icona_gioco(lato, quadretti, numero):
             for i in range(w):
                 g[ox + x + i, oy + y + j] = f
     if numero in NUMERI:
-        num = [(m + 18 + i, m + 13 + j) for j, r in enumerate(NUMERI[numero])
+        x0 = m + 27 - len(NUMERI[numero][0])   # allineato a destra con «ZORK»
+        num = [(x0 + i, m + 13 + j) for j, r in enumerate(NUMERI[numero])
                for i, b in enumerate(r) if b == "1"]
     else:
         num = punti(numero, m + 18, m + 13, k=2)

@@ -8,6 +8,7 @@ Tutto è disegnato qui, pixel per pixel: la lanterna e un font 5x7 nostro.
                  maschera CSS, così prende il colore del tema
 - zork1.svg      il titolo «ZORK I», anche questo come maschera
 - zork2.svg      il titolo «ZORK II», idem (più i titoli di piattaforma .txt)
+- zork3.svg      il titolo «ZORK III», idem
 """
 from pathlib import Path
 
@@ -101,7 +102,7 @@ COLORI_LANTERNA = {
 }
 
 # Il titolo: font in grassetto, a pixel doppi.
-TITOLI = {"zork1": "ZORK I", "zork2": "ZORK II"}
+TITOLI = {"zork1": "ZORK I", "zork2": "ZORK II", "zork3": "ZORK III"}
 
 
 # ---- titoli «di piattaforma» ---------------------------------------------------
