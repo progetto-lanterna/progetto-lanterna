@@ -2,13 +2,16 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
-## 25/12/2026: illustrazioni di Zork II nel sito, zone 1-3 finite
+## 25/12/2026: illustrazioni di Zork II finite
 
-- **Illustrazioni di Zork II: 66 su 75** (zone 1-8 complete, 9 iniziata;
-  prossima `guardian-room`). Una chat nuova di Gemini per ogni zona.
+- **Illustrazioni di Zork II: complete, 92 immagini.** Tutti gli 86 luoghi ne hanno una;
+  18 immagini sono varianti che compaiono quando cambia la storia (`varianti.txt`).
+- Scheda di Zork II, diario («Il regalo: Zork II, tutto illustrato»), README e sitemap aggiornati.
+- **Immagine promozionale per i social (Zork II)**: `wizards-quarters-5`, la stanza di nuvole
+  (`grafica/sorgenti/zork2/wizards-quarters-5.png`, piena risoluzione). Scelta da Cristian.
 - **Immagini che cambiano**: `web/illustrazioni/zork2/varianti.txt` («luogo VARIABILE
   immagine»); `posizioni.py` le mette nel JSON e `lanterna.js` le usa quando la globale del
-  gioco è vera. Vale anche «OGGETTO:ATTRIBUTO» (`lt_object_attr`), per le porte aperte. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.
+  gioco è vera. Vale anche «OGGETTO:ATTRIBUTO» (`lt_object_attr`), per le porte aperte. E «VARIABILE=numero», con più righe per lo stesso luogo (vale la prima vera): serve per gli otto stili di `wizards-quarters` (WIZQLAST=1…8); le righe si aggiungono man mano che arrivano le immagini. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.
 - **Indovinello di Zork II**: accetta la risposta anche senza virgolette (`rispondi pozzo`,
   `rispondi è un pozzo`, `di' pozzo`); clausola in `gparser.zil`, solo Zork II e solo v5.
 - **Numero di serie fisso** in `web/costruisci.sh` (`SERIE`): prima era la data della

@@ -11,3 +11,4 @@ diamond-6 diamond-1
 diamond-7 diamond-1
 diamond-8 diamond-1
 diamond-9 diamond-1
+in-aquarium aquarium-room   # dentro la vasca

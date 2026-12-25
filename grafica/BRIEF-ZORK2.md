@@ -47,7 +47,9 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 
 ## Riepilogo
 
-75 immagini per 86 luoghi (gli altri sono alias). Spunta `[x]` quando l'immagine è in
+87 immagini chieste qui, 92 in tutto, per 86 luoghi (gli altri sono alias). Le cinque in più:
+`glacier-room-sciolta`, `menhir-room-fluttua`, `riddle-room-aperta`, `pool-room-svuotata` e
+`teller-east` (`teller-west` specchiata). Spunta `[x]` quando l'immagine è in
 `grafica/sorgenti/zork2/`.
 
 | Zona | Immagini |
@@ -60,8 +62,8 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 | 6. Il pozzo e la sala da tè | 9 |
 | 7. Il vulcano | 8 |
 | 8. La Banca | 7 |
-| 9. Lo Stregone e la cripta | 17 |
-| 10. Le stanze della nebbia | 2 |
+| 9. Lo Stregone e la cripta | 27 |
+| 10. Le stanze della nebbia | 4 |
 
 ---
 
@@ -646,7 +648,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: zork3. Se
 Un pianerottolo di pietra coperto di rune magiche disegnate con cura. Sopra le rune ondeggiano ampie linee di luce verde, di enorme potenza, come serpenti luminosi. Oltre il pianerottolo una scala scavata rozzamente nella roccia scende nel buio. Magico e solenne.
 ```
 
-### [ ] `guardian-room`: Stanza sorvegliata (buio: lanterna)
+### [x] `guardian-room`: Stanza sorvegliata (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: guardian-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -654,7 +656,13 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: guardian-
 Una stanza piena di ragnatele, dall'aria chiusa, ma con impronte fresche nella polvere del pavimento. Sul fondo una porta di legno macchiata e malconcia, ma molto robusta, rinforzata col ferro. Alle spalle esce un corridoio.
 ```
 
-### [ ] `wizards-workshop`: Laboratorio dello Stregone, atrio (buio: lanterna)
+### [x] `guardian-room-aperta`: Stanza sorvegliata con la porta aperta (variante, buio: lanterna)
+
+```
+Modifica l'immagine di guardian-room: stessa stanza e stessa inquadratura, ma la porta è aperta e oltre la soglia c'è il buio. La testa di lucertola sulla porta dorme, con gli occhi chiusi.
+```
+
+### [x] `wizards-workshop`: Laboratorio dello Stregone, atrio (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: wizards-workshop. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -662,7 +670,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: wizards-w
 L'atrio del laboratorio di un mago: un piccolo vestibolo di pietra con una porta di legno aperta, sopra la quale sono dipinti simboli di stelle e lune. Da qui partono due corridoi bui; da uno esce un filo di fumo di incenso o di candela.
 ```
 
-### [ ] `workbench-room`: Stanza di lavoro dello Stregone (illuminato)
+### [x] `workbench-room`: Stanza di lavoro dello Stregone (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: workbench-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -670,7 +678,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: workbench
 La stanza di lavoro di un mago. Alle pareti molti scaffali e rastrelliere pieni di vasetti e strumenti. A dominare la stanza un grande banco da lavoro di legno scuro e pesante rinforzato col ferro, macchiato, bruciacchiato e solcato da tagli profondi, come di artigli. Sul banco alambicchi, mortaio e pestello, coltellini, ritagli di pergamena, candele accese. Al centro del banco, in uno spazio sgombro, tre piccoli supporti disposti a triangolo: uno di rubino, uno di zaffiro, uno di diamante, vuoti. Luce calda di candela.
 ```
 
-### [ ] `trophy-room`: Sala dei trofei (buio: lanterna)
+### [x] `trophy-room`: Sala dei trofei (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: trophy-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -678,7 +686,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: trophy-ro
 La sala dei trofei di un mago: su una parete un diploma incorniciato (scritta illeggibile), una rastrelliera di vecchie bacchette magiche, una raccolta di spade spuntate e scheggiate appesa al muro, piccole bottiglie con strane creature sotto spirito e, su un trespolo, un gufo impagliato. Ironico e polveroso.
 ```
 
-### [ ] `pentagram-room`: Stanza del pentacolo (illuminato)
+### [x] `pentagram-room`: Stanza del pentacolo (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pentagram-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -686,7 +694,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pentagram
 Una stanza di pietra spoglia: sul pavimento è tracciato col gesso nero un grande pentacolo, e al centro c'è un cerchio nero. Una luce fioca e innaturale sembra venire dal pentacolo stesso. Un'uscita sul fondo.
 ```
 
-### [ ] `aquarium-room`: Stanza dell'acquario (illuminato; vale anche per `in-aquarium`)
+### [x] `aquarium-room`: Stanza dell'acquario (illuminato; vale anche per `in-aquarium`)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aquarium-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -694,35 +702,108 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aquarium-
 Un corridoio buio che svolta, con una stanza buia da un lato. Metà della stanza è occupata da un enorme acquario di vetro, pieno di acqua torbida e verdastra, con il fondo di sabbia: dentro non si vede nessuna creatura, solo bolle e ombre. Da una parte una luce intermittente.
 ```
 
-### [ ] `wizards-quarters`: Alloggi dello Stregone (buio: lanterna)
+### [x] `aquarium-room-rotta`: Stanza dell'acquario in frantumi (variante, illuminato)
+
+```
+Modifica l'immagine di aquarium-room: stessa stanza e stessa inquadratura, ma la parete di vetro è in frantumi, l'acqua si è rovesciata sul pavimento con la sabbia e il serpente marino giace morto, raggomitolato. Sul fondo della vasca restano sabbia e vetri rotti.
+```
+
+### [x] `wizards-quarters`: Alloggi dello Stregone (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: wizards-quarters. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
 
-La camera di un mago, arredata con pochi mobili e di un'austerità quasi monacale: un letto stretto, un baule, uno sgabello, una mensola con una candela, un tappetino consunto. Stelle e lune dipinte sbiadite sul soffitto. Nessuna persona.
+La camera di un mago che cambia arredamento a ogni sguardo, vista a metà di una trasformazione: grotta, palme e amaca, cella da monaco, Luigi XIV, serraglio, cameretta anni '50, astronave, soffitto di nuvole. Di riserva: il gioco descrive uno di questi otto stili a caso (WIZQLAST), ognuno con la sua immagine qui sotto. Nessuna persona.
+```
+
+### [x] `wizards-quarters-1`: Alloggi dello Stregone, cella da monaco (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: cella da monaco.
+```
+
+### [x] `wizards-quarters-2`: Alloggi dello Stregone, serraglio da fiaba araba (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: serraglio da fiaba araba.
+```
+
+### [x] `wizards-quarters-3`: Alloggi dello Stregone, Luigi XIV (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: Luigi XIV.
+```
+
+### [x] `wizards-quarters-4`: Alloggi dello Stregone, palme, liane e amaca (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: palme, liane e amaca.
+```
+
+### [x] `wizards-quarters-5`: Alloggi dello Stregone, nuvole (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: nuvole.
+```
+
+### [x] `wizards-quarters-6`: Alloggi dello Stregone, plancia di astronave (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: plancia di astronave.
+```
+
+### [x] `wizards-quarters-7`: Alloggi dello Stregone, cameretta anni '50 con letti a castello (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: cameretta anni '50 con letti a castello.
+```
+
+### [x] `wizards-quarters-8`: Alloggi dello Stregone, grotta con pellicce e ossa (variante, buio: lanterna)
+
+```
+Stessa inquadratura delle altre versioni, con la stella a otto punte al centro della parete di fondo. Stile: grotta con pellicce e ossa.
 ```
 
 ---
 
 ## Zona 10: le stanze della nebbia
 
-Dopo la morte si finisce dentro le sfere di cristallo. Due immagini: la nebbia colorata
-(per la rossa, la blu e la bianca si può ricolorare la stessa immagine) e la nebbia nera.
+Dopo la morte si finisce dentro le sfere di cristallo, una per colore: rossa, blu, bianca
+e nera, con la nebbia che verso ovest (a sinistra) prende il colore della sfera successiva.
+Stessa inquadratura per tutte. Fuori si vede solo una stanza sfocata e indefinita, perché
+il gioco descrive il posto dove si trova la sfera, che cambia. La nera si vede solo a fine
+partita: chi ci entra torna subito nel tumulo, o la partita finisce.
 
-### [ ] `dead-palantir-1`: Stanza della nebbia (illuminato; vale per `dead-palantir-1`…`-3`)
-
-```
-Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
-
-L'interno di un'enorme sfera di cristallo, vista da dentro: pareti curve e trasparenti, piene di una sottile nebbia rossa luminosa che si muove lentamente. Fuori dalla sfera, sfocata, si intravede una stanzetta. Onirico e silenzioso.
-```
-
-### [ ] `dead-palantir-4`: Stanza della nebbia nera (illuminato)
+### [x] `dead-palantir-1`: Stanza della nebbia rossa (illuminato)
 
 ```
-Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-4. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-1. Formato 16:9.
 
-L'interno della stessa sfera di cristallo, ma piena di una nebbia nera, densa, appena attraversata da riflessi violacei. Fuori dalla sfera, sfocata, si intravede una stanza grande e tetra con una grande porta e un tavolo enorme. Inquietante ma non macabro.
+L'interno di un'enorme sfera di cristallo, vista da dentro: nebbia rossa, che a sinistra diventa blu.
+```
+
+### [x] `dead-palantir-2`: Stanza della nebbia blu (illuminato)
+
+```
+Modifica l'immagine di dead-palantir-1 (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-2. Formato 16:9.
+
+L'interno di un'enorme sfera di cristallo, vista da dentro: nebbia blu, che a sinistra diventa bianca.
+```
+
+### [x] `dead-palantir-3`: Stanza della nebbia bianca (illuminato)
+
+```
+Modifica l'immagine di dead-palantir-2 (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-3. Formato 16:9.
+
+L'interno di un'enorme sfera di cristallo, vista da dentro: nebbia bianca, che a sinistra diventa nera.
+```
+
+### [x] `dead-palantir-4`: Stanza della nebbia nera (illuminato)
+
+```
+Modifica l'immagine di dead-palantir-3 (rispondi solo con l'immagine, senza testo). Luogo: dead-palantir-4. Formato 16:9.
+
+L'interno di un'enorme sfera di cristallo, vista da dentro: pareti nere e nebbia nera, vuota, con pochi riflessi violacei.
 ```
 
 ---
@@ -742,8 +823,6 @@ diamond-7 diamond-1
 diamond-8 diamond-1
 diamond-9 diamond-1
 in-aquarium aquarium-room
-dead-palantir-2 dead-palantir-1
-dead-palantir-3 dead-palantir-1
 ```
 
 ## Correzioni utili

@@ -1,7 +1,8 @@
 # Immagini che cambiano quando cambia il luogo (letto da web/mappe/posizioni.py).
 # Formato: <luogo> <VARIABILE GLOBALE> <immagine da usare quando è vera>
 # Al posto della variabile: <OGGETTO>:<ATTRIBUTO>, es. RIDDLE-DOOR:OPENBIT (porta aperta),
-# o !<OGGETTO>:<ATTRIBUTO> quando l'oggetto non ce l'ha.
+# o !<OGGETTO>:<ATTRIBUTO> quando l'oggetto non ce l'ha;
+# oppure <VARIABILE>=<numero>, es. WIZQLAST=3. Più righe per lo stesso luogo: vale la prima vera.
 glacier-room ICE-MELTED glacier-room-sciolta   # il drago scioglie il ghiaccio
 menhir-room MENHIR-POSITION menhir-room-fluttua   # incantesimo «fluttua»; finito quello, torna a terra
 riddle-room RIDDLE-DOOR:OPENBIT riddle-room-aperta   # indovinello risolto
@@ -10,3 +11,13 @@ safe-room SAFE-FLAG safe-room-esplosa   # il mattone esplode nel buco della cass
 diamond-5 DIAMOND-SOLVE diamond-5-aperta   # labirinto risolto: si apre il passaggio segreto
 crypt-anteroom CRYPT-DOOR:OPENBIT crypt-anteroom-aperta   # la porta della cripta si apre e si chiude
 crypt-room !DIM-DOOR:INVISIBLE crypt-room-segreta   # al buio appare la porta segreta con la F
+guardian-room WIZ-DOOR:OPENBIT guardian-room-aperta   # la lucertola dorme e la porta è aperta
+aquarium-room !PALANTIR-3:NDESCBIT aquarium-room-rotta   # la vasca va in frantumi e il palantir resta scoperto
+wizards-quarters WIZQLAST=1 wizards-quarters-1   # cella da monaco (lo stile cambia a ogni sguardo)
+wizards-quarters WIZQLAST=2 wizards-quarters-2   # serraglio
+wizards-quarters WIZQLAST=3 wizards-quarters-3   # Luigi XIV
+wizards-quarters WIZQLAST=4 wizards-quarters-4   # palme, liane e amaca
+wizards-quarters WIZQLAST=5 wizards-quarters-5   # nuvole
+wizards-quarters WIZQLAST=6 wizards-quarters-6   # plancia di astronave
+wizards-quarters WIZQLAST=7 wizards-quarters-7   # cameretta anni '50
+wizards-quarters WIZQLAST=8 wizards-quarters-8   # grotta con pellicce e ossa

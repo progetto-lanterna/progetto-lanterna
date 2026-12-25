@@ -73,7 +73,9 @@ if cartella and cartella.is_dir():
     # varianti.txt: «<luogo> <VARIABILE> <immagine>», l'immagine che prende il
     # posto di quella del luogo quando la variabile globale del gioco è vera.
     # Al posto della variabile può esserci «OGGETTO:ATTRIBUTO» (RIDDLE-DOOR:OPENBIT),
-    # o «!OGGETTO:ATTRIBUTO», vero quando l'oggetto non ce l'ha (!CANDY:INVISIBLE).
+    # o «!OGGETTO:ATTRIBUTO», vero quando l'oggetto non ce l'ha (!CANDY:INVISIBLE),
+    # o «VARIABILE=numero», vero quando la variabile ha quel valore (WIZQLAST=3).
+    # Un luogo può avere più righe: vale la prima vera.
     varianti, nomi_varianti = {}, set()
     elenco_varianti = cartella / "varianti.txt"
     if elenco_varianti.exists():
@@ -82,15 +84,18 @@ if cartella and cartella.is_dir():
             if not p:
                 continue
             ogg, _, attr = p[1].partition(":") if len(p) == 3 else ("", "", "")
+            var, uguale, valore = p[1].partition("=") if len(p) == 3 else ("", "", "")
             nega = bool(attr) and ogg.startswith("!")
             ogg = ogg[1:] if nega else ogg
-            nota = ogg in numeri and attr in attributi if attr else ogg in globali
+            nota = (var in globali and valore.isdecimal() if uguale
+                    else ogg in numeri and attr in attributi if attr else ogg in globali)
             if p[0].upper() not in numeri or not nota:
                 sys.exit(f"{elenco_varianti}:{n}: riga non valida")
             if not (cartella / f"{p[2]}-colore.webp").exists():
                 sys.exit(f"{elenco_varianti}:{n}: manca l'immagine {p[2]}")
-            varianti[numeri[p[0].upper()]] = (
-                [numeri[ogg], prefisso + p[2], attributi[attr], *([1] if nega else [])] if attr
+            varianti.setdefault(numeri[p[0].upper()], []).append(
+                [globali.index(var), prefisso + p[2], -1, int(valore)] if uguale
+                else [numeri[ogg], prefisso + p[2], attributi[attr], *([1] if nega else [])] if attr
                 else [globali.index(ogg), prefisso + p[2]])
             nomi_varianti.add(p[2])
     for f in sorted(cartella.glob("*-colore.webp")):
