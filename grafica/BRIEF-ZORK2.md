@@ -220,7 +220,7 @@ Una stanzetta tetra, illuminata in modo inquietante da un bagliore rosso che esc
 Caverne annerite dal fuoco, odore di fuliggine; poi il freddo e la nebbia verso il
 ghiacciaio. Il drago non si vede mai.
 
-### [ ] `ledge-tunnel`: Fine della sporgenza (buio: lanterna)
+### [x] `ledge-tunnel`: Fine della sporgenza (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ledge-tunnel. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -228,7 +228,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ledge-tun
 Qui finisce una stretta sporgenza di roccia che arriva da destra lungo la parete di una gola. Nella parete si apre una galleria che entra nella roccia; dall'imbocco esce un filo di fumo e aria tiepida, e le rocce intorno sono leggermente annerite.
 ```
 
-### [ ] `dragon-room`: Stanza del drago (buio: lanterna)
+### [x] `dragon-room`: Stanza del drago (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dragon-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -236,7 +236,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dragon-ro
 Una grande caverna piena di pietre spezzate, con le pareti annerite dal fuoco e graffi profondi sul pavimento, come di artigli enormi. Un sentiero lastricato attraversa la caverna e prosegue su un enorme ponte di pietra. Su un lato una galleria buia da cui esce del fumo; sull'altro una piccola crepa nella roccia. Nessuna creatura: la stanza è vuota, ma si capisce che qualcosa di molto grande vive qui.
 ```
 
-### [ ] `dragon-lair`: Tana del drago (buio: lanterna)
+### [x] `dragon-lair`: Tana del drago (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dragon-lair. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -244,7 +244,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dragon-la
 La tana di un drago: una caverna dalle pareti di roccia segnate da fiammate, il pavimento coperto di cenere e di ossa vecchie, senza dettagli macabri. Sul fondo una porta di legno annerita dal fuoco. Nessun tesoro, nessuna creatura.
 ```
 
-### [ ] `fresco-room`: Stanza degli affreschi (buio: lanterna)
+### [x] `fresco-room`: Stanza degli affreschi (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: fresco-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -252,7 +252,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: fresco-ro
 Un corridoio largo che attraversa una sala decorata con splendidi affreschi colorati: cavalieri che combattono draghi e salvano fanciulle. Proprio le figure degli eroi sono annerite e crepate da un calore intenso, così non si capisce chi siano. Il sentiero attraversa la sala da sinistra a destra.
 ```
 
-### [ ] `stone-bridge`: Ponte di pietra (buio: lanterna)
+### [x] `stone-bridge`: Ponte di pietra (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stone-bridge. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -260,7 +260,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: stone-bri
 Chi guarda è a metà di un ponte di pietra in rovina ma ancora imponente, sopra un baratro profondo; molto più in basso scorre l'acqua. Il ponte porta davanti a una galleria piena di nebbia bianca. Alle spalle si intuisce un grande spazio aperto.
 ```
 
-### [ ] `cool-room`: Stanza fresca (buio: lanterna)
+### [x] `cool-room`: Stanza fresca (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cool-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -268,7 +268,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cool-room
 Una caverna fresca e umida, con l'aria nebbiosa. Un sentiero tortuoso arriva verso chi guarda e qui si divide: da una parte verso un ampio ponte di pietra, dall'altra verso una galleria stretta da cui escono freddo e nebbia. Toni freddi, azzurrini, gocce sulle pareti.
 ```
 
-### [ ] `glacier-room`: Stanza del ghiaccio (buio: lanterna)
+### [x] `glacier-room`: Stanza del ghiaccio (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: glacier-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.

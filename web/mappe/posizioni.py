@@ -66,10 +66,27 @@ cartella = Path(sys.argv[5]) if len(sys.argv) > 5 else None
 if cartella and cartella.is_dir():
     ill = {}
     prefisso = "" if cartella.name == "illustrazioni" else cartella.name + "/"
+    # varianti.txt: «<luogo> <VARIABILE> <immagine>», l'immagine che prende il
+    # posto di quella del luogo quando la variabile globale del gioco è vera.
+    varianti, nomi_varianti = {}, set()
+    elenco_varianti = cartella / "varianti.txt"
+    if elenco_varianti.exists():
+        for n, riga in enumerate(elenco_varianti.read_text(encoding="utf-8").splitlines(), 1):
+            p = riga.split("#")[0].split()
+            if not p:
+                continue
+            if len(p) != 3 or p[0].upper() not in numeri or p[1] not in globali:
+                sys.exit(f"{elenco_varianti}:{n}: riga non valida")
+            if not (cartella / f"{p[2]}-colore.webp").exists():
+                sys.exit(f"{elenco_varianti}:{n}: manca l'immagine {p[2]}")
+            varianti[numeri[p[0].upper()]] = [globali.index(p[1]), prefisso + p[2]]
+            nomi_varianti.add(p[2])
     for f in sorted(cartella.glob("*-colore.webp")):
         if f.name.startswith("_"):   # immagini speciali (es. _buio), non luoghi
             continue
         nome = f.name[: -len("-colore.webp")]
+        if nome in nomi_varianti:
+            continue
         if nome.upper() not in numeri:
             sys.exit(f"{f}: luogo sconosciuto {nome.upper()}")
         ill[numeri[nome.upper()]] = prefisso + nome
@@ -86,4 +103,6 @@ if cartella and cartella.is_dir():
                 sys.exit(f"{alias}:{n}: manca l'immagine di {p[1]}")
             ill[numeri[p[0].upper()]] = prefisso + p[1]
     dati["illustrazioni"] = ill
+    if varianti:
+        dati["varianti"] = varianti
 print(json.dumps(dati, separators=(",", ":")))

@@ -387,7 +387,9 @@ $("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); c
 // versioni: «colore» e «mono» (4 grigi, ricolorata dai filtri SVG di gioca.html
 // per i temi monocromatici). Al buio (variabile LIT a zero) niente immagine.
 const CHIAVE_GRAFICA = "lanterna:grafica";
-let illustrazioni = null, globaleLuce = -1;
+// Le varianti: {luogo: [variabile, immagine]}, l'immagine da usare quando la
+// variabile del gioco è vera (il ghiaccio sciolto in Zork II).
+let illustrazioni = null, varianti = {}, globaleLuce = -1;
 const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
 const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
 function aggiornaIllustrazione() {
@@ -397,7 +399,8 @@ function aggiornaIllustrazione() {
   // Al buio pesto l'immagine _buio (nero, due occhi); un luogo senza
   // illustrazione chiude il riquadro.
   const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
-  const nome = attiva && !buio ? illustrazioni[a] : null;
+  const v = varianti[a];
+  const nome = attiva && !buio ? (v && w.lt_global(v[0]) !== 0 ? v[1] : illustrazioni[a]) : null;
   fig.hidden = !(buio || nome);
   fig.classList.toggle("buio", !!buio);
   ridimensionaIllustrazione();
@@ -588,6 +591,7 @@ async function avvia() {
         if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
         if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
           illustrazioni = info.illustrazioni;
+          varianti = info.varianti || {};
           if (Number.isInteger(info.lit)) globaleLuce = info.lit;
           $("b-grafica").hidden = false;
           $("b-grafica").setAttribute("aria-pressed", grafica());

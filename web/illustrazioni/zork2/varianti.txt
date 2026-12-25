@@ -1,0 +1,3 @@
+# Immagini che cambiano quando cambia il luogo (letto da web/mappe/posizioni.py).
+# Formato: <luogo> <VARIABILE GLOBALE> <immagine da usare quando è vera>
+glacier-room ICE-MELTED glacier-room-sciolta   # il drago scioglie il ghiaccio

@@ -4,11 +4,14 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 25/12/2026: illustrazioni di Zork II nel sito, zone 1-3 finite
 
-- **Illustrazioni di Zork II: 16 su 68** (zone 1, 2 e 3 complete). Prossima: `ledge-tunnel`,
-  la prima della zona 4 (chat nuova di Gemini, con `ravine-ledge.png` come riferimento).
+- **Illustrazioni di Zork II: 23 su 68** (zone 1, 2 e 3 complete; della 4 manca solo
+  `lava-room`, che è la prossima). Una chat nuova di Gemini per ogni zona.
+- **Immagini che cambiano**: `web/illustrazioni/zork2/varianti.txt` («luogo VARIABILE
+  immagine»); `posizioni.py` le mette nel JSON e `lanterna.js` le usa quando la globale del
+  gioco è vera. La prima: `glacier-room-sciolta`, quando il drago scioglie il ghiaccio.
 - **Il sito le legge**: `costruisci.sh` copia `web/illustrazioni/<gioco>/`; `posizioni.py`
   scrive nel JSON il nome con la sottocartella (`zork2/foot-bridge`) e legge gli alias da lì.
-  `lanterna.js` non è cambiato. Pubblicato il 25/12 con le prime 16 immagini;
+  `lanterna.js` non è cambiato. Pubblicato il 25/12;
   i luoghi senza immagine non mostrano il riquadro.
 - **Prompt**: prima di darli vanno controllati con la bussola del gioco. Nel brief destra e
   sinistra erano invertite in `topiary-room` e `stream-path`; quelli usati davvero erano
