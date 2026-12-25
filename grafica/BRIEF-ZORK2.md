@@ -47,7 +47,7 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 
 ## Riepilogo
 
-68 immagini per 86 luoghi (gli altri sono alias). Spunta `[x]` quando l'immagine è in
+71 immagini per 86 luoghi (gli altri sono alias). Spunta `[x]` quando l'immagine è in
 `grafica/sorgenti/zork2/`.
 
 | Zona | Immagini |
@@ -57,8 +57,8 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 | 3. La gola e il torrente | 6 |
 | 4. Il drago e il ghiaccio | 8 |
 | 5. La giostra e la cava | 8 |
-| 6. Il pozzo e la sala da tè | 8 |
-| 7. Il vulcano | 6 |
+| 6. Il pozzo e la sala da tè | 9 |
+| 7. Il vulcano | 8 |
 | 8. La Banca | 7 |
 | 9. Lo Stregone e la cripta | 13 |
 | 10. Le stanze della nebbia | 2 |
@@ -394,7 +394,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: posts-roo
 Una stanza enorme, vista da chi è diventato piccolissimo: al centro quattro pali di legno giganteschi, torniti, delimitano un'area rettangolare sotto quello che sembra un immenso tetto di legno (in realtà, senza dirlo, sono le gambe e il piano di un tavolo). Tutto ha dimensioni anormali. Sul fondo un passaggio; ai lati del pavimento si aprono grandi voragini.
 ```
 
-### [ ] `pool-room`: Stanza della pozza (buio: lanterna)
+### [x] `pool-room`: Stanza della pozza (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pool-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -402,7 +402,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: pool-room
 Una grande stanza di pietra con metà del pavimento più in basso, occupata da una pozza d'acqua. Da una grossa falla nel soffitto scende un filo continuo di acqua salata che cade nella pozza. Una sola uscita, alle spalle di chi guarda.
 ```
 
-### [ ] `magnet-room`: Stanza bassa (illuminato)
+### [x] `magnet-room`: Stanza bassa (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: magnet-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -410,7 +410,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: magnet-ro
 Una stanza circolare di metallo e pietra con il soffitto molto basso, quasi opprimente, illuminata da una luce fredda. Due uscite. Sulle pareti e sul pavimento qualche limatura di ferro disposta in strane linee curve, come attirata da una forza invisibile.
 ```
 
-### [ ] `machine-room`: Sala macchine (illuminato)
+### [x] `machine-room`: Sala macchine (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: machine-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -418,12 +418,18 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: machine-r
 Una grande stanza piena di macchinari pesanti di ogni tipo, ingranaggi, tubi e quadri elettrici antiquati, che ronzano. Su una parete tre grandi pulsanti in fila: uno rotondo, uno triangolare e uno quadrato. Sopra i pulsanti piccole targhette con segni incomprensibili e un grande cartello di pericolo con un simbolo di fulmine (nessuna parola leggibile). Odore di bruciato: qualche filo di fumo.
 ```
 
-### [ ] `cage-room`: Sgabuzzino sudicio (illuminato; vale anche per `in-cage`)
+### [x] `cage-room`: Sgabuzzino sudicio (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cage-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
 
-Uno sgabuzzino sudicio accanto a una stanza più grande. Su una parete sono scolpite alcune righe di parole, illeggibili. Dal soffitto pende, sollevata, una solida gabbia d'acciaio, pronta a cadere su chi entra. Pavimento sporco, ragnatele.
+Uno sgabuzzino sudicio accanto a una stanza più grande. Su una parete sono scolpite alcune righe di parole, illeggibili. Pavimento sporco, ragnatele, soffitto in ombra. Nessuna gabbia: è una trappola a sorpresa.
+```
+
+### [x] `in-cage`: Gabbia (illuminato)
+
+```
+Modifica l'ultima immagine (rispondi solo con l'immagine, senza testo). Stessa stanza, ma chi guarda è intrappolato dentro una solida gabbia d'acciaio caduta dal soffitto: in primo piano le grosse sbarre viste dall'interno, senza porta né serratura. Dal pavimento comincia a uscire un gas verdastro, basso e sottile.
 ```
 
 ---
@@ -433,7 +439,7 @@ Uno sgabuzzino sudicio accanto a una stanza più grande. Su una parete sono scol
 Dentro un vulcano spento: dal fondo si vede il cielo attraverso il cratere. Si sale con
 una mongolfiera (non va mostrata, tranne la vista dalla cesta).
 
-### [ ] `volcano-bottom`: Fondo del vulcano (buio: lanterna)
+### [x] `volcano-bottom`: Fondo del vulcano (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: volcano-bottom. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -441,7 +447,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: volcano-b
 Il fondo di un grande vulcano spento: un pavimento di lava antica e cenere, circondato da pareti altissime di roccia scura che salgono a cono. In alto, molto lontano, la luce del giorno entra dal cratere, un piccolo cerchio di cielo. Su un lato l'unica uscita. Nessuna mongolfiera.
 ```
 
-### [ ] `vair-1`: Dentro il vulcano, in mongolfiera (vale per `vair-1`…`vair-4`)
+### [x] `vair-1`: Dentro il vulcano, in mongolfiera (vale per `vair-1`…`vair-4`)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: vair-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
@@ -449,7 +455,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: vair-1. S
 Vista dall'interno della cesta di vimini di una mongolfiera che sale dentro un vulcano spento: in primo piano il bordo della cesta e qualche corda. Intorno le pareti scure del cono vulcanico, con alcune sporgenze di roccia a diverse altezze. In alto l'orlo del cratere e il cielo aperto, da cui scende la luce. Nessuna persona.
 ```
 
-### [ ] `ledge-1`: Sporgenza stretta (buio: lanterna; vale anche per `ledge-2`)
+### [x] `ledge-1`: Sporgenza stretta (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ledge-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -457,7 +463,15 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: ledge-1. 
 Una sporgenza di roccia dentro un vecchio vulcano spento, più o meno a metà altezza fra il fondo e l'orlo. Davanti a chi guarda si apre il vuoto del cono vulcanico: in basso il fondo, in alto il cerchio di cielo del cratere. Nella roccia della sporgenza è piantato un vecchio gancio di ferro. Alle spalle un'apertura nella parete. Nessuna mongolfiera.
 ```
 
-### [ ] `library`: Biblioteca (buio: lanterna)
+### [x] `ledge-2`: Sporgenza larga (buio: lanterna)
+
+```
+Genera un'immagine completamente nuova (rispondi solo con l'immagine, senza testo). Luogo: ledge-2. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
+
+Una sporgenza ampia, in alto nello stesso vulcano spento, vicina all'orlo del cratere. Di fronte una porticina bassa nella parete di roccia, unica uscita. A sinistra il bordo e uno strapiombo fino al fondo. Un piccolo gancio di ferro piantato nella roccia. Nessuna mongolfiera.
+```
+
+### [x] `library`: Biblioteca (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: library. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -465,7 +479,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: library. 
 Quella che era una grande biblioteca reale, scavata nella roccia: alti scaffali di legno lavorato, tutti rosicchiati e ridotti a pezzi, schegge e trucioli sul pavimento. Nessun libro intero. Un'unica uscita. Malinconico e un po' comico.
 ```
 
-### [ ] `volcano-view`: Vista sul vulcano (buio: lanterna)
+### [x] `volcano-view`: Vista sul vulcano (buio: lanterna)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: volcano-view. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio.
@@ -473,13 +487,20 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: volcano-v
 Da una sporgenza a metà di un grande vulcano spento, chi guarda vede tutto l'interno del cono: sotto il fondo, sopra l'orlo del cratere e il cielo, e sull'altro lato due sporgenze più piccole, una più in alto e una più in basso. Vista ampia e vertiginosa. Inquadratura diversa da ledge-1: qui domina il panorama del vulcano.
 ```
 
-### [ ] `safe-room`: Stanza polverosa (illuminato)
+### [x] `safe-room`: Stanza polverosa (illuminato)
 
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: safe-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato.
 
 Una vecchia stanza polverosa e spoglia, con una sola uscita. Incassata nella parete di fondo c'è una piccola cassaforte d'acciaio arrugginita, chiusa. La luce entra di sbieco dall'uscita e illumina la polvere sospesa nell'aria.
 ```
+
+### [x] `safe-room-esplosa`: Stanza polverosa dopo l'esplosione (variante, illuminato)
+
+```
+Modifica l'immagine di safe-room: stessa stanza e stessa inquadratura, ma lo sportello della cassaforte è stato divelto da un'esplosione. Interno buio e vuoto, bordi piegati e anneriti. Nessun tesoro.
+```
+
 
 ---
 
@@ -683,11 +704,9 @@ L'interno della stessa sfera di cristallo, ma piena di una nebbia nera, densa, a
 ## Alias (da scrivere in `web/illustrazioni/zork2/alias.txt` quando l'immagine c'è)
 
 ```
-in-cage cage-room
 vair-2 vair-1
 vair-3 vair-1
 vair-4 vair-1
-ledge-2 ledge-1
 teller-east teller-west
 viewing-east viewing-west
 diamond-2 diamond-1

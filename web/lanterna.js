@@ -390,12 +390,13 @@ const CHIAVE_GRAFICA = "lanterna:grafica";
 // Le varianti: {luogo: [variabile, immagine]}, l'immagine da usare quando la
 // variabile del gioco è vera (il ghiaccio sciolto in Zork II), oppure
 // {luogo: [oggetto, immagine, attributo]}, quando l'oggetto ha quell'attributo
-// (la porta dell'indovinello aperta).
+// (la porta dell'indovinello aperta). Con un quarto valore a 1 il senso si
+// inverte: quando l'oggetto non ce l'ha (i dolci non più nascosti dalla pozza).
 let illustrazioni = null, varianti = {}, globaleLuce = -1;
 const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
 const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
 const varianteAttiva = (v) => !!v
-  && (v.length > 2 ? w.lt_object_attr(v[0], v[2]) : w.lt_global(v[0])) !== 0;
+  && (v.length > 2 ? w.lt_object_attr(v[0], v[2]) !== (v[3] || 0) : w.lt_global(v[0]) !== 0);
 function aggiornaIllustrazione() {
   const fig = $("illustrazione"), img = $("img-luogo");
   const attiva = illustrazioni && grafica() && w;

@@ -1,0 +1,5 @@
+# Luoghi che usano l'immagine di un altro (letto da web/mappe/posizioni.py).
+# Formato: <luogo> <luogo-con-immagine>
+vair-2 vair-1
+vair-3 vair-1
+vair-4 vair-1
