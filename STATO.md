@@ -4,10 +4,10 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 26/12/2026: illustrazioni di Zork III iniziate, feed e licenza delle immagini
 
-- **Illustrazioni di Zork III: 8 su 61**, prima zona completa (Scala Infinita, Incrocio, Cunicolo
-  sinistro, Stanza nebbiosa, Strettoia, Grotta di cristallo, Passaggio umido, Vicolo cieco). Lista,
-  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: `shadow-1`** (Terra delle Ombre), prompt
-  già scritto nel brief, da allegare `foggy-room.png`.
+- **Illustrazioni di Zork III: 33 su 60** più sei varianti (corda, nave, tombino, arcata crollata, fenditura), prime cinque zone complete (Scala Infinita, Incrocio, Cunicolo
+  sinistro, Stanza nebbiosa, Strettoia, Grotta di cristallo, Passaggio umido, Vicolo cieco) più le cinque della Terra delle Ombre e le sei della scogliera, le sei del lago, le cinque dell'acquedotto; zona 6: `wide-hall`, `museum-ante`, `museum-entrance`. Lista,
+  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: la variante `museum-entrance-chiusa`** (porta di legno chiusa), poi `jewel-room` (Sala dei gioielli; niente immagine per `dark-1/2`: lì è sempre buio), prompt
+  già scritto nel brief, da allegare `museum-entrance.png`.
 - **Stile VGA a 256 colori** (`pixelizza.py --tutto --gioco zork3`). I posti che il median cut lascia
   vuoti nella palette vanno ai colori resi peggio: prima i riflessi colorati diventavano grigi.
   Vale solo per la VGA: le immagini di controllo di Zork I e II restano identiche.
@@ -16,6 +16,38 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   con metadati (`web/marchia.py`), blocco dei bot AI in `robots.txt`.
 - **Originali delle immagini**: ora in un repository privato, clonato in `grafica/sorgenti/`. Mai nel
   pubblico; la cronologia pubblica è stata riscritta, quindi non unire rami con quella vecchia.
+- **Pubblicazione di Zork III: decisa, dopo aver finito il Museo Reale** (le altre immagini a gruppi).
+  - *Fatto*: test dei tre giochi (v3 e v5) a posto; soluzione completa rigiocata nel sito, con immagini,
+    varianti e alias giusti (non visti in gioco: `aq-view`, `shadow-2`, `mid-museum-entrance`); testi di
+    `zork3.html` e `domande.html` già scritti come se il Museo fosse finito.
+  - *Corretto `web/sw.js`*: nell'elenco di ogni gioco la sua pagina c'era due volte e `cache.addAll`
+    falliva, quindi i service worker di `/zork1/` e `/zork2/` non si sono mai installati (difetto già
+    online) e ogni versione lasciava una cache vuota. Ora si attivano e le vecchie si cancellano. **Online dal 26/12.**
+  - *Da fare*: rilettura di Cristian; mappa su un telefono vero; unione con `main` (simulata sui commit:
+    niente conflitti); poi voce del diario, date di `sitemap.xml` (home, zork1-2-3, domande, diario) e push.
+- **Sito, in locale sul ramo `zork3`** (escono con Zork III):
+  - *Home*: un'illustrazione in cima a ogni scheda (`.veduta` in `sito.css`), testi accorciati a un
+    paragrafo, tolto «Disponibile» (la storia intera è nelle pagine dei giochi).
+  - *Clic sull'illustrazione* nel gioco: a tutta finestra (`ingrandisci()` in `lanterna.js`); clic o un
+    tasto per chiudere, le lettere finiscono già nella riga di comando. Una lente
+    nell'angolo dice che si può. Risponde a una critica: issue #1.
+  - *Home, «In più rispetto all'originale»*: aggiunti illustrazioni, suggerimenti e mappa cliccabile.
+  - *Menu Grafica* (era un interruttore): accanto al testo (predefinita), grandi sopra il testo,
+    nascoste. Classe `vista-sopra` su `<html>`, chiave `lanterna:vista`; solo sopra gli 800px.
+    Scegliendola la mappa si chiude (si può riaprire) e torna con la vista normale. È la
+    prova per la issue #1: ok di Cristian, che lascia «Accanto al testo» come predefinita.
+  - *Galleria* nelle pagine dei giochi: sei luoghi per gioco, senza soluzioni; clic per ingrandire,
+    frecce per scorrere (`web/galleria.js`, `.galleria` in `sito.css`).
+  - *«Continua»* in home e nelle pagine dei giochi se c'è un salvataggio (`web/continua.js`, chiave
+    `lanterna:ultimo`): apre `/zorkN/#continua`, e `lanterna.js` scrive CARICA da solo.
+  - *Illustrazioni sul telefono* (fino a 800px): nel testo, sotto il nome del luogo, la prima volta e
+    con GUARDA (`illustraTesto()`, `.ill-testo`). Menu Grafica: «Nel testo» o «Nascoste». Con la
+    tastiera aperta (classe `tastiera`) sparisce il piè di pagina. Da provare su un telefono vero.
+  - *Menu del sito sul telefono* (fino a 640px): barra a schede su una riga, con i nomi corti
+    («Progetto», «Guida»). Ok di Cristian.
+  - *Da pensare, dopo Zork III*: crescita del sito (pagina «Giochi», schede su autori e case) e
+    prossima avventura: Colossal Cave Adventure, in stile «Terminale» (tappe in `docs/PIANO.md`).
+    Avventura nel Castello solo col permesso degli autori (`docs/CANDIDATI.md`).
 - **Rimandati**: nuovo layout del sito e parte mobile (insieme, per ultimi), blog.
 
 ## 25/12/2026 (sera): inizia Zork III (ramo `zork3`, solo locale)

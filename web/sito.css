@@ -54,6 +54,9 @@ h1 { margin: .8em 0 0; line-height: 0; }
 .pulsante:hover { background: #ffd27a; }
 .pulsante:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--oro-scuro); }
 .pulsante.grande { font-size: 1.2em; }
+.dall-inizio { white-space: nowrap; }
+p > .pulsante + .dall-inizio { margin-left: 1em; }
+.scheda .azioni .dall-inizio { margin-left: 0; }
 /* Un pulsante che sembra un link (es. «Installa l'app»). */
 button.link {
   font: inherit; color: var(--oro); background: none; border: none; padding: 0;
@@ -73,6 +76,10 @@ h2::before { content: "> "; color: var(--tenue); }
   background: var(--pannello); border: 1px solid #3a2f1e; padding: 1.4em;
   display: flex; flex-direction: column;
 }
+/* L'illustrazione in cima alla scheda, da bordo a bordo (margini opposti al
+   riempimento della scheda). Niente «pixelated»: qui la scala non è intera. */
+.veduta { display: block; margin: -1.4em -1.4em 1.2em; border-bottom: 1px solid #3a2f1e; }
+.veduta img { display: block; width: 100%; height: auto; }
 .copertina {
   height: 3.4em; width: auto; max-width: 100%; object-fit: contain; object-position: left;
   image-rendering: pixelated; margin-bottom: .8em;
@@ -137,6 +144,25 @@ h2::before { content: "> "; color: var(--tenue); }
 .barra nav { display: flex; gap: .2em 1.1em; flex-wrap: wrap; font-size: .95em; }
 .barra nav a { color: var(--testo); text-decoration: none; }
 .barra nav a:hover, .barra nav a[aria-current] { color: var(--oro); }
+.barra .corto { display: none; }
+/* Sul telefono il menu è una barra a schede: una riga, da bordo a bordo, con le voci
+   separate e quella corrente accesa. */
+@media (max-width: 640px) {
+  .barra { padding: .8em 0 0; gap: .8em 0; }
+  .barra .marchio, .barra .indietro { margin: 0 1.2em; }
+  .barra .lungo { display: none; }
+  .barra .corto { display: inline; }
+  .barra nav {
+    flex: 1 0 100%; flex-wrap: nowrap; gap: 0; font-size: min(14px, 3.6vw);
+    background: var(--pannello); border: solid #3a2f1e; border-width: 1px 0;
+  }
+  .barra nav a {
+    flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 .3em; border-left: 1px solid #3a2f1e;
+  }
+  .barra nav a:first-child { border-left: none; }
+  .barra nav a[aria-current] { background: #2a1f0e; box-shadow: inset 0 -3px 0 var(--oro); }
+}
 /* Tasto Indietro: solo nell'app installata (lo aggiunge pwa.js), su una riga sua. */
 .barra .indietro { flex-basis: 100%; color: var(--oro); text-decoration: none; font-size: .95em; padding: .2em 0; }
 .pagina-testo h1 { color: var(--oro); font-size: 1.6em; margin: .6em 0 .2em; line-height: 1.3; }
@@ -147,7 +173,7 @@ h2::before { content: "> "; color: var(--tenue); }
 /* ---- schede della home, pagina del gioco ----------------------------------- */
 .scheda h3 a { color: inherit; text-decoration: none; }
 .scheda h3 a:hover { color: var(--oro); }
-.scheda .azioni { margin: auto 0 0; display: flex; align-items: center; gap: 1.2em; font-size: .92em; }
+.scheda .azioni { margin: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .6em 1.2em; font-size: .92em; }
 .scheda .azioni .pulsante { margin-top: 0; }
 .copertina-grande { height: 4.5em; width: auto; max-width: 100%; image-rendering: pixelated; margin-top: 1em; }
 
@@ -167,3 +193,18 @@ h2::before { content: "> "; color: var(--tenue); }
 .piede .link-piede { font-size: 1.1em; margin: 1.2em auto; }
 .piede .link-piede a { color: var(--testo); padding: .2em .3em; }
 .piede .link-piede a:hover { color: var(--oro); }
+
+/* ---- galleria delle illustrazioni, nelle pagine dei giochi (galleria.js) ---- */
+.galleria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; margin-top: 1.4em; }
+.galleria a { display: block; background: var(--pannello); border: 1px solid #3a2f1e; color: var(--testo); text-decoration: none; }
+.galleria a:is(:hover, :focus-visible) { color: var(--oro); border-color: var(--oro); outline: none; }
+.galleria img { display: block; width: 100%; height: auto; }
+.galleria span { display: block; padding: .5em .8em; font-size: .85em; }
+@media (max-width: 640px) { .galleria { grid-template-columns: repeat(2, 1fr); gap: .7em; } }
+.vista-grande {
+  border: none; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  background: #000; color: var(--testo); cursor: zoom-out;
+}
+.vista-grande[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8em; }
+.vista-grande img { width: min(96vw, (100dvh - 8em) * 16 / 9); height: auto; aspect-ratio: 16 / 9; image-rendering: pixelated; }
+.vista-grande p { margin: 0; font-size: .9em; }

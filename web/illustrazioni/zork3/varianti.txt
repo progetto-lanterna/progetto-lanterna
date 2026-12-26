@@ -1,0 +1,8 @@
+# Immagini che cambiano quando cambia il luogo (letto da web/mappe/posizioni.py).
+# Formato: come web/illustrazioni/zork2/varianti.txt
+cliff ROPE-FLAG cliff-corda   # la corda è legata fin dall'inizio; può sparire col forziere
+cliff-ledge ROPE-FLAG cliff-ledge-corda   # la stessa corda, vista dalla sporgenza
+flathead-ocean !VIKING-SHIP:INVISIBLE flathead-ocean-nave   # la nave vichinga passa per un paio di turni, una volta sola
+key-room COVER-MOVED key-room-aperta   # il tombino spostato
+aq-2 AQ-FLAG=0 aq-2-crollata   # dopo il terremoto
+museum-ante CLEFT-FLAG museum-ante-fenditura   # dopo il terremoto

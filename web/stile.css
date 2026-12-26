@@ -112,20 +112,19 @@ select option { background: var(--sfondo); color: var(--testo); }
 
 /* Menu della testata (Partita, Tema): pulsante ed elenco a discesa, squadrato come il resto. */
 .menu { position: relative; }
-#menu-partita, #menu-tema {
+:is(#menu-partita, #menu-tema, #menu-grafica) {
   position: absolute; right: 0; top: calc(100% + 4px); z-index: 20;
   display: flex; flex-direction: column; min-width: 12em; padding: .3em 0;
   background: var(--sfondo); border: 1px solid var(--testo);
   box-shadow: 4px 4px 0 var(--tenue);
 }
-#menu-partita[hidden], #menu-tema[hidden] { display: none; }
-#menu-partita button, #menu-tema button {
+:is(#menu-partita, #menu-tema, #menu-grafica)[hidden] { display: none; }
+:is(#menu-partita, #menu-tema, #menu-grafica) button {
   border: none; text-align: left; white-space: pre; padding: .45em 1em;
 }
-#menu-tema button::before { content: "  "; }
-#menu-tema button[aria-checked="true"]::before { content: "> "; }
-#menu-partita button:hover, #menu-partita button:focus-visible,
-#menu-tema button:hover, #menu-tema button:focus-visible {
+:is(#menu-tema, #menu-grafica) button::before { content: "  "; }
+:is(#menu-tema, #menu-grafica) button[aria-checked="true"]::before { content: "> "; }
+:is(#menu-partita, #menu-tema, #menu-grafica) button:is(:hover, :focus-visible) {
   background: var(--barra); color: var(--barra-testo); outline: none;
 }
 /* Le scorciatoie da tastiera accanto alle voci; sul telefono non servono. */
@@ -135,9 +134,8 @@ select option { background: var(--sfondo); color: var(--testo); }
 
 
 #menu-tema hr { border: none; border-top: 1px solid var(--tenue); margin: .3em 0; }
-.tema-amiga #menu-partita, .tema-amiga #menu-tema { background: #ffffff; border-color: #0055aa; box-shadow: 4px 4px 0 #000000; }
-.tema-amiga #menu-partita button:hover, .tema-amiga #menu-partita button:focus-visible,
-.tema-amiga #menu-tema button:hover, .tema-amiga #menu-tema button:focus-visible { background: #0055aa; color: #ffffff; }
+.tema-amiga :is(#menu-partita, #menu-tema, #menu-grafica) { background: #ffffff; border-color: #0055aa; box-shadow: 4px 4px 0 #000000; }
+.tema-amiga :is(#menu-partita, #menu-tema, #menu-grafica) button:is(:hover, :focus-visible) { background: #0055aa; color: #ffffff; }
 
 #stato {
   background: var(--barra); color: var(--barra-testo);
@@ -223,12 +221,52 @@ select option { background: var(--sfondo); color: var(--testo); }
 #img-luogo {
   display: block; max-width: 100%; height: auto; aspect-ratio: 16 / 9;
   image-rendering: pixelated; image-rendering: crisp-edges;
-  background: var(--barra);
+  background: var(--barra); cursor: zoom-in;
 }
+/* La lente nell'angolo: dice che l'immagine si può ingrandire. */
+#cornice { position: relative; display: block; max-width: 100%; }
+#lente { position: absolute; right: 6px; bottom: 6px; opacity: .55; pointer-events: none; }
+#cornice:hover #lente, #img-luogo:focus-visible + #lente { opacity: 1; }
+#img-luogo:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
 #illustrazione.buio #img-luogo { background: #000000; }
-.tema-fosforo #img-luogo.mono { filter: url(#f-fosforo); }
-.tema-ambra   #img-luogo.mono { filter: url(#f-ambra); }
-.tema-carta   #img-luogo.mono { filter: url(#f-carta); }
+.tema-fosforo :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-fosforo); }
+.tema-ambra   :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-ambra); }
+.tema-carta   :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-carta); }
+
+/* L'immagine nel testo, solo sul telefono: larga quanto il testo, ma alta al massimo
+   un terzo abbondante della parte visibile, che con la tastiera aperta è poca. */
+.ill-testo {
+  display: block; margin: .4em 0 .6em; height: auto; aspect-ratio: 16 / 9;
+  width: min(100%, var(--alt, 100dvh) * .36 * 16 / 9);
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.senza-grafica .ill-testo { display: none; }
+@media (min-width: 601px) { .corto { display: none; } }
+@media (min-width: 801px) { .ill-testo, .v-stretto { display: none; } }
+
+/* La stessa immagine ingrandita a tutta finestra: fondo nero in tutti i temi. */
+#ingrandita {
+  position: fixed; inset: 0; z-index: 20; cursor: zoom-out; outline: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(0, 0, 0, .94); color: #b0b0b0; font-size: 13px;
+}
+#ingrandita[hidden] { display: none; }
+#ingrandita p { margin: 0; height: 20px; line-height: 20px; white-space: nowrap; }
+#ingrandita b { color: #e0e0e0; font-weight: normal; }
+#img-grande { display: block; height: auto; aspect-ratio: 16 / 9; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Disposizione «Grandi, sopra il testo» (menu Grafica): immagine in alto al
+   centro, sotto il testo e, se aperti, la mappa o i suggerimenti accanto. */
+@media (min-width: 801px) {
+  .vista-sopra #centro { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; }
+  .vista-sopra #colonna { display: contents; }
+  .vista-sopra #illustrazione { grid-area: 1 / 1 / 2 / 3; border-bottom: 1px solid var(--tenue); }
+  .vista-sopra #schermo { grid-area: 2 / 1 / 3 / 2; }
+  .vista-sopra :is(#pannello-mappa, #pannello-aiuti) {
+    grid-area: 2 / 2 / 3 / 3; width: 42vw; border-left: 1px solid var(--tenue);
+  }
+  .vista-sopra body:has(#colonna) #stato { padding: 0 max(1em, calc((100% - 52em) / 2 + 1em)); }
+}
 
 /* Mappa automatica. */
 #pannello-mappa, #pannello-aiuti {
@@ -308,9 +346,10 @@ select option { background: var(--sfondo); color: var(--testo); }
 #elenco-aiuti .a-altro { margin: .2em 0 .2em 1.6em; font-size: 13px; }
 
 @media (max-width: 800px) {
-  /* Sul telefono niente illustrazioni (per ora): i pannelli coprono lo schermo. */
+  /* Sul telefono le illustrazioni stanno nel testo (.ill-testo, illustraTesto() in
+     lanterna.js) e i pannelli coprono lo schermo. */
   #colonna { display: contents; }
-  #illustrazione, #b-grafica { display: none !important; }
+  #illustrazione, #ingrandita, .v-largo, #menu-grafica [data-vista="sopra"] { display: none !important; }
   #pannello-mappa, #pannello-aiuti {
     position: fixed; inset: 0; bottom: auto; height: var(--alt, 100dvh); width: auto; min-width: 0;
     z-index: 10; border: none;
@@ -326,6 +365,7 @@ select option { background: var(--sfondo); color: var(--testo); }
   #schermo { padding: .7em; }
   #comando { width: 90%; }
   .lungo { display: none; }
+  .tastiera #piede { display: none; }   /* tastiera aperta: ogni riga conta */
   #piede { padding: .3em .7em; font-size: 11px; }
 }
 /* Touch: bersagli più grandi da toccare, e 16px nel campo di testo perché

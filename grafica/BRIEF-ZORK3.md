@@ -31,7 +31,7 @@ Rispondi a ogni mia richiesta con una sola immagine, senza testo. Ora non genera
 
 ## Elenco
 
-61 immagini nuove per 89 luoghi, più le varianti. `[x]` quando l'originale c'è. Dopo «vale
+60 immagini nuove per 89 luoghi, più le varianti. `[x]` quando l'originale c'è. Dopo «vale
 anche per» ci sono i luoghi che useranno la stessa immagine (alias).
 
 ### Zona 1: l'incrocio e le gallerie (8)
@@ -47,44 +47,45 @@ anche per» ci sono i luoghi che useranno la stessa immagine (alias).
 
 ### Zona 2: la Terra delle Ombre (5)
 
-- [ ] `shadow-1` Estremità est, i sentieri nella roccia (buio)
-- [ ] `shadow-2` Il muro di pietra sgretolato (buio)
-- [ ] `shadow-3` Colline e ombre (buio); vale anche per `shadow-7`
-- [ ] `shadow-5` Le sabbie mobili (buio); vale anche per `shadow-4`, `shadow-6`
-- [ ] `shadow-8` La scogliera sull'oceano (buio)
+- [x] `shadow-1` Estremità est, i sentieri nella roccia (buio)
+- [x] `shadow-2` Il muro di pietra sgretolato (buio)
+- [x] `shadow-3` Colline e ombre (buio); vale anche per `shadow-7`
+- [x] `shadow-5` Le sabbie mobili (buio); vale anche per `shadow-4`, `shadow-6`
+- [x] `shadow-8` La scogliera sull'oceano (buio)
 
 ### Zona 3: la scogliera e l'oceano (6)
 
-- [ ] `clearing` Landa desolata (buio)
-- [ ] `slope` Tornante (buio)
-- [ ] `cliff` Scogliera, gli alberi al sole (illuminato)
-- [ ] `cliff-ledge` Sporgenza della scogliera (illuminato)
-- [ ] `cliff-base` Base della scogliera (illuminato)
-- [ ] `flathead-ocean` Oceano Testapiatta (illuminato)
+- [x] `clearing` Landa desolata (buio)
+- [x] `slope` Tornante (buio)
+- [x] `cliff` Scogliera, gli alberi al sole (illuminato)
+- [x] `cliff-ledge` Sporgenza della scogliera (illuminato)
+- [x] `cliff-base` Base della scogliera (illuminato)
+- [x] `flathead-ocean` Oceano Testapiatta (illuminato), più la variante `flathead-ocean-nave`
 
 ### Zona 4: il lago (6)
 
-- [ ] `lake-shore` Riva del lago (illuminato)
-- [ ] `on-lake` Nel lago (illuminato)
-- [ ] `in-lake` Sott'acqua (illuminato)
-- [ ] `far-shore` Riva ovest (illuminato)
-- [ ] `south-shore` Riva sud (illuminato)
-- [ ] `view-room` Vista Panoramica (illuminato)
+- [x] `lake-shore` Riva del lago (illuminato)
+- [x] `on-lake` Nel lago (illuminato)
+- [x] `in-lake` Sott'acqua (illuminato)
+- [x] `far-shore` Riva ovest (illuminato)
+- [x] `south-shore` Riva sud (illuminato)
+- [x] `view-room` Vista Panoramica (illuminato)
 
-### Zona 5: l'acquedotto (6)
+### Zona 5: l'acquedotto (5)
 
-- [ ] `dark-1` Luogo buio (buio); vale anche per `dark-2`
-- [ ] `key-room` Stanza della chiave (illuminato)
-- [ ] `aq-view` Vista sull'acquedotto (illuminato)
-- [ ] `aq-1` Acquedotto (illuminato)
-- [ ] `aq-2` Arcata alta (illuminato)
-- [ ] `aq-3` Scivolo d'acqua (illuminato)
+- `dark-1` e `dark-2` Luogo buio: **niente immagine**. Ci si arriva solo a nuoto, e il lago spegne
+  lanterna e torcia: si vede sempre l'immagine del buio (`_buio`)
+- [x] `key-room` Stanza della chiave (illuminato)
+- [x] `aq-view` Vista sull'acquedotto (illuminato)
+- [x] `aq-1` Acquedotto (illuminato)
+- [x] `aq-2` Arcata alta (illuminato)
+- [x] `aq-3` Scivolo d'acqua (illuminato)
 
 ### Zona 6: il Museo Reale (11)
 
-- [ ] `wide-hall` Sala reale (buio)
-- [ ] `museum-ante` Grande porta (buio)
-- [ ] `museum-entrance` Ingresso del museo (illuminato); vale anche per `mid-museum-entrance`
+- [x] `wide-hall` Sala reale (buio)
+- [x] `museum-ante` Grande porta (buio)
+- [x] `museum-entrance` Ingresso del museo (illuminato); vale anche per `mid-museum-entrance`
 - [ ] `jewel-room` Sala dei gioielli (illuminato); vale anche per `mid-jewel-room`
 - [ ] `tech-museum` Museo della Tecnologia (illuminato); vale anche per `mid-tech-museum`
 - [ ] `cp-ante` Ingresso del Puzzle Reale (illuminato); vale anche per `mid-cp-ante`
@@ -129,11 +130,13 @@ Sono luoghi già visti nei primi due giochi: si riconvertono gli originali che c
 
 ### Varianti possibili (si decidono strada facendo)
 
-- `museum-ante`: la fenditura nella roccia dopo il terremoto
-- `aq-2`: l'arcata crollata dopo il terremoto
-- `key-room`: il tombino spostato
+- [x] `museum-ante-fenditura`: la fenditura nella roccia dopo il terremoto (`CLEFT-FLAG`)
+- [x] `aq-2-crollata`: l'arcata crollata dopo il terremoto
+- [x] `key-room-aperta`: il tombino spostato (`COVER-MOVED`)
+- [ ] `museum-entrance-chiusa`: la porta di legno chiusa (`!WOODEN-DOOR:OPENBIT`)
 - `mstairs`: la porta segreta aperta
-- `cliff` e `cliff-ledge`: la corda legata all'albero
+- [x] `cliff-corda`: la corda legata all'albero (`ROPE-FLAG`, vera fin dall'inizio)
+- [x] `cliff-ledge-corda`: la corda che penzola dall'alto (`ROPE-FLAG`)
 
 ---
 
@@ -230,7 +233,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: dead-end.
 Il punto in cui due gallerie sotterranee finiscono insieme contro la roccia. Chi guarda è nell'angolo cieco, con la schiena alla parete, e vede partire davanti a sé i due passaggi, uno accanto all'altro, separati solo da un grosso sperone di roccia verticale, affilato come la prua di una nave, che sta al centro dell'immagine, vicino e in piena luce. Il passaggio di sinistra va diritto e si perde nel buio; quello di destra parte in diagonale e curva subito, così se ne vede solo l'inizio. Ai due lati dell'immagine le pareti di roccia sono compatte, molto vicine e senza aperture: lo spazio è piccolo e chiuso. Il pavimento è di terra e ghiaia, asciutto. La luce calda della lanterna di chi guarda illumina lo sperone e si spegne presto dentro i due passaggi. Nessun'altra uscita, nessuna muratura, nessuna creatura, nessun oggetto.
 ```
 
-### [ ] `shadow-1`: Terra delle Ombre, estremità est (buio: lanterna)
+### [x] `shadow-1`: Terra delle Ombre, estremità est (buio: lanterna)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/foggy-room.png` (l'apertura a destra dà su
 questa terra). Si guarda verso est: pareti a picco a sinistra (nord e nord-est), i due
@@ -240,4 +243,399 @@ sentieri al centro (est) e a destra (sud-est). La figura incappucciata non si di
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shadow-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile e il paesaggio di colline scure che si vede dall'apertura a destra. Qui siamo all'aperto dentro una caverna immensa: niente soffitto vicino, niente galleria intorno a chi guarda.
 
 Il margine di una terra desolata e buia, dentro una caverna così grande che il soffitto non si vede. In primo piano, basse colline spoglie e tondeggianti, di terra grigio-violacea, tutte uguali, senza erba né alberi, con ombre lunghe e strane negli avvallamenti. Sullo sfondo la terra finisce contro imponenti pareti di roccia a picco, altissime, che si perdono in alto nel buio: a sinistra sono lisce e compatte, senza nessun passaggio. Due sentieri di terra battuta partono dal primo piano, si dividono fra le colline ed entrano nella roccia attraverso due aperture ben separate: una al centro, stretta e nera, e una a destra, più larga, da cui esce un filo di nebbia grigia. Colori spenti e freddi: grigio, viola scuro, blu notte. Una luce fredda e fioca, senza origine, fa appena distinguere i contorni delle colline e delle pareti; la luce calda della lanterna di chi guarda illumina solo il terreno in primo piano. Nessuna figura umana, nessuna sagoma incappucciata, nessun cielo, nessuna stella, nessuna luna, nessun oggetto.
+```
+
+### [x] `shadow-2`: Terra delle Ombre, il muro sgretolato (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/shadow-1.png`. Si guarda verso nord: il muro
+costruito dall'uomo attraversa tutta l'immagine, la breccia è al centro (nord, verso la Landa
+desolata), il muro è intatto a sinistra (nord-ovest) e a destra (nord-est). Le colline a ovest e
+a sud sono ai lati e alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shadow-2. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo le colline, i colori e lo stile, non l'inquadratura, non le pareti di roccia naturale e non i sentieri.
+
+La stessa terra desolata e buia, dentro una caverna così grande che il soffitto non si vede, ma vista davanti al suo confine. Un massiccio muro di pietra costruito dall'uomo in tempi antichissimi attraversa tutta l'immagine da un bordo all'altro, visto quasi di fronte: è molto più alto di una persona, fatto di enormi blocchi squadrati, consumati e corrosi, con crepe e giunture irregolari. Al centro, in un solo punto, il muro si è sgretolato: c'è una breccia dai bordi frastagliati, aperta fino a terra e larga abbastanza da passarci, con un cumulo di blocchi caduti e macerie ai due lati. Attraverso la breccia si intravede una zona piatta, brulla e buia, e un velo sottile di nebbia grigia che striscia fra le macerie. A sinistra e a destra della breccia il muro è intatto, senza altre aperture, e si perde nell'oscurità. In primo piano e ai lati, basse colline ondulate e spoglie, di terra grigio-violacea, con ombre lunghe negli avvallamenti. Colori spenti e freddi: grigio, viola scuro, blu notte. Una luce fredda e fioca, senza origine, fa distinguere bene i blocchi del muro, non troppo scuri; la luce calda della lanterna di chi guarda illumina il terreno in primo piano e sfiora le macerie. Nessuna torre, nessuna porta, nessuna incisione, nessuna figura umana, nessuna sagoma incappucciata, nessun albero, nessun cielo, nessuna stella, nessun oggetto.
+```
+
+### [x] `shadow-3`: Terra delle Ombre, colline e ombre (buio: lanterna)
+
+Vale anche per `shadow-7`. Riferimento da allegare: `grafica/sorgenti/zork3/shadow-1.png`. Si
+guarda verso sud: solo colline in ogni direzione, nessun confine, nessun sentiero (la discesa di
+`shadow-7` verso l'oceano è a ovest e non si mostra). In alto, il soffitto della caverna nella nebbia.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shadow-3. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo le colline, i colori e lo stile, non l'inquadratura, non le pareti di roccia e non i sentieri.
+
+Il cuore di una terra desolata e buia, dentro una caverna immensa, visto dalla cima di una bassa collina. Dolci colline spoglie e tondeggianti, di terra grigio-violacea, si ripetono tutte uguali in ogni direzione, una fila dietro l'altra, fino a un orizzonte lontano e basso che si perde nell'oscurità. Negli avvallamenti si allungano ombre nere e inquietanti, di forma strana, che non corrispondono a niente e non sembrano persone né animali. L'orizzonte sta un po' sotto la metà dell'immagine. In alto, lontanissimo, si distingue appena il soffitto della caverna: una volta immensa di roccia, solcata da nervature e poche stalattiti minuscole per la distanza, quasi del tutto velata da banchi di nebbia grigio-azzurra. La nebbia sta solo in alto, sotto il soffitto, non sul terreno. Colori spenti e freddi: grigio, viola scuro, blu notte. Una luce fredda e fioca, senza origine, fa distinguere i contorni delle colline e i banchi di nebbia, non troppo scuri; la luce calda della lanterna di chi guarda illumina solo il terreno in primo piano. Il senso è quello di essersi persi: nessun punto di riferimento. Nessuna parete, nessun muro, nessuna apertura, nessun sentiero, nessuna figura umana, nessuna sagoma incappucciata, nessun albero, nessun cielo, nessuna stella, nessuna luna, nessun oggetto.
+```
+
+### [x] `shadow-5`: Terra delle Ombre, le sabbie mobili (buio: lanterna)
+
+Vale anche per `shadow-4` e `shadow-6`. Riferimento da allegare: `grafica/sorgenti/zork3/shadow-3.png`.
+Si guarda verso sud: le sabbie mobili in fondo e ai lati, le colline sono alle spalle (nord). Il
+sentiero di `shadow-6` verso il mare è a ovest e non si mostra.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shadow-5. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo i colori, la nebbia in alto e lo stile, non l'inquadratura e non la distesa di colline.
+
+Il confine meridionale di una terra desolata e buia, dentro una caverna immensa: qui le colline finiscono e comincia una distesa piatta di sabbie mobili. Il punto di vista è basso, all'altezza degli occhi di chi si è fermato sull'ultimo lembo di terra. In primo piano una lingua di terreno molle e spugnoso, bruno-grigiastro, umido, con piccoli avvallamenti pieni d'acqua, che si assottiglia e finisce poco più avanti. Oltre, davanti, a sinistra e a destra, le sabbie mobili: una superficie liscia, piatta e lucida, color grigio-bruno, con larghe increspature concentriche, lenti gorghi appena accennati e qualche bolla, che riflette debolmente la luce fredda. Non è acqua: è sabbia densa e fradicia, pesante, e si capisce che non regge il peso di una persona. Si stende a perdita d'occhio e si perde nell'oscurità. Solo ai due bordi estremi dell'immagine si vede il fianco di una bassa collina spoglia, grigio-violacea, che scende verso la sabbia. In alto il buio immenso della caverna, con pochi veli di nebbia grigio-azzurra. Una luce fredda e fioca, senza origine, fa distinguere le increspature, non troppo scure; la luce calda della lanterna di chi guarda illumina il terreno in primo piano e si riflette sul primo tratto di sabbia. Nessun sentiero, nessuna passerella, nessuna pianta, nessuna mano né oggetto che affonda, nessuna crepa nel terreno, nessuna figura umana, nessuna sagoma incappucciata, nessuna creatura, nessun cielo, nessuna stella, nessuna luna, nessun oggetto.
+```
+
+### [x] `shadow-8`: Terra delle Ombre, la scogliera sull'oceano (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/shadow-2.png` (il muro è lo stesso). Si guarda
+verso ovest: l'oceano in fondo, il muro a destra (nord) che finisce sull'orlo, con le macerie da
+scavalcare nel tratto vicino; le colline a sinistra (sud); il sentiero scende a sinistra (sud-ovest).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: shadow-8. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di muro, i colori e lo stile, non l'inquadratura. Il muro qui non è di fronte: sta solo sul lato destro.
+
+La cima di una scogliera altissima e ripida, sul bordo di una terra desolata e buia, dentro una caverna immensa. Chi guarda è vicino all'orlo e vede davanti a sé, molto più in basso, un oceano vastissimo e scuro, che riempie il centro dell'immagine e arriva fino a un orizzonte lontano, velato di nebbia. In fondo allo strapiombo, piccola per la distanza, una striscia di spiaggia sabbiosa chiara su cui si rompono file di onde bianche. A destra un alto muro antico di grandi blocchi squadrati e consumati parte dal primo piano, si allontana in prospettiva verso l'oceano e finisce di netto sull'orlo della scogliera, sospeso sul vuoto. Nel tratto più vicino a chi guarda il muro è crollato in un solo punto: un cumulo di macerie, basso abbastanza da poterlo scavalcare. A sinistra, basse colline spoglie, grigio-violacee, con ombre nere e strane negli avvallamenti, arrivano fino al bordo del precipizio. Sempre a sinistra, dall'orlo parte un sentiero stretto scavato nella parete della scogliera, che scende ripido verso la spiaggia e sparisce dietro la roccia. Colori spenti e freddi: grigio, viola scuro, blu notte, con il bianco smorzato della risacca. Una luce fredda e fioca, che viene dalla nebbia sull'oceano, fa distinguere bene le onde, l'orizzonte e il profilo del muro, non troppo scuri; la luce calda della lanterna di chi guarda illumina il terreno in primo piano e le macerie. Nessuna nave, nessuna barca, nessun faro, nessuna scala costruita, nessuna figura umana, nessuna sagoma incappucciata, nessun uccello, nessun albero, nessuna stella, nessuna luna, nessun sole, nessun oggetto.
+```
+
+---
+
+## Zona 3: la scogliera e l'oceano
+
+Dal buio alla luce del sole: è l'unico punto del gioco in cui si intravede l'esterno.
+
+### [x] `clearing`: Landa desolata (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/shadow-8.png` (stesso muro). Si guarda verso
+ovest: il muro a sinistra (sud) con l'apertura nel tratto lontano (sud-ovest), la vegetazione in
+fondo (ovest), il sentiero che scende a destra (nord-ovest); l'incrocio, a est, è alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: clearing. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di muro, i colori e lo stile, non l'inquadratura. Niente oceano e niente precipizio; il muro qui sta sul lato sinistro.
+
+Una grande zona pianeggiante e brulla, dentro una caverna immensa. Il terreno è piatto, di terra secca e grigia con poca ghiaia, senza erba e senza colline: uno spazio vuoto e silenzioso. A sinistra un possente muro antico di grandi blocchi squadrati, consumati e cadenti, parte dal primo piano e si allontana in prospettiva verso il fondo. Il tratto vicino è intatto; più avanti, in un solo punto, il muro si è sgretolato e forma un'apertura fra le macerie, da cui esce strisciando sul terreno una nebbia sottile e grigia. In fondo, al centro, lontano, il terreno brullo finisce contro una macchia di vegetazione, come un'oasi: alcuni alberi giganteschi, che sembrano piccoli solo per la distanza, e cespugli ai loro piedi, illuminati da un fascio di luce del sole che scende dall'alto. Quella luce resta laggiù e non arriva fin qui. A destra il terreno si fa roccioso e un sentiero scende bruscamente fra grossi massi, sparendo subito verso il basso. In alto solo il buio della caverna. Colori spenti: grigio, bruno, blu notte, con quel solo tocco lontano di verde e di luce dorata. Una luce fredda e fioca fa distinguere bene il muro e i massi, non troppo scuri; la luce calda della lanterna di chi guarda illumina il terreno in primo piano. Nessun albero vicino, nessuna corda, nessuna figura umana, nessuna creatura, nessun sole visibile, nessuna stella, nessun oggetto.
+```
+
+### [x] `slope`: Tornante (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/clearing.png`. Si guarda verso sud, dalla curva:
+il sentiero sale a sinistra (sud-est, verso la Landa desolata) e scende a destra (sud-ovest, verso
+la base della scogliera).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: slope. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo la roccia, i massi e lo stile, non l'inquadratura. Niente muro costruito, niente alberi, niente raggio di luce.
+
+La curva strettissima di un sentiero angusto e molto ripido, sul fianco roccioso di una scarpata, dentro una caverna immensa. Chi guarda è fermo proprio sul gomito della curva, uno spiazzo piccolo di terra e ghiaia in primo piano, e vede i due rami del sentiero partire davanti a sé in direzioni opposte, a forma di V. Il ramo di sinistra sale: si arrampica ripido verso l'alto, stretto fra le rocce, e arriva in alto a sinistra al ciglio di una pianura spoglia, contro il buio. Il ramo di destra scende: parte dallo spiazzo e precipita verso il basso, sotto il livello di chi guarda, così lo si vede dall'alto mentre serpeggia sul fianco della scarpata e sparisce nell'oscurità in basso a destra. Fra i due rami, al centro, c'è uno sperone di roccia ripido e frastagliato. La differenza di altezza fra i due rami dev'essere evidente. Tutto il sentiero è cosparso di massi di varie dimensioni, alcuni grandi quanto una persona, altri piccoli. Oltre il bordo destro, il vuoto e il buio della caverna. Colori spenti: grigio, bruno, blu notte. Una luce fredda e fioca fa distinguere i due rami e lo sperone, non troppo scuri; la luce calda della lanterna di chi guarda illumina lo spiazzo e i massi vicini. Nessun gradino, nessuna scala, nessuna ringhiera, nessun muro, nessuna vegetazione, nessuna figura umana, nessuna creatura, nessuna stella, nessun oggetto.
+```
+
+### [x] `cliff`: Scogliera, gli alberi al sole (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/clearing.png` (l'oasi in fondo è questa, vista da
+vicino). Si guarda verso ovest: il precipizio in fondo, il muro a sinistra (sud) con l'apertura nel
+tratto lontano (sud-ovest); la Landa desolata, a est, è alle spalle. L'albero isolato vicino
+all'orlo serve per la variante con la corda.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cliff. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la luce è quella del sole, che entra dall'alto; non c'è nessuna lanterna e i bordi non sono neri. Scena completamente nuova: è l'oasi che si vede in fondo all'immagine allegata, ma vista da dentro, da vicino. Riprendi solo il tipo di muro, gli alberi e lo stile, non l'inquadratura.
+
+Un'oasi verde e luminosa dentro una caverna immensa e buia, in cima a una scogliera. Altissima sopra la scena, nel soffitto di roccia, si apre una voragine irregolare: se ne vede il bordo in alto, con un pezzo di cielo chiaro, e da lì il sole entra a fiotti, in larghi fasci di luce dorata che attraversano l'aria e arrivano fino a terra. Alberi giganteschi, con tronchi enormi e nodosi e chiome folte, crescono verso quella luce; ai loro piedi erba, felci e muschio, con macchie di sole e ombre di foglie. Gli alberi stanno a destra e in secondo piano; uno solo, robusto, è isolato al centro, vicino all'orlo del precipizio. In fondo il terreno finisce di netto: oltre l'orlo c'è il vuoto, e lontano solo l'oscurità azzurrina della caverna. A sinistra un antico muro minaccioso di grandi blocchi squadrati, che si sgretola per l'età, parte dal primo piano e si allontana verso l'orlo; nel tratto più lontano c'è un'apertura frastagliata, da cui filtra una nebbia sottile e grigia. Colori: verdi pieni ma non accesi, oro della luce, grigio della pietra, blu scuro nelle ombre; è il luogo più vivo e luminoso di tutta la serie, ma resta silenzioso e solenne. Nessun mare visibile, nessuna corda, nessuna liana che penzola, nessun frutto, nessun fiore vistoso, nessuna figura umana fra gli alberi, nessun animale, nessun disco del sole visibile, nessun oggetto.
+```
+
+Correzione usata: oltre l'orlo non si deve vedere un'altra sponda (sembrava un crepaccio). Variante
+`cliff-corda`, chiesta subito dopo nella stessa chat:
+
+```
+Rifai la stessa immagine identica, aggiungendo solo una cosa: una corda robusta di canapa, chiara e ben visibile, legata con un nodo intorno al tronco dell'albero isolato vicino all'orlo. Dal nodo la corda va tesa sull'erba fino al bordo del precipizio, passa oltre l'orlo e penzola nel vuoto lungo la parete della scogliera. Tutto il resto resta uguale: nessuna figura umana, nessun altro oggetto.
+```
+
+### [x] `cliff-ledge`: Sporgenza della scogliera (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/cliff.png`. Si guarda verso sud, lungo la
+sporgenza: la parete a sinistra (est), il vuoto a destra (ovest), il fondo 4 o 5 metri più giù. Il
+forziere non si disegna (si può prendere).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cliff-ledge. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la luce del sole arriva dall'alto, già indebolita; non c'è nessuna lanterna e i bordi non sono neri. Scena completamente nuova: siamo più in basso, sulla parete della scogliera dell'immagine allegata. Riprendi solo il tipo di roccia, i colori e lo stile, non l'inquadratura.
+
+Una larga sporgenza di roccia sul fianco di un'alta scogliera, vista da chi ci sta sopra e guarda nel senso della lunghezza. A sinistra la parete della scogliera sale a picco, altissima, liscia e quasi senza appigli, ed esce dall'immagine in alto; molto in alto, sul ciglio, si vedono piccoli per la distanza un po' d'erba e le fronde degli alberi, in piena luce del sole. La sporgenza occupa il primo piano e il centro: un ripiano piatto e irregolare, cosparso di rocce e sassi caduti dall'alto, che più avanti si restringe e finisce contro la parete. A destra il ripiano si interrompe di netto e si vede il fondo, vicino, quattro o cinque metri più in basso: un terreno di rocce aguzze. Il bordo da quel lato è rotto e irregolare, con qualche appiglio, così che si potrebbe provare a calarsi giù. Più lontano, in basso, le rocce lasciano il posto a un terreno sabbioso che si perde in una foschia grigio-azzurra. Pochi raggi di sole, sottili e pallidi, scendono dall'alto e toccano la parete e una parte del ripiano; il resto è in un'ombra fredda ma leggibile. Colori: grigio e bruno della roccia, blu nelle ombre, un tocco d'oro dove arriva il sole. Nessuna corda, nessuna liana, nessuna scala, nessun muro costruito, nessun albero sulla sporgenza, nessuna acqua, nessuna figura umana, né sulla sporgenza né in cima, nessun animale, nessun forziere, nessun oggetto.
+```
+
+Variante `cliff-ledge-corda`, subito dopo nella stessa chat:
+
+```
+Rifai la stessa immagine identica, aggiungendo solo una cosa: una lunga corda robusta di canapa, chiara e ben visibile, che penzola dalla cima della scogliera a sinistra. Scende dal ciglio lungo tutta la parete e arriva poco sopra il ripiano, a portata di mano, con il capo libero e senza nodi. È la stessa corda dell'immagine della scogliera vista dall'alto. Tutto il resto resta uguale: nessuna figura umana, nessun altro oggetto.
+```
+
+### [x] `cliff-base`: Base della scogliera (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/cliff-ledge.png`. Si guarda verso est, con la
+parete di fronte e la sporgenza sopra: il sentiero ripido sale a sinistra (nord-est), la sabbia
+comincia a destra (sud).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cliff-base. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la luce del sole arriva solo da molto in alto e qui sotto è una penombra fredda e chiara; non c'è nessuna lanterna e i bordi non sono neri. Scena completamente nuova: siamo ai piedi della scogliera dell'immagine allegata, sotto la sporgenza, e la guardiamo di fronte dal basso. Riprendi solo il tipo di roccia, i colori e lo stile, non l'inquadratura.
+
+I piedi di un'alta scogliera, vista di fronte e dal basso. La parete di roccia a picco occupa il centro dell'immagine e sale fino a uscire in alto, senza appigli. Al centro, qualche metro sopra chi guarda, una larga sporgenza piatta sporge dalla parete come una mensola: se ne vede il bordo spezzato e la parte di sotto, in ombra, non il ripiano. Molto più in alto, oltre la sporgenza, piccolo e lontano, si vede un po' di luce naturale del sole: un chiarore dorato che tocca il ciglio della scogliera. In primo piano, rocce aguzze e massi caduti, su un terreno di ghiaia. A sinistra, fra la parete e i massi, parte un sentiero stretto che sale subito ripido e tortuoso lungo la scarpata e sparisce nel buio in alto a sinistra. A destra le rocce si diradano e il terreno diventa sabbioso, chiaro e piatto: una striscia di sabbia si allontana verso destra, dentro una foschia grigio-azzurra. Colori: grigio e bruno della roccia, blu nelle ombre, sabbia chiara e spenta a destra, un solo tocco d'oro lontano in alto. Nessuna corda, nessuna scala, nessuna grotta, nessun muro costruito, nessun mare visibile, nessuna pianta in basso, nessuna figura umana, nessun animale, nessun osso, nessun forziere, nessun oggetto.
+```
+
+Correzione usata: il sentiero non deve portare alla sporgenza, che da terra è irraggiungibile.
+
+### [x] `flathead-ocean`: Oceano Testapiatta (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/shadow-8.png` (è lo stesso mare, visto dall'alto).
+Si guarda verso nord, lungo la spiaggia: il mare a sinistra (ovest), la costa ripida a destra (est),
+il sentiero verso la base della scogliera in fondo (nord); le sabbie mobili, a sud, sono alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: flathead-ocean. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce fredda, perlacea e diffusa viene dalla nebbia sul mare; non c'è nessuna lanterna e i bordi non sono neri. Scena completamente nuova: siamo sulla spiaggia che nell'immagine allegata si vede in basso, ai piedi della scogliera. Riprendi solo il mare, la sabbia, la roccia e lo stile, non l'inquadratura. Niente muro costruito.
+
+La riva di uno straordinario mare sotterraneo, dentro una caverna così immensa che non se ne vedono né il soffitto né la sponda opposta. Chi guarda è sulla spiaggia, a livello dell'acqua, e la vede allungarsi davanti a sé. A sinistra il mare occupa metà dell'immagine: acqua verde scuro e grigio-blu, onde alte e pesanti che si rompono con forza contro alcuni scogli neri e corrono sulla sabbia in larghe lingue di schiuma bianca. Sopra il mare c'è una nebbia fitta, grigio-perla, che nasconde l'orizzonte e si allunga verso terra. Al centro la striscia di sabbia, bagnata e lucida vicino all'acqua, asciutta più in alto; un sentiero appena segnato la percorre e si allontana diritto verso il fondo, dove, piccola e velata dalla foschia, si intuisce la base rocciosa di una scogliera. A destra la costa sale ripida, con pendii di roccia e terra scura, spogli, fino a basse colline avvolte dalla nebbia. Colori: grigio-perla, verde mare spento, blu notte, sabbia chiara; nessun accento caldo, solo la luce fredda della nebbia. Il senso è di meraviglia e di solitudine: pochi sono arrivati fin qui. Nessuna nave, nessuna barca, nessun relitto, nessun faro, nessuna conchiglia né oggetto sulla sabbia, nessuna impronta, nessuna figura umana, nessun uccello, nessuna creatura, nessun sole, nessuna luna, nessuna stella.
+```
+
+Variante `flathead-ocean-nave` (`!VIKING-SHIP:INVISIBLE`: la nave passa per un paio di turni, una
+volta sola), subito dopo nella stessa chat. Il marinaio non si disegna, come gli altri personaggi:
+
+```
+Rifai la stessa immagine identica, aggiungendo solo una cosa: un'antica nave vichinga che passa lungo la costa, a sinistra, non lontana dalla riva, mezza velata dalla nebbia. È lunga e bassa, di legno scuro e consumato, con la prua alta e ricurva, una sola vela quadrata, sbiadita e rattoppata, senza simboli. Naviga in silenzio, parallela alla spiaggia. Si deve riconoscere bene la sagoma, ma i particolari si perdono nella nebbia. Tutto il resto resta uguale: nessuna figura umana a bordo né a riva, nessuna scritta, nessun altro oggetto.
+```
+
+Correzione usata: la prima versione aveva il cielo bianco, come all'aperto. Nei prossimi luoghi
+grandi e «illuminati» dire sempre che in alto c'è il buio della caverna, non il cielo.
+
+---
+
+## Zona 4: il lago
+
+Un laghetto gelido in un'ampia caverna, con una luce fioca che scende dall'alto.
+
+### [x] `lake-shore`: Riva del lago (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/foggy-room.png` (da lì si arriva, a nord). Si
+guarda verso sud: il lago di fronte, i gradini che scendono a sinistra (sud-est, verso la Vista
+sull'acquedotto), la parete a picco a destra (sud-ovest).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: lake-shore. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca e fredda scende dall'alto, da un punto che non si vede; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di roccia e lo stile, non l'inquadratura e non la galleria.
+
+La riva di un piccolo lago sotterraneo, dentro un'ampia caverna silenziosa. In primo piano una striscia di riva, di ghiaia e roccia umida. Al centro il lago: acqua ferma, scura e gelida, verde-azzurra, liscia come uno specchio, che riflette la luce fioca e le pareti; è piccolo, e sul fondo si intuisce la riva opposta, una spiaggia stretta contro la roccia, con un velo leggero di foschia sull'acqua. A destra una parete di roccia a picco, liscia e altissima, entra direttamente nell'acqua: da quella parte la riva finisce e non si può passare. A sinistra, vicino a chi guarda e ben separati dall'acqua, dei gradini di pietra levigata, chiari e lucidi, chiaramente lavorati dall'uomo, scendono verso il basso dentro un'apertura nella roccia e spariscono nell'ombra: si vedono dall'alto i primi cinque o sei. In alto la volta della caverna, di roccia scura con qualche stalattite, che si perde nel buio; solo al centro un chiarore pallido scende sull'acqua. Colori: grigio pietra, verde-azzurro scuro, blu notte. Atmosfera di quiete e di freddo. Nessuna barca, nessun molo, nessun ponte, nessun pesce, nessuna pianta sulla riva, nessuna figura umana, nessuna creatura, nessun oggetto.
+```
+
+Correzione usata: Gemini disegna in salita le scale che scendono. Funziona chiedere una buca
+squadrata nel terreno vista dall'alto, col gradino più vicino che è il più alto.
+
+### [x] `on-lake`: Nel lago (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/lake-shore.png`. Si guarda verso sud, a pelo
+d'acqua: la palude a sinistra (est), la riva sud di fronte col passaggio buio, la riva ovest a
+destra; la riva nord, da cui si parte, è alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: on-lake. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca e fredda scende dall'alto; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: è lo stesso lago dell'immagine allegata, ma visto da chi ci nuota in mezzo. Riprendi solo i colori dell'acqua, la roccia, la volta e lo stile, non l'inquadratura. Niente riva in primo piano, niente scala, niente galleria rotonda sul fondo.
+
+La superficie di un piccolo lago sotterraneo, vista da chi galleggia nell'acqua: il punto di vista è bassissimo, pochi centimetri sopra il pelo dell'acqua, che riempie tutta la metà inferiore dell'immagine da un bordo all'altro. L'acqua è scura, gelida, verde-azzurra, con piccole onde vicine e cerchi che si allargano, riflessi pallidi e un velo di vapore freddo. Intorno, a poca distanza, si vedono tre rive diverse. Di fronte, al centro, una spiaggia stretta e chiara contro una parete di rocce, in cui si apre un passaggio buio, piccolo e ripido. A destra un'altra riva, bassa, di terra dura e piatta, con poche canne sottili e malaticce vicino all'acqua. A sinistra il lago non ha una riva: diventa una palude fitta e scura, con acqua torbida, fango, ciuffi di erbe marce e canne spezzate, da cui sale una nebbiolina, e si capisce che di lì non si passa. In alto la volta della caverna, scura, con qualche stalattite, e un chiarore pallido al centro che si riflette sull'acqua. Colori: verde-azzurro scuro, grigio pietra, blu notte, verde spento nella palude. Sensazione di freddo e di isolamento. Nessuna mano né braccio di chi nuota, nessuna barca, nessun pesce, nessuna creatura nell'acqua, nessuna ninfea, nessuna figura umana, nessun oggetto che galleggia.
+```
+
+### [x] `in-lake`: Sott'acqua (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/on-lake.png`. Nessuna direzione: da ogni parte si
+torna qui, l'unica uscita è in alto. L'oggetto luccicante e il pesce non si disegnano: il primo si
+prende, il secondo passa solo ogni tanto.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: in-lake. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: la poca luce arriva dalla superficie dell'acqua, in alto; non c'è nessuna lanterna e i bordi non sono neri. Scena completamente nuova: siamo dentro l'acqua del lago dell'immagine allegata, completamente sommersi. Riprendi solo i colori dell'acqua e lo stile, non l'inquadratura. Niente grotta, niente volta, niente stalattiti, niente rive.
+
+Il fondale di un lago sotterraneo gelido e poco profondo, visto da chi ci nuota sott'acqua. Il fondo è vicino, appena un metro sotto chi guarda: sabbia chiara, grigio-beige, liscia, con piccole increspature regolari e pochi sassi arrotondati. Nella sabbia sono radicate alcune piante acquatiche robuste, a ciuffi, con foglie lunghe e strette che ondeggiano piano, e alghe verde scuro attaccate ai sassi: poche e sparse, non una foresta. In alto si vede da sotto la superficie dell'acqua, vicina: uno specchio tremolante, argentato, con un chiarore pallido al centro, da cui scendono pochi raggi di luce sottili e freddi che disegnano sulla sabbia una rete leggera di riflessi. Tutto intorno l'acqua si fa più densa e scura, verde-azzurra e poi blu notte, e a pochi metri non si vede più niente: nessuna direzione si distingue dalle altre. Qualche bollicina sale verso l'alto e un po' di pulviscolo è sospeso nell'acqua. Colori: verde-azzurro scuro, blu notte, sabbia spenta, un solo punto chiaro in alto. Sensazione di freddo, di silenzio e di poco tempo. Nessun pesce, nessuna creatura, nessun corallo, nessuna conchiglia, nessun oggetto luccicante, niente che brilla nella sabbia, nessun relitto, nessuna rovina, nessuna mano né corpo di chi nuota, nessun oggetto.
+```
+
+### [x] `far-shore`: Riva ovest (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/on-lake.png` (è la riva a destra). Si guarda verso
+sud: il lago a sinistra (est), il sentiero che entra nella roccia di fronte (sud), la parete a
+destra (ovest). È l'unica uscita a piedi, e porta alla Vista Panoramica.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: far-shore. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca e fredda scende dall'alto, da sopra il lago; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: siamo in piedi sulla riva bassa di terra che nell'immagine allegata si vede a destra. Riprendi solo l'acqua, la roccia, le canne e lo stile, non l'inquadratura. Il lago qui sta solo sul lato sinistro.
+
+La riva di un piccolo lago sotterraneo, dentro una caverna silenziosa. Il terreno riempie il primo piano e il centro: una spianata di terra battuta, dura e compatta, grigio-bruna, quasi nuda, con qualche crepa sottile e poca ghiaia. A sinistra il lago, scuro, fermo e gelido, verde-azzurro, arriva fino alla riva con un bordo netto e si allontana sotto un velo di foschia. Vicino all'acqua cresce a fatica qualche canna: poche, sottili, pallide e giallastre, alcune piegate, dall'aria malata. Di fronte, un po' a destra del centro, la spianata finisce contro una parete di roccia alta, in cui si apre un solo passaggio: un'apertura naturale, alta poco più di una persona, buia all'interno. Un sentiero appena segnato attraversa la terra dura ed entra dritto lì dentro, in piano. A destra la parete di roccia continua, compatta e senza altre aperture, e chiude la scena. In alto la volta della caverna, scura, con poche stalattiti, e un chiarore pallido solo dalla parte del lago. Colori: grigio pietra, bruno spento, verde-azzurro scuro, giallo pallido delle canne. Atmosfera spoglia e desolata. Nessuna scala, nessun gradino, nessuna palude, nessuna barca, nessun'altra pianta, nessuna figura umana, nessuna creatura, nessun oggetto.
+```
+
+### [x] `south-shore`: Riva sud (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/on-lake.png` (è la spiaggia in fondo). Si guarda
+verso sud, col lago alle spalle: la palude a sinistra (est), il passaggio che sale ripido di fronte
+(sud), le rocce a destra (ovest).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: south-shore. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca e fredda arriva dall'alto e dalle spalle di chi guarda; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: siamo appena usciti dall'acqua, in piedi sulla spiaggia chiara che nell'immagine allegata si vede in fondo, davanti al passaggio buio, che ora è vicino. Riprendi solo la roccia, la sabbia, la palude e lo stile, non l'inquadratura. Il lago è alle spalle.
+
+Una piccola spiaggia sotterranea, stretta fra l'acqua e la roccia. In primo piano sabbia grigio-beige e ghiaia, bagnata; solo lungo il bordo inferiore dell'immagine si vede l'ultimo orlo d'acqua scura del lago che lambisce la riva. Di fronte, al centro, vicina, la spiaggia finisce contro una grande formazione di roccia, in cui si apre un passaggio buio, alto quanto una persona: il suo pavimento di roccia grezza sale subito molto ripido, come una rampa naturale piena di asperità, e dopo pochi metri sparisce in alto nel nero. Che il passaggio salga si deve capire bene: il fondo della rampa è più in alto dell'ingresso. A destra enormi rocce ammassate una sull'altra arrivano fino all'acqua e chiudono la spiaggia, senza nessun varco. A sinistra la sabbia si perde in una palude sempre più fitta: fango nero, acqua torbida, erbe marce, canne spezzate e intrecciate, con una nebbiolina bassa e verdastra; di lì non si passa. In alto la volta scura della caverna, con poche stalattiti. Colori: grigio pietra, beige spento, verde marcio a sinistra, blu notte. Nessun gradino scolpito, nessuna scala, nessun'altra apertura nella roccia, nessuna barca, nessuna impronta, nessuna figura umana, nessuna creatura, nessun oggetto.
+```
+
+### [x] `view-room`: Vista Panoramica (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/far-shore.png` (la roccia è la stessa). Si guarda
+verso sud, col tavolo di fronte: l'unica uscita, a nord, è alle spalle. La torcia si può prendere,
+quindi si vede solo la sua luce, da fuori campo. L'indicatore cambia (I, II, III, IV): resta senza segni.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: view-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce calda e tremolante di fiamma arriva da sinistra, da fuori dell'immagine; la torcia non si vede e non c'è nessun supporto sulla parete. I bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di roccia e lo stile, non l'inquadratura. Niente lago, niente caverna aperta, niente stalattiti.
+
+Una piccola camera scavata nella roccia dall'uomo, vista dall'ingresso: bassa, stretta e chiusa, con pareti grezze segnate dai colpi di scalpello, soffitto basso e pavimento di pietra irregolare. Le tre pareti che si vedono sono piene, senza porte, finestre o passaggi. Al centro della parete di fondo, unico elemento della stanza, è fissato un tavolo panoramico, come quelli che nei parchi si trovano davanti ai panorami: un ripiano rettangolare di pietra, largo quanto due braccia aperte, sorretto da due mensole robuste e inclinato verso chi guarda come un leggio. La sua superficie è perfettamente liscia, uniforme e vuota, scura, con un riflesso leggero e strano, freddo e azzurrino, che non corrisponde alla luce della stanza. Sulla parete, appena sopra il tavolo, è incassato un piccolo indicatore rotondo di ottone annerito, con il quadrante vuoto. Il contrasto è voluto: un tavolo da panorama in un buco senza nessun panorama, solo roccia. Colori: grigio e bruno della pietra, luce ambra da sinistra con ombre lunghe verso destra, un solo tocco freddo sul tavolo. Nessuna torcia visibile, nessuna fiamma, nessuna scritta, nessun numero, nessuna lancetta, nessuna mappa, nessuna immagine sul tavolo, nessuna sedia, nessuna figura umana, nessun oggetto.
+```
+
+Correzione usata: la luce da sinistra era diventata una rientranza illuminata, che sembrava un'uscita.
+
+---
+
+## Zona 5: l'acquedotto
+
+Le grandi opere dell'Impero, in rovina. Luce fioca dall'alto, senza una sorgente visibile.
+
+### [x] `key-room`: Stanza della chiave (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/south-shore.png` (si arriva da lì). Si guarda verso
+nord: il sentiero buio che scende a sinistra (ovest), il tombino a destra. La chiave si può
+prendere e non si disegna.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: key-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca e fredda scende dall'alto, da un punto che non si vede; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di roccia e lo stile, non l'inquadratura. Niente acqua, niente spiaggia, niente piante, niente palude.
+
+Una piccola stanza naturale nella roccia, chiusa e soffocante, come un vicolo cieco fra la pietra e il buio. Le pareti di roccia grigia, massicce e irregolari, incombono da ogni lato e quasi si toccano in alto, dove una luce pallida e fioca filtra e cade al centro della stanza. A sinistra si apre l'unica uscita: un'apertura bassa e nera, da cui parte un sentiero stretto che scende subito; il suo pavimento si inclina verso il basso e sparisce nel buio dopo un paio di metri, più in basso del pavimento della stanza. A destra, nel pavimento di pietra spianata, vicino a chi guarda, c'è un grande tombino rotondo di ferro, largo più di un metro, chiuso, posato a filo del pavimento dentro un anello di blocchi di pietra tagliati con cura: è pesante, arrugginito, con un disegno semplice a rilievo di cerchi e raggi, ed è chiaramente un'opera dell'uomo, l'unica in questa stanza grezza. Il resto del pavimento è roccia nuda e vuota. Colori: grigio pietra, blu notte, ruggine spenta sul tombino. Atmosfera chiusa e silenziosa. Nessuna scala, nessuna porta, nessun'altra apertura, nessuna chiave, nessuna scritta o simbolo sul tombino, nessuna figura umana, nessuna creatura, nessun oggetto.
+```
+
+Variante `key-room-aperta`, subito dopo nella stessa chat:
+
+```
+Rifai la stessa immagine identica, cambiando solo il tombino: il pesante coperchio di ferro è stato spostato di lato e ora è appoggiato piatto sul pavimento, accanto al foro, verso il fondo della stanza. Al suo posto, dentro l'anello di blocchi di pietra, c'è un foro rotondo aperto e buio, largo quanto il coperchio: si vedono solo i primi blocchi della parete interna, che scende dritta, e poi il nero. Tutto il resto resta uguale: nessuna scala dentro il foro, nessuna luce dal basso, nessun altro oggetto.
+```
+
+Correzione usata: chiusa una seconda galleria sul fondo. `key-room.png` è un montaggio: la parete
+corretta, col tombino chiuso preso dalla prima versione.
+
+### [x] `aq-view`: Vista sull'acquedotto (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/lake-shore.png` (i gradini sono gli stessi, visti
+da sotto). Si guarda verso est: l'acquedotto attraversa la scena da sinistra (nord) a destra (sud),
+più in alto del balcone; i gradini salgono a sinistra, verso le spalle (nord-ovest). Qui l'arcata è
+sempre intera: il testo del luogo non cambia dopo il terremoto.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aq-view. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca, fredda e diffusa scende dall'alto, da un punto che non si vede; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di pietra e lo stile, non l'inquadratura. Niente lago, niente acqua, niente galleria.
+
+Una veduta grandiosa e malinconica dentro una caverna immensa. In primo piano, in basso, un piccolo balcone scavato in una scogliera quasi verticale: un pavimento di pietra consumata e un parapetto basso di pietra, semplice, scheggiato, oltre il quale c'è il vuoto. All'estrema sinistra, attaccati alla parete, si vedono i primi gradini di pietra levigata, che salgono verso sinistra ed escono dall'immagine. Oltre il parapetto si apre un baratro roccioso profondissimo, e dal baratro si alza un acquedotto monumentale, che attraversa tutta la scena da un bordo all'altro: una fila di arcate altissime e strette, sorrette da possenti pilastri di pietra che partono dal fondo invisibile, velato di foschia. Il canale in cima corre più in alto del balcone, così l'acquedotto si guarda un po' dal basso, e sembra schiacciare chi lo osserva. Le arcate sono tutte intere, ma alcuni pilastri si stanno sgretolando per l'età: blocchi mancanti, crepe profonde, bordi mangiati, macchie di muschio scuro. A destra l'acquedotto si perde lontano contro una parete di roccia, a sinistra entra nell'ombra. È del tutto asciutto. In alto la volta non si vede: solo buio, con un chiarore pallido che scende dietro le arcate e ne disegna il profilo. Colori: grigio pietra, blu notte, verde spento del muschio, un tocco pallido di luce. Il senso è di perdita e di ammirazione: un'opera superba di un impero caduto. Nessuna acqua, nessuna cascata, nessuna arcata crollata, nessuna statua, nessuno stemma, nessuna scritta, nessuna figura umana, nessun uccello, nessun oggetto.
+```
+
+### [x] `aq-1`: Acquedotto (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/aq-view.png` (stessa muratura, vista da dentro il
+canale). Si guarda verso sud, dove la cascata è prosciugata; l'uscita, a nord, è alle spalle. In alto
+c'è il buco del tombino, irraggiungibile. Il canale è largo tre metri, profondo uno, col fondo
+arrotondato.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aq-1. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca, fredda e diffusa scende dall'alto, da un punto che non si capisce; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo la muratura dell'acquedotto, i colori e lo stile, non l'inquadratura. Niente balcone, niente gradini, niente arcate, niente baratro.
+
+Siamo in piedi dentro il canale asciutto in cima all'acquedotto, nel punto in cui comincia. Il canale di pietra è largo circa tre metri e profondo uno, col fondo arrotondato come una grondaia: parte largo in primo piano, dal bordo inferiore dell'immagine, e corre dritto davanti a noi verso il fondo della scena, tra due sponde basse di grossi blocchi squadrati e consumati. In fondo, al centro, il canale finisce contro un'alta parete di roccia verticale: è una cascata prosciugata da secoli. L'acqua che non c'è più ha lasciato una larga striscia di roccia levigata e scanalata, più chiara, con incrostazioni di calcare a colate e una conca asciutta e consumata alla base, dove cadeva nel canale. La parete è liscia e a strapiombo: si capisce che non si può scalare, e non ci sono aperture né gallerie. Ai lati delle sponde, roccia di caverna che si perde nell'ombra. In alto la volta di roccia, e nella volta, un po' più vicino a noi e ben lontano dal suolo, un piccolo foro rotondo con il bordo di pietre squadrate, buio, irraggiungibile. Sul fondo del canale polvere, crepe, qualche sasso, una vecchia riga scura che segna il livello dell'acqua lungo le sponde, e chiazze di muschio e licheni verde spento. Tutto è asciutto e silenzioso. Colori: grigio pietra, blu notte, calcare pallido, verde spento. Nessuna acqua, nessuna pozza, nessuna scala, nessuna corda, nessuna porta, nessuna statua, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+Correzione usata: il calcare chiaro sembrava acqua che scorre; rifatto come scanalatura di roccia
+bruna, più scura della parete, con una conca vuota alla base.
+
+### [x] `aq-2`: Arcata alta (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/aq-1.png` (lo stesso canale). Si guarda verso nord:
+il canale prosegue dritto, a sinistra (ovest) e molto più in basso c'è il balcone di `aq-view`.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aq-2. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, ma sotto terra: una luce fioca, fredda e diffusa scende dall'alto, da un punto che non si vede; non c'è nessuna lanterna, nessun cielo, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo il canale di pietra col fondo arrotondato, la muratura, i colori e lo stile. Niente cascata, niente foro nella volta, niente rocce vicine ai lati del canale.
+
+Siamo sulla cima di una delle arcate più alte di un acquedotto monumentale, sospesi nel vuoto di una caverna immensa, decine e decine di metri sopra un baratro roccioso: deve dare le vertigini. Il punto di vista è dentro il canale, un po' rialzato e spostato verso la sponda sinistra. Il canale asciutto, largo e profondo, col fondo arrotondato e le sponde di grossi blocchi squadrati, parte dal bordo inferiore a destra del centro e corre dritto davanti a noi verso il fondo della scena, intero e senza interruzioni, sempre più piccolo, fino a una parete di roccia lontana. Oltre la sponda sinistra si vede dall'alto il fianco dell'acquedotto: le arcate massicce e i pilastri di pietra che scendono nel baratro e spariscono nella foschia. A sinistra, molto più in basso e lontano, su una scogliera quasi verticale, si distingue un piccolo balcone di pietra col parapetto basso e pochi gradini, minuscolo, che dà la misura dell'altezza. A destra solo vuoto, buio e pareti di roccia lontanissime. In fondo al baratro rocce aguzze appena visibili tra la foschia. In alto solo buio, con un chiarore pallido lontano. Sul fondo del canale polvere, crepe, qualche sasso e chiazze di muschio verde spento. Colori: grigio pietra, blu notte, verde spento, un tocco pallido di luce. Nessuna acqua, nessuna arcata crollata, nessuna scala, nessun ponte di corda, nessuna statua, nessuna scritta, nessuna figura umana, nessun uccello, nessun oggetto.
+```
+
+Variante `aq-2-crollata` (`AQ-FLAG=0`, dopo il terremoto), da allegare `aq-2`:
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, primo piano del canale, balcone lontano a sinistra, baratro, pareti, luce, colori e stile. Formato 16:9. Cambia solo l'acquedotto davanti a noi: c'è stato un terremoto e un'arcata è crollata. A media distanza il canale si interrompe di colpo, con un bordo spezzato e irregolare di blocchi rotti che sporge sul vuoto. Oltre il bordo c'è un largo varco, impossibile da superare: il pilastro che reggeva quell'arcata si è sbriciolato, ne resta solo un moncone in basso tra la foschia, e l'arcata è precipitata nel baratro. Dall'altra parte del varco, più lontano, l'acquedotto riprende con un altro bordo spezzato e prosegue fino alla parete di roccia. Vicino al bordo, sul fondo del canale, crepe fresche, calcinacci e qualche blocco smosso; un velo leggero di polvere nel varco. Niente fuoco, niente acqua, niente ponte, nessuna figura umana, nessuna scritta, nessun oggetto.
+```
+
+### [x] `aq-3`: Scivolo d'acqua (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/aq-2.png` (la stessa muratura). La prima versione,
+vista di fronte dall'orlo, sembrava una rampa in salita: ora si guarda di lato, verso est. Il canale
+arriva da destra (sud) e precipita a sinistra (nord) nel buco. Il resto dell'acquedotto è fuori campo:
+così l'immagine va bene anche dopo il crollo e non serve una variante.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: aq-3. Segui le regole del messaggio iniziale. Formato 16:9.
+
+Soggetto: un canale di pietra per l'acqua, ormai asciutto, che si piega e precipita come uno scivolo dentro un buco nella roccia. Non è una scala: non ci sono gradini da nessuna parte, il fondo è una superficie liscia e continua. L'immagine allegata mostra lo stesso canale in un altro punto: riprendi la muratura, i colori e lo stile, ma l'inquadratura è diversa.
+
+Inquadratura: vista di lato, un po' dall'alto. Il canale attraversa la scena da destra a sinistra.
+- A destra, in alto: il canale entra dal bordo destro, quasi in piano. È largo e profondo, a forma di grondaia, col fondo arrotondato e due sponde basse di grossi blocchi squadrati.
+- Al centro: l'orlo. Il canale si piega di colpo verso il basso.
+- Dal centro verso sinistra: lo scivolo, liscio e ripidissimo, scende in diagonale tra le due sponde. L'interno è ben visibile, coperto di muschi e licheni umidi, verdi e viscidi, sempre più fitti verso il fondo.
+- A sinistra, in basso: lo scivolo sparisce in un buco nero e irregolare nella parete di roccia, largo appena più del canale. Il buco è il punto più basso della scena, molto più in basso dell'orlo.
+
+Attorno: a sinistra e sullo sfondo una parete di roccia massiccia che sale e si perde nel buio; sotto il canale, a destra, un robusto pilastro di pietra e il vuoto di una gola con un po' di foschia. Luogo illuminato, ma sotto terra: luce fioca, fredda e diffusa dall'alto, da un punto che non si vede; nessuna lanterna, nessun cielo. Colori: grigio pietra, blu notte, verde umido del muschio, un tocco pallido di luce sull'orlo. Nessuna acqua che scorre, nessun gradino, nessuna scala, nessuna corda, nessun'altra galleria, nessun balcone, nessuna statua, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+Correzione usata: lo scivolo finiva sul terreno davanti alla grotta; tolto il terreno, ora cade nel
+buio del buco.
+
+---
+
+## Zona 6: il Museo Reale
+
+Dalle caverne si passa all'architettura: sale costruite, pietra squadrata, sfarzo decaduto.
+
+### [x] `wide-hall`: Sala reale (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/junction.png` (solo per la luce della lanterna). Si
+guarda verso nord-ovest: a destra l'arco del corridoio piastrellato (nord), a sinistra il Sigillo sulla
+parete. Il resto della sala, verso sud, è alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: wide-hall. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio: illuminato solo dalla luce calda di una lanterna tenuta da chi guarda (la lanterna non si vede), con i bordi che sfumano nell'oscurità. Scena completamente nuova: dell'immagine allegata riprendi solo la luce della lanterna e lo stile, non l'inquadratura e non le rocce.
+
+Non è una caverna: è l'estremità di una grande sala costruita, sontuosa e abbandonata, di un palazzo reale sotterraneo. Pareti di grandi blocchi di pietra squadrata e liscia, un alto soffitto a volta con costoloni di pietra che si perdono nel buio, pavimento di lastre consumate, coperto di polvere. Si vede l'angolo della sala, con due pareti.
+- Sulla parete di destra, di fronte a noi, si apre un arco altissimo e stretto, incorniciato di pietra scolpita con semplicità: oltre l'arco parte un lungo corridoio dritto, con pavimento e pareti rivestiti di piastrelle quadrate, opache e in parte scheggiate, che si allontana e finisce nel buio.
+- Sulla parete di sinistra, grande quasi quanto l'arco, è scolpito nella pietra un enorme sigillo reale rotondo, in bassorilievo, dello stesso colore della parete: al centro il busto di un re pomposo con la testa curiosamente piatta in cima, schiacciata come un tavolo, e una corona pacchiana e troppo grande; intorno a lui, in cerchio, scettri, collane, coppe e gemme, e un bordo carico di decorazioni eccessive. È una scultura di pietra, non una persona. Il bordo non ha lettere né numeri.
+La luce calda della lanterna colpisce di lato il sigillo, ne fa risaltare il rilievo, e arriva fino alle prime piastrelle del corridoio. Il resto è ombra blu notte. Colori: grigio pietra, blu notte, piastrelle verde spento e avorio sporco, un solo accento caldo della lanterna. Il senso è di vanità e di silenzio. Nessuna finestra, nessuna porta, nessuna torcia, nessun mobile, nessuna colonna in primo piano, nessun'altra apertura, nessun oro, nessuna scritta, nessuna figura umana viva, nessun oggetto a terra.
+```
+Correzione usata: il re del Sigillo aveva una testa normale; rifatto tronfio e col cranio più basso.
+
+### [x] `museum-ante`: Grande porta (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/wide-hall.png` (è l'altra estremità della stessa
+sala). Si guarda verso est: la porta di ferro è un po' a sinistra del centro, così a destra resta la
+parete dove si apre la fenditura nella variante. La sala continua verso nord, a sinistra.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: museum-ante. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio: illuminato solo dalla luce calda di una lanterna tenuta da chi guarda (la lanterna non si vede), con i bordi che sfumano nell'oscurità. È l'altra estremità della sala dell'immagine allegata: riprendi la stessa pietra squadrata, le stesse volte a costoloni, lo stesso pavimento, la luce e lo stile, ma l'inquadratura è diversa. Niente sigillo scolpito, niente arco, niente corridoio piastrellato.
+
+La parete di fondo di una sala monumentale, vista di fronte, più alta e più spoglia. Un po' a sinistra del centro c'è un'enorme porta di ferro a due battenti, altissima, che arriva quasi fino alla volta e fa sembrare piccolo chi la guarda: lastre di ferro massiccio, file di grossi chiodi, cerniere gigantesche, due anelli pesanti al posto delle maniglie, una cornice di pietra severa. È chiusa e completamente bloccata dalla ruggine: croste rossastre, colature color ruggine sul ferro e sulla pietra sotto le cerniere, i due battenti saldati insieme e al pavimento dalla ruggine, nessuna fessura, nessuna luce dietro. A destra della porta c'è un ampio tratto di parete liscia, intatta e vuota, di blocchi di pietra e di roccia viva. A sinistra la sala continua nel buio. Pavimento di lastre consumate, sgombro, coperto di polvere. La luce della lanterna colpisce il centro della porta e accende il rosso della ruggine. Colori: grigio pietra, blu notte, ferro scuro, ruggine, un solo accento caldo. Nessun'altra porta, nessuna crepa nella parete, nessuna maceria, nessuna finestra, nessuna torcia, nessuno stemma, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+Variante `museum-ante-fenditura` (`CLEFT-FLAG`, dopo il terremoto), da allegare `museum-ante`:
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, porta di ferro arrugginita e chiusa, volte, parete a sinistra, luce, colori e stile. Formato 16:9. C'è stato un terremoto. Nel tratto di parete a destra della porta la roccia si è squarciata: una fenditura verticale, irregolare e frastagliata, alta quasi il doppio di una persona e larga abbastanza da passarci, più larga in basso e più stretta in alto, con i bordi di pietra spezzata. Dietro la fenditura si intravede uno spazio sgombro, con un pavimento di pietra liscia e una luce tenue e fredda, senza dettagli riconoscibili. Il pavimento della sala è pieno di detriti: blocchi caduti, calcinacci, schegge e polvere, più fitti sotto la fenditura e davanti alla porta, ma con un passaggio libero verso la fenditura. Qualche crepa nella volta e nella parete. La porta non si è mossa ed è ancora intera. Nessun'altra apertura, nessuna figura umana, nessuna scritta, nessun oggetto.
+```
+### [x] `museum-entrance`: Ingresso del museo (illuminato; vale anche per `mid-museum-entrance`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/museum-ante.png` (stessa architettura). Si guarda
+verso nord-est: porta di legno a sinistra (nord), porta di pietra a destra (est), gradini che scendono
+sul bordo destro (sud). La porta di ferro e la fenditura (ovest) restano alle spalle: cambiano con
+l'anno, così l'immagine va bene in tutte le epoche. All'inizio la porta di legno è aperta, dopo un
+viaggio nel tempo è chiusa: da qui la variante. Quella di pietra si disegna sempre chiusa.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: museum-entrance. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce diffusa, tenue e fredda scende dall'alto della sala, da un punto che non si vede; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Dell'immagine allegata riprendi la pietra squadrata, le volte a costoloni e lo stile, non l'inquadratura e non la luce. Niente porta di ferro, niente ruggine.
+
+L'atrio di un museo reale sotterraneo, grandioso, elegante e deserto. È una sala costruita, più ricca di quella allegata: pareti di pietra chiara levigata, cornici scolpite, pavimento di marmo a grandi riquadri bianchi e grigio verde, lucido sotto un velo di polvere, alto soffitto a volta. Vediamo l'angolo della sala, con due pareti e due porte ben distinte.
+- Sulla parete di sinistra: una grande porta di legno scuro a due battenti, ornata di intagli geometrici e di borchie d'ottone, spalancata verso l'interno. Oltre la soglia si intravede solo un'altra sala in penombra, vuota, senza dettagli riconoscibili.
+- Sulla parete di destra: una grande porta di pietra massiccia, un solo lastrone liscio e pesante, chiuso, con una cornice scolpita sontuosa di foglie e di volute. Si capisce che è di pietra e non di legno: grigia, senza maniglia, senza borchie.
+- All'estremità destra, in primo piano, il pavimento si interrompe e tre o quattro gradini larghi di marmo scendono verso destra ed escono dall'immagine: li vediamo dall'alto, il gradino più vicino alla sala è il più alto e gli altri vanno sempre più in basso, nell'ombra.
+Colori: pietra grigio chiaro, marmo verde spento, blu notte nelle ombre, il legno bruno come unico accento caldo. Il senso è di sfarzo dimenticato. Nessuna teca, nessuna macchina, nessuna statua, nessun quadro, nessuno stemma, nessun cartello, nessuna scritta, nessuna crepa, nessuna maceria, nessuna finestra, nessuna figura umana, nessun oggetto.
+```
+
+Variante `museum-entrance-chiusa` (`!WOODEN-DOOR:OPENBIT`), da allegare `museum-entrance`:
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, volte, pavimento, porta di pietra a destra, gradini, luce, colori e stile. Formato 16:9. Cambia solo la porta di legno a sinistra: adesso è chiusa. I due battenti di legno scuro, con gli stessi intagli geometrici e le stesse borchie d'ottone, sono accostati e riempiono tutta la cornice; non si vede niente dell'altra sala, nessuna fessura e nessuna luce. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```

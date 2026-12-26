@@ -18,6 +18,7 @@ const params = new URLSearchParams(location.search);
 // <html data-gioco>; ?gioco= resta per le prove (web/gioca.html aperto a mano).
 const GIOCO = (document.documentElement.dataset.gioco || params.get("gioco") || "zork1").replace(/[^a-z0-9]/g, "");
 const CHIAVE_SALVA = `lanterna:${GIOCO}:salvataggio`;
+const CHIAVE_ULTIMO = "lanterna:ultimo";   // l'ultimo gioco salvato, per «Continua» in home
 const CHIAVE_STORIA = `lanterna:${GIOCO}:storia`;
 const CHIAVE_TEMA = "lanterna:tema";
 
@@ -183,8 +184,12 @@ function scorri() {
   let y = 0;
   if (inizioNuovo && inizioNuovo.isConnected)
     y = inizioNuovo.getBoundingClientRect().top - schermo.getBoundingClientRect().top + schermo.scrollTop - 8;
+  // Con l'immagine sopra il testo ha meno spazio: a inizio partita il titolo lo
+  // riempirebbe tutto, meglio la descrizione del luogo.
+  else if (vistaSopra() && testo.querySelector(".titolo-gioco")) y = schermo.scrollHeight;
   schermo.scrollTop = y;   // oltre il fondo ci pensa il browser a fermarsi
 }
+const vistaSopra = () => document.documentElement.classList.contains("vista-sopra");
 const inFondo = () => { schermo.scrollTop = schermo.scrollHeight; };
 
 function aggiornaSchermo() {
@@ -258,6 +263,7 @@ async function importa(file) {
     return;
   }
   localStorage.setItem(CHIAVE_SALVA, aBase64(dati));
+  localStorage.setItem(CHIAVE_ULTIMO, GIOCO);
   avviso("Salvataggio importato: scrivi CARICA per riprendere la partita.");
 }
 
@@ -269,13 +275,34 @@ function avviso(msg) {
 
 // ---- ciclo del gioco --------------------------------------------------------
 
+// Aperto con #continua (il pulsante «Continua» del sito, continua.js): appena il
+// gioco aspetta un comando si scrive CARICA al posto del giocatore. Il segno si
+// toglie dall'indirizzo, così ricaricando la pagina si comincia da capo come sempre.
+let continua = location.hash === "#continua" && !!localStorage.getItem(CHIAVE_SALVA);
+if (location.hash === "#continua") history.replaceState(null, "", location.pathname + location.search);
+let riprendendo = false;
+function riprendi() {
+  continua = false;
+  segnaInizio();
+  stampa("carica\n", "cmd");
+  riprendendo = true;
+  manda("carica");
+  riprendendo = false;
+}
+// Il gioco risponde solo «Ok.»: al posto dell'inizio della partita si scrive dove
+// si è. Un GUARDA automatico lo direbbe meglio, ma costerebbe una mossa.
+function segnalaRipresa() {
+  testo.textContent = "";
+  stampa(`[Partita ripresa. Luogo: ${nomeOggetto(qui())}. Scrivi GUARDA per rileggere la descrizione.]\n\n`, "cmd");
+}
+
 function gira() {
   for (;;) {
     const st = w.lt_run(5_000_000);
     if (st === STATO.NEED_SAVE) {
       const dati = conMappa(leggiBuf(w.lt_save_len()));
       let ok = true;
-      try { localStorage.setItem(CHIAVE_SALVA, aBase64(dati)); } catch { ok = false; }
+      try { localStorage.setItem(CHIAVE_SALVA, aBase64(dati)); localStorage.setItem(CHIAVE_ULTIMO, GIOCO); } catch { ok = false; }
       w.lt_complete_save(ok ? 1 : 0);
       continue;
     }
@@ -284,9 +311,12 @@ function gira() {
       const ripresa = dati ? w.lt_complete_restore(...scrivi(dati)) : w.lt_complete_restore(0, 0);
       // La mappa di quel salvataggio (vuota se è stato fatto senza mappa).
       if (ripresa && mappa) mappa.importa(mappaDa(dati));
+      if (ripresa) giaViste.clear();
+      if (ripresa && riprendendo) segnalaRipresa();
       continue;
     }
     if (w.lt_restarted() && mappa) {
+      giaViste.clear();
       mappa.azzera();
       partenza = 0;
     }
@@ -296,16 +326,20 @@ function gira() {
         setTimeout(gira, 0);
         return;
       case STATO.NEED_LINE:
+        illustraTesto();   // prima della mappa, che dimentica l'ultimo comando
         aggiornaMappa();
         aggiornaIllustrazione();
+        if (vistaSopra() || stretto.matches) scorri();   // comparendo o sparendo, l'immagine cambia lo spazio del testo
         attesa = "riga";
         comando.disabled = false;
         comando.focus({ preventScroll: true });
         dopoIlPasso();
+        if (continua) riprendi();
         return;
       case STATO.NEED_CHAR:
         cammino = null;
         attesa = "tasto";
+        if (continua) { tasto(10); return; }   // l'introduzione di Zork III
         comando.disabled = false;
         // Sul touch non c'è un «tasto qualsiasi» comodo: un pulsante grande.
         $("b-avanti").hidden = !touch;
@@ -414,6 +448,7 @@ schermo.addEventListener("click", () => {
 if (window.visualViewport) {
   const adatta = () => {
     document.documentElement.style.setProperty("--alt", `${visualViewport.height}px`);
+    document.documentElement.classList.toggle("tastiera", touch && visualViewport.height < 520);
     if (document.activeElement === comando) scrollTo(0, 0);
     if (touch) inFondo(); else scorri();
   };
@@ -589,32 +624,94 @@ const TEMI_MONO = ["tema-fosforo", "tema-ambra", "tema-carta"];
 const grafica = () => localStorage.getItem(CHIAVE_GRAFICA) !== "0";
 const varianteAttiva = (v) => (v[2] === -1 ? w.lt_global(v[0]) === v[3]
   : v.length > 2 ? w.lt_object_attr(v[0], v[2]) !== (v[3] || 0) : w.lt_global(v[0]) !== 0);
-function aggiornaIllustrazione() {
-  const fig = $("illustrazione"), img = $("img-luogo");
+// L'immagine di adesso: { a: luogo, buio, nome }. Al buio pesto è _buio (nero, due
+// occhi); un luogo senza illustrazione ha nome null.
+function immagineOra() {
   const attiva = illustrazioni && grafica() && w;
   const a = attiva ? qui() : 0;
-  // Al buio pesto l'immagine _buio (nero, due occhi); un luogo senza
-  // illustrazione chiude il riquadro.
   const buio = attiva && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
   const v = (varianti[a] || []).find(varianteAttiva);
-  const nome = attiva && !buio ? (v ? v[1] : illustrazioni[a]) : null;
+  return { a, buio, nome: attiva && !buio ? (v ? v[1] : illustrazioni[a]) : null };
+}
+const fileImmagine = (nome) => `illustrazioni/${nome}-${TEMI_MONO.includes(document.body.className) ? "mono" : "colore"}.webp`;
+const altImmagine = (a, buio) => (buio ? "Buio pesto: due occhi ti fissano" : `Illustrazione: ${nomeOggetto(a)}`);
+
+// Sul telefono l'immagine sta dentro il testo, sotto il nome del luogo, e scorre via
+// con il resto: la prima volta che la si vede (anche quando il luogo cambia, come
+// la porta che si apre) e quando si scrive GUARDA.
+const stretto = matchMedia("(max-width: 800px)");
+const giaViste = new Set();
+function illustraTesto() {
+  if (!stretto.matches) return;
+  const { a, buio, nome: n } = immagineOra();
+  const nome = buio ? "_buio" : n;
+  if (!nome) return;
+  const guarda = /^\s*(guarda|guardare|look|l)[.!]?\s*$/i.test(ultimoComando || "");
+  if (giaViste.has(nome) && !guarda) return;
+  giaViste.add(nome);
+  const img = Object.assign(document.createElement("img"), {
+    className: "ill-testo", src: fileImmagine(nome), alt: altImmagine(a, buio), width: 320, height: 180,
+  });
+  img.dataset.nome = nome;
+  img.classList.toggle("mono", TEMI_MONO.includes(document.body.className));
+  img.addEventListener("error", () => img.remove());   // senza connessione resta il testo
+  // Sotto il nome del luogo, se il gioco l'ha appena scritto; se no sotto il comando.
+  const nuovo = (el) => !inizioNuovo || !inizioNuovo.isConnected ||
+    inizioNuovo.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING;
+  const luogo = nomeOggetto(a);
+  const dopo = [...testo.querySelectorAll(".s-gr")].filter((el) => nuovo(el) && el.textContent.trim().startsWith(luogo)).pop()
+    || [...testo.querySelectorAll(".cmd")].filter(nuovo).pop();
+  if (!dopo) return;
+  // L'immagine è un blocco e va a capo da sola: se la riga continua («, nella
+  // barca») la si lascia finire, poi si toglie l'a capo di troppo.
+  const t = dopo.nextSibling;
+  if (dopo.textContent.endsWith("\n") || !t || t.nodeType !== Node.TEXT_NODE || !t.data.includes("\n")) { dopo.after(img); return; }
+  const resto = t.splitText(t.data.indexOf("\n"));
+  resto.data = resto.data.slice(1);
+  resto.before(img);
+}
+
+function aggiornaIllustrazione() {
+  const fig = $("illustrazione"), img = $("img-luogo");
+  const { a, buio, nome } = immagineOra();
   fig.hidden = !(buio || nome);
   fig.classList.toggle("buio", !!buio);
   ridimensionaIllustrazione();
-  if (!buio && !nome) { img.removeAttribute("src"); img.alt = ""; return; }
+  if (!buio && !nome) { img.removeAttribute("src"); img.alt = ""; ingrandisci(false); return; }
   const mono = TEMI_MONO.includes(document.body.className);
   img.classList.toggle("mono", mono);
-  const src = `illustrazioni/${buio ? "_buio" : nome}-${mono ? "mono" : "colore"}.webp`;
+  for (const i of testo.querySelectorAll(".ill-testo")) {   // il tema può essere cambiato
+    i.classList.toggle("mono", mono);
+    if (i.getAttribute("src") !== fileImmagine(i.dataset.nome)) i.src = fileImmagine(i.dataset.nome);
+  }
+  const src = fileImmagine(buio ? "_buio" : nome);
   if (img.getAttribute("src") !== src) img.setAttribute("src", src);
-  img.alt = buio ? "Buio pesto: due occhi ti fissano" : `Illustrazione: ${nomeOggetto(a)}`;
+  img.alt = altImmagine(a, buio);
+  if (!$("ingrandita").hidden) ingrandisci(true);   // il tema o il luogo sono cambiati
 }
-function mostraGrafica(si) {
-  localStorage.setItem(CHIAVE_GRAFICA, si ? "1" : "0");
-  $("b-grafica").setAttribute("aria-pressed", si);
+// Dove stanno: «accanto» al testo (sopra la mappa), «sopra» il testo e più grandi,
+// o «no». Si sceglie dal menu Grafica (creato più sotto, con gli altri).
+const CHIAVE_VISTA = "lanterna:vista";
+const vociVista = [...document.querySelectorAll("#menu-grafica [data-vista]")];
+let mappaDaRiaprire = false;
+function applicaVista(v, scelta = false) {
+  if (v !== "sopra" && v !== "no") v = "accanto";
+  document.documentElement.classList.toggle("vista-sopra", v === "sopra");
+  document.documentElement.classList.toggle("senza-grafica", v === "no");
+  // Sul telefono le voci sono due sole: nel testo (la prima) o nascoste.
+  const voce = v !== "no" && stretto.matches ? "accanto" : v;
+  for (const b of vociVista) b.setAttribute("aria-checked", b.dataset.vista === voce);
+  if (scelta) {
+    localStorage.setItem(CHIAVE_GRAFICA, v === "no" ? "0" : "1");
+    if (v !== "no") localStorage.setItem(CHIAVE_VISTA, v);
+    // Con l'immagine grande la mappa si chiude, per lasciare spazio al testo (si
+    // riapre dal suo pulsante); tornando indietro ricompare.
+    if (v === "sopra" && !$("pannello-mappa").hidden) { mostraMappa(false, false); mappaDaRiaprire = true; }
+    else if (v !== "sopra" && mappaDaRiaprire) { mostraMappa(true, false); mappaDaRiaprire = false; }
+  }
   aggiornaIllustrazione();
-  comando.focus();
+  if (scelta) { inFondo(); comando.focus(); }
 }
-$("b-grafica").addEventListener("click", () => mostraGrafica(!grafica()));
 // Dimensione: un multiplo intero di 320x180 (pixel tutti uguali) quando ci
 // sta almeno il 2x; altrimenti la scala che riempie lo spazio, anche non intera.
 // Se sotto c'è la mappa o i suggerimenti, l'immagine ne usa al massimo il 40%
@@ -622,12 +719,58 @@ $("b-grafica").addEventListener("click", () => mostraGrafica(!grafica()));
 const ILL_L = 320, ILL_A = 180;
 function ridimensionaIllustrazione() {
   const col = $("colonna"), fig = $("illustrazione"), img = $("img-luogo");
-  if (fig.hidden || !col.clientWidth) return;
+  if (fig.hidden) return;
+  if (vistaSopra()) {
+    // Il 60% dell'altezza, anche a scala non intera: qui conta la grandezza.
+    const c = $("centro");
+    img.style.width = `${Math.max(1, Math.floor(Math.min((c.clientWidth - 28) / ILL_L, (c.clientHeight * 0.6 - 28) / ILL_A) * ILL_L))}px`;
+    return;
+  }
+  if (!col.clientWidth) return;
   const sotto = !$("pannello-mappa").hidden || !$("pannello-aiuti").hidden;
-  const s = Math.min((col.clientWidth - 28) / ILL_L, (col.clientHeight * (sotto ? 0.4 : 1) - 28) / ILL_A);
+  scalaImmagine(img, col.clientWidth - 28, col.clientHeight * (sotto ? 0.4 : 1) - 28);
+}
+function scalaImmagine(img, larghezza, altezza) {
+  const s = Math.min(larghezza / ILL_L, altezza / ILL_A);
   img.style.width = `${Math.max(1, s >= 2 ? Math.floor(s) * ILL_L : Math.floor(s * ILL_L))}px`;
 }
-new ResizeObserver(ridimensionaIllustrazione).observe($("colonna"));
+const osservaSpazio = new ResizeObserver(ridimensionaIllustrazione);
+osservaSpazio.observe($("colonna"));
+osservaSpazio.observe($("centro"));
+
+// Clic sull'immagine: a tutta finestra. Un altro clic o un tasto e si torna al
+// gioco; una lettera finisce già nella riga di comando.
+function ingrandisci(si) {
+  const g = $("ingrandita"), img = $("img-luogo"), grande = $("img-grande");
+  if (!si) {
+    if (g.hidden) return;
+    g.hidden = true;
+    comando.focus({ preventScroll: true });
+    return;
+  }
+  grande.src = img.getAttribute("src");
+  grande.alt = img.alt;
+  grande.className = img.className;
+  $("nome-grande").textContent = $("illustrazione").classList.contains("buio") ? "Buio pesto" : nomeOggetto(qui());
+  g.hidden = false;
+  scalaImmagine(grande, innerWidth - 32, innerHeight - 62);   // 62: la riga sotto e un po' d'aria
+  g.focus({ preventScroll: true });
+}
+$("img-luogo").addEventListener("click", () => ingrandisci(true));
+$("img-luogo").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); ingrandisci(true); }
+});
+$("ingrandita").addEventListener("click", () => ingrandisci(false));
+$("ingrandita").addEventListener("keydown", (e) => {
+  if (["Shift", "Control", "Alt", "AltGraph", "Meta"].includes(e.key) || e.ctrlKey || e.metaKey) return;
+  // Invio, Esc e simili servono solo a chiudere; le lettere no, a meno che il
+  // gioco aspetti un tasto: quello lo si preme dopo, vedendo il testo.
+  if (e.key.length > 1 && !/^F\d/.test(e.key) || e.key === " " || attesa === "tasto") {
+    e.preventDefault(); e.stopPropagation();
+  }
+  ingrandisci(false);
+});
+addEventListener("resize", () => { if (!$("ingrandita").hidden) ingrandisci(true); });
 
 // ---- suggerimenti ----------------------------------------------------------
 // Le domande vengono da web/aiuti/<gioco>.txt (nel JSON del gioco). Si vedono
@@ -739,6 +882,10 @@ function applicaTema(t) {
   aggiornaIllustrazione();
 }
 creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));
+creaMenu($("b-grafica"), $("menu-grafica"), (v) => applicaVista(v.dataset.vista, true));
+const vistaScelta = () => applicaVista(grafica() ? localStorage.getItem(CHIAVE_VISTA) : "no");
+vistaScelta();
+stretto.addEventListener("change", vistaScelta);
 
 // Tastiera: Esc chiude i menu; F5 e F6 esportano e importano il salvataggio,
 // come i tasti dei salvataggi nelle avventure Lucas (qui F5 non ricarica).
@@ -791,7 +938,6 @@ async function avvia() {
           illustrazioni = info.illustrazioni;
           varianti = info.varianti || {};
           $("b-grafica").hidden = false;
-          $("b-grafica").setAttribute("aria-pressed", grafica());
         }
       }
     } catch { /* senza dati, niente mappa */ }

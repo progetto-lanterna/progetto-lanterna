@@ -16,6 +16,9 @@ diritto d'autore. Si traduce solo ciò che ha una licenza libera o un permesso s
 
 ## Gratis da giocare, ma non da modificare
 
+- Avventura nel Castello (Enrico Colombini e Chiara Tovena, 1982): già in italiano. La versione
+  JavaScript del 2021 (con Federico Volpini) è CC BY-NC-ND 4.0: si può ridistribuire uguale, non
+  modificare. Per un'edizione nostra serve il permesso scritto degli autori.
 - Avventure di Scott Adams (Adventureland ecc.): copyright di Scott Adams, scaricabili
   liberamente. Per tradurle serve il suo permesso.
 - Beneath a Steel Sky, Lure of the Temptress, Flight of the Amazon Queen, Dreamweb:
