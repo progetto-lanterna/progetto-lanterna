@@ -20,3 +20,5 @@ mrdw mraw
 mrbe mrae
 mrce mrae
 mrde mrae
+prison-cell prison-cell
+ladder-bottom ladder-top

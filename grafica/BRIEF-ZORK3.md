@@ -109,24 +109,24 @@ anche per» ci sono i luoghi che useranno la stessa immagine (alias).
 ### Zona 8: il Sotterraneo (10)
 
 - [x] `front-door` Ingresso del Sotterraneo (illuminato)
-- [ ] `behind-door` Corridoio stretto (illuminato)
-- [ ] `south-corridor` Corridoio sud (illuminato)
-- [ ] `east-corridor` Corridoio est (illuminato); specchiata per `west-corridor`
-- [ ] `north-corridor` Corridoio nord (illuminato)
-- [ ] `parapet` Parapetto (illuminato)
-- [ ] `cell` Cella (illuminato)
-- [ ] `prison-cell` Cella chiusa (illuminato)
-- [ ] `good-cell` Cella con la porta di bronzo (illuminato)
-- [ ] `nirvana` Tesoreria di Zork (illuminato)
+- [x] `behind-door` Corridoio stretto (illuminato)
+- [x] `south-corridor` Corridoio sud (illuminato)
+- [x] `east-corridor` Corridoio est (illuminato); specchiata per `west-corridor`
+- [x] `north-corridor` Corridoio nord (illuminato)
+- [x] `parapet` Parapetto (illuminato)
+- [x] `cell` Cella (illuminato)
+- [x] `prison-cell` Cella chiusa (illuminato)
+- [x] `good-cell` Cella con la porta di bronzo (illuminato)
+- [x] `nirvana` Tesoreria di Zork (illuminato)
 
 ### Zona 9: le vedute del tavolo (1 nuova)
 
 Sono luoghi già visti nei primi due giochi: si riconvertono gli originali che ci sono già.
 
-- [ ] `zork-iv` Altare sacrificale (illuminato, senza sangue né figure)
-- da Zork I: `timber-room`, `ladder-top` (vale anche per `ladder-bottom`), `lower-shaft`,
+- [x] `zork-iv` Altare sacrificale (illuminato, senza sangue né figure)
+- [x] da Zork I: `timber-room`, `ladder-top` (vale anche per `ladder-bottom`), `lower-shaft`,
   `machine-room`, `dead-end-5` (l'originale è `mine-1`)
-- da Zork II: `room-8`
+- [x] da Zork II: `room-8`
 
 ### Varianti possibili (si decidono strada facendo)
 
@@ -142,6 +142,7 @@ Sono luoghi già visti nei primi due giochi: si riconvertono gli originali che c
 - [x] `mstairs-aperta`: la porta segreta aperta (`SECRET-DOOR:OPENBIT`)
 - [x] `mra-specchio`: lo specchio a nord (`mra MLOC=MRB`, `mrb MLOC=MRC`, `mrc MLOC=MRG`)
 - [x] `mreye-specchio`: lo stesso specchio montato da noi su `mreye` (`MLOC=MRA`)
+- [x] `south-corridor-bronzo`: la porta di bronzo nella parete nord (`LCELL=4`)
 - [x] `cliff-corda`: la corda legata all'albero (`ROPE-FLAG`, vera fin dall'inizio)
 - [x] `cliff-ledge-corda`: la corda che penzola dall'alto (`ROPE-FLAG`)
 
@@ -939,7 +940,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: front-doo
 La fine del lungo corridoio, vista esattamente di fronte. La parete di fondo, di grandi blocchi di pietra squadrata, occupa quasi tutta l'immagine; ai lati si vedono di scorcio, stretti, gli ultimi tratti delle due pareti del corridoio. Al centro c'è la grande porta di legno scuro, il soggetto dell'immagine: imponente, massiccia, antichissima, molto più alta di un uomo, rettangolare, a un solo battente, di assi verticali spesse, con larghe fasce orizzontali di ferro e grosse borchie. È chiusa. Più o meno all'altezza della testa di un uomo, al centro della porta, c'è un piccolo spioncino rettangolare con le sbarre di ferro: dietro è tutto buio e non si vede nessuno. La cornice è di pietra liscia, semplice e solenne. Due torce fissate in alto, una per lato, fuori portata, illuminano la porta con una luce calda; sotto, il pavimento di lastre di pietra è in piano e vuoto. Il canale nel pavimento arriva da chi guarda e finisce poco prima della porta. Il senso è di essere arrivati alla meta, davanti a qualcuno che aspetta. Nessuno specchio, nessuna statua, nessun battente a forma di animale, nessun volto dietro le sbarre, nessun simbolo, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `behind-door`: Corridoio stretto (illuminato)
+### [x] `behind-door`: Corridoio stretto (illuminato)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/front-door.png`, solo per stile e pietra. Si guarda a nord, con la porta
 alle spalle. In fondo si incrocia il corridoio sud (`south-corridor`), di marmo: da qui la luce e i materiali
@@ -949,4 +950,169 @@ cambiano per tutta la zona. Sulla parete nord del marmo a volte c'è la porta di
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: behind-door. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce chiara, calma e fredda arriva dal fondo; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile e il tipo di pietra squadrata, non la porta, non le torce e non l'inquadratura.
 
 Un corridoio stretto e corto, dritto, visto in prospettiva centrale. Le due pareti sono vicine, di pietra grigia squadrata con grande precisione, lisce e spoglie; il soffitto è una semplice volta a botte di pietra; il pavimento è di lastre lisce, in piano, vuoto e pulito. In fondo, a pochi passi, il corridoio stretto si apre su un altro corridoio più largo e luminoso che lo incrocia ad angolo retto, da sinistra a destra: se ne vedono il pavimento e la parete di fronte, di marmo bianco lucido con venature grigie, liscia e senza aperture. La luce chiara viene da lì, si riflette sul marmo ed entra nel corridoio stretto, sfumando verso chi guarda in un grigio-blu tranquillo. Il contrasto fra la pietra grigia vicina e il marmo luminoso in fondo è il soggetto dell'immagine. Il senso è di essere entrati in un luogo abitato, curato e silenzioso. Nessuna porta, nessuna torcia, nessun canale nel pavimento, nessuna statua, nessuno specchio, nessun mobile, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `south-corridor`: Corridoio sud (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/behind-door.png`, per il marmo in fondo. Si guarda a ovest: a sinistra, al
+centro, l'imbocco del corridoio stretto verso sud; a destra la parete nord; in fondo il corridoio piega a
+destra, cioè a nord. La porta di bronzo nella parete nord c'è solo quando la cella 4 è al suo posto
+(`LCELL=4`): va in una variante, `south-corridor-bronzo`.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: south-corridor. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce chiara, calma e diffusa, senza sorgente visibile; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile e il marmo bianco che si vede in fondo, non l'inquadratura.
+
+Un corridoio di marmo largo, alto e solenne, visto nel senso della lunghezza, in prospettiva centrale. Le pareti sono del marmo più pregiato: grandi lastre bianche lucidissime con venature grigie sottili, zoccolo e cornice semplici, senza decorazioni. Il soffitto è liscio, di marmo più scuro; il pavimento è di lastre di marmo grigio chiaro, lucide, che riflettono appena le pareti.
+- La parete destra è liscia e continua per tutta la lunghezza: nessuna porta e nessuna apertura.
+- Nella parete sinistra, circa a metà del corridoio, c'è una sola apertura rettangolare, senza porta: l'imbocco di un passaggio stretto, di pietra grigia squadrata, più scuro del corridoio.
+- In fondo il corridoio non finisce: piega ad angolo retto verso destra. Di fronte si vede la parete di marmo dell'angolo, e la luce che arriva da destra fa capire che si prosegue da quella parte.
+I bianchi non sono abbaglianti: ombre morbide grigio-azzurre danno profondità al marmo. Il senso è di lusso freddo, di pulizia e di silenzio assoluto. Nessuna porta, nessuna torcia, nessuna colonna, nessuna statua, nessuno specchio, nessun mobile, nessuna finestra, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `south-corridor-bronzo`: variante con la porta di bronzo (`LCELL=4`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/south-corridor.png`, stessa inquadratura. La stessa porta torna, vista da
+dentro, in `good-cell`.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici il corridoio, l'inquadratura, tutte le lastre di marmo con le loro venature, le cornici, l'apertura a sinistra, la svolta in fondo, il pavimento e la luce. Formato 16:9. Aggiungi una sola cosa: nella parete destra, a metà del corridoio, proprio di fronte all'apertura di sinistra, c'è una porta di bronzo.
+- È vista di scorcio, con la stessa prospettiva della parete, ed è alta quanto l'apertura di sinistra: parte dal pavimento, interrompe lo zoccolo e non tocca la cornice in alto.
+- È a un solo battente, massiccia, di bronzo antico color oro scuro e bruno, lucido, con qualche ombra verdastra negli angoli. Ha riquadri semplici e regolari, senza figure e senza simboli, e una cornice sottile dello stesso bronzo.
+- È chiusa, incassata nel marmo con precisione. Lascia un leggero riflesso dorato sul pavimento lucido.
+Il bronzo è l'unico colore caldo della scena. Nessuna altra porta, nessuna maniglia vistosa, nessuna serratura, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `east-corridor`: Corridoio est (illuminato; ribaltata da noi per `west-corridor`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/south-corridor.png`. Si guarda a nord: in fondo il corridoio si allarga un
+po' e piega a sinistra, cioè a ovest. Nessuna porta lungo le pareti. Il Corridoio ovest è lo stesso ribaltato
+(`west-corridor`): lì piega a destra, a est.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: east-corridor. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la stessa luce chiara, calma e diffusa dell'immagine allegata, senza sorgente visibile; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. È un altro corridoio dello stesso luogo: riprendi lo stesso marmo bianco lucido con venature grigie, lo stesso zoccolo, la stessa cornice, lo stesso soffitto scuro e lo stesso pavimento lucido, ma non l'inquadratura.
+
+Un corridoio di marmo lungo e più stretto del precedente, visto nel senso della lunghezza da un punto un po' spostato verso destra. È completamente spoglio: le due pareti sono lisce e continue, senza porte e senza aperture. Le lastre di marmo si ripetono regolari e si allontanano in prospettiva per un lungo tratto. In fondo il corridoio si allarga leggermente, come un piccolo slargo, e piega ad angolo retto verso sinistra: di fronte si vede la parete di marmo dell'angolo, e una luce più chiara arriva da sinistra e si riflette sul pavimento. A destra, in fondo, non c'è nessuna uscita.
+I bianchi non sono abbaglianti: ombre morbide grigio-azzurre danno profondità. Il senso è di una lunghezza silenziosa e un po' irreale, dove i passi rimbombano. Nessuna porta, nessuna apertura laterale, nessuna torcia, nessuna colonna, nessuna statua, nessuno specchio, nessun mobile, nessuna finestra, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `north-corridor`: Corridoio nord (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/east-corridor.png`. Si guarda a ovest: a destra (nord) la grande apertura sul
+parapetto e sulla voragine, a sinistra (sud) la porta della cella, in fondo la svolta a sinistra (sud).
+La porta nel gioco si apre: se serve, variante `north-corridor-aperta` (`CELL-DOOR:OPENBIT`).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: north-corridor. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, senza lanterna e senza torce, e i bordi non sono neri: alla luce chiara e fredda del marmo si aggiunge un bagliore arancione molto forte che arriva da destra. È un altro corridoio dello stesso luogo dell'immagine allegata: riprendi lo stesso marmo bianco lucido con venature grigie, lo stesso zoccolo, la stessa cornice e lo stesso pavimento lucido, ma non l'inquadratura.
+
+Un corridoio di marmo ampio e alto, più largo degli altri, visto nel senso della lunghezza, in prospettiva.
+- Nella parete destra, a metà del corridoio, c'è una grandissima apertura, larga e senza porta, che dà su un parapetto all'aperto: si vedono un tratto di pavimento di pietra, un muretto basso di pietra grezza e, subito dietro, alte fiamme arancioni e fumo scuro che salgono da una voragine. È la sorgente della luce calda: il bagliore entra nel corridoio, colora il marmo di fronte e si riflette sul pavimento lucido.
+- Nella parete sinistra, proprio di fronte a quell'apertura, c'è una sola porta, chiusa: è di legno scuro, pesante, a un solo battente, con fasce di ferro e una piccola finestrella quadrata con le sbarre, buia. È la porta di una cella e stona con il marmo lussuoso.
+- In fondo il corridoio piega ad angolo retto verso sinistra: si vede la parete di marmo dell'angolo, più fredda e in ombra.
+Il contrasto è fra il marmo gelido e il fuoco. Il senso è di un lusso che nasconde una prigione. Nessun'altra porta, nessuna statua, nessuna colonna, nessuno specchio, nessuna meridiana, nessun mobile, nessuna scritta, nessuna figura umana, nessun volto dietro le sbarre, nessun oggetto.
+```
+
+### [x] `parapet`: Parapetto (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/north-corridor.png`, dove il parapetto si vede di lato. Si guarda a nord, verso
+la voragine; la cella è alle spalle. La meridiana con il pulsante è fissa e serve all'enigma: ha otto tacche al posto
+dei numeri, e la freccia non si deve notare troppo, perché il giocatore la gira.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: parapet. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato dal fuoco: una luce arancione intensa arriva dal basso e dal fondo; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi il muretto di pietra, il pavimento di pietra, le fiamme, il fumo e lo stile, non il corridoio di marmo e non l'inquadratura.
+
+Un parapetto affacciato su un'enorme voragine infuocata, visto da chi ci sta sopra e guarda oltre il muretto.
+- In primo piano c'è uno stretto tratto di pavimento di lastre di pietra, poi un muretto basso di pietra grezza, leggermente curvo, che attraversa tutta l'immagine da sinistra a destra.
+- Oltre il muretto si apre la voragine: è circolare, larghissima, con le pareti di pietra tagliata rozzamente che scendono a perdita d'occhio. Dal fondo invisibile salgono fiamme altissime e colonne di fumo scuro che la riempiono; il bordo opposto, lontano, si intravede appena attraverso il fumo.
+- Davanti al muretto, al centro, su un basso piedistallo di pietra fissato al pavimento, c'è uno strano strumento simile a una meridiana: un disco rotondo di pietra e bronzo, inclinato verso chi guarda, con un grosso pulsante rotondo e liscio al centro, una sottile freccia di bronzo che gli gira intorno e otto tacche uguali incise lungo il bordo. Niente numeri e niente lettere sul disco.
+Il contrasto è fra le sagome scure della pietra e il fuoco. Il senso è di un calore insopportabile, di una potenza enorme tenuta a bada da un piccolo strumento. Nessun corridoio, nessuna porta, nessuna statua, nessun ponte, nessuna figura umana, nessuna scritta, nessun numero, nessun oggetto a terra.
+```
+
+### [x] `cell`: Cella, con la porta aperta (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/north-corridor.png`. Nella cella si entra solo a porta aperta, quindi questa è
+l'immagine normale: si guarda a nord, verso il corridoio e il parapetto. A porta chiusa (`!CELL-DOOR:OPENBIT`) si usa
+`prison-cell`, che è la stessa cella chiusa. La porta di bronzo, quando c'è, è a sud, alle spalle.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cell. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, senza lanterna e senza torce, e i bordi non sono neri: la luce arancione del fuoco entra dalla porta aperta e lascia una penombra blu-grigia negli angoli. Scena completamente nuova: dell'immagine allegata riprendi la porta di legno con la finestrella a sbarre, il marmo del corridoio, il parapetto con il muretto, le fiamme e lo stile, non l'inquadratura.
+
+L'interno di una piccola cella di prigione, vista da dentro guardando esattamente verso la porta. Le pareti sono di grossi blocchi di pietra grigia, lisci e nudi; il soffitto è basso, di pietra; il pavimento è di lastre di pietra, vuoto. È completamente spoglia: niente letto, niente catene, niente paglia.
+Al centro della parete di fronte c'è il vano della porta, rettangolare, spalancato. La pesante porta di legno scuro con le fasce di ferro e la piccola finestrella quadrata con le sbarre è aperta verso l'interno, contro la parete, a sinistra del vano. Attraverso il vano si vede, in quest'ordine di profondità: una striscia di pavimento di marmo lucido del corridoio che passa di traverso; poi la grande apertura con il parapetto e il muretto basso di pietra; infine le fiamme alte e il fumo scuro della voragine.
+La luce del fuoco disegna sul pavimento della cella un rettangolo caldo, con la forma della porta. Il senso è di un posto minuscolo e senza niente, da cui si vede qualcosa di immenso. Nessun'altra porta, nessuna finestra, nessuna meridiana, nessun mobile, nessuna catena, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `prison-cell`: Cella chiusa (illuminato; anche `cell` con la porta chiusa, `!CELL-DOOR:OPENBIT`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/cell.png`, stessa inquadratura. Dalla finestrella si vedono solo fiamme e
+fumo. È anche una variante di `cell`, quindi in `alias.txt` serve la riga `prison-cell prison-cell`.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici la cella, l'inquadratura, le pareti di pietra, il soffitto, le lastre del pavimento e la cornice di pietra della porta. Formato 16:9. Cambia questo:
+- la porta di legno è chiusa: riempie tutto il vano, vista esattamente di fronte. È la stessa porta, con le stesse assi verticali, le stesse due fasce di ferro con le borchie e la stessa piccola finestrella quadrata con le sbarre, all'altezza della testa e al centro. Da questo lato non ha maniglia, né anello, né serratura;
+- la porta aperta contro la parete non c'è più: al suo posto si vede la parete di pietra;
+- dietro le sbarre della finestrella si vedono solo fiamme arancioni e fumo, vivide e luminose: nessun corridoio e nessun muretto;
+- la luce entra solo dalla finestrella e da una fessura sottile sotto la porta: sul pavimento c'è una piccola macchia di luce arancione con l'ombra delle sbarre, e il resto della cella è in una penombra blu-grigia, più scura di prima ma ancora ben leggibile.
+Il senso è di essere chiusi dentro. Nessun'altra porta, nessuna finestra, nessuna catena, nessun mobile, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `good-cell`: Cella con la porta di bronzo (illuminato)
+
+Riferimenti da allegare: `grafica/sorgenti/zork3/prison-cell.png` (la cella) e `grafica/sorgenti/zork3/south-corridor-bronzo.png`
+(la porta). Si guarda a sud: la porta di legno resta alle spalle e si riconosce dalla luce delle fiamme con l'ombra delle sbarre.
+La porta di bronzo è chiusa a chiave, quindi ha la serratura. Variante possibile con la porta aperta (`BRONZE-DOOR:OPENBIT`).
+
+```
+Modifica la prima immagine allegata, la cella di pietra (rispondi solo con l'immagine, senza testo). La seconda immagine serve solo per vedere com'è fatta la porta di bronzo. Mantieni identici della prima immagine l'inquadratura, le pareti di pietra, il soffitto, le lastre del pavimento, lo stile e i colori. Formato 16:9. Ora però guardiamo la parete opposta della stessa cella. Cambia questo:
+- al posto della porta di legno, nello stesso vano al centro della parete di fondo, c'è la porta di bronzo della seconda immagine, vista esattamente di fronte e chiusa: due pannelli rettangolari in rilievo, uno grande sopra e uno più piccolo sotto, cornice di bronzo, metallo dorato e caldo con un po' di verderame in basso. Riempie tutto il vano. Ha una piccola serratura di bronzo sul lato destro, a metà altezza, con il buco per la chiave. Nessuna maniglia, nessuna finestrella, nessuna fascia di ferro;
+- la cornice di pietra intorno al vano resta com'era;
+- la luce arriva da dietro di noi, dalla finestrella con le sbarre della porta di legno che non si vede: un riquadro di luce arancione con l'ombra di quattro sbarre verticali cade sulla parte centrale della porta di bronzo e la fa brillare. È l'unica luce della stanza;
+- sul pavimento non c'è più la macchia di luce con le sbarre e sotto la porta non c'è più la fessura luminosa: c'è solo un debole riflesso dorato davanti alla porta. Il resto della cella è nella stessa penombra blu-grigia, ben leggibile.
+Il senso è di aver trovato una via d'uscita preziosa in un posto misero. Nessuna porta di legno, nessuna fiamma visibile, nessun marmo, nessuna finestra, nessuna catena, nessun mobile, nessuna chiave, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `nirvana`: Tesoreria (illuminato; è il finale del gioco)
+
+Nessun riferimento da allegare: ambiente nuovo. I certificati e la mappa ci sono, ma senza niente di leggibile.
+
+```
+Crea un'illustrazione in pixel art dettagliata, nello stile delle avventure grafiche per PC dei primi anni Novanta (VGA a 256 colori), con pixel visibili, contorni scuri netti e colori ricchi. Formato 16:9, a tutta immagine, senza cornice. Rispondi solo con l'immagine, senza testo.
+Soggetto: la grande sala del tesoro di un impero sotterraneo scomparso, sfarzosa ma di gusto squisito, vista dall'ingresso, all'altezza degli occhi, in prospettiva centrale. È il finale di un lungo viaggio: deve togliere il fiato.
+- La sala è ampia e alta, senza finestre: pareti di marmo chiaro con lesene dorate, soffitto a cassettoni con decorazioni in oro, pavimento di marmo lucido che riflette la luce. Al centro un lungo tappeto rosso scuro porta dritto verso il fondo.
+- Ai due lati del tappeto, montagne di monete d'oro alte quanto una persona e forzieri di legno e ferro aperti, pieni di rubini, smeraldi, zaffiri e perle.
+- Lungo la parete sinistra, statue antiche di marmo su piedistalli, e fra una statua e l'altra dipinti di paesaggi in cornici dorate.
+- Sulla parete destra, bene in vista, una sola grande mappa su pergamena, in una cornice dorata: gallerie, fiumi, laghi e montagne sotterranee, con piccoli segni colorati nei punti importanti, senza parole né lettere. Sotto la mappa, un mobile basso con qualche curiosità: un globo di ottone, un orologio meccanico, una conchiglia, un piccolo automa.
+- In fondo, al centro, alla fine del tappeto, un'elegante scrivania di legno scuro con intarsi dorati, vuota tranne un mazzetto ordinato di certificati di carta color crema con il bordo decorato e un sigillo di ceralacca rossa: troppo lontani per leggerci qualcosa.
+- Luce calda e dorata da grandi lampadari di cristallo e candelabri, con riflessi scintillanti sulle monete e sulle gemme, e ombre morbide e profonde negli angoli.
+Composizione ordinata e leggibile anche in piccolo: tappeto e scrivania al centro, tesori ai lati, pochi elementi grandi e ben distinti invece di tanti dettagli minuti. Nessuna figura umana viva, nessun animale, nessun trono, nessuna arma in primo piano, nessuna scritta, lettera o numero, nessuna porta, nessuna finestra.
+```
+
+### [x] `good-cell-aperta`: la porta di bronzo aperta (variante di `good-cell`, `BRONZE-DOOR:OPENBIT`)
+
+Riferimenti da allegare: `grafica/sorgenti/zork3/good-cell.png` (da modificare) e `grafica/sorgenti/zork3/nirvana.png` (la sala
+che si intravede). Il gioco dice: «uno stretto passaggio, che si apre su un locale più grande».
+
+```
+Modifica la prima immagine allegata, la cella di pietra (rispondi solo con l'immagine, senza testo). La seconda immagine serve solo per vedere la sala che si intravede in lontananza. Mantieni identici della prima immagine l'inquadratura, le pareti di pietra, il soffitto, le lastre del pavimento, la cornice di pietra del vano, lo stile e i colori. Formato 16:9. Cambia questo:
+- la porta di bronzo è spalancata verso l'interno della cella: è incernierata sul lato sinistro del vano e si vede di scorcio, a sinistra dell'apertura, davanti alla parete di fondo. È la stessa porta, con i due pannelli in rilievo, il verderame in basso e la piccola serratura sul bordo libero, quello più vicino a noi. Nessuna maniglia;
+- sulla porta non c'è più il riquadro di luce con le sbarre;
+- oltre il vano si vede un passaggio stretto e dritto, largo quanto la porta, con pareti, soffitto e pavimento di pietra liscia, in ombra vicino a noi e sempre più illuminato verso il fondo;
+- in fondo al passaggio, piccola e lontana, un'apertura dà su una sala molto più grande, immersa in una luce dorata: si intravedono solo un tratto di tappeto rosso, il marmo chiaro e il luccichio di qualche mucchio d'oro, senza altri dettagli;
+- dalla porta aperta la luce dorata entra nella cella e disegna sul pavimento un rettangolo luminoso che si allarga verso di noi. Il resto della cella rimane nella penombra blu-grigia, ben leggibile.
+Il senso è la meta finalmente raggiunta. Nessun'altra porta, nessuna fiamma, nessuna finestra, nessuna catena, nessun mobile nella cella, nessuna chiave, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `zork-iv`: Altare sacrificale (illuminato; veduta del tavolo)
+
+Nessun riferimento da allegare. Il testo parla di un enorme tempio primitivo, poche torce dalla luce giallastra, l'altare e
+dietro la statua di un demone con zanne e artigli; il tavolo aggiunge i blocchi di basalto e i velluti sull'altare. Niente sangue, niente folla, niente figura incappucciata, niente armi.
+
+```
+Crea un'illustrazione in pixel art dettagliata, nello stile delle avventure grafiche per PC dei primi anni Novanta (VGA a 256 colori), con pixel visibili, contorni scuri netti e colori ricchi. Formato 16:9, a tutta immagine, senza cornice. Rispondi solo con l'immagine, senza testo.
+Soggetto: l'interno di un enorme tempio antico e primitivo, deserto e minaccioso, visto dalla navata, all'altezza degli occhi, in prospettiva centrale.
+- Il tempio è costruito in modo rozzo con giganteschi blocchi di basalto, scuri e irregolari, appena sbozzati: due file di pilastri massicci e squadrati ai lati, architravi pesanti, soffitto altissimo che si perde nel buio. Pavimento di grandi lastre consumate e sconnesse.
+- Al centro, in fondo a tre gradini bassi, un grande altare: un unico blocco di pietra grezza, massiccio e squadrato, coperto da un drappo di velluto antico color prugna scuro, liso, scolorito e sfrangiato, che ricade sul davanti. Sopra non c'è niente.
+- Subito dietro l'altare, enorme, alta quanto il tempio, la statua di basalto di un demone accovacciato, vista di fronte: corna ricurve, fauci spalancate con lunghe zanne, braccia protese in avanti sopra l'altare con artigli affilati, come se volesse afferrare chi guarda. È chiaramente una scultura di pietra, con crepe e scheggiature, non un essere vivo. Occhi vuoti e in ombra.
+- Quattro torce accese, in rozzi supporti di ferro: due sui pilastri più vicini e due ai lati dell'altare. Gettano una luce giallastra e malata, che illumina bene l'altare e dal basso la faccia, le zanne e gli artigli della statua, e lascia i lati e il soffitto in ombra profonda.
+- Colori: basalto grigio-bruno, ombre quasi nere con una punta di viola, luce giallo zolfo.
+Composizione simmetrica, con pochi elementi grandi e la statua ben riconoscibile anche in piccolo. Nessun sangue, nessuna macchia rossa, nessun osso, nessun teschio, nessuna arma, nessuna figura umana, nessuna creatura viva, nessuna scritta o simbolo, nessuna porta, nessuna finestra, nessun oggetto sull'altare o a terra.
 ```

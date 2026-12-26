@@ -20,3 +20,6 @@ mrb MLOC=MRC mra-specchio
 mrc MLOC=MRG mra-specchio
 mreye MLOC=MRA mreye-specchio   # lo specchio spinto fino in fondo, a sud
 mrd MLOC=FRONT-DOOR mra-specchio   # lo specchio in fondo, davanti alla porta
+south-corridor LCELL=4 south-corridor-bronzo   # la cella con la porta di bronzo è al suo posto
+cell !CELL-DOOR:OPENBIT prison-cell
+good-cell BRONZE-DOOR:OPENBIT good-cell-aperta
