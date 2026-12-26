@@ -53,7 +53,23 @@ test/verifica.sh zork2 v3           # v3, l'originale inglese ricompilato
 
 Funziona anche sullo story file originale (`riferimento/zork2.z3`), con le
 stesse risposte a parte l'ordine di alcuni oggetti. Il controllo dei punti
-cerca 400 per Zork II, 350 per Zork I.
+cerca 400 per Zork II, 350 per Zork I, 7 per Zork III.
+
+## Zork III
+
+`zork3-soluzione.txt` è la soluzione completa di Zork III: 7 punti su 7, fino al Tesoro
+di Zork. Anche questa va giocata con `--seed 1`. Dipendono dal caso il duello con la
+figura incappucciata (i dieci `look` prima servono solo a far uscire i colpi giusti), il
+momento del terremoto, la comparsa del vecchio e i pericoli del lago. L'acquedotto va
+attraversato prima del terremoto, il museo si apre solo dopo.
+
+```sh
+test/verifica.sh zork3              # v5
+test/verifica.sh zork3 v3           # v3, l'originale inglese ricompilato
+```
+
+Funziona anche su `riferimento/zork3.z3`: cambiano solo l'ordine di un oggetto e un
+refuso ("suprisingly") che nei sorgenti è già corretto.
 
 ## Parser italiano
 

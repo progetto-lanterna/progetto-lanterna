@@ -1,0 +1,1057 @@
+Come in un sogno, ti vedi ruzzolare giù per una grande scala buia. Tutt'intorno, ombre di lotte contro nemici feroci e trappole diaboliche. Poi arrivano altre immagini: imponenti figure di pietra, un lago limpido e fresco e infine un uomo vecchio, eppure stranamente giovane. Si volta lentamente verso di te, i lunghi capelli d'argento che danzano in una brezza leggera. "Sei giunto alla prova finale, amico mio! Hai dimostrato di essere astuto e potente, ma questo non basta ancora! Cercami quando te ne sentirai degno!" Il sogno si dissolve intorno a te, mentre le sue ultime parole riecheggiano nel vuoto....
+
+[Premi un tasto per continuare]
+
+
+ #######   ######   ######   ##   ##      ####  ####  ####
+     ##   ##    ##  ##   ##  ##  ##        ##    ##    ##
+   ##     ##    ##  ######   #####         ##    ##    ##
+ ##       ##    ##  ##  ##   ##  ##        ##    ##    ##
+ #######   ######   ##   ##  ##   ##      ####  ####  ####
+
+ZORK III: Il Signore del Sotterraneo
+Un'avventura fantasy interattiva di Infocom
+Traduzione italiana di Cristian Castellari per il Progetto Lanterna
+Copyright 1982, 1983, 1984, 1986 Infocom, Inc. Tutti i diritti riservati.
+ZORK è un marchio registrato di Infocom, Inc.
+Traduzione amatoriale non ufficiale.
+
+Scala Infinita
+Sei ai piedi di una scala che sembra infinita e si perde tortuosa verso l'alto, oltre la tua vista. Una luce misteriosa, che arriva da ogni parte, getta strane ombre sulle pareti. A sud c'è un sentiero buio e tortuoso.
+Ai tuoi piedi c'è la tua vecchia amica, la lanterna d'ottone.
+
+>
+Prego?
+
+>take lamp
+Presa.
+
+>turn on lamp
+La lanterna d'ottone ora è accesa.
+
+>s
+Incrocio
+Sei all'incrocio fra un passaggio nord-sud e uno est-ovest. A nord distingui i piedi di una scala. Le vie a est e a sud sono piuttosto anguste, ma un sentiero più largo porta a ovest.
+Davanti a te c'è una grande roccia. Conficcata nella roccia c'è una spada elfica.
+
+>s
+Cunicolo sinistro
+Sei in un cunicolo buio e piuttosto sinistro, da cui partono passaggi verso nord, est, sud e sud-ovest.
+
+>s
+Stanza nebbiosa
+Sei in un passaggio umido, pieno di una nebbia leggera. Un passaggio spettrale porta a nord e un sentiero più largo va verso sud. A ovest il sentiero lascia la roccia ed entra in una terra sinistra e piena d'ombre.
+
+>s
+Riva del lago
+Sei in un'ampia caverna, sulla riva nord di un laghetto. Dei gradini di pietra levigata scendono a sud-est, e una parete di roccia a picco impedisce di girare intorno al lago verso sud-ovest. Dall'alto arriva una luce fioca.
+
+>drop lamp
+Lasciata.
+
+>enter lake
+Sei quasi paralizzato dall'acqua gelida mentre nuoti verso il centro del lago.
+
+Nel lago
+Galleggi sulla superficie del lago. L'acqua è gelida ed è molto dubbio che tu possa resistere a lungo. Nuotando verso nord torni al punto di partenza. A est la situazione è brutta: il lago diventa palude. Sulle rive ovest e sud, invece, si può camminare.
+Un roc gigantesco, che era nascosto tra le rocce, punta dritto verso di te con le fauci spalancate!
+
+>w
+Riva ovest
+Sei sulla riva ovest del lago. Qui il terreno è piuttosto duro, ma vicino all'acqua riescono a crescere delle canne malaticce. L'unico sentiero entra nella roccia a sud.
+
+>s
+Vista Panoramica
+Sei in una piccola camera scavata nella roccia, con l'unica uscita a nord. A una parete è fissato un tavolo con la scritta "Vista Panoramica", la cui superficie uniforme è inclinata verso di te. Si direbbe che il tavolo servisse a indicare i punti interessanti del panorama, come quelli che si trovano in molti parchi. D'altra parte, il posto è tutt'altro che spazioso e nemmeno con la più fervida fantasia lo si potrebbe definire panoramico. Un indicatore sopra il tavolo segna "III".
+A una parete è fissata una torcia accesa, che riempie la stanza di una luce tremolante.
+
+>
+Prego?
+
+>take torch
+Presa.
+
+>wait
+Il tempo passa...
+L'indicatore sopra il tavolo lampeggia per un attimo, poi passa a "IV".
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+L'indicatore sopra il tavolo lampeggia per un attimo, poi passa a "I".
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+L'indicatore sopra il tavolo lampeggia per un attimo, poi passa a "II".
+
+>touch table
+Tocchi il tavolo e all'istante vieni trasportato in un altro posto!
+
+Stanza 8
+Questa è una piccola camera scavata nella roccia, alla fine di un breve cunicolo. Su una parete è rozzamente scalpellato il numero "8". L'unica uscita visibile, a est, sembra una macchia sfocata, e nella roccia risuona un ronzio fortissimo.
+In un angolo c'è una bomboletta spray. A grandi lettere c'è scritto «Repellente Magico per Grue Frobozz».
+
+>take repellent
+Preso.
+
+>wait
+Il tempo passa...
+All'improvviso ti ritrovi di nuovo nella stanza del tavolo panoramico!
+
+>wait
+Il tempo passa...
+L'indicatore sopra il tavolo lampeggia per un attimo, poi passa a "III".
+
+>touch table
+Tocchi il tavolo e all'istante vieni trasportato in un altro posto!
+
+Passaggio umido
+Questo posto è particolarmente umido, perfino per un sotterraneo. A ovest vedi l'incrocio, mentre a est e a nord-est ci sono due passaggi simili. Da sud un largo canale di pietra scende ripido nella stanza. È coperto di muschi e licheni scivolosi. Il canale attraversa la stanza, ma l'apertura da cui un tempo proseguiva verso nord ora è bloccata dalle macerie.
+
+>drop torch
+Lasciata.
+
+>wait
+Il tempo passa...
+All'improvviso ti ritrovi di nuovo nella stanza del tavolo panoramico!
+
+>n
+Riva ovest
+
+>enter lake
+Lo shock dell'acqua gelida ti ha fatto cadere nel lago tutto quello che avevi!
+
+Nel lago
+
+>d
+Sott'acqua
+Sei sotto la superficie del lago. A quanto pare il lago è piuttosto basso, e il fondo è appena un metro più giù. Vista la temperatura gelida dell'acqua, è meglio non pensare a un lungo soggiorno. Il fondo del lago è sabbioso, e ci vivono alcune piante e alghe resistenti.
+C'è un Repellente Magico per Grue Frobozz qui.
+Con la coda dell'occhio vedi comparire nella sabbia un piccolo oggetto luccicante. Un attimo dopo non c'è più!
+
+>take repellent
+Preso.
+Per un istante intravedi qualcosa che luccica nella sabbia.
+
+>take amulet
+Raggiungi l'oggetto luccicante. È un semplice amuleto d'oro!
+L'acqua gelida comincia a farsi sentire. Non potrai resistere ancora a lungo.
+Resti senz'aria e torni in superficie.
+Nel lago
+
+>s
+Riva sud
+Sei sulla riva sud del lago. A ovest le rocce impediscono di passare, e a est la palude sempre più fitta rende quasi impossibile proseguire. A sud, dove la spiaggia incontra le rocce, distingui un passaggio buio che sale ripido nella roccia.
+
+>
+Prego?
+
+>spray repellent on me
+Lo spray puzza di un misto di calzini vecchi e gomma bruciata. Se fossi un grue, starei di sicuro alla larga!
+
+>s
+Ti ritrovi in un luogo buio.
+È buio pesto.
+
+>s
+Tutto intorno a te, nel buio, si sentono sinistri gorgoglii!
+Ti ritrovi in un luogo buio.
+È buio pesto.
+Il terreno continua a salire, allontanandosi dal lago. A est riesci appena a scorgere una luce fioca.
+
+>e
+Stanza della chiave
+Sei fra la roccia e il buio: come dire, fra l'incudine e il martello. Dall'alto una luce fioca illumina la stanza e rivela un solo sentiero buio, che scende a ovest.
+Da un lato della stanza c'è un grande tombino.
+La luce dall'alto sembra concentrarsi al centro della stanza, dove nella polvere c'è una sola chiave.
+
+>take key
+Presa.
+Ora quell'odore orribile è molto meno pungente.
+
+>move cover
+Il tombino si sposta un po' di lato, rivelando un piccolo buco che scende nel buio.
+
+>d
+Acquedotto
+Sei in un largo canale di pietra, che faceva parte della rete idrica del Grande Impero Sotterraneo. L'acqua veniva da una cascata a sud, ormai prosciugata da tempo, e scorreva lungo l'acquedotto verso nord. Questa zona è illuminata dall'alto, anche se non si capisce da dove venga la luce.
+
+>n
+Arcata alta
+Ora sei su una delle arcate più alte dell'acquedotto, decine e decine di metri sopra un baratro roccioso. Da qui si capisce quanto fosse colossale l'opera. Sostegni di pietra si alzano dal fondo roccioso e formano arcate massicce, che attraversano la regione da nord a sud. Qui il canale che portava l'acqua è largo e profondo. A ovest, molto più in basso, distingui un balcone che deve avere un'ampia vista sull'acquedotto.
+
+>n
+Scivolo d'acqua
+Sei vicino all'estremità nord di questo tratto dell'acquedotto. A sud, un po' in salita, il grosso dell'acquedotto si staglia minaccioso, torreggiando sopra una gola. A nord il canale precipita ripidissimo ed entra in un buco nella roccia. Con quei muschi e licheni umidi, sarebbe di sicuro un viaggio di sola andata.
+
+>n
+Passaggio umido
+C'è una torcia qui (accesa).
+
+>take torch
+Presa.
+
+>w
+Incrocio
+Davanti a te c'è una grande roccia. Conficcata nella roccia c'è una spada elfica.
+
+>w
+Landa desolata
+Sei a ovest dell'incrocio, dove il passaggio nella roccia si allarga in una grande zona pianeggiante. Qui la terra è brulla, ma a ovest si vede della vegetazione. A sud c'è un possente muro di pietra, antico e cadente. A sud-ovest il muro si è sgretolato abbastanza da formare un'apertura, da cui filtra una nebbia sottile. A nord-ovest un sentiero scende bruscamente su un terreno roccioso.
+
+>w
+Scogliera
+Questo è un posto straordinario per un sotterraneo. A una sessantina di metri sopra di te c'è una voragine nella superficie della terra, da cui entra a fiotti la luce del sole! Alcuni germogli del mondo di sopra, nutriti dal sole e da qualche pioggia, sono diventati alberi giganteschi, e hanno fatto di questo posto una vera oasi nel deserto dell'Impero Sotterraneo. A ovest c'è un precipizio a picco, che scende per una quindicina di metri fino a rocce aguzze. La via a sud è sbarrata da un minaccioso muro di pietra, che si sgretola per l'età. A sud-ovest nel muro c'è un'apertura frastagliata, da cui filtra una nebbia sottile. A est la terra sembra brulla e senza vita.
+A uno dei grandi alberi è legata una corda, che penzola oltre l'orlo della scogliera e arriva fino alla sporgenza sottostante.
+Sembra che qualcuno sia stato qui di recente: sotto uno degli altri alberi c'è del pane fresco.
+Con la coda dell'occhio cogli un movimento fra gli alberi.
+
+>
+Prego?
+
+>take bread
+Preso.
+
+>d
+Sporgenza della scogliera
+Questa è una sporgenza cosparsa di rocce, vicino alla base di un'alta scogliera. Il fondo è ancora quattro o cinque metri più giù. Hai poche speranze di arrampicarti sulla parete, ma da qui potresti riuscire a calarti (anche se è dubbio che tu possa tornare).
+Dalla cima della scogliera penzola una lunga corda, a portata di mano.
+In mezzo ai massi c'è un grande forziere, chiuso a chiave.
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+Sull'orlo della scogliera, sopra di te, compare un uomo. Guarda giù e parla. "Ehi, laggiù! Mi sa che hai un problema. Forse posso aiutarti." Ridacchia in modo inquietante. "Se tu legassi quel forziere al capo della corda, magari potrei tirarlo su per te. Poi sarò più che felice di aiutarti a salire!" Ride di nuovo.
+
+>tie chest to rope
+Ora il forziere è legato alla corda.
+L'uomo sopra di te sembra contento. "Ecco un vero amico! Grazie infinite, davvero!" Tira la corda, e il forziere sale fino in cima alla scogliera e scompare alla vista. Con una breve risata, scompare anche lui. "Torno fra poco!" sono le sue ultime parole.
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+Una voce familiare ti chiama dall'alto. "Sei ancora lì?" tuona con una risata volgare. "Be', allora aggrappati alla corda e vediamo che si può fare." La corda cade a portata di mano.
+
+>take rope
+Ti aggrappi saldamente alla corda.
+L'uomo comincia a tirare la corda, e in pochi istanti arrivi in cima alla scogliera. L'uomo toglie dal forziere gli ultimi oggetti preziosi e si prepara ad andarsene. "Sei stato di parola! Ecco, prendi questo, per quello che vale! Io non credo che ne avrò bisogno!" Ti porge un semplice bastone di legno preso dal fondo del forziere e si mette a esaminare i suoi tesori.
+Il forziere, aperto e vuoto, è ai tuoi piedi.
+
+>e
+Landa desolata
+
+>e
+Incrocio
+Davanti a te c'è una grande roccia. Conficcata nella roccia c'è una spada elfica.
+
+>
+Prego?
+
+>drop staff
+Lasciato.
+
+>drop bread
+Lasciato.
+
+>drop key
+Lasciata.
+
+>drop repellent
+Lasciato.
+
+>s
+Cunicolo sinistro
+
+>sw
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Senti dei passi leggeri qui vicino.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Senti dei passi leggeri qui vicino.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Senti dei passi leggeri qui vicino.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Senti dei passi leggeri qui vicino.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Dalle ombre appare davanti a te una figura con mantello e cappuccio, che sbarra l'uscita verso nord-ovest e impugna una spada che brilla intensamente.
+Dal nulla, la spada dell'incrocio ti compare in mano, brillando all'impazzata!
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Una persona con mantello e cappuccio, armata di una spada non diversa dalla tua, sbarra la strada verso nord-ovest.
+La figura incappucciata ha una grande forza, forse pari alla tua.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Una persona con mantello e cappuccio, armata di una spada non diversa dalla tua, sbarra la strada verso nord-ovest.
+La figura incappucciata ha una grande forza, forse pari alla tua.
+
+>look
+Terra delle Ombre
+Sei all'estremità est di un paesaggio buio e monotono di basse colline. A est e a sud-est dei sentieri rientrano nella roccia.
+Una persona con mantello e cappuccio, armata di una spada non diversa dalla tua, sbarra la strada verso nord-ovest.
+La figura incappucciata ha una grande forza, forse pari alla tua.
+
+>attack figure with sword
+Un colpo veloce coglie di sorpresa la figura incappucciata! Il sangue le cola lungo il braccio!
+La figura ha una ferita leggera, che non ha intaccato la sua forza, all'apparenza grande.
+La figura incappucciata ti coglie di sorpresa e ti ferisce!
+
+>attack figure with sword
+Un affondo preciso, e la figura incappucciata è gravemente ferita!
+La figura è ferita, e le forze sembrano venirle meno.
+La figura incappucciata tenta un affondo, ma è troppo indebolita per colpirti.
+
+>attack figure with sword
+La figura incappucciata è colpita da un rapido fendente!
+La figura sembra gravemente ferita e indifesa.
+La figura incappucciata tenta un affondo, ma è troppo indebolita per colpirti.
+
+>take hood
+Togli lentamente il cappuccio alla tua avversaria, gravemente ferita, e indietreggi inorridito: il volto che vedi è il tuo, stanco e ferito. Sulle labbra affiora un debole sorriso, poi il volto comincia a cambiare, molto lentamente, in quello di una persona vecchia e raggrinzita. L'immagine svanisce, e con lei il corpo della tua avversaria. A terra resta il mantello.
+
+>take cloak
+Ora indossi il mantello.
+
+>
+Prego?
+
+>e
+Cunicolo sinistro
+
+>e
+Strettoia
+Questo è un passaggio molto basso e stretto che va da est a ovest.
+
+>e
+Grotta di cristallo
+Questa è una sala di una bellezza mozzafiato. Possenti stalagmiti formano rocce incrostate di cristalli. Muschi fosforescenti, nutriti da un rivolo d'acqua che cade dall'alto, fanno brillare e scintillare i cristalli di tutti i colori dell'arcobaleno. A ovest c'è un'apertura, e verso sud parte un passaggio scavato dall'uomo.
+
+>s
+Sala reale
+Questa è l'estremità nord di una grande sala dal soffitto a volta. Un lungo corridoio piastrellato porta a nord attraverso un alto arco. Non è chiaro a cosa servisse la sala, ma sulla parete è scolpita una grande riproduzione del Sigillo Reale di Lord Stoltonio Testapiatta.
+
+>s
+Grande porta
+Sei nella metà sud di una sala monumentale. A est c'è un'enorme porta di ferro, che sembra bloccata dalla ruggine.
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+Dalle viscere della terra viene una scossa tremenda. L'intero sotterraneo trema con violenza e dall'alto ti piovono intorno dei detriti.
+A est, accanto alla grande porta di ferro, si apre una fenditura che rivela uno spazio aperto!
+
+>e
+Ingresso del museo
+Questo è l'ingresso del Museo Reale, il più bello e il più grandioso del Grande Impero Sotterraneo. A sud, giù per qualche gradino, c'è l'ingresso del Puzzle Reale e a est, oltre una porta di pietra, la Collezione Reale di Gioielli. A nord una porta di legno aperta conduce al Museo della Tecnologia. A ovest c'è una grande porta di ferro, bloccata dalla ruggine. Alla sua sinistra, però, una fenditura nella roccia permette di uscire dal museo.
+
+>s
+Ingresso del Puzzle Reale
+Questa è una piccola stanza quadrata, al centro della quale c'è un buco rotondo attraverso cui si intravede il pavimento, circa tre metri più in basso. La zona sotto il buco è buia, ma sembra completamente circondata dalla roccia. In ogni caso, non pare probabile che da lì si possa risalire. Le uscite sono a ovest e, su per qualche gradino, a nord.
+Per terra c'è un foglietto con qualcosa scritto sopra.
+
+>d
+Stanza nel puzzle
+Sei in una piccola stanza quadrata, delimitata a nord e a ovest da pareti di marmo e a est e a sud da pareti di arenaria.
+
+>
+Prego?
+
+>push south wall
+La parete scivola in avanti e tu la segui....
+L'architettura di questa zona si fa complessa, perciò d'ora in poi le descrizioni saranno schemi delle immediate vicinanze, in una griglia 3x3. Qui le pareti sono di roccia, ma di due tipi diversi: arenaria e marmo. Si useranno questi simboli:
+
+ .. = la tua posizione (centro della griglia)
+ MM = parete di marmo
+ AA = parete di arenaria
+ ?? = ignoto (nascosto dalle pareti)
+
+Stanza nel puzzle
+      +MM    AA+
+Ovest +MM ..   +  Est
+      +?? AA   +
+
+>n
+Stanza nel puzzle
+      +?? MM ??+
+Ovest +MM .. AA+  Est
+      +MM      +
+Nel soffitto sopra di te c'è una grande apertura circolare.
+
+>push east wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +MM MM ??+
+Ovest +   .. AA+  Est
+      +      MM+
+
+>s
+Stanza nel puzzle
+      +      AA+
+Ovest +   .. MM+  Est
+      +AA      +
+
+>se
+Stanza nel puzzle
+      +   MM   +
+Ovest +   ..   +  Est
+      +      AA+
+
+>ne
+Stanza nel puzzle
+      +AA    AA+
+Ovest +MM .. AA+  Est
+      +      MM+
+Qui c'è una scala a pioli, fissata saldamente alla parete est.
+
+>n
+Stanza nel puzzle
+      +?? MM ??+
+Ovest +AA .. AA+  Est
+      +MM    AA+
+
+>push east wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +MM MM ??+
+Ovest +   .. AA+  Est
+      +   AA ??+
+
+>sw
+Stanza nel puzzle
+      +AA      +
+Ovest +MM .. AA+  Est
+      +      MM+
+Qui c'è una scala a pioli, fissata saldamente alla parete est.
+
+>s
+Stanza nel puzzle
+      +MM    AA+
+Ovest +   .. MM+  Est
+      +   AA ??+
+
+>push south wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +      MM+
+Ovest +   .. AA+  Est
+      +AA AA ??+
+Qui il centro del pavimento è visibilmente incavato.
+Nella nicchia è riposto un libro vecchio e polveroso.
+
+>take book
+Preso.
+
+>push south wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +      AA+
+Ovest +AA ..   +  Est
+      +?? AA   +
+
+>e
+Stanza nel puzzle
+      +   AA   +
+Ovest +   ..   +  Est
+      +AA    MM+
+
+>ne
+Stanza nel puzzle
+      +MM    MM+
+Ovest +AA .. MM+  Est
+      +      MM+
+
+>n
+Stanza nel puzzle
+      +AA    MM+
+Ovest +MM .. MM+  Est
+      +AA    MM+
+
+>n
+Stanza nel puzzle
+      +?? AA ??+
+Ovest +AA .. MM+  Est
+      +MM    MM+
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +      AA+
+Ovest +AA ..   +  Est
+      +?? MM   +
+
+>nw
+Stanza nel puzzle
+      +?? MM MM+
+Ovest +AA ..   +  Est
+      +?? AA   +
+
+>push south wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +AA      +
+Ovest +MM ..   +  Est
+      +?? AA MM+
+
+>push south wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +MM      +
+Ovest +   .. MM+  Est
+      +   AA ??+
+
+>push south wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +      MM+
+Ovest +   .. AA+  Est
+      +AA AA ??+
+Qui il centro del pavimento è visibilmente incavato.
+
+>push east wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +   MM ??+
+Ovest +   .. AA+  Est
+      +AA      +
+
+>s
+Stanza nel puzzle
+      +      AA+
+Ovest +AA ..   +  Est
+      +AA    MM+
+
+>s
+Stanza nel puzzle
+      +AA      +
+Ovest +AA .. MM+  Est
+      +?? MM ??+
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Da dietro la parete che stavi spingendo senti un leggero "crac".
+Stanza nel puzzle
+      +?? AA   +
+Ovest +AA ..   +  Est
+      +?? MM MM+
+
+>push north wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +?? AA   +
+Ovest +AA ..   +  Est
+      +AA      +
+
+>ne
+Stanza nel puzzle
+      +?? MM ??+
+Ovest +AA .. AA+  Est
+      +        +
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +      MM+
+Ovest +AA ..   +  Est
+      +AA      +
+Qui il centro del pavimento è visibilmente incavato.
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +        +
+Ovest +AA ..   +  Est
+      +?? AA   +
+
+>se
+Stanza nel puzzle
+      +        +
+Ovest +AA ..   +  Est
+      +AA      +
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +AA      +
+Ovest +AA ..   +  Est
+      +?? AA   +
+
+>push west wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +?? AA   +
+Ovest +AA ..   +  Est
+      +?? MM AA+
+
+>push north wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +?? AA   +
+Ovest +AA ..   +  Est
+      +AA      +
+Qui c'è una scala a pioli, fissata saldamente alla parete ovest.
+
+>push north wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +?? AA MM+
+Ovest +AA ..   +  Est
+      +AA      +
+
+>push north wall
+La parete scivola in avanti e tu la segui fino a questa posizione:
+Stanza nel puzzle
+      +   AA ??+
+Ovest +   .. MM+  Est
+      +AA      +
+
+>nw
+Stanza nel puzzle
+      +?? MM ??+
+Ovest +MM .. AA+  Est
+      +MM      +
+Nel soffitto sopra di te c'è una grande apertura circolare.
+Qui c'è una scala a pioli, fissata saldamente alla parete est.
+
+>u
+Con l'aiuto della scala esci dal puzzle.
+Ingresso del Puzzle Reale
+Per terra c'è un foglietto con qualcosa scritto sopra.
+
+>n
+Ingresso del museo
+
+>drop all
+Il libro antichissimo: Lasciato.
+Il mantello: Lasciato.
+Il cappuccio: Lasciato.
+La spada elfica: Lasciata.
+La torcia: Lasciata.
+L'amuleto d'oro: Lasciato.
+
+>n
+Museo della Tecnologia
+Questa è una grande sala che ospitava le collezioni tecnologiche del Grande Impero Sotterraneo. A sud una porta è aperta.
+Proprio davanti a te c'è una grande macchina dorata, con un sedile e un quadro di comando di fronte. Sul quadro ci sono un solo pulsante e una manopola collegata a un display a tre cifre, che segna 948. La macchina è sorprendentemente lucida e mostra pochi segni del tempo.
+Da un lato della stanza c'è una strana macchina grigia, che ricorda un po' un'asciugatrice. Dall'altro lato c'è una macchina nera dall'aria potente, un groviglio fitto di fili, tubi e motori.
+Vicino alla porta è appesa una targa. La scritta però è sbiadita e non si riesce a leggere. Le due macchine sembrano in cattivo stato, con parecchie chiazze di ruggine.
+
+>
+Prego?
+
+>push gold machine south
+Ingresso del museo
+C'è un amuleto d'oro qui.
+C'è una torcia qui (accesa).
+C'è una spada elfica qui.
+C'è un cappuccio qui.
+C'è un mantello qui.
+Qui c'è un vecchio libro.
+Con un certo sforzo, spingi la macchina nella stanza insieme a te.
+
+>open stone door
+Ora la porta è aperta.
+
+>push gold machine east
+Sala dei gioielli
+Sei in una sala dal soffitto alto, al centro della quale c'è un'alta gabbia rotonda d'acciaio, ben chiusa a chiave. Al centro della gabbia, su un piedistallo, sono posati i Gioielli della Corona del Grande Impero Sotterraneo: uno scettro, un pugnale ingioiellato e un anello d'oro. Sulla gabbia c'è una piccola targa di bronzo, ormai annerita.
+Con un certo sforzo, spingi la macchina nella stanza insieme a te.
+
+>sit in gold machine
+Ora sei nella macchina d'oro.
+
+>turn dial to 776
+La manopola è impostata su 776.
+
+>push button
+Per un attimo ti senti disorientato. Quando ti torna la vista, quello che ti circonda sembra cambiato. Da fuori della porta senti le voci delle guardie che parlano.
+Ti accorgi che tutto quello che c'era nella macchina è sparito!
+Ti accorgi che la macchina d'oro è scomparsa!
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+
+>wait
+Il tempo passa...
+Da fuori della porta senti le guardie che si allontanano a passo di marcia, e le voci che svaniscono. Dopo qualche istante, uno schianto fragoroso segnala la chiusura di quella che dev'essere una porta enorme. Poi, silenzio.
+
+>take ring
+Ora indossi l'anello d'oro.
+
+>open stone door
+Ora la porta è aperta.
+
+>w
+Ingresso del museo
+Questo sembra un ingresso non ancora finito del Museo Reale. Ci sono porte a est e a nord, e a sud una scala che non porta da nessuna parte. A ovest una pesante porta di ferro è chiusa a chiave.
+
+>open wooden door
+La porta di legno si apre.
+
+>n
+Museo della Tecnologia
+Sei in una grande stanza non ancora finita, probabilmente destinata a far parte del Museo Reale.
+Da un lato della stanza c'è una strana macchina grigia, che ricorda un po' un'asciugatrice. Dall'altro lato c'è una macchina nera dall'aria potente, un groviglio fitto di fili, tubi e motori.
+Vicino alla porta è appesa una targa. La macchina grigia, a quanto pare, è un Pressurizzatore Magico Frobozz, usato nelle miniere di carbone dell'Impero. La macchina nera è un Girastanze Magico Frobozz. La macchina d'oro è chiamata Temporizzatore. Sono tutti modelli non funzionanti donati dal presidente della Frobozzco, John D. Testapiatta.
+Proprio davanti a te c'è una grande macchina dorata, con un sedile e un quadro di comando di fronte. Sul quadro ci sono un solo pulsante e una manopola collegata a un display a tre cifre, che segna 776. La macchina è sorprendentemente lucida e mostra pochi segni del tempo.
+
+>put ring under seat
+L'anello è nascosto sotto il sedile.
+
+>sit in gold machine
+Ora sei nella macchina d'oro.
+
+>turn dial to 948
+La manopola è impostata su 948.
+
+>push button
+Per un attimo ti senti disorientato. Quando ti torna la vista, quello che ti circonda sembra un po' diverso.
+
+>look under seat
+Trovi l'anello sotto il sedile e te lo metti al dito.
+
+>stand
+Sei di nuovo con i piedi per terra.
+
+>open wooden door
+La porta di legno si apre.
+
+>s
+Ingresso del museo
+C'è un amuleto d'oro qui.
+C'è una torcia qui (accesa).
+C'è una spada elfica qui.
+C'è un cappuccio qui.
+C'è un mantello qui.
+Qui c'è un vecchio libro.
+
+>take all
+L'amuleto d'oro: Ora indossi l'amuleto d'oro.
+La torcia: Presa.
+La spada elfica: Presa.
+Il cappuccio: Ora indossi il cappuccio.
+Il mantello: Ora indossi il mantello.
+Il libro antichissimo: Preso.
+
+>w
+Grande porta
+
+>n
+Sala reale
+
+>n
+Grotta di cristallo
+
+>w
+Strettoia
+
+>w
+Cunicolo sinistro
+
+>n
+Incrocio
+C'è un Repellente Magico per Grue Frobozz qui.
+C'è una strana chiave qui.
+Per terra c'è un pezzo di pane.
+C'è un bastone di legno qui.
+Davanti a te c'è una grande roccia.
+
+>
+Prego?
+
+>take staff
+Preso.
+
+>take key
+Presa.
+
+>take bread
+Preso.
+
+>e
+Passaggio umido
+
+>ne
+Stanza delle incisioni
+Sei in una stanza da cui partono passaggi verso sud-ovest e sud-est. La parete nord è riccamente scolpita e coperta di strane rune e di scritte in una lingua sconosciuta.
+
+>se
+Vicolo cieco
+Sei arrivato in fondo a due passaggi adiacenti, che vanno a ovest e a nord-ovest.
+
+>nw
+Stanza delle incisioni
+
+>se
+Vicolo cieco
+
+>nw
+Stanza delle incisioni
+
+>se
+Vicolo cieco
+
+>nw
+Stanza delle incisioni
+Rannicchiato nell'angolo dorme un vecchio tutto raggrinzito. Russa forte e sembra molto debole e fragile.
+La tua spada ha cominciato a brillare intensamente.
+
+>wake man
+Il vecchio si ridesta. Ti scruta con occhi che sembrano molto più giovani e forti del suo corpo fragile, e resta in attesa, come se dovesse succedere qualcosa.
+
+>give bread to man
+Alza lo sguardo e prende il pan di via. Lo mangia lentamente e, quando ha finito, si ferma un momento. Poi comincia a parlare: "Forse quello che cerchi è di là!" Indica la parete scolpita a nord, dove ora noti la sagoma appena visibile di una porta segreta. Quando ti volti, il vecchio non c'è più!
+La tua spada non brilla più.
+
+>open secret door
+La massiccia porta di pietra si apre senza rumore. Oltre la porta segreta, scale buie e minacciose scendono verso un passaggio illuminato dalla luce tremolante delle torce.
+
+>n
+Stanza del pulsante
+Sei all'estremità sud di un lungo corridoio. A sud, delle scale salgono nel buio. A nord il corridoio è illuminato da torce fissate in alto sulle pareti, fuori portata. Su una parete c'è un pulsante rosso.
+
+>n
+Stanza del raggio
+Sei a metà di un lungo corridoio nord-sud dalle pareti di pietra levigata. All'estremità nord uno stretto raggio di luce rossa attraversa la stanza, a pochi centimetri dal pavimento.
+Il corridoio prosegue verso nord e verso sud.
+
+>
+Prego?
+
+>put sword in beam
+Ora il raggio è interrotto da una spada elfica, a terra.
+
+>s
+Stanza del pulsante
+
+>push red button
+Clic. Clac!
+
+>n
+Stanza del raggio
+C'è una spada elfica qui.
+
+>n
+Corridoio
+Questa è una parte del lungo corridoio. Le pareti est e ovest sono di pietra squadrata. Al centro del corridoio c'è un basso canale di pietra. Al centro della stanza il canale si allarga in un grande foro, intorno al quale è incisa una rosa dei venti.
+Il corridoio prosegue verso sud.
+Un grande specchio occupa il lato nord del corridoio.
+Lo specchio è montato su un pannello che è stato aperto verso l'esterno.
+
+>n
+Dentro lo specchio
+Sei dentro una scatola rettangolare di legno dalla struttura piuttosto complicata. I quattro lati e il tetto sono chiusi, il pavimento è aperto.
+
+Guardando il lato opposto all'entrata, a sinistra e a destra hai due pareti corte di legno intagliato e lucidato: il pannello di sinistra è di mogano, quello di destra di pino. La parete che hai di fronte è rossa nella metà sinistra e nera nella destra. Dal lato dell'entrata, la parete è bianca di fronte alla parte rossa e gialla di fronte a quella nera. Le pareti dipinte sono lunghe almeno il doppio di quelle non dipinte. Il soffitto è dipinto di azzurro.
+
+Nel pavimento c'è un canale di pietra largo una quindicina di centimetri e profondo una trentina, orientato in direzione nord-sud. Esattamente al centro della stanza il canale si allarga in una cavità circolare di una sessantina di centimetri. Nella pietra, tutt'intorno, è incisa una rosa dei venti.
+
+Da una parete corta all'altra, all'altezza della vita, corre una barra di legno, intagliata e forata con cura. La barra ha due fori: il primo al centro (e quindi al centro della stanza), il secondo all'estremità sinistra della stanza (guardando il lato opposto all'entrata). In ogni foro passa un palo di legno.
+
+Il palo all'estremità sinistra della barra è corto: sporge di una trentina di centimetri sopra la barra e finisce con un'impugnatura. Il palo è stato calato in un buco scavato nel pavimento di pietra.
+
+Il palo lungo al centro della barra scende dal soffitto, passa per la barra e arriva alla zona circolare del canale di pietra. L'estremità inferiore ha una barra a T lunga un po' meno di sessanta centimetri, su cui è incisa una freccia. La freccia e la barra a T puntano a ovest.
+
+>raise short pole
+Ora il palo è un po' sollevato dal pavimento.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica nord-ovest.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica nord.
+Lo specchio si richiude silenziosamente.
+
+>lower short pole
+Il palo viene calato nel canale.
+
+>push mahogany panel
+La struttura scivola verso nord e si ferma sopra un'altra rosa dei venti.
+
+>push mahogany panel
+La struttura scivola verso nord e si ferma sopra un'altra rosa dei venti.
+
+>push mahogany panel
+La struttura scivola verso nord e si ferma sopra un'altra rosa dei venti.
+
+>raise short pole
+Ora il palo è un po' sollevato dal pavimento.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica nord-est.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica est.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica sud-est.
+
+>push red panel
+La struttura ruota in senso orario.
+Ora la freccia sulla rosa dei venti indica sud.
+
+>open pine panel
+La parete di pino si spalanca.
+
+>n
+Mentre esci, la porta si richiude.
+Ingresso del Sotterraneo
+Sei in un corridoio nord-sud che finisce, a nord, davanti a una grande porta di legno.
+Il lato sud della stanza è diviso da una parete di legno, che lascia due piccoli corridoi a sud-est e a sud-ovest.
+La porta di legno ha uno spioncino con le sbarre più o meno all'altezza della testa. La porta è chiusa.
+
+>
+Prego?
+
+>knock on door
+I colpi rimbombano nel corridoio. Per un po' sembra che non risponderà nessuno. Poi senti qualcuno che toglie il chiavistello allo spioncino. Attraverso le sbarre della grande porta compare il volto rugoso di un vecchio. Il vecchio si apre in un largo sorriso e spalanca la porta massiccia senza un rumore. Ti fa un cenno, e ti senti attirare verso di lui.
+"Io sono il Signore del Sotterraneo!" tuona. "Ti ho osservato attentamente durante il tuo viaggio nel Grande Impero Sotterraneo. Sì!" dice, come ricordando un tempo quasi dimenticato, "ci siamo già incontrati, anche se forse non ho lo stesso aspetto di allora." Guardi da vicino quel viso segnato da rughe profonde e ci vedi i volti del vecchio accanto alla porta segreta, del tuo "amico" sulla scogliera e della figura incappucciata. "Hai mostrato gentilezza verso il vecchio e compassione verso l'incappucciato. Hai dato prova di pazienza nel puzzle e di fiducia alla scogliera. Hai dimostrato forza, ingegno e valore. Ma un'ultima prova ti attende. Ora comandami come vuoi, e porta a termine la tua impresa!"
+
+Corridoio stretto
+Sei in uno stretto corridoio nord-sud. All'estremità sud c'è una porta e a quella nord un corridoio est-ovest. La porta è chiusa.
+Il Signore del Sotterraneo è qui, silenzioso, appoggiato al suo bastone.
+
+>n
+Corridoio sud
+Sei in un corridoio est-ovest che piega a nord alle estremità est e ovest. Le pareti sono del marmo più pregiato. Al centro del corridoio, un altro passaggio porta a sud.
+Il Signore del Sotterraneo ti segue.
+
+>e
+Corridoio est
+Questo è un corridoio dalle pareti di marmo lucido. Si allarga leggermente dove piega a ovest, alle estremità nord e sud.
+Il Signore del Sotterraneo ti segue.
+
+>n
+Corridoio nord
+Questo è un ampio corridoio est-ovest che al centro si apre a nord su un parapetto. Guardando verso il parapetto vedi fiamme e fumo. Il corridoio piega a sud a entrambe le estremità, e al centro della parete sud c'è una pesante porta di legno con una finestrella a sbarre. La porta è chiusa.
+Il Signore del Sotterraneo ti segue.
+
+>n
+Parapetto
+Sei dietro un muretto di pietra che orla un parapetto affacciato su una voragine infuocata. È difficile vedere attraverso il fumo e le fiamme che la riempiono, ma sembra senza fondo. La voragine è circolare, ha un diametro di una sessantina di metri ed è di pietra grezza. Le fiamme sprigionano un gran calore, e stare qui è piuttosto spiacevole.
+C'è un oggetto che somiglia a una meridiana, con una freccia che gira intorno a un grosso pulsante. Sul quadrante ci sono i numeri da 1 a 8. La freccia indica il numero 1.
+A sud, al di là di uno stretto corridoio, c'è una cella.
+Il Signore del Sotterraneo ti segue.
+
+>turn dial to 4
+Ora la freccia indica il numero 4.
+
+>push button
+Il pulsante si abbassa con un lieve scatto e torna su.
+
+>s
+Corridoio nord
+Il Signore del Sotterraneo ti segue.
+
+>open cell door
+La porta della cella si apre.
+
+>s
+Cella
+Sei in una cella senza nulla di particolare. Fuori dalla porta vedi un corridoio est-ovest, e più in là il parapetto e una grande voragine infuocata.
+Dietro di te, a sud, c'è una porta di bronzo, che è chiusa.
+Ti accorgi che il Signore del Sotterraneo non ti segue.
+
+>tell dungeon master "go to parapet"
+"Molto bene!"
+
+>tell dungeon master "turn dial to 1"
+"Se così desideri" risponde.
+
+>tell dungeon master "push button"
+"Se così desideri" risponde.
+Cella
+Sei in una cella spoglia. La porta di legno è ben chiusa, e dalla finestrella si vedono solo fiamme e fumo. Sulla parete sud c'è una porta di bronzo, che sembra chiusa.
+Ti accorgi che ora la porta della cella è chiusa.
+
+>unlock bronze door with key
+La chiave sembra adattarsi alla forma della serratura. Basta un piccolo giro della mano, e il massiccio chiavistello cede.
+
+>open bronze door
+Dall'altra parte della porta di bronzo c'è uno stretto passaggio, che si apre su un locale più grande.
+
+>s
+Tesoreria di Zork
+Questa è una grande stanza, arredata con uno sfarzo che rivela un gusto squisito. A giudicare da quello che contiene, è il deposito supremo delle ricchezze del Grande Impero Sotterraneo.
+
+Ci sono forzieri di gioielli preziosi, montagne di zorkmid, dipinti rari, statue antiche e curiosità affascinanti.
+
+Su una parete c'è una mappa commentata dell'Impero, che mostra dove si trovano i vari tesori e molte vedute panoramiche di prim'ordine.
+
+Su una scrivania in fondo alla stanza ci sono i certificati azionari che danno il controllo della FrobozzCo International, il conglomerato multinazionale a cui fanno capo la Compagnia Frobozz Barche Magiche e così via.
+
+Mentre esamini le tue nuove ricchezze, il Signore del Sotterraneo si materializza accanto a te e dice: "Ora che hai risolto tutti i misteri del Sotterraneo, è tempo che tu prenda il posto che ti sei meritato nell'ordine delle cose. A lungo ho atteso qualcuno capace di liberarmi dal mio fardello!" Ti tocca leggermente la testa con il bastone, mormorando qualche incantesimo ben scelto, e senti che stai cambiando: diventi più vecchio e più curvo. Per un attimo ci sono due maghi identici in mezzo al tesoro, poi il tuo doppio si dissolve in una nebbia e scompare, con un ghigno sardonico sul volto.
+
+Per un attimo provi sollievo, sicuro di aver finalmente portato a termine la tua impresa in ZORK. Cominci a sentire ai tuoi ordini un potere e un sapere immensi, e brami un'occasione per usarli.
+
+Il tuo potenziale è 7 su un massimo di 7, in 247 mosse.
+
+Vuoi ricominciare dall'inizio, caricare una partita salvata o finire qui?
+(Scrivi RICOMINCIA, CARICA o FINE):
+>quit

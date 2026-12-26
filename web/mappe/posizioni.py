@@ -6,6 +6,9 @@ Scrive il JSON letto da lanterna.js: il numero della variabile HERE e, se i
 file ci sono, la posizione di ogni luogo, i suggerimenti e le illustrazioni,
 con i luoghi indicati per numero di oggetto. Se il gioco ha la variabile LIT
 (il luogo è illuminato), scrive anche il suo numero: al buio niente illustrazione.
+Nel file delle posizioni «@ retino Nome della zona: LUOGO LUOGO...» raggruppa dei
+luoghi in una zona della mappa (retini: punti, onde, diagonali, mattoni, griglia, radi);
+«! LUOGO LUOGO...» sono i luoghi in cui «clicca e vai» non entra mai da solo.
 """
 import json
 import re
@@ -28,15 +31,40 @@ for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines()
 dati = {"here": here}
 if "LIT" in globali:
     dati["lit"] = globali.index("LIT")
+# Per gli oggetti sulla mappa: il giocatore e gli attributi che servono.
+SERVONO = ("TAKEBIT", "INVISIBLE", "NDESCBIT", "OPENBIT", "TRANSBIT", "ACTORBIT")
+if "ADVENTURER" in numeri and all(a in attributi for a in SERVONO):
+    dati["io"] = numeri["ADVENTURER"]
+    dati["attr"] = {a: attributi[a] for a in SERVONO}
+RETINI = ("punti", "onde", "diagonali", "mattoni", "griglia", "radi")
 if txt.exists():
-    stanze = {}
+    stanze, zone, evita = {}, [], []
     for riga in txt.read_text(encoding="utf-8").splitlines():
+        if riga.startswith("@"):
+            testa, _, luoghi = riga[1:].partition(":")
+            retino, _, nome = testa.strip().partition(" ")
+            sconosciuti = [l for l in luoghi.split() if l not in numeri]
+            if retino not in RETINI or not nome or sconosciuti:
+                sys.exit(f"{txt}: zona non valida: {riga} {sconosciuti}")
+            zone.append({"nome": nome.strip(), "retino": retino, "luoghi": [numeri[l] for l in luoghi.split()]})
+            continue
+        if riga.startswith("!"):
+            luoghi = riga[1:].split("#")[0].split()
+            sconosciuti = [l for l in luoghi if l not in numeri]
+            if not luoghi or sconosciuti:
+                sys.exit(f"{txt}: riga non valida: {riga} {sconosciuti}")
+            evita += [numeri[l] for l in luoghi]
+            continue
         p = riga.split("#")[0].split()
         if len(p) >= 3:
             if p[0] not in numeri:
                 sys.exit(f"{txt}: luogo sconosciuto {p[0]}")
             stanze[numeri[p[0]]] = [int(p[1]), int(p[2])]
     dati["stanze"] = stanze
+    if zone:
+        dati["zone"] = zone
+    if evita:
+        dati["evita"] = evita
 
 # Suggerimenti: «@ LUOGHI», «? domanda», «- indizio» (vedi web/aiuti/).
 aiuti = Path(sys.argv[4]) if len(sys.argv) > 4 else None
@@ -75,6 +103,7 @@ if cartella and cartella.is_dir():
     # Al posto della variabile può esserci «OGGETTO:ATTRIBUTO» (RIDDLE-DOOR:OPENBIT),
     # o «!OGGETTO:ATTRIBUTO», vero quando l'oggetto non ce l'ha (!CANDY:INVISIBLE),
     # o «VARIABILE=numero», vero quando la variabile ha quel valore (WIZQLAST=3).
+    # o «VARIABILE=OGGETTO», vero quando la variabile punta a quell'oggetto (MLOC=MRB).
     # Un luogo può avere più righe: vale la prima vera.
     varianti, nomi_varianti = {}, set()
     elenco_varianti = cartella / "varianti.txt"
@@ -87,14 +116,14 @@ if cartella and cartella.is_dir():
             var, uguale, valore = p[1].partition("=") if len(p) == 3 else ("", "", "")
             nega = bool(attr) and ogg.startswith("!")
             ogg = ogg[1:] if nega else ogg
-            nota = (var in globali and valore.isdecimal() if uguale
+            nota = (var in globali and (valore.isdecimal() or valore in numeri) if uguale
                     else ogg in numeri and attr in attributi if attr else ogg in globali)
             if p[0].upper() not in numeri or not nota:
                 sys.exit(f"{elenco_varianti}:{n}: riga non valida")
             if not (cartella / f"{p[2]}-colore.webp").exists():
                 sys.exit(f"{elenco_varianti}:{n}: manca l'immagine {p[2]}")
             varianti.setdefault(numeri[p[0].upper()], []).append(
-                [globali.index(var), prefisso + p[2], -1, int(valore)] if uguale
+                [globali.index(var), prefisso + p[2], -1, int(valore) if valore.isdecimal() else numeri[valore]] if uguale
                 else [numeri[ogg], prefisso + p[2], attributi[attr], *([1] if nega else [])] if attr
                 else [globali.index(ogg), prefisso + p[2]])
             nomi_varianti.add(p[2])

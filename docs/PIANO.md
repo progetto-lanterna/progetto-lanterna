@@ -44,11 +44,42 @@
 6. App desktop (Tauri).
 7. Zork II e Zork III.
 8. Altri giochi con licenza libera (vedi `docs/CANDIDATI.md`):
-   - Colossal Cave Adventure (BSD, Open Adventure): secondo titolo;
+   - Colossal Cave Adventure (BSD, Open Adventure): secondo titolo, vedi sotto;
+   - Avventura nel Castello: solo se gli autori danno il permesso (vedi `docs/CANDIDATI.md`);
    - Mystery House (Sierra, pubblico dominio): prima avventura grafica, da reimplementare;
    - Beyond the Titanic e Supernova (Apogee, GPL);
    - Dungeon, lo Zork mainframe del 1977 (pubblico dominio / MIT).
 9. 2027: un'avventura originale del Progetto Lanterna, ad ambientazione spaziale.
+
+## Prossimo gioco: Colossal Cave Adventure (dopo l'uscita di Zork III)
+
+Fonte: Open Adventure (https://gitlab.com/esr/open-adventure), la versione 2.5 del 1995 (430 punti),
+BSD a 2 clausole, licenza letta nel file `COPYING` il 26/12/2026. Alla pubblicazione vanno tenuti la nota
+di copyright e il testo della licenza.
+
+Misure: 185 luoghi (36 nei labirinti), 70 oggetti di cui 20 tesori, 57 azioni, 10 indizi già
+nel gioco. I testi e la mappa sono in un solo file di dati (`adventure.yaml`, 4240 righe), la logica in circa
+4700 righe di C. C'è una cartella `tests` con le partite di prova.
+
+Proposta tecnica: riscriverlo in ZIL per il nostro motore, non portare il C nel browser. Così restano
+validi parser italiano, mappa, suggerimenti, salvataggi, illustrazioni e temi. Da confermare con la prova al punto 2.
+
+1. Sorgente in `giochi/colossal/`, con la licenza; versione C compilata in locale come riferimento.
+2. Prova: uno script genera luoghi e oggetti in ZIL da `adventure.yaml`; ci si muove nei primi luoghi.
+3. Logica in inglese: nani, pirata, lampada, tesori, chiusura della caverna, punteggio.
+4. Confronto con l'originale: le stesse partite devono dare le stesse risposte e lo stesso punteggio.
+5. Traduzione, glossario, soluzione completa in italiano.
+6. Mappa, suggerimenti, illustrazioni, pagina nel sito.
+
+Stile deciso (26/12/2026): **«Terminale»**, un monitor a fosfori del 1976-77 a tutto schermo. Fosforo verde o
+ambra, alone e righe del tubo, testo che compare come su una linea lenta (un tasto salta l'effetto; niente
+effetto con `prefers-reduced-motion`). Mappa e suggerimenti chiusi finché non si chiedono. Niente
+illustrazioni, al massimo disegni di caratteri. Alone e righe si potranno offrire anche nei temi Fosforo e
+Ambra degli Zork. L'idea viene da Avventura nel Castello JS: si fa tutto da zero, senza prenderne
+codice, testi o disegni.
+
+Da decidere: titolo italiano (il nome «Avventura nella Caverna» somiglia ad Avventura nel Castello),
+quanto conservare del parser originale a due parole.
 
 ## Decisioni prese
 
@@ -76,3 +107,16 @@
 
 - Nome dell'org GitHub.
 - Identità dei commit (consigliata l'email noreply di GitHub).
+
+## Salvataggi per nome (idea, dopo Zork III)
+
+Oggi un salvataggio è una copia della memoria e vale solo per la versione che l'ha fatto; le versioni vecchie si
+conservano (`web/versioni/`). Il passo dopo è un salvataggio che dice le cose per nome: dove sta ogni oggetto, i suoi
+attributi e proprietà, le variabili, gli eventi a tempo. Il gioco nuovo parte da capo e riceve quello stato.
+
+- I nomi li dà già ZILF: oggetti, variabili e attributi (`.nomi`); le tabelle e le routine con `zapf -L`.
+- Oggetti, attributi e variabili numeriche (99 su 161 in Zork I) sono la parte facile. Vanno tradotti i valori che
+  sono indirizzi: tabelle, testi e le routine degli eventi a tempo (`C-TABLE`: lampada, candele, ladro).
+- Prova: rigiocare le soluzioni, convertire a ogni mossa e controllare che il seguito sia identico.
+- Se una conversione non riesce, si riprende con la versione vecchia, come oggi.
+- Il file resta Quetzal, con un blocco in più come la mappa (`LMAP`).

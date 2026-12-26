@@ -58,7 +58,16 @@
 | Volcano Gnome / Gnome of Zurich | Gnomo del Vulcano / Gnomo di Zurigo | "lo Gnomo" |
 | crystal sphere (palantir) | palantir (m.) | Zork II: il nome si tiene (rimanda al Signore degli Anelli); "il palantir rosso" |
 | Frobozz Magic Grue Repellent | Repellente Magico per Grue Frobozz | |
-| Dungeon Master | Signore del Sotterraneo | provvisorio |
+| Dungeon Master | Signore del Sotterraneo | |
+| Land of Shadow / hooded figure | Terra delle Ombre / figura incappucciata | Zork III; la figura è femminile anche nei messaggi ("la tua avversaria") |
+| Royal Puzzle | Puzzle Reale | nella piantina `AA` = arenaria (SS), `MM` = marmo |
+| Guardians of Zork | Guardiani di Zork | |
+| Scenic Vista | Vista Panoramica | |
+| waybread | pan di via | come nel Signore degli Anelli |
+| GUE (date) | GIS | Grande Impero Sotterraneo: "777 GIS" |
+| Your potential is X of a possible 7 | Il tuo potenziale è X su un massimo di 7 | punteggio di Zork III |
+| Room Spinner / Pressurizer / Temporizer | Girastanze / Pressurizzatore / Temporizzatore Magico Frobozz | le tre macchine del museo |
+| Frobozz Magic Boat Company | Compagnia Frobozz Barche Magiche | |
 | It is pitch black. | È buio pesto. | |
 | Time passes... | Il tempo passa... | |
 | You can't go that way. | Di lì non si passa. | |
@@ -240,6 +249,68 @@ Terra dei Morti Viventi, Tumulo di pietra. Comando per la Stanza del frastuono: 
 | Room of Blue Mist | Stanza della nebbia blu |
 | Room of White Mist | Stanza della nebbia bianca |
 | Room of Black Mist | Stanza della nebbia nera |
+
+## Stanze di Zork III
+
+| Inglese | Italiano |
+|---------|----------|
+| Royal Puzzle Entrance | Ingresso del Puzzle Reale |
+| Side Room | Stanza laterale |
+| Room in a Puzzle | Stanza nel puzzle |
+| Hallway | Corridoio |
+| Narrow Room | Stanza stretta |
+| Inside Mirror | Dentro lo specchio |
+| Button Room | Stanza del pulsante |
+| Beam Room | Stanza del raggio |
+| Engravings Room | Stanza delle incisioni |
+| Dead End | Vicolo cieco |
+| Damp Passage | Passaggio umido |
+| East Corridor | Corridoio est |
+| West Corridor | Corridoio ovest |
+| South Corridor | Corridoio sud |
+| Narrow Corridor | Corridoio stretto |
+| Dungeon Entrance | Ingresso del Sotterraneo |
+| North Corridor | Corridoio nord |
+| Parapet | Parapetto |
+| Prison Cell | Cella |
+| Treasury of Zork | Tesoreria di Zork |
+| Tight Squeeze | Strettoia |
+| Crystal Grotto | Grotta di cristallo |
+| Royal Hall | Sala reale |
+| Great Door | Grande porta |
+| Museum Entrance | Ingresso del museo |
+| Jewel Room | Sala dei gioielli |
+| Technology Museum | Museo della Tecnologia |
+| Creepy Crawl | Cunicolo sinistro |
+| Land of Shadow | Terra delle Ombre |
+| Flathead Ocean | Oceano Testapiatta |
+| Endless Stair | Scala Infinita |
+| Junction | Incrocio |
+| Barren Area | Landa desolata |
+| Hairpin Loop | Tornante |
+| Cliff Base | Base della scogliera |
+| Cliff | Scogliera |
+| Cliff Ledge | Sporgenza della scogliera |
+| Foggy Room | Stanza nebbiosa |
+| Lake Shore | Riva del lago |
+| Aqueduct View | Vista sull'acquedotto |
+| On the Lake | Nel lago |
+| Underwater | Sott'acqua |
+| Western Shore | Riva ovest |
+| Scenic Vista | Vista Panoramica |
+| Ladder Top | Cima della scala |
+| Ladder Bottom | Fondo della scala |
+| Timber Room | Stanza delle travi |
+| Drafty Room | Stanza degli spifferi |
+| Machine Room | Sala macchine |
+| Room 8 | Stanza 8 |
+| Sacrificial Altar | Altare sacrificale |
+| Southern Shore | Riva sud |
+| Dark Place | Luogo buio |
+| Key Room | Stanza della chiave |
+| Aqueduct | Acquedotto |
+| High Arch | Arcata alta |
+| Water Slide | Scivolo d'acqua |
 
 ## Incantesimi dello Stregone (Zork II)
 
@@ -580,3 +651,127 @@ i messaggi intorno sono ancora in inglese fino alla traduzione dei testi.
 | sphere | palantir | sfera, palantir | rosso, rossa, blu, bianco, bianca, cristallo |
 | footpad | brigante | brigante |  |
 | compass | bussola | bussola |  |
+
+## Oggetti di Zork III: parole per il parser
+
+In `3dungeon.zil`, come per Zork I e II. Le parole uguali all'inglese nelle prime 9
+lettere (repellente, robot) non sono ripetute.
+
+| Oggetto (DESC originale) | DESC italiana | Nomi | Aggettivi |
+|--------------------------|---------------|------|-----------|
+| rubble | macerie | macerie, rocce, roccia, massi, masso |  |
+| dust and debris | detriti polverosi | polvere, detriti |  |
+| chasm | baratro | baratro, gola, burrone | roccioso, profondo |
+| tunnel | tunnel | galleria, cunicolo, passaggio | buio, buia, fumoso, fumosa |
+| eastern wall | parete est | muro, parete | est, orientale |
+| southern wall | parete sud | muro, parete |  |
+| western wall | parete ovest | muro, parete | ovest, occidentale |
+| northern wall | parete nord | muro, parete |  |
+| water | acqua | acqua |  |
+| quantity of water | acqua | acqua, liquido |  |
+| broken lantern | lanterna rotta | lampada, lanterna | rotta, ottone |
+| lamp | lanterna d'ottone | lanterna, lampada, luce | ottone |
+| sword | spada elfica | spada, lama | elfica, vecchia, antica |
+| warning note | foglietto d'avviso | foglietto, foglio, biglietto, avviso, testo | piccolo, avviso |
+| small slot | piccola fessura | fessura, feritoia | piccola |
+| steel door | porta d'acciaio | porta | acciaio, metallo |
+| very ancient book | libro antichissimo | libro, volume, testo | vecchio, antico, strano, antichissimo |
+| southern wall | parete sud | muro, parete | sud, meridionale |
+| northern wall | parete nord | muro, parete | nord, settentrionale |
+| ladder | scala a pioli | scala |  |
+| direction | direzione | direzione |  |
+| Guardians of Zork | Guardiani di Zork | statua, guardiano, guardiani, guardie |  |
+| compass rose | rosa dei venti | rosa | venti, bussola |
+| dungeon master | Signore del Sotterraneo | signore, maestro, uomo, sotterraneo | sotterraneo |
+| mirror | specchio | specchio, struttura |  |
+| panel | pannello | pannello |  |
+| stone channel | canale di pietra | canale, buco, foro | pietra |
+| wooden wall | parete di legno | parete, muro | legno |
+| runes | rune |  | scolpite, scolpita |
+| T-bar | barra a T | barra |  |
+| black panel | pannello nero | pannello, parete | nero, nera |
+| bronze door | porta di bronzo | porta | bronzo |
+| cell door | porta della cella | porta | legno, cella |
+| compass arrow | freccia della bussola | freccia | bussola |
+| large button | grosso pulsante | pulsante, bottone, tasto | grosso, grande |
+| cell door | porta della cella | porta | chiusa, legno, cella |
+| long pole | palo lungo | palo, asta | lungo, lunga, centrale |
+| mahogany panel | pannello di mogano | pannello, parete | mogano |
+| flaming pit | voragine infuocata | voragine, fossa, abisso | infuocata, fuoco |
+| parapet | parapetto | parapetto |  |
+| pine panel | pannello di pino | pannello, parete | pino |
+| red beam of light | raggio di luce rossa | raggio, luce, fascio | rosso, rossa, luce |
+| red button | pulsante rosso | pulsante, bottone, tasto | rosso |
+| red panel | pannello rosso | pannello, parete | rosso, rossa |
+| short pole | palo corto | palo, asta, impugnatura | corto, corta, piccolo |
+| sundial | meridiana | meridiana, quadrante, indicatore, freccia, manopola |  |
+| yellow panel | pannello giallo | pannello, parete | giallo, gialla |
+| white panel | pannello bianco | pannello, parete | bianco, bianca |
+| wooden bar | barra di legno | barra | legno |
+| panel | spioncino | spioncino, sportello, pannello |  |
+| wooden door | porta di legno | porta | legno |
+| secret door | porta segreta | porta | segreta, pietra |
+| old man | vecchio | vecchio, uomo, anziano | vecchio, anziano |
+| hole | buco | buco, foro | rotondo |
+| voices | voci |  | armate, armati |
+| rock structure | formazione rocciosa |  |  |
+| Royal Seal of Dimwit Flathead | Sigillo Reale di Stoltonio Testapiatta |  | grande, reale |
+| cleft | fenditura | fenditura, spaccatura, crepa |  |
+| gold machine | macchina d'oro | macchina, temporizzatore | tempo, oro, dorata |
+| grey machine | macchina grigia | macchina, asciugatrice | grigia |
+| black machine | macchina nera | macchina, tubi, fili, motori | nera |
+| button | pulsante | pulsante, bottone, tasto |  |
+| seat | sedile | cavità, spazio | piccola, piccolo, cavo |
+| seat | sedile | sedile, sedia, poltrona |  |
+| dial | manopola | manopola, quadrante |  |
+| iron door | porta di ferro | porta | ferro |
+| stone door | porta di pietra | porta | pietra, est |
+| wooden door | porta di legno | porta | legno, nord |
+| sceptre | scettro | scettro, gioielli | corona, reale |
+| jewelled knife | pugnale ingioiellato | pugnale, coltello, gioielli | ingioiellato, corona |
+| golden ring | anello d'oro | anello, gioielli | oro, corona |
+| pedestal | piedistallo | piedistallo |  |
+| steel cage | gabbia d'acciaio | gabbia | acciaio |
+| plaque | targa | targa, testo, scritta |  |
+| bronze plaque | targa di bronzo | targa, testo, scritta | bronzo |
+| robot | robot | dispositivo |  |
+| hooded figure | figura incappucciata | figura, ombra, persona, uomo, donna | incappucciata |
+| hood | cappuccio | cappuccio |  |
+| cloak | mantello | mantello |  |
+| reeds | canne | canne, canna | malaticce |
+| viewing table | tavolo panoramico | tavolo, superficie | panoramico |
+| torch | torcia | torcia, fiaccola |  |
+| burned-out torch | torcia spenta | torcia, fiaccola | spenta, bagnata |
+| cliff | scogliera | scogliera, precipizio, rupe |  |
+| stone wall | muro di pietra | muro, parete | pietra, massiccio |
+| lake | lago | lago, acqua, superficie |  |
+| golden amulet | amuleto d'oro | amuleto, oggetto | oro, luccicante |
+| sand | sabbia | sabbia, fondo, fondale |  |
+| lamp | lanterna | lanterna, lampada | ottone |
+| plants and algae | piante e alghe | pianta, piante, alghe, alga |  |
+| shiny object | oggetto luccicante | oggetto, amuleto | luccicante |
+| ledge | sporgenza | sporgenza, cornice | larga |
+| piece of waybread | pezzo di pan di via | pane, pan, pezzo | via, fresco |
+| rope | corda | corda, fune | lunga |
+| rope | corda | corda, fune | penzolante, lunga |
+| tree | albero | albero, alberi | grande |
+| wooden staff | bastone di legno | bastone | legno |
+| broken staff | bastone spezzato | bastone | spezzato, rotto |
+| chest | forziere | forziere, baule, cassa | chiuso, grande |
+| man | uomo | uomo, amico |  |
+| pile of assorted valuables | mucchio di oggetti preziosi | preziosi, tesoro, mucchio, oggetti | preziosi |
+| broken timber | trave spezzata | travi, trave, mucchio, legname | legno, spezzata, spezzate |
+| wooden ladder | scala di legno | scala | legno, traballante, stretta |
+| Frobozz Magic Grue Repellent | Repellente Magico per Grue Frobozz | bomboletta, spray | magico |
+| aqueduct | acquedotto | acquedotto, baratro | pietra |
+| channel | canale | canale | acqua |
+| moss and lichen | muschi e licheni | muschio, muschi, lichene, licheni |  |
+| manhole cover | tombino | tombino, coperchio | grande, tombino |
+| strange key | strana chiave | chiave | strana, arrugginita, lunga, corta, pesante, sottile, appuntita |
+| indicator | indicatore | indicatore, quadrante |  |
+| Viking Ship | nave vichinga | nave, barca | vichinga |
+| vial | fiala | fiala, boccetta, odore, dono |  |
+| heavy but invisible liquid | liquido pesante ma invisibile | liquido, pozione, contenuto, fluido | pesante, dolce, invisibile, profumato |
+| Flathead Ocean | Oceano Testapiatta | oceano, mare, acqua | testapiatta |
+| great rock | grande roccia | roccia, pietra | grande |
+| fish | pesce | pesce |  |

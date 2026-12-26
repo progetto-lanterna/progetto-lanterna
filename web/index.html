@@ -41,8 +41,8 @@
   <a class="marchio" href="./"><img src="grafica/lanterna.svg" alt=""><span role="img" aria-label="Progetto Lanterna"></span></a>
   <nav aria-label="Menu principale">
     <a href="./" aria-current="page">Home</a>
-    <a href="progetto.html">Il progetto</a>
-    <a href="come-si-gioca.html">Come si gioca</a>
+    <a href="progetto.html"><span class="lungo">Il progetto</span><span class="corto">Progetto</span></a>
+    <a href="come-si-gioca.html"><span class="lungo">Come si gioca</span><span class="corto">Guida</span></a>
     <a href="diario.html">Diario</a>
     <a href="domande.html">Domande</a>
   </nav>
@@ -53,7 +53,7 @@
   <h1><span class="scritta" role="img" aria-label="Progetto Lanterna"></span></h1>
   <p class="motto">Le leggendarie avventure testuali degli anni '80,<br>finalmente in italiano.</p>
   <a class="pulsante grande" href="zork1/">Gioca a Zork I</a>
-  <p class="novita">Novità: <a href="zork2.html">Zork II, Lo Stregone di Frobozz &rarr;</a></p>
+  <p class="novita">Novità: <a href="zork3.html">Zork III, Il Signore del Sotterraneo &rarr;</a></p>
   <p class="nota">Nel tuo browser o dove vuoi tu. Gratis.</p>
   <p class="nota" id="app"><a href="come-si-gioca.html#app">Come installarlo come app</a></p>
 </header>
@@ -68,42 +68,36 @@
 
   <div class="schede">
     <article class="scheda">
+      <a class="veduta" href="zork1.html" tabindex="-1"><img src="illustrazioni/west-of-house-colore.webp" alt="Una casa bianca ai margini della foresta" width="320" height="180" loading="lazy"></a>
       <img class="copertina" src="grafica/copertina-zork1.svg" alt="Zork I">
       <h3><a href="zork1.html">Il Grande Impero Sotterraneo</a></h3>
-      <p>Una casa bianca ai margini di una foresta nasconde una delle vie d'accesso
-      a un antico impero sotterraneo. Un Avventuriero senza nome si appresta a
-      esplorarne le profondità in cerca di gloria e ricchezza. Soprattutto ricchezza.</p>
-      <p>Riuscirà il nostro eroe a recuperare i 20 tesori nascosti nelle profondità
-      della terra, superando infidi trabocchetti, spietati avversari e diabolici labirinti?</p>
-      <p class="stato pronto">Disponibile</p>
+      <p>Una casa bianca ai margini di una foresta, un antico impero sotterraneo e
+      20 tesori da riportare alla luce. Un Avventuriero senza nome si prepara a
+      scendere, in cerca di gloria e ricchezza. Soprattutto ricchezza.</p>
       <p class="azioni"><a class="pulsante" href="zork1/">Gioca</a>
       <a href="zork1.html">Scopri di più</a></p>
     </article>
 
     <article class="scheda">
+      <a class="veduta" href="zork2.html" tabindex="-1"><img src="illustrazioni/zork2/wizards-quarters-5-colore.webp" alt="Una stanza fatta di nuvole" width="320" height="180" loading="lazy"></a>
       <img class="copertina" src="grafica/copertina-zork2.svg" alt="Zork II">
       <h3><a href="zork2.html">Lo Stregone di Frobozz</a></h3>
-      <p>Più in basso, dove l'impero sotterraneo si fa ancora più strano, vive lo
-      Stregone di Frobozz. Un tempo era un mago potente; oggi è un vecchietto
-      svanito che si diverte a spuntare dal nulla e a lanciare incantesimi sugli
-      intrusi. Che, purtroppo, funzionano ancora.</p>
-      <p>Riuscirà il nostro eroe a mettere le mani sui tesori dello Stregone senza
-      farsi trasformare in qualcosa di imbarazzante?</p>
-      <p class="stato pronto">Disponibile</p>
+      <p>Più in basso vive lo Stregone di Frobozz. Un tempo era un mago potente; oggi
+      è un vecchietto svanito che lancia incantesimi sugli intrusi. Che,
+      purtroppo, funzionano ancora.</p>
       <p class="azioni"><a class="pulsante" href="zork2/">Gioca</a>
       <a href="zork2.html">Scopri di più</a></p>
     </article>
 
-    <article class="scheda in-arrivo">
+    <article class="scheda">
+      <a class="veduta" href="zork3.html" tabindex="-1"><img src="illustrazioni/zork3/aq-view-colore.webp" alt="Un acquedotto in rovina in una caverna immensa" width="320" height="180" loading="lazy"></a>
       <img class="copertina" src="grafica/copertina-zork3.svg" alt="Zork III">
-      <h3>Il Signore del Sotterraneo</h3>
-      <p>Nel punto più profondo dell'impero, dove anche le leggende si fanno vaghe,
-      l'Avventuriero scopre che qualcuno lo osserva fin dall'inizio. È il Signore
-      del Sotterraneo, e sta cercando un successore.</p>
-      <p>Stavolta niente tesori da accumulare, solo prove da superare. Riuscirà il
-      nostro eroe a dimostrarsi degno, o finirà dimenticato in fondo a un corridoio
-      come tanti prima di lui?</p>
-      <p class="stato">In arrivo</p>
+      <h3><a href="zork3.html">Il Signore del Sotterraneo</a></h3>
+      <p>Qualcuno osserva l'Avventuriero fin dall'inizio: è il Signore del
+      Sotterraneo, e sta cercando un successore. Stavolta niente tesori da
+      accumulare, solo prove da superare.</p>
+      <p class="azioni"><a class="pulsante" href="zork3/">Gioca</a>
+      <a href="zork3.html">Scopri di più</a></p>
     </article>
   </div>
 </section>
@@ -128,7 +122,9 @@
   qualche comodità che nel 1980 non c'era.</p>
   <div class="esempi">
     <div><span class="k">Parla italiano</span><span>articoli, apostrofi e accenti come ti vengono; e se vuoi, anche i comandi in inglese</span></div>
-    <div><span class="k">Mappa automatica</span><span>si disegna da sola mentre esplori</span></div>
+    <div><span class="k">Illustrazioni</span><span>i luoghi in pixel art, accanto al testo o, sul telefono, nel mezzo del racconto</span></div>
+    <div><span class="k">Mappa automatica</span><span>si disegna da sola mentre esplori; clicca un luogo già visto e ci torni</span></div>
+    <div><span class="k">Suggerimenti</span><span>quando ti blocchi, un indizio alla volta, dal più vago alla soluzione</span></div>
     <div><span class="k">Temi d'epoca</span><span>fosforo verde, ambra, carta, o i colori di Amiga, Commodore 64, MS-DOS e ZX Spectrum</span></div>
     <div><span class="k">Salvataggi</span><span>nel browser, oppure in un file da riprendere su un altro computer</span></div>
     <div><span class="k">Ovunque</span><span>su telefono e tablet, anche come app e senza connessione</span></div>
@@ -161,6 +157,7 @@
   Codice con licenza MIT, <a href="progetto.html#licenze">immagini CC BY-NC-ND</a>. © 2026 <a href="https://cristiancastellari.it">Cristian Castellari</a>.
   Traduzione amatoriale non ufficiale, non affiliata con Microsoft, Activision o Infocom.</p>
 </footer>
+<script src="continua.js"></script>
 <script src="condividi.js"></script>
 </body>
 </html>

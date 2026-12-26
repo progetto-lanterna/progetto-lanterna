@@ -3,8 +3,8 @@
 :root {
   --carattere: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Menlo", monospace;
 }
-.tema-fosforo { --sfondo: #0b120b; --testo: #7dff8a; --tenue: #3f8a47; --barra: #163018; --barra-testo: #b8ffc0; }
-.tema-ambra   { --sfondo: #120c04; --testo: #ffb43c; --tenue: #9a6a1e; --barra: #33220a; --barra-testo: #ffd58c; }
+.tema-fosforo { --sfondo: #020b05; --testo: #3dff74; --tenue: #23a04a; --barra: #3dff74; --barra-testo: #020b05; --cmd: #b4ffc6; }
+.tema-ambra   { --sfondo: #0f0702; --testo: #ffae1a; --tenue: #bf7a18; --barra: #ffae1a; --barra-testo: #0f0702; --cmd: #ffd27a; }
 .tema-carta   { --sfondo: #f4efe2; --testo: #2b2620; --tenue: #8a8172; --barra: #2b2620; --barra-testo: #f4efe2; --cmd: #8a3a10; }
 /* Commodore 64: bordo e testo azzurri, schermo blu. */
 .tema-c64     { --bordo: #7869c4; --sfondo: #40318d; --testo: #a59ff0; --tenue: #a59ff0; --barra: #7869c4; --barra-testo: #ffffff; --cmd: #ffffff; }
@@ -26,7 +26,22 @@ body {
   background: var(--bordo, var(--sfondo)); color: var(--testo);
   font-family: var(--carattere); font-size: 17px; line-height: 1.45;
 }
-.tema-fosforo #testo, .tema-ambra #testo { text-shadow: 0 0 4px color-mix(in srgb, var(--testo) 45%, transparent); }
+/* Fosforo e Ambra: due monitor a fosfori, uguali tranne il colore e l'alone, che nel
+   verde è più largo (quei fosfori si spegnevano piano). Righe del tubo e bordi più
+   scuri sono stesi sopra tutta la pagina, senza intercettare i clic. */
+.tema-ambra   { text-shadow: 0 0 2px rgba(255, 150, 0, .55), 0 0 9px rgba(255, 140, 0, .38); }
+.tema-fosforo { text-shadow: 0 0 2px rgba(40, 255, 110, .45), 0 0 13px rgba(30, 255, 100, .42); }
+.tema-ambra #stato   { text-shadow: none; box-shadow: 0 0 10px rgba(255, 150, 0, .35); }
+.tema-fosforo #stato { text-shadow: none; box-shadow: 0 0 14px rgba(40, 255, 110, .35); }
+/* Un solo colore vuol dire anche la lanterna, nel logo e sulla mappa. */
+.tema-ambra   :is(.m-lanterna, .m-lume) { filter: grayscale(1) contrast(1.4) url(#f-ambra); }
+.tema-fosforo :is(.m-lanterna, .m-lume) { filter: grayscale(1) contrast(1.4) url(#f-fosforo); }
+.tema-ambra::after, .tema-fosforo::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .3) 2px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .38) 100%);
+}
 
 #testata {
   display: flex; align-items: center; justify-content: space-between; gap: 1em;
@@ -50,11 +65,15 @@ body {
   mask: url("grafica/scritta.svg") center / contain no-repeat;
 }
 
+/* Testo a larghezza fissa (stile 8), come la piantina del Puzzle Reale di Zork III:
+   i temi hanno già tutti un carattere a larghezza fissa, qui lo si garantisce. */
+.s-fisso { font-family: var(--carattere), monospace; }
+
 /* Titolo del gioco in pixel art, al posto di quello fatto di # (stile 8). */
 .titolo-gioco { display: block; text-align: center; margin: .8em 0 1.6em; }
-.titolo-gioco .t-ombra { display: inline-block; filter: drop-shadow(5px 5px 0 var(--tenue)); }
+.titolo-gioco .t-ombra { display: inline-block; max-width: 100%; box-sizing: border-box; filter: drop-shadow(5px 5px 0 var(--tenue)); }
 .titolo-gioco .t-logo {
-  display: block; width: 370px; max-width: 80vw; aspect-ratio: 74 / 14; background: var(--testo);
+  display: block; width: 370px; max-width: min(80vw, 100%); aspect-ratio: 74 / 14; background: var(--testo);
   -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat;
 }
 .titolo-gioco .t-sotto { display: block; margin-top: .9em; letter-spacing: .08em; }
@@ -86,6 +105,12 @@ body {
 .titolo-gioco[data-gioco="zork2"] .t-v-blocchi { font-size: min(22px, 3.4vw); }
 .titolo-gioco[data-gioco="zork2"] .t-v-dos { font-size: min(9px, 1.7vw); }
 .tema-spectrum .titolo-gioco[data-gioco="zork2"] .t-ombra { padding: 45px 50px; }
+/* ZORK III è largo 94 pixel (47 caratteri a blocchi, 94 in DOS); la fascia
+   Spectrum è di 14 quadretti. */
+.titolo-gioco[data-gioco="zork3"] .t-logo { width: 470px; aspect-ratio: 94 / 14; }
+.titolo-gioco[data-gioco="zork3"] .t-v-blocchi { font-size: min(22px, 3vw); }
+.titolo-gioco[data-gioco="zork3"] .t-v-dos { font-size: min(9px, 1.52vw); }
+.tema-spectrum .titolo-gioco[data-gioco="zork3"] .t-ombra { padding: 45px 45px; }
 .tema-spectrum .titolo-gioco .t-logo { background: #ffffff; }
 /* C64: lì il colore tenue è uguale al testo; l'ombra è il nero della sua palette. */
 .tema-c64 .titolo-gioco .t-ombra { filter: drop-shadow(5px 5px 0 #000000); }
@@ -102,20 +127,19 @@ select option { background: var(--sfondo); color: var(--testo); }
 
 /* Menu della testata (Partita, Tema): pulsante ed elenco a discesa, squadrato come il resto. */
 .menu { position: relative; }
-#menu-partita, #menu-tema {
+:is(#menu-partita, #menu-tema, #menu-grafica) {
   position: absolute; right: 0; top: calc(100% + 4px); z-index: 20;
   display: flex; flex-direction: column; min-width: 12em; padding: .3em 0;
   background: var(--sfondo); border: 1px solid var(--testo);
   box-shadow: 4px 4px 0 var(--tenue);
 }
-#menu-partita[hidden], #menu-tema[hidden] { display: none; }
-#menu-partita button, #menu-tema button {
+:is(#menu-partita, #menu-tema, #menu-grafica)[hidden] { display: none; }
+:is(#menu-partita, #menu-tema, #menu-grafica) button {
   border: none; text-align: left; white-space: pre; padding: .45em 1em;
 }
-#menu-tema button::before { content: "  "; }
-#menu-tema button[aria-checked="true"]::before { content: "> "; }
-#menu-partita button:hover, #menu-partita button:focus-visible,
-#menu-tema button:hover, #menu-tema button:focus-visible {
+:is(#menu-tema, #menu-grafica) button::before { content: "  "; }
+:is(#menu-tema, #menu-grafica) button[aria-checked="true"]::before { content: "> "; }
+:is(#menu-partita, #menu-tema, #menu-grafica) button:is(:hover, :focus-visible) {
   background: var(--barra); color: var(--barra-testo); outline: none;
 }
 /* Le scorciatoie da tastiera accanto alle voci; sul telefono non servono. */
@@ -125,9 +149,8 @@ select option { background: var(--sfondo); color: var(--testo); }
 
 
 #menu-tema hr { border: none; border-top: 1px solid var(--tenue); margin: .3em 0; }
-.tema-amiga #menu-partita, .tema-amiga #menu-tema { background: #ffffff; border-color: #0055aa; box-shadow: 4px 4px 0 #000000; }
-.tema-amiga #menu-partita button:hover, .tema-amiga #menu-partita button:focus-visible,
-.tema-amiga #menu-tema button:hover, .tema-amiga #menu-tema button:focus-visible { background: #0055aa; color: #ffffff; }
+.tema-amiga :is(#menu-partita, #menu-tema, #menu-grafica) { background: #ffffff; border-color: #0055aa; box-shadow: 4px 4px 0 #000000; }
+.tema-amiga :is(#menu-partita, #menu-tema, #menu-grafica) button:is(:hover, :focus-visible) { background: #0055aa; color: #ffffff; }
 
 #stato {
   background: var(--barra); color: var(--barra-testo);
@@ -181,7 +204,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 #riga { display: inline; }
 #comando {
   font: inherit; color: inherit; background: transparent; border: none; outline: none;
-  width: 70%; padding: 0; caret-color: var(--testo);
+  width: 70%; padding: 0; caret-color: transparent;
 }
 #comando:disabled { display: none; }
 /* «Premi un tasto» su telefoni e tablet. */
@@ -213,12 +236,52 @@ select option { background: var(--sfondo); color: var(--testo); }
 #img-luogo {
   display: block; max-width: 100%; height: auto; aspect-ratio: 16 / 9;
   image-rendering: pixelated; image-rendering: crisp-edges;
-  background: var(--barra);
+  background: var(--barra); cursor: zoom-in;
 }
+/* La lente nell'angolo: dice che l'immagine si può ingrandire. */
+#cornice { position: relative; display: block; max-width: 100%; }
+#lente { position: absolute; right: 6px; bottom: 6px; opacity: .55; pointer-events: none; }
+#cornice:hover #lente, #img-luogo:focus-visible + #lente { opacity: 1; }
+#img-luogo:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
 #illustrazione.buio #img-luogo { background: #000000; }
-.tema-fosforo #img-luogo.mono { filter: url(#f-fosforo); }
-.tema-ambra   #img-luogo.mono { filter: url(#f-ambra); }
-.tema-carta   #img-luogo.mono { filter: url(#f-carta); }
+.tema-fosforo :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-fosforo); }
+.tema-ambra   :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-ambra); }
+.tema-carta   :is(#img-luogo, #img-grande, .ill-testo).mono { filter: url(#f-carta); }
+
+/* L'immagine nel testo, solo sul telefono: larga quanto il testo, ma alta al massimo
+   un terzo abbondante della parte visibile, che con la tastiera aperta è poca. */
+.ill-testo {
+  display: block; margin: .4em 0 .6em; height: auto; aspect-ratio: 16 / 9;
+  width: min(100%, var(--alt, 100dvh) * .36 * 16 / 9);
+  image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.senza-grafica .ill-testo { display: none; }
+@media (min-width: 601px) { .corto { display: none; } }
+@media (min-width: 801px) { .ill-testo, .v-stretto { display: none; } }
+
+/* La stessa immagine ingrandita a tutta finestra: fondo nero in tutti i temi. */
+#ingrandita {
+  position: fixed; inset: 0; z-index: 20; cursor: zoom-out; outline: none;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(0, 0, 0, .94); color: #b0b0b0; font-size: 13px;
+}
+#ingrandita[hidden] { display: none; }
+#ingrandita p { margin: 0; height: 20px; line-height: 20px; white-space: nowrap; }
+#ingrandita b { color: #e0e0e0; font-weight: normal; }
+#img-grande { display: block; height: auto; aspect-ratio: 16 / 9; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Disposizione «Grandi, sopra il testo» (menu Grafica): immagine in alto al
+   centro, sotto il testo e, se aperti, la mappa o i suggerimenti accanto. */
+@media (min-width: 801px) {
+  .vista-sopra #centro { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto; }
+  .vista-sopra #colonna { display: contents; }
+  .vista-sopra #illustrazione { grid-area: 1 / 1 / 2 / 3; border-bottom: 1px solid var(--tenue); }
+  .vista-sopra #schermo { grid-area: 2 / 1 / 3 / 2; }
+  .vista-sopra :is(#pannello-mappa, #pannello-aiuti) {
+    grid-area: 2 / 2 / 3 / 3; width: 42vw; border-left: 1px solid var(--tenue);
+  }
+  .vista-sopra body:has(#colonna) #stato { padding: 0 max(1em, calc((100% - 52em) / 2 + 1em)); }
+}
 
 /* Mappa automatica. */
 #pannello-mappa, #pannello-aiuti {
@@ -243,6 +306,41 @@ select option { background: var(--sfondo); color: var(--testo); }
 #mappa .m-stanza text { fill: var(--testo); font-size: 12px; text-anchor: middle; }
 #mappa .m-qui rect { fill: var(--barra); stroke: var(--testo); stroke-width: 2.5; }
 #mappa .m-qui text { fill: var(--barra-testo); font-weight: bold; }
+/* Stile «pietra» (Zork III): lastre in rilievo, corridoi e zone a retino. Solo i
+   colori del tema: le macchine d'epoca non ne avrebbero altri. */
+#mappa.m-pietra { --pietra: var(--tenue); --velo: 45%; }
+.tema-c64 #mappa.m-pietra { --pietra: #7869c4; }
+.tema-amiga #mappa.m-pietra { --velo: 35%; }
+#mappa.m-pietra path, #mappa.m-pietra rect { shape-rendering: crispEdges; }
+#mappa.m-pietra .m-passaggi path { stroke-linecap: butt; }
+#mappa.m-pietra .m-passaggi .m-muro { stroke: var(--pietra); stroke-width: 18; }
+#mappa.m-pietra .m-passaggi .m-pavimento { stroke: var(--sfondo); stroke-width: 14; }
+#mappa.m-pietra .m-passaggi .m-scala { stroke: var(--pietra); stroke-width: 14; stroke-dasharray: 3 4; }
+#mappa.m-pietra .m-stanza rect { stroke: var(--testo); }
+#mappa.m-pietra .m-fronte { fill: var(--pietra); stroke: var(--testo); stroke-width: 1; }
+#mappa.m-pietra .m-fianco { fill: color-mix(in srgb, var(--pietra) 55%, #000000); stroke: var(--testo); stroke-width: 1; }
+#mappa .m-lume { image-rendering: pixelated; }
+#mappa .m-oggetto { fill: var(--cmd, var(--barra-testo)); stroke: var(--sfondo); stroke-width: 2; }
+.tema-carta #mappa .m-oggetto { fill: var(--cmd); }
+#mappa .m-zona { opacity: var(--velo); }
+#mappa .m-retino-p { fill: var(--pietra); }
+#mappa .m-retino-l { fill: none; stroke: var(--pietra); stroke-width: 1; }
+#mappa .m-zona-bordo { fill: none; stroke: var(--pietra); stroke-width: 2; }
+#mappa .m-nome-zona {
+  fill: var(--testo); font-size: 12px; font-weight: bold; pointer-events: none;
+  stroke: var(--sfondo); stroke-width: 7px; paint-order: stroke;
+}
+/* «Clicca e vai»: la strada in evidenza e la riga sotto la mappa. */
+#mappa.m-cliccabile .m-stanza { cursor: pointer; }
+#mappa .m-passaggi path.m-rotta { stroke: var(--testo); stroke-width: 5; }
+#mappa.m-pietra .m-passaggi path.m-rotta { stroke: var(--testo); stroke-width: 14; }
+#mappa .m-passaggi path.m-rotta.m-forse { stroke-dasharray: 10 7; }
+#mappa .m-stanza.m-rotta rect:not(.m-ombra) { stroke: var(--testo); stroke-width: 4; }
+#m-piede {
+  display: flex; justify-content: space-between; align-items: center; gap: .8em;
+  min-height: 2.6em; padding: .3em .8em; font-size: 13px; border-top: 1px solid var(--tenue);
+}
+#m-piede[hidden] { display: none; }
 #mappa .m-vuota { fill: var(--tenue); font-size: 13px; }
 /* Stile «ombra» (Zork II): riquadri squadrati con l'ombra piena, come i menu. */
 /* L'ombra è sempre --tenue (come il box-shadow dei menu): con --testo il riquadro
@@ -263,9 +361,10 @@ select option { background: var(--sfondo); color: var(--testo); }
 #elenco-aiuti .a-altro { margin: .2em 0 .2em 1.6em; font-size: 13px; }
 
 @media (max-width: 800px) {
-  /* Sul telefono niente illustrazioni (per ora): i pannelli coprono lo schermo. */
+  /* Sul telefono le illustrazioni stanno nel testo (.ill-testo, illustraTesto() in
+     lanterna.js) e i pannelli coprono lo schermo. */
   #colonna { display: contents; }
-  #illustrazione, #b-grafica { display: none !important; }
+  #illustrazione, #ingrandita, .v-largo, #menu-grafica [data-vista="sopra"] { display: none !important; }
   #pannello-mappa, #pannello-aiuti {
     position: fixed; inset: 0; bottom: auto; height: var(--alt, 100dvh); width: auto; min-width: 0;
     z-index: 10; border: none;
@@ -281,6 +380,7 @@ select option { background: var(--sfondo); color: var(--testo); }
   #schermo { padding: .7em; }
   #comando { width: 90%; }
   .lungo { display: none; }
+  .tastiera #piede { display: none; }   /* tastiera aperta: ogni riga conta */
   #piede { padding: .3em .7em; font-size: 11px; }
 }
 /* Touch: bersagli più grandi da toccare, e 16px nel campo di testo perché
@@ -313,11 +413,31 @@ select option { background: var(--sfondo); color: var(--testo); }
 @keyframes lampeggia { 50% { opacity: 0; } }
 
 /* Cursori dell'epoca, dove il browser li supporta. */
-.tema-c64 #comando, .tema-spectrum #comando { caret-shape: block; }
-.tema-msdos #comando { caret-shape: underscore; }
+/* Lo disegna lanterna.js (cursore()), sopra la riga di comando: quello del browser non
+   può avere queste forme ovunque. I ritmi sono quelli delle macchine:
+   - C64: blocco pieno, cambia ogni 20 sessantesimi di secondo;
+   - Spectrum: la lettera del modo, «L» o «C» con le maiuscole, in FLASH (16 quadri a 50 Hz);
+   - PC: trattino basso, cambia ogni 16 quadri dello schermo (circa 60 Hz);
+   - Amiga: blocco arancione fisso;
+   - Fosforo e Ambra: blocco, lampeggio lento da terminale;
+   - Carta: una telescrivente non ha cursore; un segno fermo dove batterà la testina. */
+#riga { position: relative; }
+#cursore {
+  position: absolute; width: 1ch; line-height: 1.2; height: 1.2em; overflow: hidden; white-space: pre; text-align: center;
+  pointer-events: none; text-shadow: none; background: var(--testo); color: var(--sfondo);
+  animation: cursore var(--ritmo, 1.06s) steps(1) infinite;
+}
+#cursore[hidden] { display: none; }
+@keyframes cursore { 50% { opacity: 0; } }
+.tema-c64 { --ritmo: .667s; }
+.tema-spectrum { --ritmo: .64s; }
+.tema-msdos { --ritmo: .533s; }
+.tema-amiga #cursore { background: #ff8800; animation: none; }
+:is(.tema-msdos, .tema-carta) #cursore { background: linear-gradient(var(--testo), var(--testo)) 0 92% / 100% 2px no-repeat; color: transparent; }
+.tema-carta #cursore { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marchio::after { animation: none !important; }
+  .marchio::after, #cursore { animation: none !important; }
 }
 #piede a { color: inherit; text-decoration: none; }
 #piede a:hover { color: var(--testo); }

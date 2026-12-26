@@ -48,15 +48,21 @@ jobs:
       - name: Interprete da terminale (per i test)
         run: cd motore && cargo build --release
 
-      - name: Test (soluzioni complete di Zork I e II)
+      - name: Test (soluzioni complete di Zork I, II e III)
         run: |
           sh test/verifica.sh zork1 v5
           sh test/verifica.sh zork1 v3
           sh test/verifica.sh zork2 v5
           sh test/verifica.sh zork2 v3
+          sh test/verifica.sh zork3 v5
+          sh test/verifica.sh zork3 v3
 
       - name: Sito
         run: sh web/costruisci.sh
+
+      # Ogni versione pubblicata va conservata, o i salvataggi si perdono.
+      - name: Versioni dei giochi in archivio
+        run: python3 web/versioni.py controlla
 
       - uses: actions/configure-pages@v6
 

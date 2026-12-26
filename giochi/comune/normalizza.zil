@@ -197,6 +197,14 @@
 		       <PUT .LEX 1 ,W?ESAMINA>		;"cos'è X -> esamina X"
 		       <TOGLI-VOCE .LEX 1>)
 		      (<ZERO? .K>)
+		      ;"Zork III: 'spingi la macchina sud' resta così (sud è la
+			direzione); 'parete sud' e 'porta est' si scambiano"
+		      %<COND (<==? ,ZORK-NUMBER 3>
+			      '(<AND <TIPO? .W ,PS?OBJECT>
+				     <TIPO? .NW ,PS?DIRECTION>
+				     <NOT <EQUAL? .W ,W?WALL ,W?PARETE ,W?MURO>>
+				     <NOT <EQUAL? .W ,W?DOOR ,W?PORTA>>>))
+			     (T #SPLICE ())>
 		      (<AND <TIPO? .W ,PS?OBJECT>
 			    <TIPO? .NW ,PS?ADJECTIVE>
 			    <OR <NOT <TIPO? .NW ,PS?OBJECT>>
@@ -225,7 +233,9 @@
 			    <NOT <EQUAL? .PW ,W?AND ,W?COMMA ,W?IS>>>
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?TO>)
 		      (<AND <EQUAL? .W ,W?SU>
-			    <NOT <ZERO? .NW>>
+			    ;"i numeri non sono nel dizionario: in Zork III 'su 776'"
+			    %<COND (<==? ,ZORK-NUMBER 3> '<L? <+ .K 1> .N>)
+				   (T '<NOT <ZERO? .NW>>)>
 			    <NOT <EQUAL? .NW ,W?AND ,W?COMMA ,W?PERIOD ,W?THEN>>>
 		       <PUT .LEX <+ 1 <* .K 2>> ,W?ON>)
 		      (<AND <DI? .W>

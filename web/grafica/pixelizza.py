@@ -7,8 +7,8 @@ Una sola immagine:
                [--saturazione 1.0] [--contrasto 1.0] [--luminosita 1.0] [--aspetto 16:9] [--ritaglio 0.5[,0.5]] [--scala 1]
 
 Tutta la cartella dei sorgenti di un gioco (le due versioni per il sito, «colore» e «mono»):
-  pixelizza.py --tutto --gioco zork1|zork2 [--solo luogo1,luogo2]
-  (zork1: Amiga 32 colori, zork2: Amiga 64; senza --gioco: EGA, cartelle di Zork I)
+  pixelizza.py --tutto --gioco zork1|zork2|zork3 [--solo luogo1,luogo2]
+  (zork1: Amiga 32 colori, zork2: Amiga 64, zork3: VGA 256; senza --gioco: EGA, cartelle di Zork I)
 
 L'uscita è a palette: WebP senza perdita (.webp) o PNG indicizzato (.png).
 La versione «mono» ha 4 livelli di grigio: il sito la ricolora con i colori del
@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 import numpy as np
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 PALETTE = {
     # Commodore 64 (Pepto)
@@ -40,12 +40,15 @@ PALETTE = {
     # Amiga (16 bit): nessuna palette fissa, ogni immagine sceglie i suoi colori fra
     # i 4096 della macchina (12 bit). 32 = modo normale, 64 = Extra Half-Brite (semplificato).
     "amiga": [], "amiga64": [],
+    # VGA (modo 13h): 256 colori scelti fra 262144 (18 bit, 64 livelli per canale).
+    "vga": [],
 }
-ADATTIVE = {"amiga": 32, "amiga64": 64}
+ADATTIVE = {"amiga": 32, "amiga64": 64, "vga": 256}
+LIVELLI = {"vga": 64}   # livelli per canale; se non c'è, i 16 dell'Amiga
 MONO = ("mono", "ambra", "fosforo", "carta")
 
 # Le due versioni per il sito (vedi docs/GRAFICA.md). La «colore» dipende dal gioco:
-# dal 19/12/2026 Zork I è in stile Amiga a 32 colori, Zork II a 64 (EHB).
+# dal 19/12/2026 Zork I è in stile Amiga a 32 colori, Zork II a 64 (EHB), Zork III in VGA a 256.
 VERSIONI = {
     "colore": dict(palette="ega", saturazione=1.8, contrasto=1.15),
     "mono": dict(palette="mono", contrasto=1.15),
@@ -57,6 +60,9 @@ GIOCHI = {
                   zil="giochi/zork1/1dungeon.zil"),
     "zork2": dict(palette="amiga64", sorgenti="grafica/sorgenti/zork2", uscita="web/illustrazioni/zork2",
                   zil="giochi/zork2/2dungeon.zil"),
+    # I luoghi di Zork III sono divisi fra i due file.
+    "zork3": dict(palette="vga", sorgenti="grafica/sorgenti/zork3", uscita="web/illustrazioni/zork3",
+                  zil="giochi/zork3/3dungeon.zil,giochi/zork3/3actions.zil"),
 }
 
 BAYER8 = np.array([
@@ -83,13 +89,16 @@ def floyd(img, pal, forza):
     buf = img.tolist()
     pl = pal.tolist()
     wr, wg, wb = PESI
+    tanti = len(pl) > 64
     idx = np.zeros((alt, larg), np.uint8)
     for y in range(alt):
         riga, sotto = buf[y], buf[y + 1] if y + 1 < alt else None
         for x in range(larg):
             r, g, b = riga[x]
-            best, bd = 0, 1e18
-            for i, (pr, pg, pb) in enumerate(pl):
+            if tanti:   # con molti colori conviene numpy
+                best = int((((pal - (r, g, b)) ** 2) @ PESI).argmin())
+            best, bd = (best, -1) if tanti else (0, 1e18)
+            for i, (pr, pg, pb) in enumerate(() if tanti else pl):
                 d = wr * (r - pr) ** 2 + wg * (g - pg) ** 2 + wb * (b - pb) ** 2
                 if d < bd:
                     best, bd = i, d
@@ -104,15 +113,16 @@ def floyd(img, pal, forza):
     return idx
 
 
-def palette_adattiva(small, n):
-    """I colori migliori per questa immagine (median cut di Pillow), arrotondati ai
-    4096 colori dell'Amiga: 16 livelli per canale (0, 17, 34 ... 255)."""
+def palette_adattiva(small, n, livelli=16):
+    """I colori migliori per questa immagine (median cut di Pillow), arrotondati a
+    quelli della macchina: 16 livelli per canale (0, 17, 34 ... 255) per l'Amiga, 64 per la VGA."""
     img = Image.fromarray(np.clip(small, 0, 255).astype(np.uint8), "RGB")
+    passo = 255 / (livelli - 1)
 
     def prova(m):
         q = img.quantize(m, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
         pal = np.array(q.getpalette()[:m * 3], float).reshape(-1, 3)
-        return np.unique(np.round(pal / 17) * 17, axis=0)
+        return np.unique(np.round(np.round(pal / passo) * passo), axis=0)
 
     # Arrotondando, i colori vicini (immagini spente: roccia, terra) si fondono e ne
     # restano molti meno di n: si chiedono più colori finché si arriva a n, senza superarli.
@@ -123,6 +133,17 @@ def palette_adattiva(small, n):
         if len(nuova) > n:
             break
         pal = nuova
+    if livelli > 16:
+        # VGA: il median cut trascura i colori rari (un riflesso colorato in fondo a una
+        # grotta diventava grigio). I posti rimasti vuoti vanno ai pixel resi peggio.
+        px = np.unique(np.round(np.round(np.clip(small, 0, 255).reshape(-1, 3) / passo) * passo), axis=0)
+        d = np.full(len(px), np.inf)
+        for c in pal:
+            d = np.minimum(d, ((px - c) ** 2) @ PESI)
+        while len(pal) < n and d.max() > 0:
+            c = px[d.argmax()]
+            pal = np.vstack([pal, c])
+            d = np.minimum(d, ((px - c) ** 2) @ PESI)
     return pal
 
 
@@ -140,13 +161,14 @@ def maschera_lanterna(larghezza, altezza, forza):
 def luoghi_bui(zil):
     """I luoghi senza ONBIT nei sorgenti ZIL (nomi in minuscolo): al buio senza lampada."""
     import re
-    testo = pathlib.Path(zil).read_text(encoding="utf-8")
+    testo = "\n\n".join(pathlib.Path(f).read_text(encoding="utf-8") for f in zil.split(","))
     return {n.lower() for n, corpo in re.findall(r"<ROOM ([A-Z0-9-]+)(.*?)>\s*\n\s*\n", testo, re.S)
             if "ONBIT" not in corpo}
 
 
 def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, saturazione=1.0,
-             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0):
+             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0,
+             dettaglio=0.0):
     """Restituisce un'immagine a palette («P») alla risoluzione reale."""
     img = img.convert("RGB")
     if luminosita != 1.0:
@@ -168,13 +190,17 @@ def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, satur
     if lanterna:
         small = small * maschera_lanterna(larghezza, altezza, lanterna)[..., None]
     if palette in ADATTIVE:
-        pal = palette_adattiva(small, ADATTIVE[palette])
+        pal = palette_adattiva(small, ADATTIVE[palette], LIVELLI.get(palette, 16))
     else:
         pal = colori(palette)
     if palette in MONO:
         # monocromatico: lavora sulla luminosità, stirata su tutta la gamma
         lum = small @ PESI
         lum = (lum - lum.min()) / max(1, lum.max() - lum.min()) * 255
+        if dettaglio:
+            # incisioni e trame fini: rinforza lo scarto di ogni pixel dalla media dei vicini
+            media = np.asarray(Image.fromarray(lum.astype(np.uint8)).filter(ImageFilter.BoxBlur(3)), float)
+            lum = np.clip(lum + dettaglio * (lum - media), 0, 255)
         small = np.repeat(lum[..., None], 3, -1)
         pal_l = pal @ PESI
         pal_cmp = np.repeat(((pal_l - pal_l.min()) / (pal_l.max() - pal_l.min()) * 255)[:, None], 3, -1)
@@ -236,7 +262,7 @@ def tutto(sorgenti, uscita, formato, zil=None, palette="ega", solo=None):
     uscita.mkdir(parents=True, exist_ok=True)
     par = leggi_parametri(sorgenti)
     # I luoghi bui (senza ONBIT) hanno l'effetto lanterna, salvo «lanterna=0» in parametri.txt.
-    bui = luoghi_bui(zil) if zil and pathlib.Path(zil).exists() else set()
+    bui = luoghi_bui(zil) if zil and all(pathlib.Path(f).exists() for f in zil.split(",")) else set()
     file = sorted(p for p in sorgenti.iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
     if solo:
         file = [p for p in file if p.stem in solo]

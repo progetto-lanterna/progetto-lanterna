@@ -41,7 +41,7 @@
       </div>
     </div>
     <div class="menu">
-      <button id="b-tema" type="button" title="Cambia i colori" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema">Tema grafico</button>
+      <button id="b-tema" type="button" title="Cambia i colori" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-tema">Tema<span class="lungo"> grafico</span></button>
       <div id="menu-tema" role="menu" aria-label="Tema grafico" hidden>
       <button type="button" role="menuitemradio" data-tema="tema-fosforo">Fosforo</button>
       <button type="button" role="menuitemradio" data-tema="tema-ambra">Ambra</button>
@@ -53,9 +53,16 @@
       <button type="button" role="menuitemradio" data-tema="tema-spectrum">ZX Spectrum</button>
       </div>
     </div>
-    <button id="b-grafica" type="button" title="Mostra o nascondi le illustrazioni dei luoghi" aria-pressed="false" aria-controls="illustrazione" hidden>Grafica</button>
+    <div class="menu">
+      <button id="b-grafica" type="button" title="Dove mostrare le illustrazioni dei luoghi" aria-haspopup="menu" aria-expanded="false" aria-controls="menu-grafica" hidden>Grafica</button>
+      <div id="menu-grafica" role="menu" aria-label="Illustrazioni" hidden>
+      <button type="button" role="menuitemradio" data-vista="accanto"><span class="v-largo">Accanto al testo</span><span class="v-stretto">Nel testo</span></button>
+      <button type="button" role="menuitemradio" data-vista="sopra">Grandi, sopra il testo</button>
+      <button type="button" role="menuitemradio" data-vista="no">Nascoste</button>
+      </div>
+    </div>
     <button id="b-mappa" type="button" title="Mostra la mappa (si disegna mentre esplori)" aria-expanded="false" aria-controls="pannello-mappa" hidden>Mappa</button>
-    <button id="b-aiuti" type="button" title="Suggerimenti sui luoghi che hai visitato (anche: scrivi SUGGERIMENTO)" aria-expanded="false" aria-controls="pannello-aiuti" hidden>Suggerimenti</button>
+    <button id="b-aiuti" type="button" title="Suggerimenti sui luoghi che hai visitato (anche: scrivi SUGGERIMENTO)" aria-expanded="false" aria-controls="pannello-aiuti" hidden><span class="lungo">Suggerimenti</span><span class="corto">Indizi</span></button>
     <input type="file" id="file-carica" accept=".qzl,.sav,application/octet-stream" hidden>
   </nav>
 </header>
@@ -65,13 +72,19 @@
   <div id="testo"></div>
   <form id="riga" autocomplete="off">
     <input id="comando" type="text" spellcheck="false" autocapitalize="off"
-           autocorrect="off" autocomplete="off" enterkeyhint="send" aria-label="Comando">
+           autocorrect="off" autocomplete="off" enterkeyhint="send" aria-label="Comando"><span id="cursore" aria-hidden="true" hidden></span>
   </form>
   <button id="b-avanti" type="button" hidden>Tocca per continuare</button>
 </main>
 <div id="colonna">
 <figure id="illustrazione" hidden>
-  <img id="img-luogo" alt="" width="320" height="180">
+  <span id="cornice">
+    <img id="img-luogo" alt="" width="320" height="180" role="button" tabindex="0" title="Clicca per ingrandire">
+    <svg id="lente" viewBox="0 0 13 13" width="26" height="26" shape-rendering="crispEdges" aria-hidden="true">
+      <path fill="#000" d="M0 0h13v13H0z"/>
+      <path fill="#fff" d="M4 2h3v1H4zM3 3h1v1H3zM7 3h1v1H7zM2 4h1v3H2zM8 4h1v3H8zM3 7h1v1H3zM7 7h1v1H7zM4 8h3v1H4zM8 8h1v1H8zM9 9h1v1H9zM10 10h1v1h-1zM5 4h1v3H5zM4 5h3v1H4z"/>
+    </svg>
+  </span>
 </figure>
 <aside id="pannello-mappa" hidden>
   <div class="m-testata">
@@ -82,6 +95,11 @@
     </span>
   </div>
   <div id="area-mappa"><svg id="mappa" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div id="m-piede" hidden>
+    <span id="m-info"></span>
+    <button id="b-vai" type="button" hidden>Vai</button>
+    <button id="b-ferma" type="button" hidden>Fermati</button>
+  </div>
 </aside>
 <aside id="pannello-aiuti" hidden>
   <div class="m-testata">
@@ -96,18 +114,23 @@
 </aside>
 </div>
 </div>
+<!-- L'illustrazione ingrandita a tutta finestra (clic sull'immagine). -->
+<div id="ingrandita" role="dialog" aria-modal="true" aria-label="Illustrazione ingrandita" tabindex="-1" hidden>
+  <img id="img-grande" alt="" width="320" height="180">
+  <p><b id="nome-grande"></b> · clic o un tasto per tornare al gioco</p>
+</div>
 <!-- Le illustrazioni «mono» hanno 4 livelli di grigio: questi filtri li
      ricolorano con i colori dei temi monocromatici. -->
 <svg width="0" height="0" style="position: absolute" aria-hidden="true">
   <filter id="f-fosforo" color-interpolation-filters="sRGB"><feComponentTransfer>
-    <feFuncR type="discrete" tableValues="0.043 0.114 0.247 0.490"/>
-    <feFuncG type="discrete" tableValues="0.071 0.353 0.659 1.000"/>
-    <feFuncB type="discrete" tableValues="0.043 0.149 0.298 0.541"/>
+    <feFuncR type="discrete" tableValues="0.008 0.035 0.110 0.239"/>
+    <feFuncG type="discrete" tableValues="0.043 0.310 0.640 1.000"/>
+    <feFuncB type="discrete" tableValues="0.020 0.130 0.290 0.455"/>
   </feComponentTransfer></filter>
   <filter id="f-ambra" color-interpolation-filters="sRGB"><feComponentTransfer>
-    <feFuncR type="discrete" tableValues="0.071 0.420 0.761 1.000"/>
-    <feFuncG type="discrete" tableValues="0.047 0.247 0.455 0.706"/>
-    <feFuncB type="discrete" tableValues="0.016 0.000 0.000 0.235"/>
+    <feFuncR type="discrete" tableValues="0.059 0.420 0.761 1.000"/>
+    <feFuncG type="discrete" tableValues="0.027 0.235 0.445 0.682"/>
+    <feFuncB type="discrete" tableValues="0.008 0.000 0.000 0.102"/>
   </feComponentTransfer></filter>
   <filter id="f-carta" color-interpolation-filters="sRGB"><feComponentTransfer>
     <feFuncR type="discrete" tableValues="0.169 0.431 0.722 0.957"/>

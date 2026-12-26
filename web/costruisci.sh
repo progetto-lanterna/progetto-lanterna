@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
-GIOCHI="zork1 zork2"
+GIOCHI="zork1 zork2 zork3"
 # Su Windows il primo "python" può essere l'alias del Microsoft Store, che non
 # funziona: si prende il primo che parte davvero.
 PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/dev/null && { command -v "$p"; break; }; done)
@@ -52,6 +52,7 @@ for G in $GIOCHI; do
   case $G in
     zork1) SERIE=261225 ;;
     zork2) SERIE=261225 ;;
+    zork3) SERIE=261225 ;;
     *) echo "costruisci.sh: manca il numero di serie di $G"; exit 1 ;;
   esac
   "$PY" -c "import sys; d = bytearray(open(sys.argv[1], 'rb').read()); d[18:24] = sys.argv[3].encode('ascii'); assert len(sys.argv[3]) == 6; open(sys.argv[2], 'wb').write(d)" \
@@ -66,6 +67,8 @@ for G in $GIOCHI; do
   # Le illustrazioni: Zork I in web/illustrazioni, gli altri in una sottocartella.
   ILL=web/illustrazioni; [ "$G" = zork1 ] || ILL="web/illustrazioni/$G"
   "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" "$ILL" > "dist/giochi/$G.json"
+  # Le versioni già pubblicate, per chi ha un salvataggio fatto con quelle.
+  "$PY" web/versioni.py prepara "$G"
 
   # Ogni gioco è un'app installabile a sé, che si apre sul gioco: /zork1/ con la
   # pagina (da gioca.html, con <base> alla radice così i percorsi restano quelli),
@@ -73,6 +76,7 @@ for G in $GIOCHI; do
   case $G in
     zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
     zork2) NOME="Zork II: Lo Stregone di Frobozz"; BREVE="Zork II" ;;
+    zork3) NOME="Zork III: Il Signore del Sotterraneo"; BREVE="Zork III" ;;
     *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
   esac
   # Titolo e descrizione della pagina di gioco: dicono che lì si gioca, per
@@ -101,10 +105,11 @@ done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e
 # una versione che cambia quando cambia qualunque file. Le illustrazioni no:
-# sono tante, il service worker le tiene man mano che si visitano i luoghi.
+# sono tante, il service worker le tiene man mano che si visitano i luoghi. E nemmeno
+# le versioni vecchie dei giochi: servono solo a chi ha un salvataggio di quelle.
 # Un service worker per il sito (/sw.js) e uno per ogni gioco (/zork1/sw.js),
 # con lo stesso elenco (percorsi assoluti) e cache separate.
-FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v '^illustrazioni/' | sort)
+FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v -e '^illustrazioni/' -e '^giochi/versioni/' | sort)
 VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
 ELENCO=$( { echo "$FILE"; for G in $GIOCHI; do echo "$G/"; done; } | sed 's#.*#"/&"#' | paste -sd, -)
 for A in sito $GIOCHI; do

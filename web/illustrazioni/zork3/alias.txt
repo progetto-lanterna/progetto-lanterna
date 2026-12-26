@@ -1,0 +1,24 @@
+# Luoghi che usano l'immagine di un altro (letto da web/mappe/posizioni.py).
+# Formato: <luogo> <luogo-con-immagine>
+shadow-7 shadow-3
+shadow-4 shadow-5
+shadow-6 shadow-5
+mid-museum-entrance museum-entrance
+mid-jewel-room jewel-room
+mid-tech-museum tech-museum
+mid-cp-ante cp-ante
+mid-cp-out cp-out
+# old-jewel-room è anche una variante di jewel-room, e le varianti non contano come immagine del luogo: va detto qui
+old-jewel-room old-jewel-room
+mrb mra
+mrgw mrg
+mrge mrg
+mrbw mraw
+mrcw mraw
+mrdw mraw
+# lato est: la stessa immagine ribaltata
+mrbe mrae
+mrce mrae
+mrde mrae
+prison-cell prison-cell
+ladder-bottom ladder-top

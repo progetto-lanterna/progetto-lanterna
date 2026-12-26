@@ -109,8 +109,14 @@ fn main() {
                 None => break,
             },
             RunState::NeedChar => {
-                let l = read_line(true, &mut scripted).unwrap_or_default();
-                m.provide_char(l.chars().next().unwrap_or('\n'));
+                // Con uno script il «premi un tasto» riceve Invio da solo: le righe
+                // dello script sono solo comandi.
+                let c = if scripted.is_some() {
+                    '\n'
+                } else {
+                    read_line(true, &mut scripted).unwrap_or_default().chars().next().unwrap_or('\n')
+                };
+                m.provide_char(c);
             }
             RunState::NeedSave(bytes) => {
                 let p = save_dir.join(format!("{stem}.qzl"));

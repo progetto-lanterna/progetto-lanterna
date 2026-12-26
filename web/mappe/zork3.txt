@@ -1,0 +1,112 @@
+# Progetto Lanterna: posizioni dei luoghi di Zork III sulla mappa.
+# NOME X Y  (griglia; X cresce verso est, Y verso sud).
+# Tutto a mano, con l'Incrocio al centro. A nord il lungo corridoio con la struttura
+# di specchi (ai lati le stanze strette) e, in cima, il Sotterraneo con le celle; a
+# ovest la Terra delle Ombre, l'oceano e la scogliera; a sud il lago e l'acquedotto;
+# a est il museo. Il museo del passato sta in due blocchi a parte, più a est: ci si
+# arriva solo con la macchina del tempo. La mappa mostra solo i luoghi visitati.
+ZORK2-STAIR 8 13  # Scala Infinita
+JUNCTION 8 14  # Incrocio
+CREEPY-CRAWL 8 15  # Cunicolo sinistro
+FOGGY-ROOM 8 16  # Stanza nebbiosa
+LAKE-SHORE 8 17  # Riva del lago
+AQ-VIEW 9 18  # Vista sull'acquedotto
+CLEARING 7 14  # Landa desolata
+SLOPE 6 13  # Tornante
+CLIFF 6 14  # Scogliera
+CLIFF-LEDGE 5 14  # Sporgenza della scogliera
+CLIFF-BASE 4 15  # Base della scogliera
+FLATHEAD-OCEAN 4 16  # Oceano Testapiatta
+SHADOW-1 7 16  # Terra delle Ombre
+SHADOW-2 6 15  # Terra delle Ombre
+SHADOW-3 6 16  # Terra delle Ombre
+SHADOW-4 6 17  # Terra delle Ombre
+SHADOW-5 6 18  # Terra delle Ombre
+SHADOW-6 5 17  # Terra delle Ombre
+SHADOW-7 5 16  # Terra delle Ombre
+SHADOW-8 5 15  # Terra delle Ombre
+ON-LAKE 8 18  # Nel lago
+IN-LAKE 9 19  # Sott'acqua
+FAR-SHORE 7 18  # Riva ovest
+VIEW-ROOM 7 19  # Vista Panoramica
+ROOM-8 6 19  # Stanza 8
+ZORK-IV 7 20  # Altare sacrificale
+TIMBER-ROOM 5 20  # Stanza delle travi
+LOWER-SHAFT 4 20  # Stanza degli spifferi
+MACHINE-ROOM 4 21  # Sala macchine
+LADDER-BOTTOM 6 20  # Fondo della scala
+LADDER-TOP 5 19  # Cima della scala
+DEAD-END-5 6 21  # Vicolo cieco
+SOUTH-SHORE 8 19  # Riva sud
+DARK-1 8 20  # Luogo buio
+DARK-2 8 21  # Luogo buio
+KEY-ROOM 9 21  # Stanza della chiave
+AQ-1 10 21  # Acquedotto
+AQ-2 10 20  # Arcata alta
+AQ-3 10 19  # Scivolo d'acqua
+DAMP-PASSAGE 9 14  # Passaggio umido
+DEAD-END 11 14  # Vicolo cieco
+MSTAIRS 10 13  # Stanza delle incisioni
+MR-ANTE 10 12  # Stanza del pulsante
+MREYE 10 11  # Stanza del raggio
+MRA 10 10  # Corridoio
+MRAW 9 10  # Stanza stretta
+MRAE 11 10  # Stanza stretta
+MRB 10 9  # Corridoio
+MRBW 9 9  # Stanza stretta
+MRBE 11 9  # Stanza stretta
+MRC 10 8  # Corridoio
+MRCW 9 8  # Stanza stretta
+MRCE 11 8  # Stanza stretta
+MRG 10 7  # Corridoio (i Guardiani)
+MRGW 9 7  # Stanza stretta
+MRGE 11 7  # Stanza stretta
+MRD 10 6  # Corridoio
+MRDW 9 6  # Stanza stretta
+MRDE 11 6  # Stanza stretta
+IN-MIRROR 8 8  # Dentro lo specchio
+FRONT-DOOR 10 5  # Ingresso del Sotterraneo
+BEHIND-DOOR 10 4  # Corridoio stretto
+SOUTH-CORRIDOR 10 3  # Corridoio sud
+EAST-CORRIDOR 11 2  # Corridoio est
+WEST-CORRIDOR 9 2  # Corridoio ovest
+NORTH-CORRIDOR 10 1  # Corridoio nord
+PARAPET 10 0  # Parapetto
+CELL 10 2  # Cella
+PRISON-CELL 12 0  # Cella
+GOOD-CELL 12 1  # Cella
+NIRVANA 12 2  # Tesoreria di Zork
+TIGHT-SQUEEZE 9 15  # Strettoia
+ROCKY-ROOM 10 15  # Grotta di cristallo
+WIDE-HALL 10 16  # Sala reale
+MUSEUM-ANTE 10 17  # Grande porta
+MUSEUM-ENTRANCE 11 17  # Ingresso del museo
+TECH-MUSEUM 11 16  # Museo della Tecnologia
+JEWEL-ROOM 12 17  # Sala dei gioielli
+CP-ANTE 11 18  # Ingresso del Puzzle Reale
+CP-OUT 10 18  # Stanza laterale
+CP 11 19  # Stanza nel puzzle
+MID-MUSEUM-ENTRANCE 15 17  # Ingresso del museo (passato)
+MID-TECH-MUSEUM 15 16  # Museo della Tecnologia (passato)
+MID-JEWEL-ROOM 16 17  # Sala dei gioielli (passato)
+MID-CP-ANTE 15 18  # Ingresso del Puzzle Reale (passato)
+MID-CP-OUT 14 18  # Stanza laterale (passato)
+OLD-MUSEUM-ENTRANCE 18 17  # Ingresso del museo (776)
+OLD-TECH-MUSEUM 18 16  # Museo della Tecnologia (776)
+OLD-JEWEL-ROOM 19 17  # Sala dei gioielli (776)
+
+# Zone: lo sfondo a retino con il nome, che compare quando si entra in un loro
+# luogo («@ retino Nome: LUOGHI», vedi posizioni.py). Gli altri luoghi non ne hanno.
+@ punti Terra delle Ombre: SHADOW-1 SHADOW-2 SHADOW-3 SHADOW-4 SHADOW-5 SHADOW-6 SHADOW-7 SHADOW-8
+@ diagonali Scogliera: CLEARING SLOPE CLIFF CLIFF-LEDGE CLIFF-BASE FLATHEAD-OCEAN
+@ onde Lago: LAKE-SHORE ON-LAKE IN-LAKE FAR-SHORE SOUTH-SHORE VIEW-ROOM
+@ mattoni Acquedotto: AQ-VIEW KEY-ROOM AQ-1 AQ-2 AQ-3
+@ radi Miniera: TIMBER-ROOM LOWER-SHAFT MACHINE-ROOM LADDER-BOTTOM LADDER-TOP DEAD-END-5
+@ griglia Museo Reale: MUSEUM-ANTE MUSEUM-ENTRANCE TECH-MUSEUM JEWEL-ROOM CP-ANTE CP-OUT CP
+@ griglia Museo, nel passato: MID-MUSEUM-ENTRANCE MID-TECH-MUSEUM MID-JEWEL-ROOM MID-CP-ANTE MID-CP-OUT
+@ griglia Museo, anno 776: OLD-MUSEUM-ENTRANCE OLD-TECH-MUSEUM OLD-JEWEL-ROOM
+@ diagonali Corridoio degli specchi: MREYE MRA MRAW MRAE MRB MRBW MRBE MRC MRCW MRCE MRG MRGW MRGE MRD MRDW MRDE IN-MIRROR
+@ mattoni Sotterraneo: FRONT-DOOR BEHIND-DOOR SOUTH-CORRIDOR EAST-CORRIDOR WEST-CORRIDOR NORTH-CORRIDOR PARAPET CELL PRISON-CELL GOOD-CELL NIRVANA
+
+# «Clicca e vai» non entra nell'acqua: si perde tutto quello che si ha addosso.
+! ON-LAKE IN-LAKE

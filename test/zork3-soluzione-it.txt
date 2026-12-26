@@ -1,0 +1,238 @@
+# Soluzione completa di Zork III (7 punti) con i comandi in italiano.
+# Stessa partita di zork3-soluzione.txt; va eseguita con il seme 1.
+
+# --- La lampada e il lago
+prendi la lanterna
+accendi la lanterna
+s
+s
+s
+s
+posa la lanterna
+entra nel lago
+o
+s
+
+# --- Il tavolo delle vedute: lo spray nella stanza 8, la torcia nel passaggio umido
+prendi la torcia
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+tocca il tavolo
+prendi il repellente
+aspetta
+aspetta
+tocca il tavolo
+posa la torcia
+aspetta
+n
+entra nel lago
+giù
+prendi il repellente
+prendi l'amuleto
+s
+
+# --- Il luogo buio, la chiave e l'acquedotto (va passato prima del terremoto)
+spruzza il repellente su di me
+s
+s
+e
+prendi la chiave
+sposta il tombino
+giù
+n
+n
+n
+prendi la torcia
+o
+o
+o
+
+# --- La scogliera: il pane, il forziere e il bastone
+prendi il pan di via
+giù
+aspetta
+aspetta
+lega il forziere alla corda
+aspetta
+aspetta
+aspetta
+prendi la corda
+e
+e
+
+# --- La Terra delle Ombre: la spada, il cappuccio e il mantello
+posa il bastone
+posa il pan di via
+posa la chiave
+posa il repellente
+s
+so
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+attacca la figura incappucciata con la spada
+attacca la figura incappucciata con la spada
+attacca la figura incappucciata con la spada
+prendi il cappuccio
+prendi il mantello
+
+# --- La porta grande: si aspetta il terremoto
+e
+e
+e
+s
+s
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+aspetta
+e
+s
+giù
+
+# --- Il Puzzle Reale: il libro, e si esce dalla scala
+spingi la parete sud
+n
+spingi la parete est
+s
+se
+ne
+n
+spingi la parete est
+so
+s
+spingi la parete sud
+prendi il libro
+spingi la parete sud
+e
+ne
+n
+n
+spingi la parete ovest
+no
+spingi la parete sud
+spingi la parete sud
+spingi la parete sud
+spingi la parete est
+s
+s
+spingi la parete ovest
+spingi la parete nord
+ne
+spingi la parete ovest
+spingi la parete ovest
+se
+spingi la parete ovest
+spingi la parete ovest
+spingi la parete nord
+spingi la parete nord
+spingi la parete nord
+no
+su
+n
+posa tutto
+n
+
+# --- La macchina del tempo e l'anello
+spingi la macchina d'oro a sud
+apri la porta di pietra
+spingi la macchina d'oro verso est
+siediti nella macchina d'oro
+gira la manopola su 776
+premi il pulsante
+aspetta
+aspetta
+aspetta
+aspetta
+prendi l'anello
+apri la porta di pietra
+o
+apri la porta di legno
+n
+metti l'anello sotto il sedile
+siediti nella macchina d'oro
+gira la manopola a 948
+premi il pulsante
+guarda sotto il sedile
+alzati
+apri la porta di legno
+s
+prendi tutto
+o
+n
+n
+o
+o
+n
+
+# --- Il vecchio e la porta segreta
+prendi il bastone
+prendi la chiave
+prendi il pan di via
+e
+ne
+se
+no
+se
+no
+se
+no
+sveglia il vecchio
+dai il pan di via al vecchio
+apri la porta segreta
+n
+n
+
+# --- Il raggio, il pulsante e la struttura di specchi
+metti la spada nel raggio
+s
+premi il pulsante rosso
+n
+n
+n
+alza il palo corto
+spingi il pannello rosso
+spingi il pannello rosso
+abbassa il palo corto
+spingi il pannello di mogano
+spingi il pannello di mogano
+spingi il pannello di mogano
+alza il palo corto
+spingi il pannello rosso
+spingi il pannello rosso
+spingi il pannello rosso
+spingi il pannello rosso
+apri il pannello di pino
+n
+
+# --- Il Signore del Sotterraneo e le celle
+bussa alla porta
+n
+e
+n
+n
+gira la freccia su 4
+premi il pulsante
+s
+apri la porta della cella
+s
+signore del sotterraneo, vai al parapetto
+signore, gira la freccia su 1
+di' al signore del sotterraneo "premi il pulsante"
+sblocca la porta di bronzo con la chiave
+apri la porta di bronzo
+s
+fine
