@@ -23,3 +23,4 @@ mrd MLOC=FRONT-DOOR mra-specchio   # lo specchio in fondo, davanti alla porta
 south-corridor LCELL=4 south-corridor-bronzo   # la cella con la porta di bronzo è al suo posto
 cell !CELL-DOOR:OPENBIT prison-cell
 good-cell BRONZE-DOOR:OPENBIT good-cell-aperta
+north-corridor CELL-DOOR:OPENBIT north-corridor-aperta

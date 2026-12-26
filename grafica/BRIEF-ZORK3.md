@@ -1116,3 +1116,18 @@ Soggetto: l'interno di un enorme tempio antico e primitivo, deserto e minaccioso
 - Colori: basalto grigio-bruno, ombre quasi nere con una punta di viola, luce giallo zolfo.
 Composizione simmetrica, con pochi elementi grandi e la statua ben riconoscibile anche in piccolo. Nessun sangue, nessuna macchia rossa, nessun osso, nessun teschio, nessuna arma, nessuna figura umana, nessuna creatura viva, nessuna scritta o simbolo, nessuna porta, nessuna finestra, nessun oggetto sull'altare o a terra.
 ```
+
+### [x] `north-corridor-aperta`: la porta della cella aperta (variante di `north-corridor`, `CELL-DOOR:OPENBIT`)
+
+Riferimenti da allegare: `grafica/sorgenti/zork3/north-corridor.png` (da modificare) e `grafica/sorgenti/zork3/cell.png` (la cella).
+La porta si apre verso l'interno; come in `cell`, i cardini sono a ovest, cioè sullo stipite più lontano da noi.
+Se Gemini ridisegna il corridoio, si monta solo il vano della porta sull'originale.
+
+```
+Modifica la prima immagine allegata, il corridoio di marmo (rispondi solo con l'immagine, senza testo). La seconda immagine serve solo per vedere com'è fatta la cella dietro la porta. Mantieni identico tutto il resto della prima immagine: inquadratura, pareti e pavimento di marmo, soffitto, apertura a destra con le fiamme e il muretto, luci e colori. Formato 16:9. Cambia solo l'interno del vano della porta, nella parete di sinistra:
+- la porta di legno è spalancata verso l'interno della cella. I cardini sono sullo stipite più lontano da noi, quindi il vano è libero e la porta si vede oltre la soglia, dentro la cella, attaccata allo stipite lontano e girata verso il buio. È la stessa porta, con le assi verticali, le due fasce di ferro con le borchie e la finestrella con le sbarre. Non sporge nel corridoio;
+- nella parte del vano più vicina a noi si vede l'interno della cella: una stanza spoglia di grossi blocchi di pietra grigio-blu, in penombra, con il pavimento di lastre di pietra;
+- il bagliore arancione del fuoco, che arriva dall'altro lato del corridoio, entra dal vano e disegna una striscia di luce calda sul pavimento della cella, subito oltre la soglia. Più in là la cella è scura;
+- il vano, lo stipite e l'architrave di marmo restano della stessa forma, nello stesso punto e della stessa grandezza. Nel riflesso sul pavimento lucido, sotto il vano, non c'è più il legno della porta ma un'ombra scura.
+Deve essere chiaro a colpo d'occhio, anche in piccolo, che la porta è aperta. Nessun'altra porta, nessuna finestra, nessun mobile, nessuna catena, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
