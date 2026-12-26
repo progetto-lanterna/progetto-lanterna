@@ -22,7 +22,10 @@ const CACHE_ILL = "illustrazioni";
 self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => c.addAll(["./", ...FILE].map((f) => new Request(f, { cache: "reload" }))))
+      // Senza doppioni («./» in /zork1/sw.js è già «/zork1/» nell'elenco): con due
+      // richieste uguali addAll fallisce, e il service worker non si installa.
+      .then((c) => c.addAll([...new Set(["./", ...FILE].map((f) => new URL(f, location.href).href))]
+        .map((f) => new Request(f, { cache: "reload" }))))
       .then(() => self.skipWaiting()),
   );
 });
