@@ -23,15 +23,16 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   `python web/versioni.py archivia`, commit di `web/versioni/`. GitHub si ferma se manca.
   Idea di Cristian per dopo: salvataggi «per nome» (luogo, oggetti, variabili), che passano da una versione
   all'altra. Fattibile: vedi `docs/PIANO.md`.
-- **Pubblicazione di Zork III: decisa, dopo aver finito il Museo Reale** (le altre immagini a gruppi).
+- **Pubblicazione di Zork III: pronta, con tutte le illustrazioni.** Manca il via di Cristian.
   - *Fatto*: test dei tre giochi (v3 e v5) a posto; soluzione completa rigiocata nel sito, con immagini,
     varianti e alias giusti (non visti in gioco: `aq-view`, `shadow-2`, `mid-museum-entrance`); testi di
-    `zork3.html` e `domande.html` già scritti come se il Museo fosse finito.
+    `zork3.html`, `domande.html` e diario aggiornati a immagini complete. Rifatto tutto a immagini finite:
+    sei soluzioni ok, partita completa col motore del sito, nessun luogo illuminato senza immagine.
   - *Corretto `web/sw.js`*: nell'elenco di ogni gioco la sua pagina c'era due volte e `cache.addAll`
     falliva, quindi i service worker di `/zork1/` e `/zork2/` non si sono mai installati (difetto già
     online) e ogni versione lasciava una cache vuota. Ora si attivano e le vecchie si cancellano. **Online dal 26/12.**
-  - *Da fare*: rilettura di Cristian; mappa su un telefono vero; unione con `main` (simulata sui commit:
-    niente conflitti); poi voce del diario (approvata, data 27/12, pronta in `docs/bozza-diario-zork3.html`), date di `sitemap.xml` (home, zork1-2-3, domande, diario) e push.
+  - *Da fare*: rilettura di Cristian; mappa su un telefono vero; unione con `main` (simulata:
+    un solo conflitto, le date di `sitemap.xml`, che vanno comunque aggiornate); poi voce del diario (approvata, data 27/12, pronta in `docs/bozza-diario-zork3.html`), date di `sitemap.xml` (home, zork1-2-3, domande, diario) e push.
 - **Sito, in locale sul ramo `zork3`** (escono con Zork III):
   - *Home*: un'illustrazione in cima a ogni scheda (`.veduta` in `sito.css`), testi accorciati a un
     paragrafo, tolto «Disponibile» (la storia intera è nelle pagine dei giochi).
