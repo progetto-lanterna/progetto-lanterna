@@ -86,29 +86,29 @@ anche per» ci sono i luoghi che useranno la stessa immagine (alias).
 - [x] `wide-hall` Sala reale (buio)
 - [x] `museum-ante` Grande porta (buio)
 - [x] `museum-entrance` Ingresso del museo (illuminato); vale anche per `mid-museum-entrance`
-- [ ] `jewel-room` Sala dei gioielli (illuminato); vale anche per `mid-jewel-room`
-- [ ] `tech-museum` Museo della Tecnologia (illuminato); vale anche per `mid-tech-museum`
-- [ ] `cp-ante` Ingresso del Puzzle Reale (illuminato); `mid-cp-ante` usa la variante `cp-ante-bloccato`
-- [ ] `cp` Stanza nel puzzle (illuminato)
-- [ ] `cp-out` Stanza laterale (illuminato); vale anche per `mid-cp-out`
-- [ ] `old-museum-entrance` Ingresso del museo, non finito (illuminato)
-- [ ] `old-jewel-room` Sala dei gioielli, non finita (illuminato)
-- [ ] `old-tech-museum` Museo della Tecnologia, non finito (illuminato)
+- [x] `jewel-room` Sala dei gioielli (illuminato); vale anche per `mid-jewel-room`
+- [x] `tech-museum` Museo della Tecnologia (illuminato); vale anche per `mid-tech-museum`
+- [x] `cp-ante` Ingresso del Puzzle Reale (illuminato); `mid-cp-ante` usa la variante `cp-ante-bloccato`
+- [x] `cp` Stanza nel puzzle (illuminato)
+- [x] `cp-out` Stanza laterale (illuminato); vale anche per `mid-cp-out`
+- [x] `old-museum-entrance` Ingresso del museo, non finito (illuminato)
+- [x] `old-jewel-room` Sala dei gioielli, non finita (illuminato)
+- [x] `old-tech-museum` Museo della Tecnologia, non finito (illuminato)
 
 ### Zona 7: il corridoio degli specchi (8)
 
-- [ ] `mstairs` Stanza delle incisioni (buio)
-- [ ] `mr-ante` Stanza del pulsante (illuminato)
-- [ ] `mreye` Stanza del raggio (illuminato)
-- [ ] `mra` Corridoio (illuminato); vale anche per `mrb`, `mrc`
-- [ ] `mrg` Corridoio dei Guardiani, le statue (illuminato); vale anche per `mrgw`, `mrge`
-- [ ] `mrd` Corridoio, davanti alla grande porta (illuminato)
-- [ ] `mraw` Stanza stretta (illuminato); vale anche per `mrae`, `mrbw`, `mrbe`, `mrcw`, `mrce`, `mrdw`, `mrde`
-- [ ] `in-mirror` Dentro lo specchio (illuminato)
+- [x] `mstairs` Stanza delle incisioni (buio)
+- [x] `mr-ante` Stanza del pulsante (illuminato)
+- [x] `mreye` Stanza del raggio (illuminato)
+- [x] `mra` Corridoio (illuminato); vale anche per `mrb`. `mrc` è la stessa con i Guardiani in lontananza, montati da noi
+- [x] `mrg` Corridoio dei Guardiani, le statue (illuminato); vale anche per `mrgw`, `mrge`
+- [x] `mrd` Corridoio, davanti alla grande porta (illuminato)
+- [x] `mraw` Stanza stretta (illuminato); vale anche per `mrbw`, `mrcw`, `mrdw`; ribaltata (`mrae`) per `mrbe`, `mrce`, `mrde`
+- [x] `in-mirror` Dentro lo specchio (illuminato)
 
 ### Zona 8: il Sotterraneo (10)
 
-- [ ] `front-door` Ingresso del Sotterraneo (illuminato)
+- [x] `front-door` Ingresso del Sotterraneo (illuminato)
 - [ ] `behind-door` Corridoio stretto (illuminato)
 - [ ] `south-corridor` Corridoio sud (illuminato)
 - [ ] `east-corridor` Corridoio est (illuminato); specchiata per `west-corridor`
@@ -133,13 +133,15 @@ Sono luoghi già visti nei primi due giochi: si riconvertono gli originali che c
 - [x] `museum-ante-fenditura`: la fenditura nella roccia dopo il terremoto (`CLEFT-FLAG`)
 - [x] `aq-2-crollata`: l'arcata crollata dopo il terremoto
 - [x] `key-room-aperta`: il tombino spostato (`COVER-MOVED`)
-- [ ] `museum-entrance-chiusa`: la porta di legno chiusa (`!WOODEN-DOOR:OPENBIT`)
-- [ ] `cp-ante-bloccato`: il buco chiuso dall'arenaria (`CPBLOCK-FLAG`; vale anche per `mid-cp-ante`)
-- [ ] `cp-out-aperta`: la porta d'acciaio aperta (`CP-FLAG`)
+- [x] `museum-entrance-chiusa`: la porta di legno chiusa (`!WOODEN-DOOR:OPENBIT`). Gemini ridisegnava la stanza: porta chiusa montata da noi sull'immagine originale
+- [x] `cp-ante-bloccato`: il buco chiuso dall'arenaria (`CPBLOCK-FLAG`; vale anche per `mid-cp-ante`)
+- [x] `cp-out-aperta`: la porta d'acciaio aperta (`CP-FLAG`)
 - `jewel-room` senza gabbia (`CAGE:INVISIBLE`): riusa `old-jewel-room`
 - Attenzione: `alias.txt` non copia le varianti. Le righe di `varianti.txt` vanno ripetute per i luoghi
   `mid-*`; per `mid-cp-ante` l'immagine è sempre quella col buco bloccato
-- `mstairs`: la porta segreta aperta
+- [x] `mstairs-aperta`: la porta segreta aperta (`SECRET-DOOR:OPENBIT`)
+- [x] `mra-specchio`: lo specchio a nord (`mra MLOC=MRB`, `mrb MLOC=MRC`, `mrc MLOC=MRG`)
+- [x] `mreye-specchio`: lo stesso specchio montato da noi su `mreye` (`MLOC=MRA`)
 - [x] `cliff-corda`: la corda legata all'albero (`ROPE-FLAG`, vera fin dall'inizio)
 - [x] `cliff-ledge-corda`: la corda che penzola dall'alto (`ROPE-FLAG`)
 
@@ -645,7 +647,7 @@ Variante `museum-entrance-chiusa` (`!WOODEN-DOOR:OPENBIT`), da allegare `museum-
 Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, volte, pavimento, porta di pietra a destra, gradini, luce, colori e stile. Formato 16:9. Cambia solo la porta di legno a sinistra: adesso è chiusa. I due battenti di legno scuro, con gli stessi intagli geometrici e le stesse borchie d'ottone, sono accostati e riempiono tutta la cornice; non si vede niente dell'altra sala, nessuna fessura e nessuna luce. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `jewel-room`: Sala dei gioielli (illuminato; vale anche per `mid-jewel-room`)
+### [x] `jewel-room`: Sala dei gioielli (illuminato; vale anche per `mid-jewel-room`)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso est: la porta di
 pietra (ovest) è alle spalle. Nel presente i gioielli sono chiusi in gabbia e non si possono prendere,
@@ -658,7 +660,7 @@ Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: jewel-roo
 La sala dei gioielli di un museo reale sotterraneo: piccola, a pianta quadrata, con un soffitto altissimo che si perde nell'ombra. Al centro, ben staccata dalle pareti, c'è un'alta gabbia rotonda d'acciaio, a forma di cilindro con la cima a cupola: sbarre verticali fitte e robuste, anelli di rinforzo, un cancelletto chiuso con una grossa serratura. Dentro la gabbia, al centro, un piedistallo di marmo con un cuscino scuro; sul cuscino, piccoli e lontani, brillano uno scettro d'oro, un pugnale con l'impugnatura ingioiellata e un anello d'oro. Le sbarre passano davanti ai gioielli. Sulla gabbia, in basso, è fissata una piccola targa di bronzo annerita, liscia, senza lettere. Il pavimento intorno è vuoto e coperto da un velo di polvere. Colori: pietra grigia, blu notte, acciaio freddo, un solo accento caldo: l'oro dei gioielli. Il senso è di un tesoro dimenticato da secoli. Nessuna porta, nessuna finestra, nessun'altra teca, nessuna statua, nessuna scritta, nessuna figura umana, nessun oggetto fuori dalla gabbia.
 ```
 
-### [ ] `tech-museum`: Museo della Tecnologia (illuminato; vale anche per `mid-tech-museum`)
+### [x] `tech-museum`: Museo della Tecnologia (illuminato; vale anche per `mid-tech-museum`)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso nord: la porta di
 legno (sud) e la targa sono alle spalle. La macchina d'oro non si disegna, perché la si può spingere via: al centro
@@ -667,13 +669,13 @@ resta il posto vuoto.
 ```
 Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tech-museum. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce diffusa, tenue e fredda scende dall'alto; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Dell'immagine allegata riprendi la pietra chiara, le volte, il marmo del pavimento e lo stile, non l'inquadratura. È un'altra sala dello stesso museo: niente porte, niente gradini.
 
-Una grande sala di museo sotterranea, lunga e austera, vista di fronte, che ospitava le meraviglie della tecnologia di un impero fantasy. Ci sono solo due macchine, grandi, massicce e ben distinte, una per lato, con molto spazio vuoto in mezzo.
+Una grande sala di museo sotterranea, austera, vista di fronte, chiusa in fondo da una parete piena di blocchi di pietra (nessun corridoio), che ospitava le meraviglie della tecnologia di un impero fantasy. Ci sono solo due macchine, grandi, massicce e ben distinte, una per lato, con molto spazio vuoto in mezzo.
 - A sinistra: una macchina grigia di metallo, squadrata e panciuta, alta più di una persona, che ricorda una vecchia asciugatrice industriale: un grande sportello rotondo sul davanti, chiuso, un interruttore massiccio di lato, lamiere imbullonate.
 - A destra: una macchina nera dall'aria potente, un groviglio fitto di tubi, cavi, ingranaggi e motori, senza un davanti riconoscibile, larga e irregolare.
 Entrambe sono spente, impolverate, con chiazze di ruggine. In mezzo alla sala, in primo piano, il pavimento di marmo è completamente vuoto: è uno spazio largo, come se lì mancasse qualcosa. Colori: pietra grigia, blu notte, metallo spento, la ruggine come unico accento caldo. Il senso è di un progresso dimenticato. Nessuna macchina d'oro, nessuna terza macchina, nessun sedile, nessun cartello, nessuna targa, nessuna scritta, nessun numero, nessuna porta, nessuna finestra, nessuna figura umana, nessun oggetto a terra.
 ```
 
-### [ ] `cp-ante`: Ingresso del Puzzle Reale (illuminato)
+### [x] `cp-ante`: Ingresso del Puzzle Reale (illuminato)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso nord-ovest: a
 sinistra il passaggio (ovest), a destra i gradini che salgono (nord). Il foglietto non si disegna.
@@ -694,7 +696,7 @@ lì l'anno non è quello presente e il buco è sempre bloccato.
 Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, aperture, gradini, pavimento, luce, colori e stile. Formato 16:9. Cambia solo il buco al centro: adesso è chiuso da una lastra liscia e piatta di arenaria color sabbia, che lo riempie da bordo a bordo poco sotto il livello del pavimento. Il bordo rotondo di pietra resta visibile. Non si vede più il fondo e non c'è nessuna fessura. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `cp`: Stanza nel puzzle (illuminato)
+### [x] `cp`: Stanza nel puzzle (illuminato)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/cp-ante.png` (solo per lo stile). Si guarda verso nord-est,
 come all'entrata: marmo a sinistra (nord), arenaria a destra (est). Le pareti si spostano, quindi l'immagine è
@@ -709,7 +711,7 @@ L'interno di un gigantesco rompicapo di pietra: siamo in una cella quadrata, str
 Il pavimento è di pietra liscia. In alto le pareti finiscono contro un soffitto piatto e scuro. Il senso è di chiuso, ordinato e pericoloso. Colori: marmo grigio, blu notte, e l'arenaria come unico tono caldo. Nessuna porta, nessuna apertura, nessun buco, nessuna scala, nessuna scritta, nessun simbolo, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `cp-out`: Stanza laterale (illuminato; vale anche per `mid-cp-out`)
+### [x] `cp-out`: Stanza laterale (illuminato; vale anche per `mid-cp-out`)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/cp-ante.png`. Si guarda verso nord-est: a sinistra la scala
 che sale (nord), a destra la porta d'acciaio (est).
@@ -729,7 +731,7 @@ Variante `cp-out-aperta` (`CP-FLAG`), da allegare `cp-out`:
 Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, scala, pavimento, luce, colori e stile. Formato 16:9. Cambia solo la porta d'acciaio a destra: adesso non c'è più, è rientrata del tutto nella parete. Al suo posto, dentro la stessa cornice di metallo, c'è un passaggio aperto che dà su una cella stretta con una parete di arenaria color sabbia, in penombra. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `old-museum-entrance`: Ingresso del museo, non finito (illuminato)
+### [x] `old-museum-entrance`: Ingresso del museo, non finito (illuminato)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`, stessa inquadratura verso nord-est:
 porta a sinistra (nord), porta a destra (est), scala a destra in basso (sud) che non porta da nessuna parte.
@@ -744,7 +746,7 @@ Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Format
 La luce è un po' più chiara e calda di prima. Il senso è di un cantiere fermo, nel silenzio. Nessun attrezzo, nessun secchio, nessuna corda, nessuna scritta, nessuna figura umana, nessun oggetto piccolo.
 ```
 
-### [ ] `old-jewel-room`: Sala dei gioielli, non finita (illuminato)
+### [x] `old-jewel-room`: Sala dei gioielli, non finita (illuminato)
 
 Riferimento da allegare: `grafica/sorgenti/zork3/jewel-room.png`, stessa inquadratura. I gioielli qui si possono
 prendere, quindi il piedistallo si disegna vuoto. Serve anche a `jewel-room` quando la gabbia non c'è.
@@ -758,15 +760,193 @@ Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantie
 Il piedistallo vuoto, sotto la luce, è l'unico soggetto. Nessun gioiello, nessun oro, nessuna gabbia, nessuna impalcatura, nessun attrezzo, nessuna porta, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```
 
-### [ ] `old-tech-museum`: Museo della Tecnologia, non finito (illuminato)
+### [x] `old-tech-museum`: Museo della Tecnologia, non finito (illuminato)
 
-Riferimento da allegare: `grafica/sorgenti/zork3/tech-museum.png`, stessa inquadratura. Le macchine non ci sono ancora.
+Riferimenti da allegare: `grafica/sorgenti/zork3/old-tech-museum.png` (la sala non finita, ancora senza macchine) e
+`grafica/sorgenti/zork3/tech-museum.png` (le macchine). Nel 776 il gioco descrive già la macchina grigia e quella
+nera (`MUSEUM-PIECES`), senza ruggine: quella d'oro no, perché si può spostare.
 
 ```
-Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni la stessa grande sala, la stessa inquadratura e la stessa luce diffusa dall'alto. Formato 16:9. La sala non è ancora finita ed è vuota. Cambia questo:
-- togli tutte e due le macchine: al loro posto ci sono due basi basse e rettangolari di pietra, vuote;
-- le pareti e le volte sono di pietra appena tagliata, chiara e in parte ancora grezza;
-- il pavimento è di lastre di pietra grezza, con polvere bianca di cantiere, senza marmo;
-- in fondo, contro la parete, c'è un'impalcatura di legno semplice e vuota.
-Il senso è di uno spazio enorme che aspetta di essere riempito. Nessuna macchina, nessun metallo, nessun attrezzo, nessuna porta, nessuna scritta, nessuna figura umana, nessun oggetto piccolo.
+Modifica la prima immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici la sala in costruzione, l'inquadratura, le colonne, le volte, le pareti di pietra chiara, il pavimento con la polvere bianca, l'impalcatura di legno in fondo, i colori e la luce calda dall'alto. Formato 16:9. Aggiungi solo questo:
+- sulla base di pietra a sinistra appoggia la macchina grigia della seconda immagine, con la stessa forma, la stessa grandezza e la stessa posizione;
+- sulla base di pietra a destra appoggia la macchina nera della seconda immagine, il groviglio di tubi, fili e motori, con la stessa forma, la stessa grandezza e la stessa posizione.
+Le due macchine sono nuove, appena consegnate: metallo pulito e intero, senza ruggine, senza macchie, senza ammaccature. Prendono la luce chiara e calda della prima immagine, con un'ombra morbida a terra. Dalla seconda immagine prendi solo le macchine, non il pavimento a scacchi, né i colori freddi, né il buio. In primo piano, in mezzo alla sala, il pavimento resta vuoto. Nessun'altra macchina, niente oro, nessun attrezzo, nessuna porta, nessun corridoio, nessuna scritta, nessuna figura umana, nessun oggetto piccolo.
+```
+
+---
+
+## Zona 7: il corridoio degli specchi
+
+Un corridoio sacro e antico, illuminato da torce fissate in alto e fuori portata. Prima, la stanza buia da cui ci si entra.
+
+### [x] `mstairs`: Stanza delle incisioni (buio: lanterna)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/dead-end.png`, il luogo confinante a sud-est. Si guarda la parete
+nord; le uscite sono a sud-ovest e sud-est, cioè ai lati, in primo piano. La porta segreta all'inizio non si vede:
+nell'immagine non deve esserci nessuna sagoma di porta. L'angolo resta vuoto: a volte ci dorme il vecchio.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: mstairs. Segui le regole del messaggio iniziale. Formato 16:9. Luogo buio. Scena completamente nuova: dell'immagine allegata riprendi solo il tipo di roccia e lo stile, non l'inquadratura.
+
+Una stanza sotterranea antica, non grande, vista di fronte. Tutta la parete di fondo è una grande lastra di pietra liscia, riccamente scolpita da un lato all'altro: fregi, cornici intrecciate, motivi geometrici e fitte file di strane rune incise, segni inventati di una lingua sconosciuta, che non somigliano a nessuna lettera o numero reale. La luce calda della lanterna arriva di lato e fa risaltare i rilievi, con ombre nette nelle incisioni; verso i bordi la parete sfuma nel buio. Le incisioni sono continue e uniformi: nessuna porta, nessuna sagoma di porta, nessuna fessura, nessuna nicchia. Le altre pareti sono di roccia grezza e scura. Vicino a chi guarda, all'estrema sinistra e all'estrema destra dell'immagine, si aprono due passaggi bui scavati nella roccia, visti di scorcio. Il pavimento è di pietra consumata, spoglio, e gli angoli sono vuoti. Le rune sono solo incise nella pietra: non brillano, non sono colorate. Nessuna torcia, nessuna scala, nessuna statua, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mstairs-aperta`: variante con la porta segreta aperta (`SECRET-DOOR:OPENBIT`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mstairs.png`, stessa inquadratura. Le scale scendono a nord, verso il
+corridoio con le torce (`mr-ante`): le torce non si vedono, solo la loro luce.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici la stanza, l'inquadratura, la roccia, i due passaggi laterali, il pavimento, la luce della lanterna e tutte le incisioni della parete di fondo. Formato 16:9. Cambia una sola cosa: al centro della parete scolpita si è aperta una porta segreta.
+- È un'apertura rettangolare, alta e stretta, che parte dal pavimento e arriva poco sopra la metà della parete, con i bordi netti e dritti, tagliati esattamente dentro le rune e i fregi.
+- La porta è una lastra di pietra massiccia e spessa, scolpita con le stesse rune della parete, aperta verso l'interno: se ne vede solo il bordo, di scorcio, lungo un lato dell'apertura.
+- Oltre la soglia, delle scale di pietra buie e ripide scendono in profondità, dritte, allontanandosi da chi guarda. Si vedono i primi gradini dall'alto.
+- In fondo, molto più in basso, si intravede la luce arancione e tremolante di torce lontane, che sfiora gli ultimi gradini e le pareti della scala. Le torce non si vedono.
+Il resto della parete resta com'è. Nessuna maniglia, nessuna statua, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mr-ante`: Stanza del pulsante (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mstairs-aperta.png`, le stesse scale viste da sopra. Si guarda verso
+nord, con le scale alle spalle: con i gradini in primo piano Gemini li faceva salire verso il corridoio. Pietra e torce qui danno il modello a tutto il corridoio della zona 7. Il raggio
+rosso è nella stanza dopo e lo specchio più avanti ancora: qui non si devono vedere.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: mr-ante. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la luce calda e tremolante viene da torce fissate molto in alto sulle pareti; non c'è nessuna lanterna, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile e la luce arancione che si vede in fondo alle scale, non l'inquadratura.
+
+L'inizio di un corridoio antico e solenne, lunghissimo, largo e alto, visto dalla sua estremità. Il pavimento è tutto in piano, dal bordo inferiore dell'immagine fino in fondo: nessun gradino. Davanti, il corridoio si allontana dritto al centro, in prospettiva. Le pareti sono di grandi blocchi di pietra grigia, squadrati con precisione e levigati, senza incisioni; il soffitto è alto, piano e in ombra; il pavimento è di lastre di pietra lisce, vuoto. Le torce sono poche, in semplici supporti di ferro, a distanza regolare sui due lati, vicinissime al soffitto e chiaramente fuori portata: ognuna lascia un alone caldo sulla pietra, e fra una e l'altra c'è una penombra blu-grigia. In lontananza il corridoio si perde nel buio, senza che si veda la fine. Sulla parete destra, vicino a chi guarda e ad altezza d'uomo, c'è un solo pulsante rosso, rotondo e ben visibile, dentro una semplice piastra di pietra: è l'unico particolare colorato. Il pulsante non è luminoso. Nessuna porta, nessuno specchio, nessun raggio di luce, nessuna statua, nessuna runa, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mreye`: Stanza del raggio (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mr-ante.png`, lo stesso corridoio più avanti. Lo specchio all'inizio è
+in `MRB` (`MLOC`), due stanze più a nord: da qui non si vede. Il raggio interrotto non si illustra: può
+bloccarlo un oggetto qualsiasi.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: mreye. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato dalle torce fissate in alto, senza lanterna, e i bordi non sono neri. È lo stesso corridoio dell'immagine allegata, più avanti: riprendi la stessa pietra, gli stessi pilastri, le stesse torce in alto, gli stessi colori e la stessa prospettiva centrale, ma senza il pulsante rosso e senza la sua piastra.
+
+Un tratto a metà del lungo corridoio. Qui le pareti sono di pietra levigata e lucida, più liscia di prima, con riflessi morbidi delle fiamme; il pavimento è di lastre lisce, in piano e vuoto. Il protagonista è un raggio di luce rossa: una sola linea sottile, dritta e nitida, perfettamente orizzontale, che attraversa il corridoio da una parete all'altra, a pochi centimetri dal pavimento, più o meno a metà della profondità della scena. Esce da un piccolo foro rotondo in basso nella parete sinistra e finisce in un piccolo foro uguale nella parete destra. È intero, senza interruzioni, e lascia sul pavimento subito sotto un tenue riflesso rosso. Il rosso del raggio è l'unico colore acceso oltre alle fiamme. Dietro il raggio il corridoio prosegue dritto e si perde nel buio. Nessun pulsante, nessuna porta, nessuno specchio, nessuna statua, nessun gradino, nessuna runa, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mra`: Corridoio (illuminato; vale anche per `mrb`, `mrc`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mr-ante.png`. Il canale serve a far scorrere lo specchio, che ruota
+sopra il foro. Questa è la versione senza specchio. Poi serve la variante `mra-specchio`: all'inizio della
+partita lo specchio è in `MRB`, quindi da `mra` si vede subito a nord (condizione sul valore di `MLOC`).
+In `mrc` il gioco nomina anche le statue, un po' più a nord: immagine montata da noi con le statue di `mrg`
+ridotte al 43% verso il punto di fuga.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: mra. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato dalle torce fissate in alto, senza lanterna, e i bordi non sono neri. È lo stesso lungo corridoio dell'immagine allegata, più avanti: riprendi la stessa pietra, gli stessi pilastri, le stesse torce in alto, gli stessi colori e la stessa prospettiva centrale, ma senza il pulsante rosso e senza la sua piastra.
+
+Un tratto del corridoio con le pareti di pietra squadrata. La novità è nel pavimento. Esattamente al centro corre un canale di pietra poco profondo, stretto e dritto, con i bordi netti: parte dal bordo inferiore dell'immagine e si allontana in prospettiva fino a perdersi nel buio in fondo. In primo piano, al centro della scena, il canale si allarga in un grande foro rotondo e scuro, tagliato con precisione nella pietra. Intorno al foro, incisa nelle lastre, c'è una grande rosa dei venti: una stella a otto punte dentro un cerchio, vista in prospettiva sul pavimento, con le otto punte ben visibili e regolari. È solo incisa nella pietra, dello stesso colore del pavimento, senza lettere, senza numeri e senza colori. Il resto del pavimento è in piano e vuoto. Il corridoio prosegue dritto e si perde nel buio. Nessun pulsante, nessun raggio rosso, nessuna porta, nessuno specchio, nessuna statua, nessuna acqua nel canale, nessun gradino, nessuna runa, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mra-specchio`: variante con lo specchio a nord
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mra.png`, stessa inquadratura. Lo specchio va da parete a parete: il
+gioco dice che sbarra la strada. Vale quando lo specchio è nella stanza subito a nord. Se è girato
+di taglio (nord-sud) il testo parla di una parete di legno: caso raro, resta questa immagine.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici il primo tratto del corridoio, l'inquadratura, le pareti, le due torce più vicine, il soffitto, il pavimento, il canale, il foro e la rosa dei venti. Formato 16:9. Cambia una sola cosa: subito dietro la rosa dei venti, all'altezza della prima trave del soffitto, un enorme specchio chiude tutto il corridoio.
+- Lo specchio è un'unica grande lastra rettangolare, piana, vista esattamente di fronte. Va dalla parete sinistra alla parete destra e dal pavimento fin quasi al soffitto, senza lasciare passaggi ai lati. Ha una cornice sottile di legno scuro, semplice, senza decorazioni.
+- È montato sopra il canale, che ci finisce sotto.
+- Nel vetro, leggermente più scuro e freddo, si riflette il corridoio alle spalle di chi guarda: le stesse pareti, le torce accese, il pavimento con il canale e la rosa dei venti, che si allontanano nel buio. Un paio di riflessi chiari e obliqui fanno capire che è uno specchio e non un passaggio.
+- Chi guarda non si riflette: nello specchio non c'è nessuna figura umana, nemmeno un'ombra.
+Il vetro è intero, senza crepe. Nessuna maniglia, nessuna porta, nessuna statua, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mrg`: Corridoio dei Guardiani, le statue (illuminato; vale anche per `mrgw`, `mrge`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mra.png`, stessa inquadratura. Le statue sono luogo, non personaggi: di
+pietra, immobili, impassibili. Chi ci passa davanti senza essere invisibile muore.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici il corridoio, l'inquadratura, le pareti, le torce in alto, il soffitto, il pavimento, il canale, il foro, la rosa dei venti e il fondo buio. Formato 16:9. Aggiungi solo due grandi statue di pietra, una a sinistra e una a destra, che si fronteggiano da una parte all'altra del corridoio.
+- Sono identiche e perfettamente simmetriche, una lo specchio dell'altra. Stanno contro le pareti, ai lati della rosa dei venti, sotto le due torce più vicine, ognuna su un piedistallo squadrato e semplice, girate verso il centro del corridoio.
+- Rappresentano antichi guerrieri in armatura pesante, massicci, molto più alti di un uomo, con un elmo chiuso che nasconde il volto. Con entrambe le mani stringono una mazza enorme e nodosa, tenuta davanti al petto, pronta a colpire.
+- Sono di pietra grigia, la stessa del corridoio, un po' consumata, con gli spigoli segnati dal tempo: si deve capire subito che sono scolpite e non persone vive. Niente occhi luminosi, niente metallo, niente colori.
+- La luce calda delle torce le colpisce dall'alto e lascia ombre profonde sotto l'elmo e dietro le spalle.
+Il centro del corridoio resta libero e vuoto. L'atmosfera è solenne e minacciosa, silenziosa. Le statue sono intere dentro l'immagine e non coprono le torce. Nessuno specchio, nessuna porta, nessuna scritta sui piedistalli, nessuna figura umana viva, nessun oggetto a terra.
+```
+
+### [x] `mrd`: Corridoio, davanti alla grande porta (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mra.png`, stessa inquadratura. Si guarda a nord: i Guardiani sono a sud,
+alle spalle. La porta è quella di `front-door`, la stanza dopo, e lì si vedrà da vicino: qui è lontana.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici il primo tratto del corridoio, l'inquadratura, le pareti, le torce in alto, il soffitto, il pavimento, il foro e la rosa dei venti. Formato 16:9. Cambia una sola cosa: il corridoio non si perde più nel buio, ma finisce. All'altezza della terza coppia di torce c'è una parete di fondo di pietra squadrata, vista esattamente di fronte, che lo chiude.
+- Al centro della parete di fondo c'è una grande porta di legno scuro, massiccia e antica, alta quasi quanto il corridoio, rettangolare, a un solo battente, di assi verticali robuste con larghe fasce di ferro. È chiusa.
+- Nella porta, più o meno all'altezza della testa di un uomo, c'è un piccolo spioncino quadrato con le sbarre di ferro, buio.
+- Le ultime due torce illuminano la porta con una luce calda, così si nota subito in fondo al corridoio.
+- Il canale nel pavimento arriva dritto fin quasi davanti alla porta e lì finisce.
+La porta è lontana e piccola nella scena, ma ben leggibile: è la meta. Nessuno specchio, nessuna statua, nessuna maniglia vistosa, nessun simbolo e nessuna scritta sulla porta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `mraw`: Stanza stretta (illuminato; vale anche per `mrbw`, `mrcw`, `mrdw`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mra-specchio.png`. È il passaggio a ovest fra la roccia e lo specchio,
+quando questo è girato di taglio: guardando a nord, lo specchio è a destra e la roccia a sinistra. Per i luoghi a est
+(`mrae`, `mrbe`, `mrce`, `mrde`) si usa la stessa immagine ribaltata, `mrae`, fatta da noi. Gemini aveva murato il fondo: riaperto da noi con quello di `mr-ante`.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: mraw. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato, senza lanterna, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi lo stile, i colori, il tipo di pietra, le torce in alto e lo specchio con la cornice sottile di legno scuro, non l'inquadratura.
+
+Un passaggio stretto e alto, lungo pochi metri, in cui si passa appena, visto in prospettiva centrale da chi lo sta percorrendo. Ha due lati molto diversi:
+- a destra, per tutta la lunghezza del passaggio, c'è un unico enorme specchio piano, dal pavimento fin quasi al soffitto, visto molto di scorcio, con una cornice sottile di legno scuro. Nel vetro, un po' più freddo e scuro, si riflette la parete di fronte, di scorcio, con qualche riflesso chiaro e obliquo che fa capire che è uno specchio;
+- a sinistra c'è una parete di roccia compatta, massiccia, senza aperture.
+In fondo, dritto davanti a chi guarda, il passaggio si apre sul grande corridoio: se ne vede un tratto, con le pareti di pietra squadrata e due torce accese in alto, da cui arriva una luce calda che entra nel passaggio e sfuma verso chi guarda in una penombra blu-grigia. Il pavimento è di lastre di pietra lisce, in piano e vuoto. Il senso è di essere schiacciati fra la roccia e il vetro. Chi guarda non si riflette: nello specchio non c'è nessuna figura umana, nemmeno un'ombra. Il vetro è intero, senza crepe. Nessuna porta, nessuna statua, nessun canale nel pavimento, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [x] `in-mirror`: Dentro lo specchio (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mra.png`, per il pavimento. Si guarda il lato opposto all'entrata: i colori
+devono stare al posto giusto, servono all'enigma. Pannello bianco e pannello giallo sono alle spalle. Il canale va da
+davanti a dietro, come a inizio partita (`MDIR` 270); quando la scatola gira cambia, ma resta questa immagine.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: in-mirror. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce calda e morbida, senza sorgente visibile, rischiara tutto l'interno; non c'è nessuna lanterna, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile, le lastre di pietra del pavimento, il canale e la rosa dei venti, non il corridoio e non le torce.
+
+L'interno di una grande scatola rettangolare di legno, chiusa sui lati e sopra, vista di fronte da chi è appena entrato. È più larga che profonda. I colori e le posizioni sono molto importanti:
+- la parete lunga di fronte è divisa in due pannelli di legno dipinto, uguali, che si toccano al centro: quello a sinistra è tutto rosso, quello a destra è tutto nero;
+- la parete corta a sinistra, vista di scorcio, è un pannello di mogano intagliato e lucidato, bruno rossastro scuro;
+- la parete corta a destra, vista di scorcio, è un pannello di pino intagliato e lucidato, giallo chiaro;
+- il soffitto è di legno dipinto di azzurro.
+Il pavimento non è di legno: la scatola sotto è aperta e si vedono le lastre di pietra. Al centro un canale di pietra stretto e dritto va da chi guarda verso la parete di fronte; esattamente in mezzo si allarga in una piccola cavità rotonda, con intorno una rosa dei venti incisa, senza lettere.
+All'altezza della vita, una robusta barra orizzontale di legno intagliato attraversa tutta la stanza, dalla parete di mogano a quella di pino, davanti ai pannelli rosso e nero. Nella barra passano due pali verticali di legno:
+- uno lungo, esattamente al centro, che scende dal soffitto, attraversa la barra e arriva nella cavità rotonda, dove finisce con una corta traversa orizzontale a forma di T rovesciata;
+- uno corto, all'estremità sinistra, vicino al mogano, che sporge poco sopra la barra con un'impugnatura e scende fino al pavimento.
+Il senso è di essere dentro un antico meccanismo ingegnoso, costruito con cura. I colori dei pannelli sono un po' spenti dal tempo, ma ben distinti. Nessuno specchio, nessuna porta, nessun ingranaggio, nessuna leva di metallo, nessuna lettera, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+---
+
+## Zona 8: il Sotterraneo
+
+Oltre la grande porta: corridoi di marmo, le celle, il pozzo di fuoco. È la casa del Signore del Sotterraneo, la fine del viaggio.
+
+### [x] `front-door`: Ingresso del Sotterraneo (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/mrd.png`, la stessa porta vista da lontano. Il corridoio finisce qui, a
+nord; le uscite sono alle spalle. Il vecchio compare allo spioncino solo quando si bussa: nell'immagine non c'è.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: front-door. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato dalle torce fissate in alto, senza lanterna, e i bordi non sono neri. È il fondo del corridoio dell'immagine allegata, visto da vicino: riprendi la stessa porta, la stessa pietra squadrata, le stesse torce, gli stessi colori, ma da pochi passi di distanza.
+
+La fine del lungo corridoio, vista esattamente di fronte. La parete di fondo, di grandi blocchi di pietra squadrata, occupa quasi tutta l'immagine; ai lati si vedono di scorcio, stretti, gli ultimi tratti delle due pareti del corridoio. Al centro c'è la grande porta di legno scuro, il soggetto dell'immagine: imponente, massiccia, antichissima, molto più alta di un uomo, rettangolare, a un solo battente, di assi verticali spesse, con larghe fasce orizzontali di ferro e grosse borchie. È chiusa. Più o meno all'altezza della testa di un uomo, al centro della porta, c'è un piccolo spioncino rettangolare con le sbarre di ferro: dietro è tutto buio e non si vede nessuno. La cornice è di pietra liscia, semplice e solenne. Due torce fissate in alto, una per lato, fuori portata, illuminano la porta con una luce calda; sotto, il pavimento di lastre di pietra è in piano e vuoto. Il canale nel pavimento arriva da chi guarda e finisce poco prima della porta. Il senso è di essere arrivati alla meta, davanti a qualcuno che aspetta. Nessuno specchio, nessuna statua, nessun battente a forma di animale, nessun volto dietro le sbarre, nessun simbolo, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `behind-door`: Corridoio stretto (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/front-door.png`, solo per stile e pietra. Si guarda a nord, con la porta
+alle spalle. In fondo si incrocia il corridoio sud (`south-corridor`), di marmo: da qui la luce e i materiali
+cambiano per tutta la zona. Sulla parete nord del marmo a volte c'è la porta di bronzo: qui non si disegna.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: behind-door. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce chiara, calma e fredda arriva dal fondo; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Scena completamente nuova: dell'immagine allegata riprendi solo lo stile e il tipo di pietra squadrata, non la porta, non le torce e non l'inquadratura.
+
+Un corridoio stretto e corto, dritto, visto in prospettiva centrale. Le due pareti sono vicine, di pietra grigia squadrata con grande precisione, lisce e spoglie; il soffitto è una semplice volta a botte di pietra; il pavimento è di lastre lisce, in piano, vuoto e pulito. In fondo, a pochi passi, il corridoio stretto si apre su un altro corridoio più largo e luminoso che lo incrocia ad angolo retto, da sinistra a destra: se ne vedono il pavimento e la parete di fronte, di marmo bianco lucido con venature grigie, liscia e senza aperture. La luce chiara viene da lì, si riflette sul marmo ed entra nel corridoio stretto, sfumando verso chi guarda in un grigio-blu tranquillo. Il contrasto fra la pietra grigia vicina e il marmo luminoso in fondo è il soggetto dell'immagine. Il senso è di essere entrati in un luogo abitato, curato e silenzioso. Nessuna porta, nessuna torcia, nessun canale nel pavimento, nessuna statua, nessuno specchio, nessun mobile, nessuna scritta, nessuna figura umana, nessun oggetto.
 ```

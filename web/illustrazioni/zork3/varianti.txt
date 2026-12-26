@@ -6,3 +6,17 @@ flathead-ocean !VIKING-SHIP:INVISIBLE flathead-ocean-nave   # la nave vichinga p
 key-room COVER-MOVED key-room-aperta   # il tombino spostato
 aq-2 AQ-FLAG=0 aq-2-crollata   # dopo il terremoto
 museum-ante CLEFT-FLAG museum-ante-fenditura   # dopo il terremoto
+museum-entrance !WOODEN-DOOR:OPENBIT museum-entrance-chiusa   # la porta di legno a nord chiusa
+mid-museum-entrance !WOODEN-DOOR:OPENBIT museum-entrance-chiusa   # la porta di legno a nord chiusa
+cp-ante CPBLOCK-FLAG cp-ante-bloccato   # il buco chiuso dall'arenaria
+mid-cp-ante MID-CP-ANTE:RLANDBIT cp-ante-bloccato   # fuori dal presente è sempre chiuso: condizione sempre vera
+cp-out CP-FLAG cp-out-aperta   # la porta d'acciaio aperta
+mid-cp-out CP-FLAG cp-out-aperta   # la porta d'acciaio aperta
+jewel-room CAGE:INVISIBLE old-jewel-room   # la storia è cambiata: niente gabbia, sala mai finita
+mid-jewel-room CAGE:INVISIBLE old-jewel-room   # la storia è cambiata: niente gabbia, sala mai finita
+mstairs SECRET-DOOR:OPENBIT mstairs-aperta   # la porta segreta fra le rune
+mra MLOC=MRB mra-specchio   # lo specchio nella stanza subito a nord: all'inizio è qui
+mrb MLOC=MRC mra-specchio
+mrc MLOC=MRG mra-specchio
+mreye MLOC=MRA mreye-specchio   # lo specchio spinto fino in fondo, a sud
+mrd MLOC=FRONT-DOOR mra-specchio   # lo specchio in fondo, davanti alla porta

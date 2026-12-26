@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 import numpy as np
-from PIL import Image, ImageEnhance
+from PIL import Image, ImageEnhance, ImageFilter
 
 PALETTE = {
     # Commodore 64 (Pepto)
@@ -167,7 +167,8 @@ def luoghi_bui(zil):
 
 
 def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, saturazione=1.0,
-             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0):
+             contrasto=1.0, ritaglio=(0.5, 0.5), aspetto=4 / 3, lanterna=0.0, luminosita=1.0,
+             dettaglio=0.0):
     """Restituisce un'immagine a palette («P») alla risoluzione reale."""
     img = img.convert("RGB")
     if luminosita != 1.0:
@@ -196,6 +197,10 @@ def converti(img, palette="ega", larghezza=320, dither="floyd", forza=0.8, satur
         # monocromatico: lavora sulla luminosità, stirata su tutta la gamma
         lum = small @ PESI
         lum = (lum - lum.min()) / max(1, lum.max() - lum.min()) * 255
+        if dettaglio:
+            # incisioni e trame fini: rinforza lo scarto di ogni pixel dalla media dei vicini
+            media = np.asarray(Image.fromarray(lum.astype(np.uint8)).filter(ImageFilter.BoxBlur(3)), float)
+            lum = np.clip(lum + dettaglio * (lum - media), 0, 255)
         small = np.repeat(lum[..., None], 3, -1)
         pal_l = pal @ PESI
         pal_cmp = np.repeat(((pal_l - pal_l.min()) / (pal_l.max() - pal_l.min()) * 255)[:, None], 3, -1)

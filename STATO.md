@@ -4,10 +4,10 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 ## 26/12/2026: illustrazioni di Zork III iniziate, feed e licenza delle immagini
 
-- **Illustrazioni di Zork III: 33 su 60** più sei varianti (corda, nave, tombino, arcata crollata, fenditura), prime cinque zone complete (Scala Infinita, Incrocio, Cunicolo
+- **Illustrazioni di Zork III: 50 su 60** più nove varianti (corda, nave, tombino, arcata crollata, fenditura), prime cinque zone complete (Scala Infinita, Incrocio, Cunicolo
   sinistro, Stanza nebbiosa, Strettoia, Grotta di cristallo, Passaggio umido, Vicolo cieco) più le cinque della Terra delle Ombre e le sei della scogliera, le sei del lago, le cinque dell'acquedotto; zona 6: `wide-hall`, `museum-ante`, `museum-entrance`. Lista,
-  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: la variante `museum-entrance-chiusa`** (porta di legno chiusa), poi `jewel-room` e il resto del Museo, con tutti i prompt già nel brief (Sala dei gioielli; niente immagine per `dark-1/2`: lì è sempre buio), prompt
-  già scritto nel brief, da allegare `museum-entrance.png`.
+  regole e prompt in `grafica/BRIEF-ZORK3.md`. Fatta la variante `museum-entrance-chiusa`. Fatta `jewel-room`. Fatta `tech-museum`. Fatte `cp-ante` con la variante bloccata, `cp` e `cp-out` con la variante aperta. Fatta `old-museum-entrance`. Fatta `old-jewel-room`. Fatta `old-tech-museum`: **Museo Reale completo** (niente immagine per `dark-1/2`: lì è sempre buio). Prima di pubblicare si va avanti con le immagini. Zona 7: fatta `mstairs` con la variante `mstairs-aperta`. Fatta `mr-ante`. Fatta `mreye`. Fatta `mra`. Con lo specchio a nord: `mra-specchio` e `mreye-specchio` (questa montata da noi). Fatta `mrg`; `mrc` montata da noi (i Guardiani in lontananza su `mra`). Fatta `mrd`. Fatta `mraw` (ribaltata da noi in `mrae`). Fatta `in-mirror`: **zona 7 completa**. Zona 8, il Sotterraneo: fatta `front-door`. **Prossimo: `behind-door`**. Prompt
+  nel brief.
 - **Stile VGA a 256 colori** (`pixelizza.py --tutto --gioco zork3`). I posti che il median cut lascia
   vuoti nella palette vanno ai colori resi peggio: prima i riflessi colorati diventavano grigi.
   Vale solo per la VGA: le immagini di controllo di Zork I e II restano identiche.
