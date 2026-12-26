@@ -107,3 +107,16 @@ quanto conservare del parser originale a due parole.
 
 - Nome dell'org GitHub.
 - Identità dei commit (consigliata l'email noreply di GitHub).
+
+## Salvataggi per nome (idea, dopo Zork III)
+
+Oggi un salvataggio è una copia della memoria e vale solo per la versione che l'ha fatto; le versioni vecchie si
+conservano (`web/versioni/`). Il passo dopo è un salvataggio che dice le cose per nome: dove sta ogni oggetto, i suoi
+attributi e proprietà, le variabili, gli eventi a tempo. Il gioco nuovo parte da capo e riceve quello stato.
+
+- I nomi li dà già ZILF: oggetti, variabili e attributi (`.nomi`); le tabelle e le routine con `zapf -L`.
+- Oggetti, attributi e variabili numeriche (99 su 161 in Zork I) sono la parte facile. Vanno tradotti i valori che
+  sono indirizzi: tabelle, testi e le routine degli eventi a tempo (`C-TABLE`: lampada, candele, ladro).
+- Prova: rigiocare le soluzioni, convertire a ogni mossa e controllare che il seguito sia identico.
+- Se una conversione non riesce, si riprende con la versione vecchia, come oggi.
+- Il file resta Quetzal, con un blocco in più come la mappa (`LMAP`).

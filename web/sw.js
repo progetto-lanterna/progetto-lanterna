@@ -18,6 +18,9 @@ const CACHE = `lanterna-${AMBITO}-${VERSIONE}`;
 // Le illustrazioni dei luoghi non si precaricano: entrano in questa cache la
 // prima volta che servono e ci restano tra una versione e l'altra del sito.
 const CACHE_ILL = "illustrazioni";
+// Lo stesso per le versioni vecchie dei giochi, che servono solo a chi ha un
+// salvataggio fatto con quelle (web/versioni.py).
+const CACHE_VERSIONI = "versioni";
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -44,9 +47,11 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const r = e.request;
   if (r.method !== "GET" || new URL(r.url).origin !== location.origin) return;
-  if (new URL(r.url).pathname.includes("/illustrazioni/")) {
+  const via = new URL(r.url).pathname;
+  const aParte = via.includes("/illustrazioni/") ? CACHE_ILL : via.includes("/giochi/versioni/") ? CACHE_VERSIONI : null;
+  if (aParte) {
     // Subito la copia in cache, se c'è; intanto la si aggiorna dalla rete.
-    e.respondWith(caches.open(CACHE_ILL).then((c) => c.match(r).then((trovato) => {
+    e.respondWith(caches.open(aParte).then((c) => c.match(r).then((trovato) => {
       const rete = fetch(r).then((risp) => {
         if (risp.ok) c.put(r, risp.clone());
         return risp;

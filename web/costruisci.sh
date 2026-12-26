@@ -65,6 +65,8 @@ for G in $GIOCHI; do
   # Le illustrazioni: Zork I in web/illustrazioni, gli altri in una sottocartella.
   ILL=web/illustrazioni; [ "$G" = zork1 ] || ILL="web/illustrazioni/$G"
   "$PY" web/mappe/posizioni.py "$DIR/${G}_data.zap" "web/mappe/$G.txt" $((N - 1))     "web/aiuti/$G.txt" "$ILL" > "dist/giochi/$G.json"
+  # Le versioni già pubblicate, per chi ha un salvataggio fatto con quelle.
+  "$PY" web/versioni.py prepara "$G"
 
   # Ogni gioco è un'app installabile a sé, che si apre sul gioco: /zork1/ con la
   # pagina (da gioca.html, con <base> alla radice così i percorsi restano quelli),
@@ -101,10 +103,11 @@ done
 
 # Service worker (PWA): l'elenco di tutti i file del sito da tenere offline e
 # una versione che cambia quando cambia qualunque file. Le illustrazioni no:
-# sono tante, il service worker le tiene man mano che si visitano i luoghi.
+# sono tante, il service worker le tiene man mano che si visitano i luoghi. E nemmeno
+# le versioni vecchie dei giochi: servono solo a chi ha un salvataggio di quelle.
 # Un service worker per il sito (/sw.js) e uno per ogni gioco (/zork1/sw.js),
 # con lo stesso elenco (percorsi assoluti) e cache separate.
-FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v '^illustrazioni/' | sort)
+FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v -e '^illustrazioni/' -e '^giochi/versioni/' | sort)
 VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
 ELENCO=$( { echo "$FILE"; for G in $GIOCHI; do echo "$G/"; done; } | sed 's#.*#"/&"#' | paste -sd, -)
 for A in sito $GIOCHI; do

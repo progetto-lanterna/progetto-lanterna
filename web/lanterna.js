@@ -273,6 +273,56 @@ function avviso(msg) {
   comando.focus();
 }
 
+// Un salvataggio vale solo per il gioco con cui è stato fatto. Quelli delle versioni
+// pubblicate prima (elenco nel JSON, file da web/versioni.py) si riprendono con la
+// loro versione. L'id è quello che confronta il motore: release, serie e checksum.
+let corrente = "", versione = "", versioni = [], versioneCambiata = false;
+const esa = (b) => Array.from(b, (c) => c.toString(16).padStart(2, "0")).join("");
+const idVersione = (release, serie, somma) => `${release[0] * 256 + release[1]}-${utf8out.decode(serie)}-${esa(somma)}`;
+const idStoria = (b) => idVersione(b.slice(2, 4), b.slice(18, 24), b.slice(28, 30));
+function idSalvataggio(dati) {
+  const v = new DataView(dati.buffer, dati.byteOffset, dati.byteLength);
+  for (let p = 12; p + 8 <= dati.length;) {
+    const len = v.getUint32(p + 4), b = dati.slice(p + 8, p + 8 + len);
+    if (utf8out.decode(dati.slice(p, p + 4)) === "IFhd" && len >= 10) return idVersione(b.slice(0, 2), b.slice(2, 8), b.slice(8, 10));
+    p += 8 + len + (len & 1);
+  }
+  return null;
+}
+
+// Passa a un'altra versione del gioco: con «dati» per riprendere quel salvataggio,
+// senza per cominciare da capo.
+async function cambiaVersione(id, dati) {
+  const ripresa = riprendendo;   // manda() finisce prima di noi: ci si ricorda chi ha chiesto
+  attesa = null;
+  cammino = null;
+  comando.disabled = true;
+  let gioco;
+  try {
+    gioco = await prendiGioco(id === corrente ? GIOCO : `versioni/${GIOCO}/${id}`);
+  } catch {
+    // Senza rete: si resta dove si era.
+    if (dati) {
+      w.lt_complete_restore(0, 0);
+      stampa("\n[Il salvataggio è di una versione precedente del gioco, che si scarica dalla rete: riprova quando sei collegato.]\n", "cmd");
+    }
+    gira();
+    return;
+  }
+  accendi(gioco);
+  if (dati) {
+    // L'inizio della partita si fa scorrere di nascosto, fino al primo comando.
+    for (let st, n = 0; (st = w.lt_run(5_000_000)) !== STATO.NEED_LINE && n < 50; n++) if (st === STATO.NEED_CHAR) w.lt_provide_char(10);
+    w.lt_output_styled();
+    w.lt_cleared();
+    w.lt_provide_line(...scrivi(utf8in.encode("carica")));
+  }
+  riprendendo = ripresa;
+  versioneCambiata = true;
+  gira();
+  riprendendo = versioneCambiata = false;
+}
+
 // ---- ciclo del gioco --------------------------------------------------------
 
 // Aperto con #continua (il pulsante «Continua» del sito, continua.js): appena il
@@ -308,14 +358,21 @@ function gira() {
     }
     if (st === STATO.NEED_RESTORE) {
       const dati = salvataggio();
+      const id = dati && idSalvataggio(dati);
+      if (id && id !== versione && (id === corrente || versioni.includes(id))) { cambiaVersione(id, dati); return; }
       const ripresa = dati ? w.lt_complete_restore(...scrivi(dati)) : w.lt_complete_restore(0, 0);
       // La mappa di quel salvataggio (vuota se è stato fatto senza mappa).
       if (ripresa && mappa) mappa.importa(mappaDa(dati));
       if (ripresa) giaViste.clear();
       if (ripresa && riprendendo) segnalaRipresa();
+      if (ripresa && versioneCambiata && versione !== corrente)
+        stampa("[Il gioco è stato aggiornato dopo questo salvataggio: la partita continua con la versione di prima. RICOMINCIA passa a quella nuova.]\n\n", "cmd");
       continue;
     }
-    if (w.lt_restarted() && mappa) {
+    const daCapo = w.lt_restarted();
+    // Una partita nuova si comincia sempre con il gioco aggiornato.
+    if (daCapo && versione !== corrente) { cambiaVersione(corrente, null); return; }
+    if (daCapo && mappa) {
       giaViste.clear();
       mappa.azzera();
       partenza = 0;
@@ -928,47 +985,69 @@ applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.get
 
 // ---- avvio --------------------------------------------------------------------
 
+// Un gioco (o una sua versione vecchia): il file e i dati per mappa e illustrazioni.
+async function prendiGioco(nome) {
+  const [story, info] = await Promise.all([
+    fetch(`giochi/${nome}.z5`).then((r) => {
+      if (!r.ok) throw new Error(`gioco «${GIOCO}» non trovato`);
+      return r.arrayBuffer();
+    }),
+    fetch(`giochi/${nome}.json`).then((r) => r.json()).catch(() => ({})),   // senza dati, niente mappa
+  ]);
+  return { story: new Uint8Array(story), info };
+}
+
+// Mette in funzione un gioco preso con prendiGioco.
+function accendi({ story, info }) {
+  if (Number.isInteger(info.here)) {
+    globaleQui = info.here;
+    if (Number.isInteger(info.lit)) globaleLuce = info.lit;
+    mappa = creaMappa($("mappa"), info.stanze, "pietra", info.zone, info.evita);
+    if (info.attr) { io = info.io; attr = info.attr; }
+    aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
+    if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
+      illustrazioni = info.illustrazioni;
+      varianti = info.varianti || {};
+    }
+  }
+  giaViste.clear();
+  partenza = 0;
+  ultimoComando = null;
+  versione = idStoria(story);
+  const err = w.lt_new(...scrivi(story), crypto.getRandomValues(new Uint32Array(1))[0]);
+  if (err) throw new Error(leggiTesto(err));
+}
+
 async function avvia() {
   comando.disabled = true;
   try {
-    const [modulo, story] = await Promise.all([
+    const [modulo, gioco] = await Promise.all([
       WebAssembly.instantiateStreaming
         ? WebAssembly.instantiateStreaming(fetch("lanterna.wasm"), {})
             .catch(async () => WebAssembly.instantiate(await (await fetch("lanterna.wasm")).arrayBuffer(), {}))
         : fetch("lanterna.wasm").then((r) => r.arrayBuffer()).then((b) => WebAssembly.instantiate(b, {})),
-      fetch(`giochi/${GIOCO}.z5`).then((r) => {
-        if (!r.ok) throw new Error(`gioco «${GIOCO}» non trovato`);
-        return r.arrayBuffer();
-      }),
+      prendiGioco(GIOCO),
     ]);
     w = modulo.instance.exports;
-    try {
-      const info = await (await fetch(`giochi/${GIOCO}.json`)).json();
-      if (Number.isInteger(info.here)) {
-        globaleQui = info.here;
-        if (Number.isInteger(info.lit)) globaleLuce = info.lit;
-        mappa = creaMappa($("mappa"), info.stanze, "pietra", info.zone, info.evita);
-        if (info.attr) { io = info.io; attr = info.attr; }
-        // Prima la mappa restava nel browser fra una visita e l'altra: ora
-        // vale per la partita, e quella vecchia non serve più.
-        localStorage.removeItem(`lanterna:${GIOCO}:mappa`);
-        $("b-mappa").hidden = false;
-        aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
-        $("b-aiuti").hidden = !aiuti.length;
-        // Su desktop la mappa parte aperta, finché non la si chiude; sul
-        // telefono copre lo schermo, quindi solo se l'ultima volta era aperta.
-        const aperta = localStorage.getItem(CHIAVE_MAPPA_APERTA);
-        if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
-        if (info.illustrazioni && Object.keys(info.illustrazioni).length) {
-          illustrazioni = info.illustrazioni;
-          varianti = info.varianti || {};
-          $("b-grafica").hidden = false;
-        }
-      }
-    } catch { /* senza dati, niente mappa */ }
-    const seme = crypto.getRandomValues(new Uint32Array(1))[0];
-    const err = w.lt_new(...scrivi(new Uint8Array(story)), seme);
-    if (err) throw new Error(leggiTesto(err));
+    accendi(gioco);
+    corrente = versione;
+    versioni = gioco.info.versioni || [];
+    // Prima la mappa restava nel browser fra una visita e l'altra: ora
+    // vale per la partita, e quella vecchia non serve più.
+    localStorage.removeItem(`lanterna:${GIOCO}:mappa`);
+    if (mappa) {
+      $("b-mappa").hidden = false;
+      $("b-aiuti").hidden = !aiuti.length;
+      $("b-grafica").hidden = !illustrazioni;
+      // Su desktop la mappa parte aperta, finché non la si chiude; sul
+      // telefono copre lo schermo, quindi solo se l'ultima volta era aperta.
+      const aperta = localStorage.getItem(CHIAVE_MAPPA_APERTA);
+      if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
+    }
+    // Se la partita salvata è di una versione vecchia la si scarica già ora: così
+    // il service worker la tiene, e si riprende anche senza rete.
+    const salvata = salvataggio(), id = salvata && idSalvataggio(salvata);
+    if (id && versioni.includes(id)) prendiGioco(`versioni/${GIOCO}/${id}`).catch(() => {});
     gira();
   } catch (e) {
     stampa(`[Impossibile avviare il gioco: ${e.message}]\n`, "cmd");
