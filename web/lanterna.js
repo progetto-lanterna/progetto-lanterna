@@ -333,6 +333,7 @@ function gira() {
         attesa = "riga";
         comando.disabled = false;
         comando.focus({ preventScroll: true });
+        cursorePoi();
         dopoIlPasso();
         if (continua) riprendi();
         return;
@@ -407,6 +408,29 @@ function manda(riga) {
   w.lt_provide_line(...scrivi(utf8in.encode(riga)));
   gira();
 }
+
+// Il cursore di ogni macchina (forme e ritmi in stile.css), al posto di quello del
+// browser. Tutti i caratteri sono larghi uguale: la posizione si conta in caratteri.
+let maiuscole = false;
+function cursore() {
+  const c = $("cursore"), i = comando.selectionStart, v = comando.value;
+  c.hidden = comando.disabled || document.activeElement !== comando || i !== comando.selectionEnd;
+  if (c.hidden) return;
+  c.style.fontSize = getComputedStyle(comando).fontSize;
+  c.style.top = `${comando.offsetTop + (comando.offsetHeight - c.offsetHeight) / 2}px`;
+  c.style.left = `${comando.offsetLeft + i * c.getBoundingClientRect().width - comando.scrollLeft}px`;
+  // In mezzo alla riga si vede la lettera che sta sotto, in negativo.
+  c.textContent = v[i] || (document.body.className === "tema-spectrum" ? (maiuscole ? "C" : "L") : " ");
+  for (const a of c.getAnimations()) a.currentTime = 0;   // mentre si scrive resta acceso
+}
+const cursorePoi = () => requestAnimationFrame(cursore);
+for (const e of ["input", "focus", "blur", "select", "pointerup", "scroll"]) comando.addEventListener(e, cursorePoi);
+for (const e of ["keydown", "keyup"]) comando.addEventListener(e, (ev) => {
+  maiuscole = !!ev.getModifierState && ev.getModifierState("CapsLock");
+  if (e === "keydown" || ev.key === "CapsLock") cursorePoi();
+});
+document.addEventListener("selectionchange", cursorePoi);
+new ResizeObserver(cursorePoi).observe(schermo);
 
 // Appena si scrive (o si richiama un comando con le frecce) si torna alla riga.
 comando.addEventListener("input", inFondo);
@@ -879,6 +903,7 @@ function applicaTema(t) {
   document.body.className = t;
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
+  cursorePoi();
   aggiornaIllustrazione();
 }
 creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));

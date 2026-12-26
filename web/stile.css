@@ -3,8 +3,8 @@
 :root {
   --carattere: "Cascadia Mono", "Consolas", "DejaVu Sans Mono", "Menlo", monospace;
 }
-.tema-fosforo { --sfondo: #0b120b; --testo: #7dff8a; --tenue: #3f8a47; --barra: #163018; --barra-testo: #b8ffc0; }
-.tema-ambra   { --sfondo: #120c04; --testo: #ffb43c; --tenue: #9a6a1e; --barra: #33220a; --barra-testo: #ffd58c; }
+.tema-fosforo { --sfondo: #020b05; --testo: #3dff74; --tenue: #23a04a; --barra: #3dff74; --barra-testo: #020b05; --cmd: #b4ffc6; }
+.tema-ambra   { --sfondo: #0f0702; --testo: #ffae1a; --tenue: #bf7a18; --barra: #ffae1a; --barra-testo: #0f0702; --cmd: #ffd27a; }
 .tema-carta   { --sfondo: #f4efe2; --testo: #2b2620; --tenue: #8a8172; --barra: #2b2620; --barra-testo: #f4efe2; --cmd: #8a3a10; }
 /* Commodore 64: bordo e testo azzurri, schermo blu. */
 .tema-c64     { --bordo: #7869c4; --sfondo: #40318d; --testo: #a59ff0; --tenue: #a59ff0; --barra: #7869c4; --barra-testo: #ffffff; --cmd: #ffffff; }
@@ -26,7 +26,22 @@ body {
   background: var(--bordo, var(--sfondo)); color: var(--testo);
   font-family: var(--carattere); font-size: 17px; line-height: 1.45;
 }
-.tema-fosforo #testo, .tema-ambra #testo { text-shadow: 0 0 4px color-mix(in srgb, var(--testo) 45%, transparent); }
+/* Fosforo e Ambra: due monitor a fosfori, uguali tranne il colore e l'alone, che nel
+   verde è più largo (quei fosfori si spegnevano piano). Righe del tubo e bordi più
+   scuri sono stesi sopra tutta la pagina, senza intercettare i clic. */
+.tema-ambra   { text-shadow: 0 0 2px rgba(255, 150, 0, .55), 0 0 9px rgba(255, 140, 0, .38); }
+.tema-fosforo { text-shadow: 0 0 2px rgba(40, 255, 110, .45), 0 0 13px rgba(30, 255, 100, .42); }
+.tema-ambra #stato   { text-shadow: none; box-shadow: 0 0 10px rgba(255, 150, 0, .35); }
+.tema-fosforo #stato { text-shadow: none; box-shadow: 0 0 14px rgba(40, 255, 110, .35); }
+/* Un solo colore vuol dire anche la lanterna, nel logo e sulla mappa. */
+.tema-ambra   :is(.m-lanterna, .m-lume) { filter: grayscale(1) contrast(1.4) url(#f-ambra); }
+.tema-fosforo :is(.m-lanterna, .m-lume) { filter: grayscale(1) contrast(1.4) url(#f-fosforo); }
+.tema-ambra::after, .tema-fosforo::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, .3) 2px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgba(0, 0, 0, .38) 100%);
+}
 
 #testata {
   display: flex; align-items: center; justify-content: space-between; gap: 1em;
@@ -189,7 +204,7 @@ select option { background: var(--sfondo); color: var(--testo); }
 #riga { display: inline; }
 #comando {
   font: inherit; color: inherit; background: transparent; border: none; outline: none;
-  width: 70%; padding: 0; caret-color: var(--testo);
+  width: 70%; padding: 0; caret-color: transparent;
 }
 #comando:disabled { display: none; }
 /* «Premi un tasto» su telefoni e tablet. */
@@ -398,11 +413,31 @@ select option { background: var(--sfondo); color: var(--testo); }
 @keyframes lampeggia { 50% { opacity: 0; } }
 
 /* Cursori dell'epoca, dove il browser li supporta. */
-.tema-c64 #comando, .tema-spectrum #comando { caret-shape: block; }
-.tema-msdos #comando { caret-shape: underscore; }
+/* Lo disegna lanterna.js (cursore()), sopra la riga di comando: quello del browser non
+   può avere queste forme ovunque. I ritmi sono quelli delle macchine:
+   - C64: blocco pieno, cambia ogni 20 sessantesimi di secondo;
+   - Spectrum: la lettera del modo, «L» o «C» con le maiuscole, in FLASH (16 quadri a 50 Hz);
+   - PC: trattino basso, cambia ogni 16 quadri dello schermo (circa 60 Hz);
+   - Amiga: blocco arancione fisso;
+   - Fosforo e Ambra: blocco, lampeggio lento da terminale;
+   - Carta: una telescrivente non ha cursore; un segno fermo dove batterà la testina. */
+#riga { position: relative; }
+#cursore {
+  position: absolute; width: 1ch; line-height: 1.2; height: 1.2em; overflow: hidden; white-space: pre; text-align: center;
+  pointer-events: none; text-shadow: none; background: var(--testo); color: var(--sfondo);
+  animation: cursore var(--ritmo, 1.06s) steps(1) infinite;
+}
+#cursore[hidden] { display: none; }
+@keyframes cursore { 50% { opacity: 0; } }
+.tema-c64 { --ritmo: .667s; }
+.tema-spectrum { --ritmo: .64s; }
+.tema-msdos { --ritmo: .533s; }
+.tema-amiga #cursore { background: #ff8800; animation: none; }
+:is(.tema-msdos, .tema-carta) #cursore { background: linear-gradient(var(--testo), var(--testo)) 0 92% / 100% 2px no-repeat; color: transparent; }
+.tema-carta #cursore { animation: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marchio::after { animation: none !important; }
+  .marchio::after, #cursore { animation: none !important; }
 }
 #piede a { color: inherit; text-decoration: none; }
 #piede a:hover { color: var(--testo); }

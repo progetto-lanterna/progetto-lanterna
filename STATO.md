@@ -6,7 +6,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 
 - **Illustrazioni di Zork III: 33 su 60** più sei varianti (corda, nave, tombino, arcata crollata, fenditura), prime cinque zone complete (Scala Infinita, Incrocio, Cunicolo
   sinistro, Stanza nebbiosa, Strettoia, Grotta di cristallo, Passaggio umido, Vicolo cieco) più le cinque della Terra delle Ombre e le sei della scogliera, le sei del lago, le cinque dell'acquedotto; zona 6: `wide-hall`, `museum-ante`, `museum-entrance`. Lista,
-  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: la variante `museum-entrance-chiusa`** (porta di legno chiusa), poi `jewel-room` (Sala dei gioielli; niente immagine per `dark-1/2`: lì è sempre buio), prompt
+  regole e prompt in `grafica/BRIEF-ZORK3.md`. **Prossimo: la variante `museum-entrance-chiusa`** (porta di legno chiusa), poi `jewel-room` e il resto del Museo, con tutti i prompt già nel brief (Sala dei gioielli; niente immagine per `dark-1/2`: lì è sempre buio), prompt
   già scritto nel brief, da allegare `museum-entrance.png`.
 - **Stile VGA a 256 colori** (`pixelizza.py --tutto --gioco zork3`). I posti che il median cut lascia
   vuoti nella palette vanno ai colori resi peggio: prima i riflessi colorati diventavano grigi.
@@ -45,6 +45,10 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
     tastiera aperta (classe `tastiera`) sparisce il piè di pagina. Da provare su un telefono vero.
   - *Menu del sito sul telefono* (fino a 640px): barra a schede su una riga, con i nomi corti
     («Progetto», «Guida»). Ok di Cristian.
+  - *Temi Ambra e Fosforo* rifatti come monitor a fosfori (alone, righe del tubo, barra piena, cursore a
+    blocco). Ambra: ok di Cristian. Fosforo: stessa base, verde più freddo e alone più largo; ok anche questo.
+  - *Cursori d'epoca* disegnati da noi (`cursore()` in `lanterna.js`, `#cursore` in `stile.css`), uguali in
+    tutti i browser: prima dove `caret-shape` manca restava una barretta. Da provare su iPhone.
   - *Da pensare, dopo Zork III*: crescita del sito (pagina «Giochi», schede su autori e case) e
     prossima avventura: Colossal Cave Adventure, in stile «Terminale» (tappe in `docs/PIANO.md`).
     Avventura nel Castello solo col permesso degli autori (`docs/CANDIDATI.md`).

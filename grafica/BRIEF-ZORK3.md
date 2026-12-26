@@ -88,7 +88,7 @@ anche per» ci sono i luoghi che useranno la stessa immagine (alias).
 - [x] `museum-entrance` Ingresso del museo (illuminato); vale anche per `mid-museum-entrance`
 - [ ] `jewel-room` Sala dei gioielli (illuminato); vale anche per `mid-jewel-room`
 - [ ] `tech-museum` Museo della Tecnologia (illuminato); vale anche per `mid-tech-museum`
-- [ ] `cp-ante` Ingresso del Puzzle Reale (illuminato); vale anche per `mid-cp-ante`
+- [ ] `cp-ante` Ingresso del Puzzle Reale (illuminato); `mid-cp-ante` usa la variante `cp-ante-bloccato`
 - [ ] `cp` Stanza nel puzzle (illuminato)
 - [ ] `cp-out` Stanza laterale (illuminato); vale anche per `mid-cp-out`
 - [ ] `old-museum-entrance` Ingresso del museo, non finito (illuminato)
@@ -134,6 +134,11 @@ Sono luoghi già visti nei primi due giochi: si riconvertono gli originali che c
 - [x] `aq-2-crollata`: l'arcata crollata dopo il terremoto
 - [x] `key-room-aperta`: il tombino spostato (`COVER-MOVED`)
 - [ ] `museum-entrance-chiusa`: la porta di legno chiusa (`!WOODEN-DOOR:OPENBIT`)
+- [ ] `cp-ante-bloccato`: il buco chiuso dall'arenaria (`CPBLOCK-FLAG`; vale anche per `mid-cp-ante`)
+- [ ] `cp-out-aperta`: la porta d'acciaio aperta (`CP-FLAG`)
+- `jewel-room` senza gabbia (`CAGE:INVISIBLE`): riusa `old-jewel-room`
+- Attenzione: `alias.txt` non copia le varianti. Le righe di `varianti.txt` vanno ripetute per i luoghi
+  `mid-*`; per `mid-cp-ante` l'immagine è sempre quella col buco bloccato
 - `mstairs`: la porta segreta aperta
 - [x] `cliff-corda`: la corda legata all'albero (`ROPE-FLAG`, vera fin dall'inizio)
 - [x] `cliff-ledge-corda`: la corda che penzola dall'alto (`ROPE-FLAG`)
@@ -638,4 +643,130 @@ Variante `museum-entrance-chiusa` (`!WOODEN-DOOR:OPENBIT`), da allegare `museum-
 
 ```
 Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, volte, pavimento, porta di pietra a destra, gradini, luce, colori e stile. Formato 16:9. Cambia solo la porta di legno a sinistra: adesso è chiusa. I due battenti di legno scuro, con gli stessi intagli geometrici e le stesse borchie d'ottone, sono accostati e riempiono tutta la cornice; non si vede niente dell'altra sala, nessuna fessura e nessuna luce. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `jewel-room`: Sala dei gioielli (illuminato; vale anche per `mid-jewel-room`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso est: la porta di
+pietra (ovest) è alle spalle. Nel presente i gioielli sono chiusi in gabbia e non si possono prendere,
+quindi si disegnano. Se la storia cambia la gabbia sparisce (`CAGE:INVISIBLE`): in quel caso si usa
+`old-jewel-room`, che è la stessa sala senza gabbia e non finita.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: jewel-room. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: un fascio di luce tenue e fredda scende dall'alto sul centro della sala, il resto è in penombra ma non nero; non c'è nessuna lanterna, nessuna torcia. Dell'immagine allegata riprendi la pietra chiara, le cornici scolpite, il marmo del pavimento e lo stile, non l'inquadratura. È un'altra sala dello stesso museo: niente porte, niente gradini.
+
+La sala dei gioielli di un museo reale sotterraneo: piccola, a pianta quadrata, con un soffitto altissimo che si perde nell'ombra. Al centro, ben staccata dalle pareti, c'è un'alta gabbia rotonda d'acciaio, a forma di cilindro con la cima a cupola: sbarre verticali fitte e robuste, anelli di rinforzo, un cancelletto chiuso con una grossa serratura. Dentro la gabbia, al centro, un piedistallo di marmo con un cuscino scuro; sul cuscino, piccoli e lontani, brillano uno scettro d'oro, un pugnale con l'impugnatura ingioiellata e un anello d'oro. Le sbarre passano davanti ai gioielli. Sulla gabbia, in basso, è fissata una piccola targa di bronzo annerita, liscia, senza lettere. Il pavimento intorno è vuoto e coperto da un velo di polvere. Colori: pietra grigia, blu notte, acciaio freddo, un solo accento caldo: l'oro dei gioielli. Il senso è di un tesoro dimenticato da secoli. Nessuna porta, nessuna finestra, nessun'altra teca, nessuna statua, nessuna scritta, nessuna figura umana, nessun oggetto fuori dalla gabbia.
+```
+
+### [ ] `tech-museum`: Museo della Tecnologia (illuminato; vale anche per `mid-tech-museum`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso nord: la porta di
+legno (sud) e la targa sono alle spalle. La macchina d'oro non si disegna, perché la si può spingere via: al centro
+resta il posto vuoto.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: tech-museum. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce diffusa, tenue e fredda scende dall'alto; non c'è nessuna lanterna, nessuna torcia, e i bordi non sono neri. Dell'immagine allegata riprendi la pietra chiara, le volte, il marmo del pavimento e lo stile, non l'inquadratura. È un'altra sala dello stesso museo: niente porte, niente gradini.
+
+Una grande sala di museo sotterranea, lunga e austera, vista di fronte, che ospitava le meraviglie della tecnologia di un impero fantasy. Ci sono solo due macchine, grandi, massicce e ben distinte, una per lato, con molto spazio vuoto in mezzo.
+- A sinistra: una macchina grigia di metallo, squadrata e panciuta, alta più di una persona, che ricorda una vecchia asciugatrice industriale: un grande sportello rotondo sul davanti, chiuso, un interruttore massiccio di lato, lamiere imbullonate.
+- A destra: una macchina nera dall'aria potente, un groviglio fitto di tubi, cavi, ingranaggi e motori, senza un davanti riconoscibile, larga e irregolare.
+Entrambe sono spente, impolverate, con chiazze di ruggine. In mezzo alla sala, in primo piano, il pavimento di marmo è completamente vuoto: è uno spazio largo, come se lì mancasse qualcosa. Colori: pietra grigia, blu notte, metallo spento, la ruggine come unico accento caldo. Il senso è di un progresso dimenticato. Nessuna macchina d'oro, nessuna terza macchina, nessun sedile, nessun cartello, nessuna targa, nessuna scritta, nessun numero, nessuna porta, nessuna finestra, nessuna figura umana, nessun oggetto a terra.
+```
+
+### [ ] `cp-ante`: Ingresso del Puzzle Reale (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`. Si guarda verso nord-ovest: a
+sinistra il passaggio (ovest), a destra i gradini che salgono (nord). Il foglietto non si disegna.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cp-ante. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce diffusa, tenue e fredda, senza sorgente visibile; nessuna lanterna, nessuna torcia, i bordi non sono neri. Dell'immagine allegata riprendi la pietra chiara, il marmo e lo stile, non l'inquadratura.
+
+Una piccola stanza quadrata e spoglia, sotto un museo reale sotterraneo, vista dall'alto di una persona in piedi che guarda un po' verso il basso. Al centro del pavimento, ben visibile e grande, c'è un buco rotondo perfettamente regolare, largo quanto basta per calarsi, con un bordo di pietra liscia appena rialzato. Dentro il buco è buio, ma circa tre metri più sotto si intravede un pavimento di pietra liscia, e pareti di roccia tutt'intorno: è un pozzo con un fondo, non un abisso. Vediamo l'angolo della stanza, con due pareti:
+- sulla parete di sinistra, un'apertura rettangolare semplice, senza porta, che dà su una stanza in penombra;
+- sulla parete di destra, un'altra apertura con quattro gradini larghi che salgono verso una sala più chiara.
+Pareti di pietra levigata, soffitto basso, pavimento di lastre grigie, sgombro. Colori: pietra grigia, blu notte, verde spento. Il senso è di un avvertimento silenzioso. Nessuna scala a pioli, nessuna corda, nessuna ringhiera, nessun foglio, nessun cartello, nessuna scritta, nessuna figura umana, nessun oggetto a terra.
+```
+
+Variante `cp-ante-bloccato` (`CPBLOCK-FLAG`), da allegare `cp-ante`. È anche l'immagine di `mid-cp-ante`:
+lì l'anno non è quello presente e il buco è sempre bloccato.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, aperture, gradini, pavimento, luce, colori e stile. Formato 16:9. Cambia solo il buco al centro: adesso è chiuso da una lastra liscia e piatta di arenaria color sabbia, che lo riempie da bordo a bordo poco sotto il livello del pavimento. Il bordo rotondo di pietra resta visibile. Non si vede più il fondo e non c'è nessuna fessura. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `cp`: Stanza nel puzzle (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/cp-ante.png` (solo per lo stile). Si guarda verso nord-est,
+come all'entrata: marmo a sinistra (nord), arenaria a destra (est). Le pareti si spostano, quindi l'immagine è
+volutamente generica: niente buco in alto, niente scale, niente porta.
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cp. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: una luce fioca e uniforme scende dall'alto, senza sorgente visibile; nessuna lanterna, nessuna torcia. Scena nuova: dell'immagine allegata riprendi solo lo stile e la luce, niente buco, niente gradini, niente aperture.
+
+L'interno di un gigantesco rompicapo di pietra: siamo in una cella quadrata, stretta e alta, chiusa da enormi blocchi cubici, grandi come una stanza. Vediamo l'angolo davanti a noi, formato da due pareti molto diverse:
+- a sinistra, una parete fissa di marmo grigio chiaro, venato, lucido, un tutt'uno con il pavimento;
+- a destra, un solo blocco enorme di arenaria color sabbia, opaco e granuloso, con gli spigoli appena consumati: tra il blocco e il pavimento, e tra il blocco e il marmo, corre una fessura sottile e scura, e sul pavimento ci sono lunghi graffi paralleli. Si capisce che quel blocco si può spingere.
+Il pavimento è di pietra liscia. In alto le pareti finiscono contro un soffitto piatto e scuro. Il senso è di chiuso, ordinato e pericoloso. Colori: marmo grigio, blu notte, e l'arenaria come unico tono caldo. Nessuna porta, nessuna apertura, nessun buco, nessuna scala, nessuna scritta, nessun simbolo, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `cp-out`: Stanza laterale (illuminato; vale anche per `mid-cp-out`)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/cp-ante.png`. Si guarda verso nord-est: a sinistra la scala
+che sale (nord), a destra la porta d'acciaio (est).
+
+```
+Genera un'immagine (rispondi solo con l'immagine, senza testo). Luogo: cp-out. Segui le regole del messaggio iniziale. Formato 16:9. Luogo illuminato: la luce, fredda e netta, scende dall'alto della stanza e lascia gli angoli in ombra; nessuna lanterna, nessuna torcia, i bordi non sono neri. Dell'immagine allegata riprendi la pietra e lo stile, non l'inquadratura. Niente buco nel pavimento.
+
+Una stanza stretta e alta, di servizio, più spoglia delle sale del museo, con pareti di blocchi di pietra grigia. Vediamo l'angolo davanti a noi, con due pareti:
+- a sinistra, una rampa di scale di pietra, ripida e stretta, che sale allontanandosi da noi verso un'apertura in alto;
+- a destra, una porta d'acciaio liscia, pesante e chiusa, a filo della parete, con una cornice di metallo imbullonata e nessuna maniglia.
+Pavimento di lastre, sgombro. Colori: pietra grigia, blu notte, acciaio freddo; un solo accento caldo, molto tenue, sui gradini più alti. Il senso è di un'uscita di servizio che nessuno usa più. Nessun'altra porta, nessuna finestra, nessuna lampada visibile, nessun cartello, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+Variante `cp-out-aperta` (`CP-FLAG`), da allegare `cp-out`:
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni identici inquadratura, pareti, scala, pavimento, luce, colori e stile. Formato 16:9. Cambia solo la porta d'acciaio a destra: adesso non c'è più, è rientrata del tutto nella parete. Al suo posto, dentro la stessa cornice di metallo, c'è un passaggio aperto che dà su una cella stretta con una parete di arenaria color sabbia, in penombra. Nessun'altra modifica, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `old-museum-entrance`: Ingresso del museo, non finito (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/museum-entrance.png`, stessa inquadratura verso nord-est:
+porta a sinistra (nord), porta a destra (est), scala a destra in basso (sud) che non porta da nessuna parte.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Formato 16:9. È lo stesso atrio, con la stessa inquadratura e le stesse due porte nella stessa posizione, ma quasi due secoli prima, quando il museo era ancora in costruzione. Cambia questo:
+- le pareti e le volte sono di pietra appena tagliata, più chiara e pulita, e in parte ancora grezza; le cornici scolpite sono solo sbozzate;
+- il pavimento di marmo non c'è ancora: lastre di pietra grezza, con polvere bianca di cantiere;
+- la porta di legno a sinistra è nuova, chiusa, liscia, senza intagli; la porta di pietra a destra è chiusa, con la cornice ancora senza decorazioni;
+- i gradini a destra scendono di poco e finiscono contro la roccia viva: non portano da nessuna parte;
+- contro la parete di fondo c'è un'impalcatura di legno, semplice e vuota, e accanto qualche grande blocco di pietra squadrato.
+La luce è un po' più chiara e calda di prima. Il senso è di un cantiere fermo, nel silenzio. Nessun attrezzo, nessun secchio, nessuna corda, nessuna scritta, nessuna figura umana, nessun oggetto piccolo.
+```
+
+### [ ] `old-jewel-room`: Sala dei gioielli, non finita (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/jewel-room.png`, stessa inquadratura. I gioielli qui si possono
+prendere, quindi il piedistallo si disegna vuoto. Serve anche a `jewel-room` quando la gabbia non c'è.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni la stessa sala, la stessa inquadratura e lo stesso fascio di luce dall'alto. Formato 16:9. La sala non è ancora finita. Cambia questo:
+- la gabbia d'acciaio non c'è: togli tutte le sbarre, la cupola, il cancelletto e la targa;
+- al centro resta solo il piedistallo di marmo, completamente vuoto, senza cuscino e senza gioielli;
+- le pareti sono di pietra appena squadrata, in parte ancora grezza, senza cornici scolpite;
+- il pavimento è di lastre di pietra grezza, con polvere bianca, senza marmo.
+Il piedistallo vuoto, sotto la luce, è l'unico soggetto. Nessun gioiello, nessun oro, nessuna gabbia, nessuna impalcatura, nessun attrezzo, nessuna porta, nessuna scritta, nessuna figura umana, nessun oggetto.
+```
+
+### [ ] `old-tech-museum`: Museo della Tecnologia, non finito (illuminato)
+
+Riferimento da allegare: `grafica/sorgenti/zork3/tech-museum.png`, stessa inquadratura. Le macchine non ci sono ancora.
+
+```
+Modifica l'immagine allegata (rispondi solo con l'immagine, senza testo). Mantieni la stessa grande sala, la stessa inquadratura e la stessa luce diffusa dall'alto. Formato 16:9. La sala non è ancora finita ed è vuota. Cambia questo:
+- togli tutte e due le macchine: al loro posto ci sono due basi basse e rettangolari di pietra, vuote;
+- le pareti e le volte sono di pietra appena tagliata, chiara e in parte ancora grezza;
+- il pavimento è di lastre di pietra grezza, con polvere bianca di cantiere, senza marmo;
+- in fondo, contro la parete, c'è un'impalcatura di legno semplice e vuota.
+Il senso è di uno spazio enorme che aspetta di essere riempito. Nessuna macchina, nessun metallo, nessun attrezzo, nessuna porta, nessuna scritta, nessuna figura umana, nessun oggetto piccolo.
 ```
