@@ -1,6 +1,7 @@
 """Immagini col titolo del gioco: i post Facebook che presentano Zork II e III (1280x720)
 e le anteprime social (Open Graph) delle pagine di ogni gioco (1200x630), in
-web/grafica/icone/<gioco>-anteprima.png.
+web/grafica/icone/<gioco>-anteprima.png, più quella della home coi tre titoli
+(home-anteprima.png).
 
 Il titolo scolpito delle copertine del sito (web/grafica/copertina-<gioco>.svg),
 il sottotitolo nel font 5x7 di genera.py, il cielo blu notte con le stelle e la
@@ -77,26 +78,20 @@ def disegno(d, rett, x0, y0, k, colore=None):
                     fill=colore or f)
 
 
-def genera(gioco, sotto, W, H, uscita):
-    dy = (720 - H) * 2 // 5     # le altezze sono pensate per 720: quanto alzare tutto se è più bassa
+def fondo(W, H, occupato, coperto=lambda x, y: False):
+    """Cielo con le stelle e cornice; occupato(x, y) dice dove le stelle non vanno.
+    coperto fa lo stesso, ma dopo il sorteggio del colore: toglie una stella senza cambiare le altre."""
     img = Image.new("RGB", (W, H), BLU)
     d = ImageDraw.Draw(img)
-
-    # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
-    k = 9
-    titolo = rettangoli(f"copertina-{gioco}.svg")
-    xt = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
 
     # Stelle, sempre le stesse (seme fisso), lontane dalle scritte.
     rnd = random.Random(1981)
     for _ in range(70):
         x, y = rnd.randrange(18, W // P - 18), rnd.randrange(18, H // P - 18)
-        if 90 < y * P + dy < 420 and 240 < x * P < 1040:     # titolo e sottotitolo
-            continue
-        if 440 < y * P + dy < 600 and 420 < x * P < 1020:    # lanterna e sito
+        if occupato(x * P, y * P):
             continue
         col = rnd.choice([STELLA, STELLA_BLU, STELLA_BLU, "#3a4c8a"])
-        if 90 < y * P + dy < 300 and xt - 20 < x * P < W - xt + 20:     # un titolo largo (Zork III)
+        if coperto(x * P, y * P):
             continue
         d.rectangle([x * P, y * P, x * P + P - 1, y * P + P - 1], fill=col)
 
@@ -116,6 +111,44 @@ def genera(gioco, sotto, W, H, uscita):
                     X, Y = (x if sx > 0 else x - 1) * P, (y if sy > 0 else y - 1) * P
                     d.rectangle([X, Y, X + P - 1, Y + P - 1], fill=col)
 
+    return img, d
+
+
+def piede(d, W, ly):
+    """Lanterna con l'alone, sito e «gioca gratis», centrati; ly è la cima della lanterna."""
+    k4 = 6
+    blocco = 12 * k4 + 40 + larghezza("> PROGETTOLANTERNA.COM") * 3
+    lx = (W - blocco) // 2
+    cx, cy = lx + 6 * k4, ly + 9 * k4
+    for r, col in ((9, "#16295c"), (7, "#203a78"), (5, "#2c4a94")):
+        for gy in range(-r, r + 1):
+            for gx in range(-r, r + 1):
+                if (gx + .5) ** 2 + (gy + .5) ** 2 < r * r:
+                    X, Y = cx + gx * k4, cy + gy * k4
+                    d.rectangle([X, Y, X + k4 - 1, Y + k4 - 1], fill=col)
+    disegno(d, [(x, y, w, h, "#120c06" if f == "#3a2a14" else f)
+                for x, y, w, h, f in rettangoli("lanterna.svg")], lx, ly, k4)
+    testo(d, "> PROGETTOLANTERNA.COM", lx + 12 * k4 + 40, ly + 42, 3, CREMA)
+    testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, ly + 80, 3, STELLA_BLU)
+
+
+def genera(gioco, sotto, W, H, uscita):
+    dy = (720 - H) * 2 // 5     # le altezze sono pensate per 720: quanto alzare tutto se è più bassa
+
+    # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
+    k = 9
+    titolo = rettangoli(f"copertina-{gioco}.svg")
+    xt = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
+
+    def occupato(x, y):
+        y += dy
+        return (90 < y < 420 and 240 < x < 1040         # titolo e sottotitolo
+                or 440 < y < 600 and 420 < x < 1020)    # lanterna e sito
+
+    def coperto(x, y):      # un titolo largo (Zork III)
+        return 90 < y + dy < 300 and xt - 20 < x < W - xt + 20
+
+    img, d = fondo(W, H, occupato, coperto)
     disegno(d, titolo, xt + k, 120 - dy + k, k, "#05080f")   # ombra
     disegno(d, titolo, xt, 120 - dy, k)
 
@@ -126,22 +159,28 @@ def genera(gioco, sotto, W, H, uscita):
     k3 = 3
     testo(d, riga, (W - larghezza(riga) * k3) // 2, 382 - dy, k3, ORO)
 
-    # In basso: lanterna con l'alone e il sito.
-    k4 = 6
-    blocco = 12 * k4 + 40 + larghezza("> PROGETTOLANTERNA.COM") * 3
-    lx, ly = (W - blocco) // 2, 470 - dy
-    cx, cy = lx + 6 * k4, ly + 9 * k4
-    for r, col in ((9, "#16295c"), (7, "#203a78"), (5, "#2c4a94")):
-        for gy in range(-r, r + 1):
-            for gx in range(-r, r + 1):
-                if (gx + .5) ** 2 + (gy + .5) ** 2 < r * r:
-                    X, Y = cx + gx * k4, cy + gy * k4
-                    d.rectangle([X, Y, X + k4 - 1, Y + k4 - 1], fill=col)
-    disegno(d, [(x, y, w, h, "#120c06" if f == "#3a2a14" else f)
-                for x, y, w, h, f in rettangoli("lanterna.svg")], lx, ly, k4)
-    testo(d, "> PROGETTOLANTERNA.COM", lx + 12 * k4 + 40, 512 - dy, 3, CREMA)
-    testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, 550 - dy, 3, STELLA_BLU)
+    piede(d, W, 470 - dy)
 
+    img.save(uscita)
+    print(uscita)
+
+
+def genera_home(W, H, uscita):
+    """I titoli dei giochi uno sotto l'altro, col sottotitolo accanto."""
+    k, k2, stacco, passo, y0 = 5, 3, 40, 104, 78
+    titoli = [(rettangoli(f"copertina-{g}.svg"), s) for g, s in GIOCHI.items()]
+    largo = max(x + w for t, _ in titoli for x, y, w, h, f in t) * k
+    x0 = (W - largo - stacco - max(larghezza(s) for _, s in titoli) * k2) // 2
+    img, d = fondo(W, H, lambda x, y: 60 < y < 445 and x0 - 20 < x < W - x0 + 20
+                   or 430 < y < 580 and 340 < x < 940)
+    for i, (t, s) in enumerate(titoli):
+        y = y0 + i * passo
+        disegno(d, t, x0 + k, y + k, k, "#05080f")   # ombra
+        disegno(d, t, x0, y, k)
+        testo(d, s, x0 + largo + stacco, y + (16 * k - 7 * k2) // 2, k2, CREMA, ombra="#05080f")
+    riga = "LA TRILOGIA IN ITALIANO"
+    testo(d, riga, (W - larghezza(riga) * 4) // 2, y0 + 3 * passo + 4, 4, ORO)
+    piede(d, W, 448)
     img.save(uscita)
     print(uscita)
 
@@ -152,3 +191,4 @@ for gioco, sottotitolo in GIOCHI.items():
     genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
 for gioco in ("zork2", "zork3"):
     genera(gioco, GIOCHI[gioco], 1280, 720, POST / f"{gioco}-1-titolo.png")
+genera_home(1200, 630, GRAFICA / "icone" / "home-anteprima.png")
