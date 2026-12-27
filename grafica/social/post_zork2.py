@@ -1,4 +1,4 @@
-"""Immagini col titolo del gioco: il post Facebook che presenta Zork II (1280x720)
+"""Immagini col titolo del gioco: i post Facebook che presentano Zork II e III (1280x720)
 e le anteprime social (Open Graph) delle pagine di ogni gioco (1200x630), in
 web/grafica/icone/<gioco>-anteprima.png.
 
@@ -82,6 +82,11 @@ def genera(gioco, sotto, W, H, uscita):
     img = Image.new("RGB", (W, H), BLU)
     d = ImageDraw.Draw(img)
 
+    # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
+    k = 9
+    titolo = rettangoli(f"copertina-{gioco}.svg")
+    xt = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
+
     # Stelle, sempre le stesse (seme fisso), lontane dalle scritte.
     rnd = random.Random(1981)
     for _ in range(70):
@@ -91,6 +96,8 @@ def genera(gioco, sotto, W, H, uscita):
         if 440 < y * P + dy < 600 and 420 < x * P < 1020:    # lanterna e sito
             continue
         col = rnd.choice([STELLA, STELLA_BLU, STELLA_BLU, "#3a4c8a"])
+        if 90 < y * P + dy < 300 and xt - 20 < x * P < W - xt + 20:     # un titolo largo (Zork III)
+            continue
         d.rectangle([x * P, y * P, x * P + P - 1, y * P + P - 1], fill=col)
 
     # Cornice: oro, blu, oro sottile, con gli angoli smussati a gradini.
@@ -109,12 +116,8 @@ def genera(gioco, sotto, W, H, uscita):
                     X, Y = (x if sx > 0 else x - 1) * P, (y if sy > 0 else y - 1) * P
                     d.rectangle([X, Y, X + P - 1, Y + P - 1], fill=col)
 
-    # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
-    k = 9
-    titolo = rettangoli(f"copertina-{gioco}.svg")
-    x0 = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
-    disegno(d, titolo, x0 + k, 120 - dy + k, k, "#05080f")   # ombra
-    disegno(d, titolo, x0, 120 - dy, k)
+    disegno(d, titolo, xt + k, 120 - dy + k, k, "#05080f")   # ombra
+    disegno(d, titolo, xt, 120 - dy, k)
 
     # Sottotitolo e riga «in italiano».
     k2 = 5
@@ -147,4 +150,5 @@ GIOCHI = {"zork1": "IL GRANDE IMPERO SOTTERRANEO", "zork2": "LO STREGONE DI FROB
           "zork3": "IL SIGNORE DEL SOTTERRANEO"}
 for gioco, sottotitolo in GIOCHI.items():
     genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
-genera("zork2", GIOCHI["zork2"], 1280, 720, POST / "zork2-1-titolo.png")
+for gioco in ("zork2", "zork3"):
+    genera(gioco, GIOCHI[gioco], 1280, 720, POST / f"{gioco}-1-titolo.png")
