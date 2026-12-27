@@ -2,6 +2,20 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 27/12/2026 (notte): La Grotta Colossale online, si passa alle illustrazioni
+
+- **La Grotta Colossale è online**, voce del diario con data 28/12. Testi del diario: d'ora in poi li legge prima Cristian.
+- **Decisione: due epoche.** Il gioco parte nel 1977 (com'è ora, VT100, solo testo); un pulsante ben visibile porta agli
+  Anni '80, illustrati con pochi colori accesi e forme piatte, nello spirito dello Spectrum.
+- Brief pronto: `grafica/BRIEF-COLOSSAL.md`, con 83 immagini per 162 luoghi (le prime 25 ne coprono 87), le varianti, il
+  messaggio iniziale e i prompt della prova.
+- **Prossimi passi**:
+  1. Cristian genera la prova: `l-start`, `l-misthall`, `l-kinghall`, poi `l-kinghall-serpente` (originali in `grafica/sorgenti/colossal/`).
+  2. Aggiungere a `web/grafica/pixelizza.py` lo stile Spectrum (15 colori; provare i due colori per quadretto 8x8) e
+     mostrargli il confronto. Lo stile si fissa lì.
+  3. Solo dopo: pulsante delle due epoche in `lanterna.js`, tema a colori, immagine che si disegna un pezzo alla volta, e il resto delle immagini.
+- Da rileggere giocando: i testi del gioco (non ancora fatto da Cristian).
+
 ## 27/12/2026: annuncio della trilogia, anteprima della home, prossimo gioco
 
 - **Post Facebook sulla trilogia completa** scritto da Cristian. Immagini in `grafica/social/post/zork3-1…5`: titolo,

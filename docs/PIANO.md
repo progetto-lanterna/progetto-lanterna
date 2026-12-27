@@ -74,12 +74,15 @@ validi parser italiano, mappa, suggerimenti, salvataggi, illustrazioni e temi. C
 5. Comandi in italiano col parser comune. **Fatto il 27/12/2026.**
 6. Traduzione, glossario, soluzione completa in italiano. **Fatto il 27/12/2026** (`giochi/colossal/testi.yaml`);
    resta la rilettura di Cristian giocando.
-7. Mappa, suggerimenti, pagina nel sito. **Fatto il 27/12/2026, solo in locale**; niente illustrazioni (vedi sotto).
+7. Mappa, suggerimenti, pagina nel sito. **Online dal 28/12/2026.**
+8. Illustrazioni, con le **due epoche** (deciso da Cristian il 27/12/2026): il gioco parte nel **1977** (VT100, solo testo) e un
+   pulsante porta agli **Anni '80**, illustrati nello spirito dello Spectrum. 83 immagini più una quindicina di varianti:
+   stile, elenco e prompt in `grafica/BRIEF-COLOSSAL.md`. Si comincia dalla prova.
 
 Stile deciso (26/12/2026): **«Terminale»**, un monitor a fosfori del 1976-77 a tutto schermo. Fosforo verde o
 ambra, alone e righe del tubo, testo che compare come su una linea lenta (un tasto salta l'effetto; niente
 effetto con `prefers-reduced-motion`). Mappa e suggerimenti chiusi finché non si chiedono. Niente
-illustrazioni, al massimo disegni di caratteri. Alone e righe si potranno offrire anche nei temi Fosforo e
+illustrazioni nell'epoca 1977 (superato per il resto: vedi il punto 8). Alone e righe si potranno offrire anche nei temi Fosforo e
 Ambra degli Zork. L'idea viene da Avventura nel Castello JS: si fa tutto da zero, senza prenderne
 codice, testi o disegni.
 
