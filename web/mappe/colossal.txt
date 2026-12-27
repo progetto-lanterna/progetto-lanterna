@@ -1,0 +1,174 @@
+# Progetto Lanterna: posizioni dei luoghi della Grotta Colossale sulla mappa.
+# NOME X Y  (griglia; X cresce verso est, Y verso sud).
+# In alto la foresta e la casetta; sotto la grata la galleria d'ingresso, la Sala delle Nebbie
+# e l'Antro del Re, poi la zona della Trapunta. A sinistra il bacino e la parete. A destra i due
+# labirinti, in basso quello che sta oltre il baratro. I luoghi che si attraversano senza
+# fermarsi non ci sono. La mappa mostra solo i luoghi visitati.
+L-START 10 -8  # Davanti alla casetta
+L-BUILDING 11 -8  # Nella casetta
+L-HILL 9 -8  # Collina
+L-ROADEND 8 -8  # Fine della strada
+L-VALLEY 10 -7  # Valle
+L-SLIT 10 -6  # Fessura nel ruscello
+L-GRATE 10 -5  # Fuori dalla grata
+L-CLIFF 9 -12  # Orlo del dirupo
+L-FOREST1 10 -9  # Foresta
+L-FOREST2 10 -11  # Foresta
+L-FOREST3 10 -10  # Foresta
+L-FOREST4 12 -7  # Foresta
+L-FOREST5 12 -6  # Foresta
+L-FOREST6 11 -6  # Foresta
+L-FOREST7 11 -5  # Foresta
+L-FOREST8 7 -6  # Foresta
+L-FOREST9 9 -5  # Foresta
+L-FOREST10 9 -6  # Foresta
+L-FOREST11 8 -6  # Foresta
+L-FOREST12 9 -7  # Foresta
+L-FOREST13 9 -9  # Foresta
+L-FOREST14 8 -7  # Foresta
+L-FOREST15 7 -8  # Foresta
+L-FOREST16 7 -9  # Foresta
+L-FOREST17 7 -10  # Foresta
+L-FOREST18 8 -10  # Foresta
+L-FOREST19 9 -11  # Foresta
+L-FOREST20 9 -10  # Foresta
+L-FOREST21 8 -9  # Foresta
+L-FOREST22 7 -7  # Foresta
+L-ALIKE1 18 0  # Labirinto
+L-ALIKE2 17 1  # Labirinto
+L-ALIKE3 14 4  # Labirinto
+L-ALIKE4 18 1  # Labirinto
+L-MAZEEND1 19 1  # Vicolo cieco
+L-MAZEEND2 18 2  # Vicolo cieco
+L-MAZEEND3 13 4  # Vicolo cieco
+L-ALIKE5 13 5  # Labirinto
+L-ALIKE6 14 5  # Labirinto
+L-ALIKE7 13 6  # Labirinto
+L-ALIKE8 14 6  # Labirinto
+L-ALIKE9 14 7  # Labirinto
+L-MAZEEND4 14 8  # Vicolo cieco
+L-ALIKE10 15 6  # Labirinto
+L-MAZEEND5 15 7  # Vicolo cieco
+L-PITBRINK 16 6  # Orlo del pozzo
+L-MAZEEND6 16 7  # Vicolo cieco
+L-ALIKE11 19 -2  # Labirinto
+L-MAZEEND8 20 -2  # Vicolo cieco
+L-MAZEEND9 14 3  # Vicolo cieco
+L-ALIKE12 16 5  # Labirinto
+L-ALIKE13 17 5  # Labirinto
+L-MAZEEND10 15 5  # Vicolo cieco
+L-MAZEEND11 13 7  # Vicolo cieco
+L-ALIKE14 17 0  # Labirinto
+L-MAZEEND12 16 4  # Vicolo cieco
+L-DIFFERENT1 14 11  # Labirinto
+L-DIFFERENT2 16 13  # Labirinto
+L-DIFFERENT3 15 13  # Labirinto
+L-DIFFERENT4 15 12  # Labirinto
+L-DIFFERENT5 16 12  # Labirinto
+L-DIFFERENT6 15 11  # Labirinto
+L-DIFFERENT7 14 12  # Labirinto
+L-DIFFERENT8 17 12  # Labirinto
+L-DIFFERENT9 16 11  # Labirinto
+L-DIFFERENT10 14 13  # Labirinto
+L-DIFFERENT11 15 14  # Labirinto
+L-DEADEND13 16 14  # Vicolo cieco
+L-ROUGHHEWN 16 15  # Corridoio sbozzato
+L-LARGE 17 15  # Grande camera
+L-STOREROOM 17 14  # Dispensa dell'orco
+L-NECHASM 8 18  # Baratro, lato nord-est
+L-CORRIDOR 9 17  # Corridoio
+L-FORK 10 17  # Bivio
+L-WARMWALLS 11 16  # Incrocio delle pareti calde
+L-BREATHTAKING 11 15  # Panorama mozzafiato
+L-BOULDERS2 12 16  # Camera dei Macigni
+L-LIMESTONE 10 18  # Passaggio di calcare
+L-BARRENFRONT 11 18  # Davanti alla Stanza Brulla
+L-BARRENROOM 12 18  # Stanza Brulla
+L-NE -3 17  # Deposito, lato nord-est
+L-SW -4 18  # Deposito, lato sud-ovest
+L-PITTOP 5 -4  # In cima al piccolo pozzo
+L-BIRDCHAMBER 6 -4  # Camera dell'uccellino
+L-AWKWARD 7 -4  # Canyon scomodo
+L-DEBRIS 8 -4  # Stanza dei detriti
+L-COBBLE 9 -4  # Passaggio dei ciottoli
+L-BELOWGRATE 10 -4  # Sotto la grata
+L-LEDGE 7 -12  # Sporgenza
+L-Y2 5 -2  # Y2
+L-WINDOW1 4 -2  # Finestra sul pozzo
+L-JUMBLE 6 -2  # Ammasso di rocce
+L-FLOORHOLE 5 -1  # Buco nel pavimento
+L-KINGHALL 5 0  # Antro del Re della Montagna
+L-SOUTHSIDE 4 1  # Camera laterale sud
+L-WESTSIDE 3 0  # Camera laterale ovest
+L-CROSSOVER 1 0  # Incrocio
+L-DEADEND7 1 -1  # Vicolo cieco
+L-DUSTY 6 0  # Stanza delle rocce polverose
+L-BROKEN 7 0  # Passaggio sporco
+L-SMALLPITBRINK 8 0  # Orlo del pozzetto
+L-SMALLPIT 8 1  # Fondo del pozzetto
+L-MISTHALL 5 2  # Sala delle Nebbie
+L-NUGGET 5 3  # Stanza della pepita
+L-EASTBANK 4 2  # Crepaccio, lato est
+L-WESTBANK 3 2  # Crepaccio, lato ovest
+L-MISTWEST 2 2  # Sala delle Nebbie, lato ovest
+L-LONGEAST 1 2  # Lunga sala, lato est
+L-LONGWEST 0 2  # Lunga sala, lato ovest
+L-INCLINE 0 6  # Ripido pendio
+L-WATERFALL 1 6  # Caverna della cascata
+L-IMMENSE 1 7  # Passaggio immenso
+L-GIANTROOM 1 8  # Stanza del Gigante
+L-CAVEIN 2 8  # Frana
+L-NARROW 1 9  # Corridoio stretto
+L-WESTPIT 2 9  # Pozzo ovest
+L-EASTPIT 3 9  # Pozzo est
+L-SOFTROOM 4 9  # Stanza Morbida
+L-ARCHED 6 8  # Sala ad arco
+L-SHELLROOM 6 9  # Stanza delle Conchiglie
+L-SLOPING1 7 9  # Corridoio in pendenza
+L-CULDESAC 8 9  # Fondo cieco
+L-WESTEND 2 10  # Due Pozzi, lato ovest
+L-EASTEND 3 10  # Due Pozzi, lato est
+L-SWISSCHEESE 4 10  # Stanza del Groviera
+L-BEDQUILT 5 10  # Trapunta
+L-COMPLEX 6 10  # Incrocio complicato
+L-ANTEROOM 7 10  # Anticamera
+L-WITTSEND 8 10  # Disperazione di Witt
+L-SLAB 0 11  # Stanza del Lastrone
+L-BOULDERS1 3 11  # Mucchio di macigni
+L-TALL 4 11  # Canyon alto
+L-WIDEPLACE 5 11  # Slargo
+L-TIGHTPLACE 5 12  # Canyon stretto
+L-SECRET1 -1 11  # Canyon segreto
+L-MIRRORCANYON -1 10  # Canyon dello Specchio
+L-RESERVOIR -1 9  # Bacino, lato sud
+L-RESBOTTOM -1 8  # Fondo del bacino
+L-RESNORTH -1 7  # Bacino, lato nord
+L-TREACHEROUS -2 6  # Passaggio roccioso
+L-STEEP -3 5  # Pendio ripidissimo
+L-CLIFFBASE -4 4  # Base della parete
+L-CLIFFACE -4 3  # Sulla parete
+L-CLIFFLEDGE -4 2  # Cornice di roccia
+L-REACHDEAD -3 1  # Vicolo cieco
+L-SECRET4 -2 12  # Canyon segreto
+L-SECRET5 -1 12  # Canyon segreto
+L-SECRET3 0 12  # Canyon segreto est-ovest
+L-SECRET6 0 13  # Canyon segreto
+L-DEADCRAWL 3 12  # Vicolo cieco
+L-LOWROOM 3 13  # Grande stanza bassa
+L-WINDING 2 14  # Corridoio tortuoso
+L-SWCHASM 1 14  # Baratro, lato sud-ovest
+L-ORIENTAL 4 14  # Stanza Orientale
+L-MISTY 4 13  # Caverna nebbiosa
+L-ALCOVE 5 13  # Alcova
+L-PLOVER 6 13  # Stanza del Piviere
+L-DARKROOM 7 12  # Camera oscura
+L-THREEJUNCTION 8 11  # Incrocio dei tre canyon
+L-SECRET2 8 12  # Canyon segreto
+L-TOPSTALACTITE 8 13  # In cima alla stalattite
+L-WINDOW2 9 11  # Finestra sul pozzo
+
+@ radi Foresta: L-FOREST1 L-FOREST2 L-FOREST3 L-FOREST4 L-FOREST5 L-FOREST6 L-FOREST7 L-FOREST8 L-FOREST9 L-FOREST10 L-FOREST11 L-FOREST12 L-FOREST13 L-FOREST14 L-FOREST15 L-FOREST16 L-FOREST17 L-FOREST18 L-FOREST19 L-FOREST20 L-FOREST21 L-FOREST22
+@ mattoni Labirinto: L-ALIKE1 L-ALIKE2 L-ALIKE3 L-ALIKE4 L-MAZEEND1 L-MAZEEND2 L-MAZEEND3 L-ALIKE5 L-ALIKE6 L-ALIKE7 L-ALIKE8 L-ALIKE9 L-MAZEEND4 L-ALIKE10 L-MAZEEND5 L-PITBRINK L-MAZEEND6 L-ALIKE11 L-MAZEEND8 L-MAZEEND9 L-ALIKE12 L-ALIKE13 L-MAZEEND10 L-MAZEEND11 L-ALIKE14 L-MAZEEND12
+@ mattoni Labirinto: L-DIFFERENT1 L-DIFFERENT2 L-DIFFERENT3 L-DIFFERENT4 L-DIFFERENT5 L-DIFFERENT6 L-DIFFERENT7 L-DIFFERENT8 L-DIFFERENT9 L-DIFFERENT10 L-DIFFERENT11 L-DEADEND13
+@ diagonali Oltre il baratro: L-NECHASM L-CORRIDOR L-FORK L-WARMWALLS L-BREATHTAKING L-BOULDERS2 L-LIMESTONE L-BARRENFRONT L-BARRENROOM
+@ onde Il bacino: L-RESERVOIR L-RESBOTTOM L-RESNORTH

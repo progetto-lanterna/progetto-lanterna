@@ -3,7 +3,7 @@
 // con #continua, la riprende da solo (vedi lanterna.js).
 "use strict";
 (() => {
-  const NOMI = { zork1: "Zork I", zork2: "Zork II", zork3: "Zork III" };
+  const NOMI = { zork1: "Zork I", zork2: "Zork II", zork3: "Zork III", colossal: "La Grotta Colossale" };
   const leggi = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
   const pulsanti = Object.keys(NOMI).flatMap((g) =>
     [...document.querySelectorAll(`main a.pulsante[href="${g}/"]`)].map((a) => ({ g, a, testo: a.textContent })));

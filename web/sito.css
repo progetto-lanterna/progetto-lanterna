@@ -84,6 +84,17 @@ h2::before { content: "> "; color: var(--tenue); }
   height: 3.4em; width: auto; max-width: 100%; object-fit: contain; object-position: left;
   image-rendering: pixelated; margin-bottom: .8em;
 }
+.copertina.due-righe { height: 5.4em; }
+.copertina-grande.due-righe { height: 8em; }
+/* Una scheda sola, larga quanto la pagina: l'immagine a sinistra, il testo a destra. */
+.scheda.larga { flex-direction: row; gap: 1.6em; margin-top: 1.6em; }
+.scheda.larga > div { flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.scheda.larga .veduta { flex: 0 0 52%; margin: -1.4em 0 -1.4em -1.4em; border: none; border-right: 1px solid #3a2f1e; }
+.scheda.larga .veduta { display: flex; align-items: center; background: #020604; }
+@media (max-width: 640px) {
+  .scheda.larga { flex-direction: column; gap: 0; }
+  .scheda.larga .veduta { margin: -1.4em -1.4em 1.2em; border: none; border-bottom: 1px solid #3a2f1e; }
+}
 .scheda h3 { margin: .2em 0 .4em; font-size: 1.05em; }
 .scheda p { margin: 0 0 1em; font-size: .92em; }
 .scheda .pulsante { align-self: flex-start; margin-top: auto; }
@@ -198,6 +209,7 @@ h2::before { content: "> "; color: var(--tenue); }
 .galleria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2em; margin-top: 1.4em; }
 .galleria a { display: block; background: var(--pannello); border: 1px solid #3a2f1e; color: var(--testo); text-decoration: none; }
 .galleria a:is(:hover, :focus-visible) { color: var(--oro); border-color: var(--oro); outline: none; }
+.galleria.due { grid-template-columns: repeat(2, 1fr); }
 .galleria img { display: block; width: 100%; height: auto; }
 .galleria span { display: block; padding: .5em .8em; font-size: .85em; }
 @media (max-width: 640px) { .galleria { grid-template-columns: repeat(2, 1fr); gap: .7em; } }

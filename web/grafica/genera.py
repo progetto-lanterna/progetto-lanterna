@@ -9,6 +9,7 @@ Tutto è disegnato qui, pixel per pixel: la lanterna e un font 5x7 nostro.
 - zork1.svg      il titolo «ZORK I», anche questo come maschera
 - zork2.svg      il titolo «ZORK II», idem (più i titoli di piattaforma .txt)
 - zork3.svg      il titolo «ZORK III», idem
+- colossal-hash.txt        «LA GROTTA COLOSSALE» fatto di #, per lo stile «Terminale»
 """
 from pathlib import Path
 
@@ -17,6 +18,7 @@ QUI = Path(__file__).parent
 # ---- font 5x7 (I è larga 3) ----------------------------------------------------
 FONT = {
     'A': ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
+    'C': ["01110", "10001", "10000", "10000", "10000", "10001", "01110"],
     'E': ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
     'G': ["01110", "10001", "10000", "10111", "10001", "10001", "01111"],
     'I': ["111", "010", "010", "010", "010", "010", "111"],
@@ -26,6 +28,7 @@ FONT = {
     'O': ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
     'P': ["11110", "10001", "10001", "11110", "10000", "10000", "10000"],
     'R': ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
+    'S': ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
     'T': ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     'Z': ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
     ' ': ["000"] * 7,
@@ -134,16 +137,28 @@ def blocchi_dos(righe):
     return "\n".join(out) + "\n"
 
 
+def due_righe(sopra, sotto, stacco=2):
+    """Due scritte una sopra l'altra, centrate."""
+    a, b = scritta(sopra), scritta(sotto)
+    w = max(len(a[0]), len(b[0]))
+    centra = lambda r: r.rjust((w + len(r)) // 2, "0").ljust(w, "0")
+    return [centra(r) for r in a] + ["0" * w] * stacco + [centra(r) for r in b]
+
+
 if __name__ == "__main__":
-    (QUI / "lanterna.svg").write_text(svg(LANTERNA, COLORI_LANTERNA, scala=2), encoding="utf-8")
+    (QUI / "lanterna.svg").write_text(svg(LANTERNA, COLORI_LANTERNA, scala=2), encoding="utf-8", newline="\n")
     (QUI / "scritta.svg").write_text(
-        svg(scritta("PROGETTO LANTERNA"), {'1': "#000"}, scala=2), encoding="utf-8")
+        svg(scritta("PROGETTO LANTERNA"), {'1': "#000"}, scala=2), encoding="utf-8", newline="\n")
     # Il titolo; l'ombra la aggiunge il CSS, con un secondo livello spostato.
     for gioco, nome in TITOLI.items():
         righe = scritta(nome, 2)
         (QUI / f"{gioco}.svg").write_text(
-            svg(ingrandisci(grassetto(righe), 2), {'1': "#000"}, scala=5), encoding="utf-8")
+            svg(ingrandisci(grassetto(righe), 2), {'1': "#000"}, scala=5), encoding="utf-8", newline="\n")
         # Titoli di piattaforma.
-        (QUI / f"{gioco}-blocchi.txt").write_text(mezzi_blocchi(grassetto(righe)), encoding="utf-8")
-        (QUI / f"{gioco}-dos.txt").write_text(blocchi_dos(righe), encoding="utf-8")
+        (QUI / f"{gioco}-blocchi.txt").write_text(mezzi_blocchi(grassetto(righe)), encoding="utf-8", newline="\n")
+        (QUI / f"{gioco}-dos.txt").write_text(blocchi_dos(righe), encoding="utf-8", newline="\n")
+    # La Grotta Colossale.
+    righe = due_righe("LA GROTTA", "COLOSSALE")
+    (QUI / "colossal-hash.txt").write_text(
+        "\n".join(r.replace("1", "#").replace("0", " ").rstrip() for r in righe) + "\n", encoding="utf-8", newline="\n")
     print("ok")

@@ -145,6 +145,46 @@ for gioco, numero in GIOCHI.items():
 print("icone dei giochi generate")
 
 
+def icona_terminale(lato, quadretti):
+    """La Grotta Colossale: la lanterna e sotto il prompt di un terminale, col cursore
+    a blocco. Il disegno sta in 20x24 quadretti."""
+    g = {}
+    m = (quadretti - 24) // 2
+    ox, oy = (quadretti - 12) // 2, m + 1
+    cx, cy = ox + 6, oy + 9
+    for y in range(quadretti):
+        for x in range(quadretti):
+            r = ((x + .5 - cx) ** 2 + (y + .5 - cy) ** 2) ** .5
+            colore = next((c for raggio, c in ALONE if r < raggio), None)
+            if colore:
+                g[x, y] = colore
+    for x, y, w, h, f in RETTANGOLI:
+        for j in range(h):
+            for i in range(w):
+                g[ox + x + i, oy + y + j] = f
+    y0 = m + 18
+    for j, r in enumerate(["1000", "0100", "0010", "0100", "1000"]):
+        for i, b in enumerate(r):
+            if b == "1":
+                g[ox + 1 + i, y0 + j] = FIAMMA
+    for j in range(5):
+        for i in range(4):
+            g[ox + 7 + i, y0 + j] = FIAMMA
+    s = lato // quadretti
+    margine = (lato - quadretti * s) // 2
+    img = Image.new("RGB", (lato, lato), SFONDO)
+    d = ImageDraw.Draw(img)
+    for (x, y), colore in g.items():
+        x0, y0 = margine + x * s, margine + y * s
+        d.rectangle([x0, y0, x0 + s - 1, y0 + s - 1], fill=colore)
+    return img
+
+
+for nome, lato, q in (("192", 192, 28), ("512", 512, 28), ("mask-512", 512, 36), ("apple-touch-icon", 180, 28)):
+    icona_terminale(lato, q).save(QUI / f"icone/colossal-{nome}.png")
+print("icone della Grotta Colossale generate")
+
+
 def anteprima():
     """Immagine 1200x630 per le anteprime sui social (Open Graph): lanterna con
     l'alone a sinistra, la scritta «PROGETTO LANTERNA» a destra."""

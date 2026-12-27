@@ -9,7 +9,7 @@
 set -e
 cd "$(dirname "$0")/.."
 ZILF_BIN=${ZILF:-$LOCALAPPDATA/Programs/zilf-1.10.0/bin}
-GIOCHI="zork1 zork2 zork3"
+GIOCHI="zork1 zork2 zork3 colossal"
 # Su Windows il primo "python" può essere l'alias del Microsoft Store, che non
 # funziona: si prende il primo che parte davvero.
 PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/dev/null && { command -v "$p"; break; }; done)
@@ -26,6 +26,7 @@ rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
 mv dist/rimanda.html dist/gioca.html
 cp -r web/vendor dist/
 mkdir -p dist/grafica/icone && cp web/grafica/*.svg web/grafica/*.txt dist/grafica/
+cp web/grafica/*.webp web/grafica/*.woff2 dist/grafica/   # schermate e carattere ZX81 della Grotta Colossale
 cp web/grafica/icone/*.png dist/grafica/icone/
 # Illustrazioni dei luoghi: si scaricano solo quando servono (vedi sw.js).
 mkdir -p dist/illustrazioni && cp web/illustrazioni/*.webp dist/illustrazioni/
@@ -53,6 +54,7 @@ for G in $GIOCHI; do
     zork1) SERIE=261225 ;;
     zork2) SERIE=261225 ;;
     zork3) SERIE=261225 ;;
+    colossal) SERIE=261227 ;;
     *) echo "costruisci.sh: manca il numero di serie di $G"; exit 1 ;;
   esac
   "$PY" -c "import sys; d = bytearray(open(sys.argv[1], 'rb').read()); d[18:24] = sys.argv[3].encode('ascii'); assert len(sys.argv[3]) == 6; open(sys.argv[2], 'wb').write(d)" \
@@ -77,16 +79,28 @@ for G in $GIOCHI; do
     zork1) NOME="Zork I: Il Grande Impero Sotterraneo"; BREVE="Zork I" ;;
     zork2) NOME="Zork II: Lo Stregone di Frobozz"; BREVE="Zork II" ;;
     zork3) NOME="Zork III: Il Signore del Sotterraneo"; BREVE="Zork III" ;;
+    colossal) NOME="La Grotta Colossale"; BREVE="La Grotta Colossale" ;;
     *) echo "costruisci.sh: manca il nome di $G"; exit 1 ;;
   esac
   # Titolo e descrizione della pagina di gioco: dicono che lì si gioca, per
   # distinguerla dalla presentazione (/zork1.html). Niente "&" o "#" nei testi:
   # finiscono in un'espressione di sed.
-  TITOLO="Gioca a $BREVE in italiano nel browser · Progetto Lanterna"
-  DESCRIZIONE="Gioca gratis a $NOME in italiano, nel browser o come app, con mappa e salvataggi. Traduzione amatoriale non ufficiale."
+  A="a $BREVE"; INVITO="a $NOME"; TEMA=tema-msdos; FONTE=""
+  if [ "$G" = colossal ]; then
+    A="alla Grotta Colossale"; INVITO="$A"; TEMA=tema-vt100
+    FONTE="Da Colossal Cave Adventure di Will Crowther e Don Woods, versione Open Adventure, <a href=\"colossal/licenza.txt\">licenza BSD</a>."
+  fi
+  TITOLO="Gioca $A in italiano nel browser · Progetto Lanterna"
+  DESCRIZIONE="Gioca gratis $INVITO in italiano, nel browser o come app, con mappa e salvataggi. Traduzione amatoriale non ufficiale."
   # L'anteprima social di ogni gioco (grafica/social/post_zork2.py): una per gioco, sempre.
   [ -f "web/grafica/icone/$G-anteprima.png" ] || { echo "costruisci.sh: manca l'anteprima social di $G"; exit 1; }
   mkdir -p "dist/$G"
+  if [ "$G" = colossal ]; then   # la BSD chiede di dare insieme al gioco la nota di copyright e la licenza
+    { printf 'La Grotta Colossale: traduzione amatoriale non ufficiale di Colossal Cave Adventure.\n\n'
+      printf 'Copyright (c) 1977, 2005 Will Crowther and Don Woods\nCopyright (c) Eric S. Raymond (Open Adventure)\n'
+      printf 'Italian translation and Z-machine version: Copyright (c) 2026 Cristian Castellari\n\n'
+      cat giochi/colossal/originale/COPYING; } > "dist/$G/licenza.txt"
+  fi
   sed -e "s#^<html lang=\"it\"#& data-gioco=\"$G\" data-sw=\"$G/sw.js\"#" \
       -e 's#^<meta charset="utf-8">#&\n<base href="../">#' \
       -e "s#href=\"manifest.webmanifest\"#href=\"$G/manifest.webmanifest\"#" \
@@ -94,10 +108,12 @@ for G in $GIOCHI; do
       -e "s#^<title>.*</title>#<title>$TITOLO</title>#" \
       -e "s#^<meta name=\"description\" content=\"[^\"]*\">#<meta name=\"description\" content=\"$DESCRIZIONE\">#" \
       -e "s#^<meta property=\"og:title\" content=\"[^\"]*\">#<meta property=\"og:title\" content=\"$NOME, in italiano\">#" \
-      -e "s#^<meta property=\"og:description\" content=\"[^\"]*\">#<meta property=\"og:description\" content=\"Gioca a $BREVE in italiano nel browser, su telefono e tablet. Gratis.\">#" \
+      -e "s#^<meta property=\"og:description\" content=\"[^\"]*\">#<meta property=\"og:description\" content=\"Gioca $A in italiano nel browser, su telefono e tablet. Gratis.\">#" \
       -e "s#\"apple-mobile-web-app-title\" content=\"[^\"]*\"#\"apple-mobile-web-app-title\" content=\"$BREVE\"#" \
       -e "s#grafica/icone/apple-touch-icon.png#grafica/icone/$G-apple-touch-icon.png#" \
       -e "s#grafica/icone/anteprima.png#grafica/icone/$G-anteprima.png#" \
+      -e "s#^<body class=\"tema-msdos\">#<body class=\"$TEMA\">#" \
+      ${FONTE:+-e "s#Sorgenti originali di Infocom, pubblicati da Microsoft con licenza MIT\.#$FONTE#"} \
       web/gioca.html > "dist/$G/index.html"
   sed -e "s/__GIOCO__/$G/g" -e "s/__NOME__/$NOME/g" -e "s/__BREVE__/$BREVE/g" \
       web/gioco.webmanifest > "dist/$G/manifest.webmanifest"

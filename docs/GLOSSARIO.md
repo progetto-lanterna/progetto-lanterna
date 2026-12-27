@@ -312,6 +312,46 @@ Terra dei Morti Viventi, Tumulo di pietra. Comando per la Stanza del frastuono: 
 | High Arch | Arcata alta |
 | Water Slide | Scivolo d'acqua |
 
+## La Grotta Colossale
+
+I testi sono in `giochi/colossal/testi.yaml`. Qui i termini da tenere uguali in tutto il gioco.
+
+| Inglese | Italiano | Note |
+|---------|----------|------|
+| building | casetta | vale anche «edificio» come comando |
+| stream / streambed | ruscello / letto del ruscello | |
+| gully | canalone | |
+| slit | fessura | |
+| depression | avvallamento | |
+| grate | grata | |
+| crawl | passaggio da fare strisciando | «strisciare», mai «crawl» |
+| cobbles / debris | ciottoli / detriti | |
+| crack / fissure / chasm | crepa / crepaccio / baratro | tre cose diverse |
+| pit | pozzo | |
+| Hall of Mists | Sala delle Nebbie | |
+| Hall of the Mountain King | Antro del Re della Montagna | il titolo italiano del brano di Grieg |
+| rod | verga | |
+| Twopit Room / Slab Room / Soft Room | Stanza dei Due Pozzi / del Lastrone / Morbida | |
+| Swiss Cheese Room | Stanza del Groviera | |
+| Bedquilt | Trapunta | |
+| Plover Room, plover's egg | Stanza del Piviere, uovo di piviere | l'uovo suggerisce la parola magica: «piviere» e «plover» valgono tutt'e due |
+| dark-room | camera oscura | il gioco con la fotografia funziona anche in italiano |
+| Witt's End | Disperazione di Witt | da «at wit's end», non sapere più che fare |
+| Mirror Canyon / Giant Room / Barren Room | Canyon dello Specchio / Stanza del Gigante / Stanza Brulla | |
+| main office / repository | ufficio principale / deposito | |
+| XYZZY, PLUGH, Y2, FEE FIE FOE FOO | invariati | parole magiche |
+| Foof! | Fuff! | il salto delle parole magiche |
+| "traffic in precious stones... Caution!" | «far traffico di pietre preziose... Attenzione!» | i colori delle gemme sono quelli del semaforo |
+| bare hands / bear hands | «A mani nude? Contro le zampe *SUE*??» | il gioco di parole bare/bear si perde |
+| Dungeon-Master | Signore del Sotterraneo | come in Zork III |
+| little dwarf | piccolo nano | |
+| leporine appendage | appendice leporina | si tiene il gioco: è una zampa di coniglio |
+| pining for the fjords | gli mancano i fiordi | citazione dei Monty Python |
+| "You're in X." | "Sei in X." | descrizione breve, dalla seconda visita |
+| piedi, pollici | metri, centimetri | arrotondati |
+
+Il giocatore non ha genere: niente «sei arrivato» o «ti sei perso», si gira la frase.
+
 ## Incantesimi dello Stregone (Zork II)
 
 Sempre con la F iniziale, come nell'originale. Sono anche parole che il giocatore

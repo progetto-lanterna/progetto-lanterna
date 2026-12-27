@@ -23,7 +23,7 @@ from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
 ARCHIVIO, DIST = RADICE / "web/versioni", RADICE / "dist/giochi"
-GIOCHI = ("zork1", "zork2", "zork3")
+GIOCHI = ("zork1", "zork2", "zork3", "colossal")
 
 
 def id_versione(story):

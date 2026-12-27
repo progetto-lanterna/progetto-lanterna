@@ -6,6 +6,7 @@ Scrive il JSON letto da lanterna.js: il numero della variabile HERE e, se i
 file ci sono, la posizione di ogni luogo, i suggerimenti e le illustrazioni,
 con i luoghi indicati per numero di oggetto. Se il gioco ha la variabile LIT
 (il luogo è illuminato), scrive anche il suo numero: al buio niente illustrazione.
+Se ha l'oggetto BUIO, che al buio prende il posto del luogo, scrive quello.
 Nel file delle posizioni «@ retino Nome della zona: LUOGO LUOGO...» raggruppa dei
 luoghi in una zona della mappa (retini: punti, onde, diagonali, mattoni, griglia, radi);
 «! LUOGO LUOGO...» sono i luoghi in cui «clicca e vai» non entra mai da solo.
@@ -29,7 +30,9 @@ for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines()
     if m:
         attributi[m.group(1)] = int(m.group(2))
 dati = {"here": here}
-if "LIT" in globali:
+if "BUIO" in numeri:   # la Grotta Colossale: al buio il luogo è questo oggetto
+    dati["buio"] = numeri["BUIO"]
+elif "LIT" in globali:
     dati["lit"] = globali.index("LIT")
 # Per gli oggetti sulla mappa: il giocatore e gli attributi che servono.
 SERVONO = ("TAKEBIT", "INVISIBLE", "NDESCBIT", "OPENBIT", "TRANSBIT", "ACTORBIT")

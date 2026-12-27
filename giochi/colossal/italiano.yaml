@@ -1,0 +1,202 @@
+# La Grotta Colossale: parole italiane del gioco (MIT, (c) 2026 Cristian Castellari).
+# Le chiavi sono quelle di originale/adventure.yaml. Le parole vanno senza accenti: il
+# parser li toglie da quello che scrive il giocatore. genera.py le mette in cdati.zil.
+
+# Parole di movimento. La stessa parola può stare in più voci: vale quella che nel luogo
+# in cui si è porta da qualche parte.
+moti:
+  MOT_2: strada collina colle
+  ENTER: entra entrare entro
+  MOT_4: monte controcorrente
+  MOT_5: corrente
+  MOT_6: foresta bosco
+  FORWARD: avanti prosegui proseguire continua continuare
+  BACK: indietro torna tornare torno ritorna ritornare ritorno
+  MOT_9: valle vallata
+  MOT_10: scale scala scalinata
+  OUTSIDE: fuori esci uscire esco uscita
+  MOT_12: edificio casa casetta costruzione
+  MOT_13: gola canalone
+  STREAM: ruscello torrente
+  MOT_15: bivio biforcazione
+  MOT_16: letto
+  CRAWL: striscia strisciare striscio
+  MOT_18: ciottoli acciottolato
+  INSIDE: dentro interno
+  MOT_20: superficie
+  MOT_22: buio
+  MOT_23: passaggio galleria tunnel cunicolo corridoio
+  MOT_24: strettoia
+  MOT_25: canyon
+  MOT_26: scomodo scomoda
+  MOT_27: gigante
+  MOT_28: panorama vista
+  UP: su alto sali salire salgo sopra
+  DOWN: giu basso scendi scendere scendo sotto
+  MOT_31: fossa pozzo buca
+  MOT_32: aperto esterno
+  MOT_33: crepa
+  MOT_34: gradini scalini scala scale
+  MOT_35: cupola
+  LEFT: sinistra
+  RIGHT: destra
+  MOT_38: sala salone antro
+  MOT_39: salta saltare salto
+  MOT_40: landa brulla
+  MOT_41: oltre
+  EAST: est e
+  WEST: ovest o
+  NORTH: nord n
+  SOUTH: sud s
+  NE: ne nordest
+  SE: se sudest
+  SW: so sudovest
+  NW: no nordovest
+  MOT_51: detriti macerie
+  MOT_52: buco foro
+  MOT_53: parete muro
+  MOT_54: rotto rotta
+  MOT_56: arrampicati arrampicarsi scalare
+  LOOK: guarda guardare guardo l
+  MOT_58: pavimento
+  MOT_59: stanza
+  MOT_60: fessura fenditura
+  MOT_61: lastra lastrone
+  DEPRESSION: depressione avvallamento
+  ENTRANCE: ingresso entrata
+  MOT_66: segreto segreta
+  CAVE: grotta
+  CROSS: attraversa attraversare attraverso
+  BEDQUILT: trapunta
+  PLOVER: piviere
+  ORIENTAL: orientale
+  CAVERN: caverna
+  SHELLROOM: conchiglia conchiglie
+  RESERVOIR: bacino lago
+  OFFICE: ufficio
+
+azioni:
+  CARRY: >-
+    prendi prendere prendo raccogli raccogliere raccolgo afferra afferrare afferro piglia pigliare
+    porta portare porto cattura catturare ruba rubare tieni tenere
+  DROP: >-
+    lascia lasciare lascio posa posare poso molla mollare mollo rilascia rilasciare libera liberare libero
+  SAY: di di' dici dire dico canta cantare recita recitare pronuncia pronunciare
+  UNLOCK: apri aprire apro spalanca sblocca sbloccare sblocco
+  NOTHING: aspetta aspettare aspetto attendi attendere attendo z
+  LOCK: chiudi chiudere chiudo blocca bloccare blocco
+  LIGHT: accendi accendere accendo
+  EXTINGUISH: spegni spegnere spengo
+  WAVE: agita agitare agito sventola sventolare sventolo scuoti scuotere scuoto brandisci brandire
+  TAME: calma calmare placa placare ammansisci ammansire
+  GO: vai andare vado cammina camminare cammino corri correre corro segui seguire seguo
+  ATTACK: >-
+    attacca attaccare attacco uccidi uccidere uccido ammazza ammazzare ammazzo colpisci colpire colpisco
+    combatti combattere combatto picchia picchiare picchio
+  POUR: versa versare verso rovescia rovesciare
+  EAT: mangia mangiare mangio
+  DRINK: bevi bere bevo
+  RUB: strofina strofinare strofino tocca toccare tocco
+  THROW: lancia lanciare lancio getta gettare getto butta buttare butto
+  QUIT: fine basta abbandona
+  FIND: trova trovare trovo cerca cercare cerco dove dov'
+  INVENTORY: inventario inv i
+  FEED: nutri nutrire nutro sfama sfamare
+  FILL: riempi riempire riempio
+  BLAST: esplodi esplodere detona detonare
+  SCORE: punteggio punti
+  BRIEF: breve
+  READ: leggi leggere leggo
+  BREAK: rompi rompere rompo spacca spaccare spacco distruggi distruggere distruggo
+  WAKE: sveglia svegliare sveglio
+  SAVE: salva salvare salvo
+  RESUME: carica caricare carico ripristina ripristinare ripristino
+  FLY: vola volare volo
+  LISTEN: ascolta ascoltare ascolto
+  THANKYOU: grazie
+  INVALIDMAGIC: sesamo abracadabra
+  TREE: albero alberi
+  DIG: scava scavare scavo
+  LOST: perso persa sperduto
+  MIST: nebbia
+  FBOMB: cazzo merda fanculo vaffanculo
+  STOP: fermati
+  INFO: informazioni istruzioni
+  SWIM: nuota nuotare nuoto
+  WIZARD: mago stregone
+  "YES": si
+  NEWS: notizie novita
+  ACT_VERSION: versione
+
+# nome (con le lettere accentate), genere (m, f, mp, fp), parole, aggettivi.
+# "X di Y" il parser lo legge come "Y X": Y va fra gli aggettivi.
+oggetti:
+  KEYS: [mazzo di chiavi, m, chiavi chiave mazzo, chiavi]
+  LAMP: [lanterna d'ottone, f, lanterna lampada lume luce, ottone]
+  GRATE: [grata, f, grata griglia inferriata cancello, acciaio]
+  CAGE: [gabbia di vimini, f, gabbia gabbietta, vimini]
+  ROD: [verga nera con la stella, f, verga bacchetta asta bastone, nera nero stella]
+  ROD2: [verga nera con il segno, f, verga bacchetta asta bastone, nera nero segno]
+  STEPS: [gradini di pietra, mp, gradini scalini scala scale scalinata, pietra]
+  BIRD: [uccellino, m, uccellino uccello, ""]
+  DOOR: [porta arrugginita, f, porta portone, arrugginita ferro]
+  PILLOW: [cuscino di velluto, m, cuscino, velluto]
+  SNAKE: [serpente, m, serpente, verde]
+  FISSURE: [crepaccio, m, crepaccio fenditura, ""]
+  OBJ_13: [lapide di pietra, f, lapide tavola targa, pietra]
+  CLAM: [vongola gigante, f, vongola mollusco, gigante]
+  OYSTER: [ostrica gigante, f, ostrica, gigante]
+  MAGAZINE: [rivista «Speleologo Oggi», f, rivista riviste giornale, ""]
+  DWARF: [nano, m, nano nani, ""]
+  KNIFE: [coltello, m, coltello coltelli, ""]
+  FOOD: [cibo, m, cibo provviste razioni, ""]
+  BOTTLE: [bottiglia, f, bottiglia bottiglietta, ""]
+  WATER: [acqua, f, acqua, ""]
+  OIL: [olio, m, olio, ""]
+  MIRROR: [specchio, m, specchio, ""]
+  PLANT: [pianta, f, pianta pianticella piantina fagiolo, fagiolo]
+  PLANT2: [pianta, f, pianta fagiolo, fagiolo]
+  OBJ_26: [stalattite, f, stalattite, ""]
+  OBJ_27: [figura nell'ombra, f, figura ombra finestra, ""]
+  AXE: [ascia del nano, f, ascia accetta scure, ""]
+  OBJ_29: [disegni, mp, disegni disegno pitture, ""]
+  OBJ_30: [pirata, m, pirata genio, ""]
+  DRAGON: [drago, m, drago, verde]
+  CHASM: [baratro, m, baratro abisso voragine ponte, ""]
+  TROLL: [troll, m, troll, ""]
+  TROLL2: [troll, m, troll, ""]
+  BEAR: [orso, m, orso, ""]
+  MESSAG: [messaggio, m, messaggio, ""]
+  VOLCANO: [vulcano, m, vulcano geyser cratere, ""]
+  VEND: [distributore automatico, m, distributore macchina macchinetta, automatico]
+  BATTERY: [batterie, fp, batterie batteria pile, ""]
+  OBJ_40: [muschio, m, muschio moquette tende, ""]
+  OGRE: [orco, m, orco, ""]
+  URN: [urna, f, urna, ""]
+  CAVITY: [cavità, f, cavita, ""]
+  BLOOD: [sangue, m, sangue, ""]
+  RESER: [bacino, m, bacino lago, ""]
+  RABBITFOOT: [appendice leporina, f, appendice zampa, leporina coniglio]
+  OBJ_47: [fango, m, fango, ""]
+  OBJ_48: [biglietto, m, biglietto, ""]
+  SIGN: [cartello, m, cartello insegna, ""]
+  NUGGET: [pepita d'oro, f, pepita oro, oro]
+  OBJ_51: [diamanti, mp, diamanti diamante, ""]
+  OBJ_52: [lingotti d'argento, mp, lingotti lingotto argento, argento]
+  OBJ_53: [gioielli, mp, gioielli gioiello, ""]
+  COINS: [monete, fp, monete moneta, rare]
+  CHEST: [forziere del pirata, m, forziere cassa baule scrigno tesoro, ""]
+  EGGS: [uova d'oro, fp, uova uovo nido, oro]
+  TRIDENT: [tridente, m, tridente, ""]
+  VASE: [vaso Ming, m, vaso ming cocci porcellana, ming]
+  EMERALD: [smeraldo, m, smeraldo, ""]
+  PYRAMID: [piramide di platino, f, piramide platino, platino]
+  PEARL: [perla, f, perla, ""]
+  RUG: [tappeto persiano, m, tappeto, persiano]
+  OBJ_63: [spezie, fp, spezie, rare]
+  CHAIN: [catena d'oro, f, catena, oro]
+  RUBY: [rubino, m, rubino, ""]
+  JADE: [collana di giada, f, collana giada, giada]
+  AMBER: [gemma d'ambra, f, ambra gemma, ambra]
+  SAPPH: [zaffiro, m, zaffiro, stellato]
+  OBJ_69: [statuetta d'ebano, f, statuetta statua, ebano]

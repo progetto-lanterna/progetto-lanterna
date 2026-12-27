@@ -20,6 +20,12 @@ basata sui sorgenti originali pubblicati da Microsoft con licenza MIT nel 2025.
 | Zork II: The Wizard of Frobozz | Zork II: Lo Stregone di Frobozz | tradotto e illustrato |
 | Zork III: The Dungeon Master | Zork III: Il Signore del Sotterraneo | tradotto e illustrato |
 
+## La Grotta Colossale
+
+*Colossal Cave Adventure* di Will Crowther e Don Woods (1977), dalla versione
+[Open Adventure](https://gitlab.com/esr/open-adventure) con licenza BSD: riscritta in ZIL per lo stesso
+motore e tradotta in italiano. Com'è fatta: [giochi/colossal/README.md](giochi/colossal/README.md).
+
 ## Com'è fatto
 
 - `giochi/`: i sorgenti ZIL dei giochi. Si parte dagli originali e si traducono

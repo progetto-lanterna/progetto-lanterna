@@ -1,0 +1,1470 @@
+# La Grotta Colossale: i testi in italiano (traduzione amatoriale non ufficiale).
+# Traduzione (c) 2026 Cristian Castellari, dai testi di Open Adventure,
+# (c) 1977, 2005 Will Crowther e Don Woods, BSD a 2 clausole (originale/COPYING).
+#
+# Le chiavi sono quelle di originale/adventure.yaml. I pochi messaggi che mancano non compaiono mai nel gioco.
+# %d è un numero, %s una parola, %{punto/punti} sceglie secondo l'ultimo numero stampato.
+# Le righe vuote separano i paragrafi, gli a capo semplici non contano.
+
+# nome (riga di stato), testo completo, testo breve (dalla seconda visita)
+luoghi:
+  LOC_START:
+    nome: Davanti alla casetta
+    lungo: |-
+      Sei alla fine di una strada, davanti a una casetta di mattoni. Intorno a te c'è la foresta.
+      Un ruscelletto esce dalla casetta e scende in un canalone.
+    breve: Sei davanti alla casetta.
+  LOC_HILL:
+    nome: Collina
+    lungo: |-
+      Hai risalito una collina, sempre nella foresta. La strada ridiscende dall'altra parte.
+      In lontananza si vede una casetta.
+    breve: Sei sulla collina, lungo la strada.
+  LOC_BUILDING:
+    nome: Nella casetta
+    lungo: Sei dentro la casetta, costruita sopra una grande sorgente.
+    breve: Sei dentro la casetta.
+  LOC_VALLEY:
+    nome: Valle
+    lungo: Sei in una valle nella foresta, accanto a un ruscello che scorre a balzi su un letto di sassi.
+    breve: Sei nella valle.
+  LOC_ROADEND:
+    nome: Fine della strada
+    lungo: La strada, che arriva da est, finisce qui in mezzo agli alberi.
+    breve: Sei alla fine della strada.
+  LOC_CLIFF:
+    nome: Orlo del dirupo
+    lungo: |-
+      Qui la foresta si dirada e lascia vedere un dirupo a picco. Non c'è modo di scendere, ma a
+      ovest, dall'altra parte del baratro, si scorge una piccola sporgenza.
+    breve: Sei sull'orlo del dirupo.
+  LOC_SLIT:
+    nome: Fessura nel ruscello
+    lungo: |-
+      Ai tuoi piedi tutta l'acqua del ruscello si butta in una fessura della roccia, larga cinque
+      centimetri. Più a valle il letto del ruscello è roccia nuda.
+    breve: Sei alla fessura nel letto del ruscello.
+  LOC_GRATE:
+    nome: Fuori dalla grata
+    lungo: |-
+      Sei in un avvallamento largo sei metri, col fondo di terra nuda. Nella terra c'è una robusta
+      grata d'acciaio, fissata nel cemento. Il letto asciutto di un ruscello porta fin qui.
+    breve: Sei fuori dalla grata.
+  LOC_BELOWGRATE:
+    nome: Sotto la grata
+    lungo: |-
+      Sei in una piccola camera sotto una grata d'acciaio di un metro per un metro, che dà
+      all'aperto. Verso ovest un passaggio basso, da fare strisciando sui ciottoli, porta all'interno.
+    breve: Sei sotto la grata.
+  LOC_COBBLE:
+    nome: Passaggio dei ciottoli
+    lungo: |-
+      Stai strisciando sui ciottoli in un passaggio basso. All'estremità est del passaggio c'è una
+      luce fioca.
+    breve: Sei nel passaggio dei ciottoli.
+  LOC_DEBRIS:
+    nome: Stanza dei detriti
+    lungo: |-
+      Sei in una stanza ingombra di detriti, trascinati dentro dall'acqua. Un passaggio largo e basso,
+      pieno di ciottoli, qui è ostruito dal fango e dalle macerie, ma uno scomodo canyon porta in alto
+      e a ovest. Nel fango qualcuno ha scarabocchiato: «PAROLA MAGICA XYZZY».
+    breve: Sei nella stanza dei detriti.
+  LOC_AWKWARD:
+    nome: Canyon scomodo
+    lungo: Sei in uno scomodo canyon in pendenza, che va da est a ovest.
+  LOC_BIRDCHAMBER:
+    nome: Camera dell'uccellino
+    lungo: |-
+      Sei in una splendida camera alta una decina di metri. Le pareti sono fiumi congelati di roccia
+      arancione. A est si apre uno scomodo canyon, a ovest un passaggio comodo.
+    breve: Sei nella camera dell'uccellino.
+  LOC_PITTOP:
+    nome: In cima al piccolo pozzo
+    lungo: |-
+      Ai tuoi piedi c'è un piccolo pozzo, da cui sale il respiro di una nebbia bianca. Un passaggio da
+      est finisce qui: prosegue solo una piccola crepa.
+    breve: Sei in cima al piccolo pozzo.
+  LOC_MISTHALL:
+    nome: Sala delle Nebbie
+    lungo: |-
+      Sei a un'estremità di una sala immensa, che si allunga verso ovest fin dove non arriva lo
+      sguardo. Ai due lati ci sono delle aperture. Qui vicino un'ampia scalinata di pietra porta in
+      basso. La sala è piena di fili di nebbia bianca che ondeggiano avanti e indietro, quasi fossero
+      vivi. Dalla scalinata sale un vento freddo. Dietro di te, in cima a una cupola, c'è un passaggio.
+    breve: Sei nella Sala delle Nebbie.
+  LOC_CRACK:
+    nome: Crepa
+    lungo: La crepa è troppo stretta per te. Dove è più larga ci passa a malapena un piede.
+  LOC_EASTBANK:
+    nome: Crepaccio, lato est
+    lungo: |-
+      Sei sul lato est di un crepaccio che taglia la sala da parte a parte. Qui la nebbia è fitta, e il
+      crepaccio è troppo largo per saltarlo.
+    breve: Sei sul lato est del crepaccio.
+  LOC_NUGGET:
+    nome: Stanza della pepita
+    lungo: |-
+      È una stanza bassa, con un rozzo biglietto sulla parete. Dice: «Su per i gradini non la porterai
+      mai».
+    breve: Sei nella stanza della pepita d'oro.
+  LOC_KINGHALL:
+    nome: Antro del Re della Montagna
+    lungo: Sei nell'Antro del Re della Montagna, da cui partono passaggi in tutte le direzioni.
+    breve: Sei nell'Antro del Re della Montagna.
+  LOC_NECKBROKE:
+    nome: Fondo del pozzo
+    lungo: Sei in fondo al pozzo, con l'osso del collo rotto.
+  LOC_NOMAKE:
+    nome: Nel vuoto
+    lungo: Non ce l'hai fatta.
+  LOC_DOME:
+    nome: Cupola
+    lungo: Sulla cupola non ci si arrampica.
+  LOC_FOREST:           # tutte le foreste, da LOC_FOREST1 a LOC_FOREST22
+    nome: Foresta
+    lungo: Stai vagando senza meta nella foresta.
+  LOC_LEDGE:
+    nome: Sporgenza
+    lungo: |-
+      Sei su una piccola sporgenza, lungo la parete di un dirupo a picco. Da qui non parte nessun
+      sentiero. Dall'altra parte del baratro c'è una piccola radura circondata dalla foresta.
+    breve: Sei sulla sporgenza.
+  LOC_WESTEND:
+    nome: Due Pozzi, lato ovest
+    lungo: |-
+      Sei all'estremità ovest della Stanza dei Due Pozzi. Da questa parte, nella parete sopra il pozzo,
+      c'è un grosso buco.
+    breve: Sei all'estremità ovest della Stanza dei Due Pozzi.
+  LOC_EASTPIT:
+    nome: Pozzo est
+    lungo: |-
+      Sei in fondo al pozzo est della Stanza dei Due Pozzi. In un angolo del pozzo c'è una piccola pozza
+      d'olio.
+    breve: Sei nel pozzo est.
+  LOC_WESTPIT:
+    nome: Pozzo ovest
+    lungo: |-
+      Sei in fondo al pozzo ovest della Stanza dei Due Pozzi. Nella parete, sette o otto metri sopra di
+      te, c'è un grosso buco.
+    breve: Sei nel pozzo ovest.
+  LOC_CLIMBSTALK:
+    nome: Sulla pianta
+    lungo: Ti arrampichi sulla pianta e sgusci nel buco in cima.
+  LOC_WESTBANK:
+    nome: Crepaccio, lato ovest
+    lungo: Sei sul lato ovest del crepaccio, nella Sala delle Nebbie.
+    breve: Sei sul lato ovest del crepaccio.
+  LOC_FLOORHOLE:
+    nome: Buco nel pavimento
+    lungo: |-
+      Sei in un passaggio basso che va da nord a sud, davanti a un buco nel pavimento. Il buco scende in
+      un passaggio che va da est a ovest.
+    breve: Sei nel passaggio nord-sud, sopra quello est-ovest.
+  LOC_SOUTHSIDE:
+    nome: Camera laterale sud
+    lungo: Sei nella camera laterale sud.
+  LOC_WESTSIDE:
+    nome: Camera laterale ovest
+    lungo: |-
+      Sei nella camera laterale ovest dell'Antro del Re della Montagna. Da qui un passaggio prosegue a
+      ovest e verso l'alto.
+    breve: Sei nella camera laterale ovest.
+  LOC_BUILDING1:
+    nome: Sulla pianta
+    lungo: null
+  LOC_SNAKEBLOCK:
+    nome: Davanti al serpente
+    lungo: Col serpente di mezzo non si passa.
+  LOC_Y2:
+    nome: Y2
+    lungo: |-
+      Sei in una grande stanza, con un passaggio a sud, un passaggio a ovest e una parete di roccia
+      spaccata a est. Al centro della stanza, su una roccia, c'è una grande scritta: «Y2».
+    breve: Sei a «Y2».
+  LOC_JUMBLE:
+    nome: Ammasso di rocce
+    lungo: Sei in un ammasso di rocce, con crepe dappertutto.
+  LOC_WINDOW1:
+    nome: Finestra sul pozzo
+    lungo: |-
+      Sei a una finestra bassa che dà su un pozzo enorme, tanto alto che non se ne vede la cima. Più di
+      quindici metri sotto di te si intravede il fondo, velato da una nebbia bianca che a destra si fa più
+      fitta. A giudicare dai segni nella polvere intorno alla finestra, qualcuno è stato qui da poco.
+      Proprio di fronte, sette o otto metri più in là, dall'altra parte del pozzo, una finestra uguale dà
+      su una stanza illuminata. Lì si vede una figura nell'ombra che ti scruta.
+    breve: Sei alla finestra sul pozzo.
+  LOC_BROKEN:
+    nome: Passaggio sporco
+    lungo: |-
+      Sei in un passaggio sporco e dissestato. A est si prosegue strisciando. A ovest c'è un passaggio
+      ampio. Sopra di te un buco porta a un altro passaggio.
+    breve: Sei nel passaggio sporco.
+  LOC_SMALLPITBRINK:
+    nome: Orlo del pozzetto
+    lungo: |-
+      Sei sull'orlo di un pozzo piccolo e pulito, in cui si può scendere. A ovest si passa strisciando.
+    breve: Sei sull'orlo del piccolo pozzo.
+  LOC_SMALLPIT:
+    nome: Fondo del pozzetto
+    lungo: |-
+      Sei in fondo a un piccolo pozzo, con un ruscelletto che entra ed esce da fessure minuscole.
+    breve: Sei in fondo al pozzo col ruscello.
+  LOC_DUSTY:
+    nome: Stanza delle rocce polverose
+    lungo: |-
+      Sei in una grande stanza piena di rocce polverose. Nel pavimento c'è un grosso buco. Ci sono crepe
+      dappertutto, e un passaggio che porta a est.
+    breve: Sei nella stanza delle rocce polverose.
+  LOC_PARALLEL:         # LOC_PARALLEL1 e 2
+    nome: Passaggio parallelo
+    lungo: |-
+      Hai strisciato in un passaggio molto basso e largo, a nord della Sala delle Nebbie e parallelo a
+      essa.
+  LOC_MISTWEST:
+    nome: Sala delle Nebbie, lato ovest
+    lungo: |-
+      Sei all'estremità ovest della Sala delle Nebbie. Un passaggio largo e basso, da fare strisciando,
+      prosegue a ovest e un altro va a nord. A sud, a quasi due metri dal pavimento, c'è un piccolo
+      passaggio.
+    breve: Sei all'estremità ovest della Sala delle Nebbie.
+  LOC_ALIKE:            # tutto il labirinto dei passaggi uguali
+    nome: Labirinto
+    lungo: Sei in un labirinto di piccoli passaggi tortuosi, tutti uguali.
+  LOC_MAZEEND:
+    nome: Vicolo cieco
+    lungo: Vicolo cieco.
+  LOC_DEADEND:
+    nome: Vicolo cieco
+    lungo: Vicolo cieco.
+  LOC_PITBRINK:
+    nome: Orlo del pozzo
+    lungo: |-
+      Sei sull'orlo di un pozzo profondo una decina di metri, con una massiccia colonna arancione lungo una
+      parete. Da qui potresti scendere, ma non riusciresti a risalire. A questo livello il labirinto
+      continua.
+    breve: Sei sull'orlo del pozzo.
+  LOC_LONGEAST:
+    nome: Lunga sala, lato est
+    lungo: |-
+      Sei all'estremità est di una sala lunghissima, a quanto pare senza camere laterali. A est un
+      passaggio largo e basso sale: si fa strisciando. A nord un buco rotondo, largo mezzo metro, scende.
+    breve: Sei all'estremità est della lunga sala.
+  LOC_LONGWEST:
+    nome: Lunga sala, lato ovest
+    lungo: |-
+      Sei all'estremità ovest di una sala lunghissima e spoglia. La sala si congiunge con uno stretto
+      passaggio che va da nord a sud.
+    breve: Sei all'estremità ovest della lunga sala.
+  LOC_CROSSOVER:
+    nome: Incrocio
+    lungo: |-
+      Sei all'incrocio fra un passaggio alto che va da nord a sud e uno basso che va da est a ovest.
+  LOC_COMPLEX:
+    nome: Incrocio complicato
+    lungo: |-
+      Sei a un incrocio complicato. Un passaggio basso, da fare carponi, arriva da nord e si unisce a uno
+      un po' più alto che viene da est; insieme formano un passaggio verso ovest in cui si cammina in
+      piedi. Sopra c'è anche una grande stanza. Qui l'aria è umida.
+    breve: Sei all'incrocio complicato.
+  LOC_BEDQUILT:
+    nome: Trapunta
+    lungo: |-
+      Sei nella Trapunta, un lungo passaggio da est a ovest pieno di buchi. Per esplorare a caso scegli
+      nord, sud, su o giù.
+    breve: Sei nella Trapunta.
+  LOC_SWISSCHEESE:
+    nome: Stanza del Groviera
+    lungo: |-
+      Sei in una stanza con le pareti che sembrano di groviera. Passaggi ben visibili portano a ovest, est,
+      nord-est e nord-ovest. Un grosso blocco di roccia viva occupa parte della stanza.
+    breve: Sei nella Stanza del Groviera.
+  LOC_EASTEND:
+    nome: Due Pozzi, lato est
+    lungo: |-
+      Sei all'estremità est della Stanza dei Due Pozzi. Qui il pavimento è cosparso di sottili lastre di
+      roccia, che rendono facile scendere nei pozzi. Un sentiero gira intorno ai pozzi e unisce i passaggi
+      a est e a ovest. Ci sono buchi dappertutto, ma l'unico grosso è nella parete proprio sopra il pozzo
+      ovest, dove non puoi arrivarci.
+    breve: Sei all'estremità est della Stanza dei Due Pozzi.
+  LOC_SLAB:
+    nome: Stanza del Lastrone
+    lungo: |-
+      Sei in una camera circolare, grande e bassa, che ha per pavimento un immenso lastrone caduto dal
+      soffitto (la Stanza del Lastrone). A est e a ovest un tempo c'erano passaggi ampi, ma ora sono pieni
+      di macigni. Passaggi piccoli e bassi vanno a nord e a sud, e quello a sud piega subito a ovest per
+      aggirare i macigni.
+    breve: Sei nella Stanza del Lastrone.
+  LOC_SECRET1:
+    nome: Canyon segreto
+    lungo: Sei in un canyon segreto che va da nord a sud, sopra una grande stanza.
+  LOC_SECRET2:
+    nome: Canyon segreto
+    lungo: Sei in un canyon segreto che va da nord a sud, sopra un ampio passaggio.
+  LOC_THREEJUNCTION:
+    nome: Incrocio dei tre canyon
+    lungo: |-
+      Sei in un canyon segreto, dove si incontrano tre canyon: uno va a nord, uno a sud e uno a sud-est.
+      Quello a nord è alto quanto gli altri due messi insieme.
+    breve: Sei all'incrocio dei tre canyon segreti.
+  LOC_LOWROOM:
+    nome: Grande stanza bassa
+    lungo: Sei in una stanza grande e bassa. Strisciando si può andare a nord, a sud-est e a sud-ovest.
+    breve: Sei nella grande stanza bassa.
+  LOC_DEADCRAWL:
+    nome: Vicolo cieco
+    lungo: Vicolo cieco, in cui si striscia appena.
+  LOC_SECRET3:
+    nome: Canyon segreto est-ovest
+    lungo: |-
+      Sei in un canyon segreto che in questo punto va da est a ovest e passa sopra un canyon strettissimo,
+      quattro o cinque metri più in basso. Se scendi, può darsi che tu non riesca a risalire.
+    breve: Sei nel canyon segreto est-ovest, sopra il canyon stretto.
+  LOC_WIDEPLACE:
+    nome: Slargo
+    lungo: Sei in uno slargo di un canyon strettissimo che va da nord a sud.
+  LOC_TIGHTPLACE:
+    nome: Canyon stretto
+    lungo: Qui il canyon diventa troppo stretto per proseguire a sud.
+  LOC_TALL:
+    nome: Canyon alto
+    lungo: |-
+      Sei in un canyon alto che va da est a ovest. Un passaggio basso e stretto, da fare strisciando, va a
+      nord per un metro e poi sembra allargarsi.
+  LOC_BOULDERS1:
+    nome: Mucchio di macigni
+    lungo: "Il canyon finisce contro un mucchio di macigni: vicolo cieco."
+  LOC_SEWER:
+    nome: Condotti di scolo
+    lungo: |-
+      Il ruscello esce da una coppia di tubi di scolo larghi trenta centimetri. Sarebbe consigliabile
+      servirsi dell'uscita.
+  LOC_NARROW:
+    nome: Corridoio stretto
+    lungo: |-
+      Sei in un corridoio lungo e stretto, che a ovest si perde in lontananza. All'estremità est c'è un
+      buco, da cui si vede una gran quantità di foglie.
+    breve: Sei nel corridoio stretto.
+  LOC_NOCLIMB:
+    nome: Fondo del pozzo
+    lungo: Qui non c'è niente su cui arrampicarsi. Per uscire dal pozzo usa «su» o «fuori».
+  LOC_PLANTTOP:
+    nome: In cima alla pianta
+    lungo: Ti arrampichi sulla pianta ed esci dal pozzo.
+  LOC_INCLINE:
+    nome: Ripido pendio
+    lungo: |-
+      Sei in cima a un ripido pendio, sopra una grande stanza. Da qui potresti scendere, ma non riusciresti
+      a risalire. Un passaggio riporta a nord.
+    breve: Sei sul ripido pendio sopra la grande stanza.
+  LOC_GIANTROOM:
+    nome: Stanza del Gigante
+    lungo: |-
+      Sei nella Stanza del Gigante. Qui il soffitto è troppo alto perché la lanterna lo illumini. Passaggi
+      cavernosi portano a est, a nord e a sud. Sulla parete ovest è scarabocchiata la scritta «FEE FIE FOE
+      FOO» [sic].
+    breve: Sei nella Stanza del Gigante.
+  LOC_CAVEIN:
+    nome: Frana
+    lungo: Qui il passaggio è bloccato da una frana recente.
+  LOC_IMMENSE:
+    nome: Passaggio immenso
+    lungo: Sei a un'estremità di un immenso passaggio che va da nord a sud.
+  LOC_WATERFALL:
+    nome: Caverna della cascata
+    lungo: |-
+      Sei in una magnifica caverna, con un torrente impetuoso che precipita in una cascata scintillante e
+      finisce in un gorgo fragoroso, inghiottito da un buco nel pavimento. I passaggi escono a sud e a
+      ovest.
+    breve: Sei nella caverna con la cascata.
+  LOC_SOFTROOM:
+    nome: Stanza Morbida
+    lungo: |-
+      Sei nella Stanza Morbida. Le pareti sono coperte da tende pesanti, il pavimento da una folta
+      moquette. Il soffitto è rivestito di muschio.
+    breve: Sei nella Stanza Morbida.
+  LOC_ORIENTAL:
+    nome: Stanza Orientale
+    lungo: |-
+      Questa è la Stanza Orientale. Antichi disegni orientali ricoprono le pareti. Un passaggio in dolce
+      pendenza sale a nord, un altro porta a sud-est, e a ovest si va carponi.
+    breve: Sei nella Stanza Orientale.
+  LOC_MISTY:
+    nome: Caverna nebbiosa
+    lungo: |-
+      Stai seguendo un ampio sentiero lungo il bordo di una grande caverna. Molto più in basso, attraverso
+      una fitta nebbia bianca, si sentono strani sciabordii. La nebbia sale e si infila in una spaccatura
+      del soffitto. Il sentiero esce a sud e a ovest.
+    breve: Sei nella caverna nebbiosa.
+  LOC_ALCOVE:
+    nome: Alcova
+    lungo: |-
+      Sei in un'alcova. Un piccolo sentiero a nord-ovest sembra allargarsi dopo un breve tratto. A est
+      porta un cunicolo strettissimo: ci si passa a malapena, a quanto pare. Dall'altra parte si vede una
+      luce spettrale.
+    breve: Sei nell'alcova.
+  LOC_PLOVER:
+    nome: Stanza del Piviere
+    lungo: |-
+      Sei in una piccola camera illuminata da una spettrale luce verde. A ovest esce un cunicolo
+      strettissimo. Un corridoio buio porta a nord-est.
+    breve: Sei nella Stanza del Piviere.
+  LOC_DARKROOM:
+    nome: Camera oscura
+    lungo: Sei nella camera oscura. L'unica uscita è un corridoio che porta a sud.
+    breve: Sei nella camera oscura.
+  LOC_ARCHED:
+    nome: Sala ad arco
+    lungo: |-
+      Sei in una sala ad arco. Un tempo da qui un passaggio di corallo proseguiva in alto e a est, ma ora è
+      bloccato dai detriti. L'aria sa di acqua di mare.
+    breve: Sei nella sala ad arco.
+  LOC_SHELLROOM:
+    nome: Stanza delle Conchiglie
+    lungo: |-
+      Sei in una grande stanza scavata nella roccia sedimentaria. Il pavimento e le pareti sono pieni di
+      frammenti di conchiglia incastonati nella pietra. Un passaggio poco inclinato scende, e uno un po'
+      più ripido sale. Da sud arriva un passaggio basso, da fare carponi.
+    breve: Sei nella Stanza delle Conchiglie.
+  LOC_SLOPING1:
+    nome: Corridoio in pendenza
+    lungo: Sei in un lungo corridoio in pendenza, dalle pareti irregolari e taglienti.
+  LOC_CULDESAC:
+    nome: Fondo cieco
+    lungo: Sei in un fondo cieco, largo due o tre metri.
+  LOC_ANTEROOM:
+    nome: Anticamera
+    lungo: |-
+      Sei in un'anticamera da cui un ampio passaggio porta a est. Passaggi piccoli vanno a ovest e verso
+      l'alto. Si vede bene che qui si è scavato da poco. Un cartello sospeso a mezz'aria dice: «Oltre
+      questo punto grotta in costruzione. Proseguite a vostro rischio. [Impresa Edile Witt]»
+    breve: Sei nell'anticamera.
+  LOC_WITTSEND:
+    nome: Disperazione di Witt
+    lungo: Sei alla Disperazione di Witt. Ci sono passaggi in *TUTTE* le direzioni.
+    breve: Sei alla Disperazione di Witt.
+  LOC_MIRRORCANYON:
+    nome: Canyon dello Specchio
+    lungo: |-
+      Sei in un canyon che va da nord a sud, largo sette o otto metri. Il pavimento è coperto da una nebbia
+      bianca che filtra da nord. Le pareti salgono per più di trenta metri. Un enorme specchio a due facce
+      pende da un punto invisibile lassù in alto, a metà strada fra le pareti del canyon e parallelo a
+      esse. (Lo specchio, è evidente, è lì per i nani, che come sai sono terribilmente vanitosi.) In
+      entrambe le pareti, a una quindicina di metri d'altezza, si vede una piccola finestra.
+    breve: Sei nel Canyon dello Specchio.
+  LOC_WINDOW2:
+    nome: Finestra sul pozzo
+    lungo: |-
+      Sei a una finestra bassa che dà su un pozzo enorme, tanto alto che non se ne vede la cima. Più di
+      quindici metri sotto di te si intravede il fondo, velato da una nebbia bianca che a sinistra si fa
+      più fitta. A giudicare dai segni nella polvere intorno alla finestra, qualcuno è stato qui da poco.
+      Proprio di fronte, sette o otto metri più in là, dall'altra parte del pozzo, una finestra uguale dà
+      su una stanza illuminata. Lì si vede una figura nell'ombra che ti scruta.
+    breve: Sei alla finestra sul pozzo.
+  LOC_TOPSTALACTITE:
+    nome: In cima alla stalattite
+    lungo: |-
+      Una grossa stalattite pende dal soffitto e arriva quasi a toccare il pavimento sottostante. Potresti
+      scendere lungo la stalattite e saltare giù, ma poi non riusciresti più a raggiungerla per risalire.
+    breve: Sei in cima alla stalattite.
+  # Il secondo labirinto: undici frasi quasi uguali, che servono a distinguere i luoghi.
+  LOC_DIFFERENT1:
+    nome: Labirinto
+    lungo: Sei in un labirinto di piccoli passaggi tortuosi, tutti diversi.
+  LOC_DIFFERENT2:
+    nome: Labirinto
+    lungo: Sei in un piccolo labirinto di passaggi sinuosi, tutti diversi.
+  LOC_DIFFERENT3:
+    nome: Labirinto
+    lungo: Sei in un labirinto di piccoli passaggi sinuosi, tutti diversi.
+  LOC_DIFFERENT4:
+    nome: Labirinto
+    lungo: Sei in un piccolo labirinto di passaggi tortuosi, tutti diversi.
+  LOC_DIFFERENT5:
+    nome: Labirinto
+    lungo: Sei in un sinuoso labirinto di piccoli passaggi, tutti diversi.
+  LOC_DIFFERENT6:
+    nome: Labirinto
+    lungo: Sei in un piccolo labirinto sinuoso di passaggi, tutti diversi.
+  LOC_DIFFERENT7:
+    nome: Labirinto
+    lungo: Sei in un piccolo labirinto tortuoso di passaggi, tutti diversi.
+  LOC_DIFFERENT8:
+    nome: Labirinto
+    lungo: Sei in un tortuoso labirinto di piccoli passaggi, tutti diversi.
+  LOC_DIFFERENT9:
+    nome: Labirinto
+    lungo: Sei in un tortuoso, piccolo labirinto di passaggi, tutti diversi.
+  LOC_DIFFERENT10:
+    nome: Labirinto
+    lungo: Sei in un labirinto di passaggi piccoli e sinuosi, tutti diversi.
+  LOC_DIFFERENT11:
+    nome: Labirinto
+    lungo: Sei in un labirinto di passaggi piccoli e tortuosi, tutti diversi.
+  LOC_RESERVOIR:
+    nome: Bacino, lato sud
+    lungo: |-
+      Sei sulla riva di un grande bacino sotterraneo. Una nuvola opaca di nebbia bianca riempie la stanza e
+      sale rapida verso l'alto. Il lago è alimentato da un ruscello, che sgorga da un buco nella parete,
+      circa tre metri più in alto, e cade rumoroso nell'acqua da qualche parte in mezzo alla nebbia. Un
+      passaggio torna verso sud.
+    breve: Sei sulla riva del bacino.
+  LOC_NE:
+    nome: Deposito, lato nord-est
+    lungo: |-
+      Sei all'estremità nord-est di una stanza immensa, ancora più grande di quella del Gigante. Sembra il
+      deposito del programma «Avventura». Torce massicce, lassù in alto, inondano la stanza di una fumosa
+      luce gialla. Sparsi intorno a te si vedono un mucchio di bottiglie (tutte vuote), un vivaio di
+      pianticelle di fagiolo che mormorano piano, un letto di ostriche, un fascio di verghe nere con una
+      stella arrugginita in punta e una collezione di lanterne d'ottone. Da una parte un gran numero di
+      nani dorme sul pavimento, russando forte. Lì accanto un avviso dice: «Non disturbare i nani!» Uno
+      specchio immenso è appeso a una parete e arriva fino all'altro capo della stanza, dove in lontananza
+      si intravedono altri oggetti di ogni genere.
+    breve: Sei all'estremità nord-est.
+  LOC_SW:
+    nome: Deposito, lato sud-ovest
+    lungo: |-
+      Sei all'estremità sud-ovest del deposito. Da una parte c'è una fossa piena di feroci serpenti verdi.
+      Dall'altra c'è una fila di gabbiette di vimini, ognuna con dentro un uccellino imbronciato. In un
+      angolo c'è un fascio di verghe nere con un segno arrugginito in punta. Sul pavimento sono sparsi
+      moltissimi cuscini di velluto. Uno specchio sterminato si allunga verso nord-est. Ai tuoi piedi c'è
+      una grande grata d'acciaio, con accanto un cartello che dice: «Camera del tesoro. Chiavi all'ufficio
+      principale.»
+    breve: Sei all'estremità sud-ovest.
+  LOC_SWCHASM:
+    nome: Baratro, lato sud-ovest
+    lungo: |-
+      Sei su un lato di un baratro largo e profondo. Una fitta nebbia bianca sale dal basso e nasconde del
+      tutto l'altro lato. Un sentiero a sud-ovest si allontana dal baratro ed entra in un corridoio
+      tortuoso.
+    breve: Sei sul lato sud-ovest del baratro.
+  LOC_WINDING:
+    nome: Corridoio tortuoso
+    lungo: Sei in un lungo corridoio tortuoso, in pendenza, che si perde da tutt'e due le parti.
+    breve: Sei nel corridoio in pendenza.
+  LOC_SECRET4:
+    nome: Canyon segreto
+    lungo: Sei in un canyon segreto, con uscite a nord e a est.
+  LOC_SECRET5:
+    nome: Canyon segreto
+    lungo: Sei in un canyon segreto, con uscite a nord e a est.
+  LOC_SECRET6:
+    nome: Canyon segreto
+    lungo: Sei in un canyon segreto, con uscite a nord e a est.
+  LOC_NECHASM:
+    nome: Baratro, lato nord-est
+    lungo: |-
+      Sei dall'altra parte del baratro. Da questo lato un sentiero a nord-est si allontana dal baratro.
+    breve: Sei sul lato nord-est del baratro.
+  LOC_CORRIDOR:
+    nome: Corridoio
+    lungo: |-
+      Sei in un lungo corridoio che va da est a ovest. In lontananza si sente un debole brontolio.
+    breve: Sei nel corridoio.
+  LOC_FORK:
+    nome: Bivio
+    lungo: |-
+      Qui il sentiero si divide. Il ramo di sinistra porta a nord-est, e in quella direzione un brontolio
+      sordo sembra farsi più forte. Il ramo di destra porta a sud-est, giù per un dolce pendio. Il
+      corridoio principale arriva da ovest.
+    breve: Sei al bivio del sentiero.
+  LOC_WARMWALLS:
+    nome: Incrocio delle pareti calde
+    lungo: |-
+      Qui le pareti sono piuttosto calde. Da nord arriva un rombo continuo, così forte che tutta la grotta
+      sembra tremare. Un altro passaggio porta a sud, e a est si va strisciando in un passaggio basso.
+    breve: Sei all'incrocio delle pareti calde.
+  LOC_BREATHTAKING:
+    nome: Panorama mozzafiato
+    lungo: |-
+      Davanti a te si apre un panorama mozzafiato. Molto più in basso c'è un vulcano attivo, da cui grandi
+      fiotti di lava fusa erompono e ricadono a cascata negli abissi. La roccia incandescente riempie anche
+      gli angoli più remoti della caverna di un bagliore rosso sangue, che dà a ogni cosa un aspetto
+      spettrale e macabro. L'aria è piena di guizzanti faville di cenere e di un pesante odore di zolfo. Le
+      pareti scottano al tatto, e il tuono del vulcano copre ogni altro suono. Nel soffitto frastagliato,
+      lassù in alto, sono incastonate miriadi di forme contorte di purissimo alabastro bianco, che
+      frantumano la luce torbida e proiettano sulle pareti sinistre apparizioni.
+
+      Da una parte c'è una gola profonda, piena di un bizzarro caos di rocce tormentate, che si direbbe
+      opera del diavolo in persona. Un immenso fiume di fuoco prorompe dalle profondità del vulcano, si apre
+      la strada bruciando nella gola e precipita in un pozzo senza fondo, lontano alla tua sinistra. A
+      destra un immenso geyser di vapore rovente erutta senza sosta da un'isola brulla, al centro di un lago
+      sulfureo che ribolle minaccioso. La parete più lontana, a destra, arde di un'incandescenza tutta sua,
+      che aggiunge altro splendore infernale a una scena già diabolica.
+
+      Un passaggio buio e inquietante esce a sud.
+    breve: Sei davanti al panorama mozzafiato.
+  LOC_BOULDERS2:
+    nome: Camera dei Macigni
+    lungo: |-
+      Sei in una piccola camera piena di grossi macigni. Le pareti sono caldissime, e l'aria della stanza è
+      quasi soffocante. L'unica uscita è un passaggio a ovest, da fare strisciando, da cui arriva un
+      brontolio sommesso.
+    breve: Sei nella Camera dei Macigni.
+  LOC_LIMESTONE:
+    nome: Passaggio di calcare
+    lungo: |-
+      Stai camminando in un passaggio in dolce pendenza che va da nord a sud, fiancheggiato da formazioni
+      calcaree dalle forme bizzarre.
+    breve: Sei nel passaggio di calcare.
+  LOC_BARRENFRONT:
+    nome: Davanti alla Stanza Brulla
+    lungo: |-
+      Sei all'ingresso di una stanza grande e brulla. Sopra l'ingresso un avviso dice: «Attenzione! Orso
+      nella stanza!»
+    breve: Sei davanti alla Stanza Brulla.
+  LOC_BARRENROOM:
+    nome: Stanza Brulla
+    lungo: |-
+      Sei in una stanza brulla. Al centro non c'è proprio niente, a parte un po' di polvere. Dei segni nella
+      polvere vanno verso il fondo della stanza. L'unica uscita è quella da cui si entra.
+    breve: Sei nella Stanza Brulla.
+  LOC_ROUGHHEWN:
+    nome: Corridoio sbozzato
+    lungo: Sei in un lungo corridoio che va da nord a sud, sbozzato alla buona nella roccia.
+  LOC_BADDIRECTION:
+    nome: Di lì non si passa
+    lungo: Di lì non si passa.
+  LOC_LARGE:
+    nome: Grande camera
+    lungo: Sei in una grande camera, con passaggi a ovest e a nord.
+  LOC_STOREROOM:
+    nome: Dispensa dell'orco
+    lungo: Sei nella dispensa dell'orco. L'unica uscita è a sud.
+  LOC_RESBOTTOM:
+    nome: Fondo del bacino
+    lungo: |-
+      Stai attraversando il fondo del bacino. Ai due lati si alzano muraglie d'acqua. Il rombo dell'acqua
+      che ti precipita accanto è quasi assordante, e la nebbia è così fitta che si vede a malapena.
+    breve: Sei sul fondo del bacino.
+  LOC_RESNORTH:
+    nome: Bacino, lato nord
+    lungo: Sei sulla riva nord del bacino. Da qui un passaggio a nord-ovest sale ripido.
+    breve: Sei a nord del bacino.
+  LOC_TREACHEROUS:
+    nome: Passaggio roccioso
+    lungo: Ti stai inerpicando per un passaggio roccioso, ripido e infido.
+  LOC_STEEP:
+    nome: Pendio ripidissimo
+    lungo: Sei su un pendio ripidissimo, che salendo si allarga.
+  LOC_CLIFFBASE:
+    nome: Base della parete
+    lungo: |-
+      Sei ai piedi di una parete di roccia quasi verticale. Qualche esile appiglio ti permetterebbe di
+      salire, ma sembra pericolosissimo. Qui alla base giacciono i resti di diversi avventurieri venuti
+      prima di te, che a quanto pare non ce l'hanno fatta.
+    breve: Sei ai piedi della parete.
+  LOC_CLIFFACE:
+    nome: Sulla parete
+    lungo: Ti stai arrampicando su una parete quasi verticale.
+  LOC_FOOTSLIP:
+    nome: Nel vuoto
+    lungo: |-
+      Proprio mentre arrivi in cima, il piede scivola su un sasso smosso e fai un volo di un centinaio di
+      metri, per raggiungere gli altri avventurieri sfortunati.
+  LOC_CLIFFTOP:
+    nome: In cima alla parete
+    lungo: |-
+      Proprio mentre arrivi in cima, il piede scivola su un sasso smosso e ti aggrappi con un ultimo gesto
+      disperato. La fortuna tiene, e la presa anche. Con uno sforzo enorme ti issi sulla cornice di roccia.
+  LOC_CLIFFLEDGE:
+    nome: Cornice di roccia
+    lungo: |-
+      Sei su una piccola cornice di roccia, in cima a una parete quasi verticale. A nord-est si può
+      proseguire strisciando in un passaggio basso.
+    breve: Sei in cima alla parete.
+  LOC_REACHDEAD:
+    nome: Vicolo cieco
+    lungo: Sei in un vicolo cieco.
+  LOC_GRUESOME:
+    nome: Nel vulcano
+    lungo: Ora lo spettacolare panorama ha un particolare raccapricciante in più.
+  LOC_FOOF:             # il salto delle parole magiche
+    nome: Altrove
+    lungo: ">>Fuff!<<"
+
+# Le liste hanno un testo per ogni stato dell'oggetto, nell'ordine dell'originale.
+oggetti:
+  KEYS:
+    inventario: Mazzo di chiavi
+    descrizioni: [Per terra c'è un mazzo di chiavi.]
+  LAMP:
+    inventario: Lanterna d'ottone
+    descrizioni: [Qui vicino c'è una lucida lanterna d'ottone., Qui vicino c'è una lanterna accesa.]
+    cambi: [Ora la lanterna è spenta., Ora la lanterna è accesa.]
+  GRATE:
+    descrizioni: [La grata è chiusa a chiave., La grata è aperta.]
+    cambi: [Ora la grata è chiusa a chiave., Ora la grata è aperta.]
+  CAGE:
+    inventario: Gabbia di vimini
+    descrizioni: [Qui vicino qualcuno ha abbandonato una gabbietta di vimini.]
+  ROD:
+    inventario: Verga nera
+    descrizioni: ["Qui vicino c'è una verga nera lunga un metro, con una stella arrugginita in punta."]
+  ROD2:
+    inventario: Verga nera
+    descrizioni: ["Qui vicino c'è una verga nera lunga un metro, con un segno arrugginito in punta."]
+  STEPS:
+    descrizioni:
+      - Dei rozzi gradini di pietra scendono nel pozzo.
+      - Dei rozzi gradini di pietra salgono alla cupola.
+  BIRD:
+    inventario: Uccellino in gabbia
+    descrizioni:
+      - "C'è un uccellino allegro che canta."
+      - "Nella gabbia c'è un uccellino."
+      - "C'è un uccellino allegro che canta."
+    suoni:
+      - L'uccellino canta che è una melodia.
+      - In gabbia l'uccellino non ha nessuna voglia di cantare.
+      - Si direbbe quasi che l'uccellino voglia dirti qualcosa.
+      - "Con tua sorpresa capisci il cinguettio dell'uccellino: canta le gioie della sua foresta."
+      - In gabbia l'uccellino non ha nessuna voglia di cantare.
+      - |-
+        L'uccellino canta per te, grato di essere tornato a casa sua. In cambio ti rivela una parola
+        magica, che secondo lui può servirti dalle parti della Sala delle Nebbie. La parola magica
+        cambia spesso, ma per ora l'uccellino è convinto che sia «%s». Lo ringrazi della notizia e lui
+        vola via nella foresta.
+  SNAKE:
+    descrizioni: ["Un enorme e feroce serpente verde ti sbarra la strada!", ""]
+    suoni: [Il serpente sibila velenoso., ""]
+  FISSURE:
+    descrizioni: ["", Un ponte di cristallo attraversa il crepaccio.]
+    cambi: ["Il ponte di cristallo è svanito!", Ora un ponte di cristallo attraversa il crepaccio.]
+  FOOD:
+    inventario: Cibo appetitoso
+    descrizioni: [Qui c'è del cibo.]
+  BOTTLE:
+    inventario: Bottiglia
+    descrizioni: [Qui c'è una bottiglia d'acqua., Qui c'è una bottiglia vuota., Qui c'è una bottiglia d'olio.]
+    cambi: [Ora la bottiglia è piena d'acqua., Ora la bottiglia d'acqua è vuota., Ora la bottiglia è piena d'olio.]
+  WATER:
+    inventario: Acqua nella bottiglia
+  OIL:
+    inventario: Olio nella bottiglia
+  AXE:
+    inventario: Ascia del nano
+    descrizioni: [Qui c'è una piccola ascia., Accanto all'orso c'è una piccola ascia.]
+    cambi: ["", "L'ascia manca il bersaglio e cade vicino all'orso, dove non puoi prenderla."]
+  URN:
+    descrizioni:
+      - Nella roccia è incastonata una piccola urna.
+      - Nella roccia è incastonata una piccola urna piena d'olio.
+      - Da un'urna incastonata nella roccia spunta una fiammella d'olio.
+    cambi: [L'urna è vuota e non si accende., Ora l'urna è spenta., Ora l'urna è accesa.]
+  CAVITY:
+    descrizioni: ["", "Nella roccia c'è una piccola cavità a forma di urna."]
+  RABBITFOOT:
+    inventario: Appendice leporina
+    descrizioni: ["Al tuo occhio acuto non sfugge un'appendice leporina mozzata, per terra."]
+  OBJ_47:
+    scritte: ["«PAROLA MAGICA XYZZY»"]
+  OBJ_48:
+    scritte: ["«Su per i gradini non la porterai mai»"]
+  NUGGET:
+    inventario: Grossa pepita d'oro
+    descrizioni: ["Qui c'è una grossa pepita d'oro scintillante!"]
+  DOOR:
+    descrizioni:
+      - "A nord sbarra la strada una massiccia porta di ferro arrugginita."
+      - "A nord si passa per una massiccia porta di ferro arrugginita."
+    cambi:
+      - "Ormai i cardini sono completamente arrugginiti e non si muovono."
+      - "L'olio ha sbloccato i cardini: ora la porta si muove, anche se ci vuole un po' di fatica."
+  PILLOW:
+    inventario: Cuscino di velluto
+    descrizioni: [Sul pavimento c'è un piccolo cuscino di velluto.]
+  OBJ_13:
+    descrizioni: ["Una massiccia lapide di pietra, murata nella parete, dice: «Complimenti per aver portato la luce nella camera oscura!»"]
+    scritte: ["«Complimenti per aver portato la luce nella camera oscura!»"]
+  CLAM:
+    inventario: "Vongola gigante  >UFF!<"
+    descrizioni: ["Qui c'è una vongola enorme, col guscio ben chiuso."]
+    suoni: ["La vongola è muta come, ehm, una vongola."]
+  OYSTER:
+    inventario: "Ostrica gigante  >OUFF!<"
+    descrizioni:
+      - "Qui c'è un'ostrica enorme, col guscio ben chiuso."
+      - "Interessante. Sembra che ci sia scritto qualcosa sotto l'ostrica."
+    suoni:
+      - "Sarà anche un'ostrica, ma è muta come una vongola."
+      - "Dice la stessa cosa di prima. Mah, sarà un gioco di parole?"
+  MAGAZINE:
+    inventario: "«Speleologo Oggi»"
+    descrizioni: ["Qui ci sono alcuni numeri recenti della rivista «Speleologo Oggi»."]
+    scritte:
+      - |-
+        Purtroppo la rivista è scritta in lingua nanesca. Ma su una copertina qualcuno ha scritto a matita:
+        «Si prega di lasciare le riviste al cantiere».
+  MIRROR:
+    cambi: ["", "Colpisci lo specchio con un fragore tremendo, e quello va in una miriade di minuscoli frantumi."]
+  PLANT:
+    descrizioni:
+      - "Nel pozzo c'è una piantina minuscola che mormora: «Acqua, acqua...»"
+      - "Dal pozzo spunta una pianta di fagiolo alta quasi quattro metri, che urla: «ACQUA!! ACQUA!!»"
+      - "C'è una gigantesca pianta di fagiolo che arriva fin su al buco."
+    cambi:
+      - "Hai annaffiato troppo la pianta! Sta avvizzendo! E adesso . . ."
+      - "Per qualche secondo la pianta cresce con furia."
+      - "La pianta cresce come un'esplosione, fino a riempire quasi tutto il fondo del pozzo."
+    suoni:
+      - "La pianta continua a chiedere acqua, lamentosa."
+      - "La pianta continua a pretendere acqua."
+      - "Ora la pianta tace, soddisfatta."
+  PLANT2:
+    descrizioni:
+      - ""
+      - "Dal pozzo ovest spunta la cima di una pianta di fagiolo alta quasi quattro metri."
+      - "Dal pozzo ovest un'enorme pianta di fagiolo sale fino al buco."
+  OBJ_27:
+    descrizioni: ["Sembra che la figura nell'ombra cerchi di attirare la tua attenzione."]
+  DRAGON:
+    descrizioni:
+      - "Un enorme e feroce drago verde ti sbarra la strada!"
+      - "Da una parte giace il corpo di un enorme drago verde morto, macchiato di sangue."
+      - "Da una parte giace il corpo di un enorme drago verde morto."
+    cambi:
+      - ""
+      - "Complimenti! Hai appena sconfitto un drago a mani nude! (Incredibile, vero?)"
+      - "Per un momento la testa ti ronza in modo strano."
+    suoni:
+      - "Il sibilo sinistro del drago non promette niente di buono."
+      - "Il drago tace, e non c'è da stupirsi."
+      - "Il drago tace, e non c'è da stupirsi."
+  CHASM:
+    descrizioni:
+      - "Un traballante ponte di legno attraversa il baratro e svanisce nella nebbia. Sul ponte un avviso dice: «Alt! Pagare il troll!»"
+      - "In fondo al baratro si vedono i resti di un ponte (e un orso morto)."
+    cambi:
+      - ""
+      - |-
+        Proprio mentre arrivi dall'altra parte, il ponte cede sotto il peso dell'orso, che ti stava ancora
+        seguendo. Cerchi disperatamente un appiglio, ma mentre il ponte crolla barcolli all'indietro e
+        precipiti nel baratro.
+  TROLL:
+    descrizioni:
+      - "Accanto al ponte c'è un troll ben piantato, che per farti passare pretende che tu gli lanci un tesoro."
+      - "Il troll sbuca da sotto il ponte e ti sbarra la strada."
+      - ""
+    cambi:
+      - ""
+      - ""
+      - |-
+        L'orso avanza pesante verso il troll, che caccia un urlo di spavento e se la dà a gambe. L'orso
+        rinuncia presto a inseguirlo e torna indietro.
+    suoni:
+      - "Il troll sembra irremovibile: vuole un tesoro."
+      - "Il troll sembra irremovibile: vuole un tesoro."
+      - ""
+  TROLL2:
+    descrizioni: [Del troll non c'è traccia.]
+  BEAR:
+    descrizioni:
+      - "Dal fondo della stanza ti tiene d'occhio un feroce orso delle caverne!"
+      - "In un angolo c'è un mite orso delle caverne, seduto tranquillo."
+      - "Qui intorno gironzola un orso dall'aria contenta."
+      - ""
+    cambi:
+      - ""
+      - "L'orso divora avidamente il tuo cibo, poi sembra calmarsi parecchio e diventa persino amichevole."
+      - ""
+      - ""
+  MESSAG:
+    descrizioni: ["Nella polvere è scarabocchiato un messaggio, in una scrittura tutta svolazzi: «Non è questo il labirinto in cui il pirata lascia il forziere del tesoro.»"]
+    scritte: ["«Non è questo il labirinto in cui il pirata lascia il forziere del tesoro.»"]
+  VEND:
+    descrizioni:
+      - "Qui c'è un distributore automatico massiccio e un po' malconcio. Le istruzioni dicono: «Inserire qui le monete per ricevere batterie nuove.»"
+      - "Qui c'è un massiccio distributore automatico, girato in modo da scoprire un passaggio verso sud."
+    cambi:
+      - "Il distributore automatico torna al suo posto e blocca il passaggio."
+      - "Colpisci il distributore automatico, che ruota all'indietro insieme a un pezzo di parete e scopre un passaggio buio verso sud."
+    scritte: ["«Inserire qui le monete per ricevere batterie nuove.»", "«Inserire qui le monete per ricevere batterie nuove.»"]
+  BATTERY:
+    inventario: Batterie
+    descrizioni: [Qui ci sono delle batterie nuove., Qui vicino qualcuno ha buttato delle batterie scariche.]
+  OGRE:
+    descrizioni: [Un orco formidabile sbarra l'uscita a nord.]
+    suoni: ["A quanto pare l'orco è un tipo forte e silenzioso."]
+  RESER:
+    descrizioni: ["", "Le acque si sono aperte e formano uno stretto sentiero attraverso il bacino."]
+    cambi: ["Le acque si richiudono con uno schianto.", "Le acque si sono aperte e formano uno stretto sentiero attraverso il bacino."]
+  SIGN:
+    scritte:
+      - "«Oltre questo punto grotta in costruzione. Proseguite a vostro rischio. [Impresa Edile Witt]»"
+      - "«Camera del tesoro. Chiavi all'ufficio principale.»"
+  OBJ_51:
+    inventario: Diversi diamanti
+    descrizioni: ["Qui ci sono dei diamanti!"]
+  OBJ_52:
+    inventario: Lingotti d'argento
+    descrizioni: ["Qui ci sono dei lingotti d'argento!"]
+  OBJ_53:
+    inventario: Gioielli preziosi
+    descrizioni: ["Qui ci sono dei gioielli preziosi!"]
+  COINS:
+    inventario: Monete rare
+    descrizioni: ["Qui ci sono molte monete!"]
+  CHEST:
+    inventario: Forziere del tesoro
+    descrizioni: ["Qui c'è il forziere del pirata, col suo tesoro!"]
+  EGGS:
+    inventario: Uova d'oro
+    descrizioni: ["Qui c'è un grande nido, pieno di uova d'oro!", "Il nido di uova d'oro è svanito!", "Fatto!"]
+  TRIDENT:
+    inventario: Tridente ingioiellato
+    descrizioni: ["Qui c'è un tridente tempestato di gioielli!"]
+  VASE:
+    inventario: Vaso Ming
+    descrizioni:
+      - "Qui c'è un vaso Ming, delicato e prezioso!"
+      - "Il pavimento è cosparso di cocci di porcellana senza valore."
+      - "Il pavimento è cosparso di cocci di porcellana senza valore."
+    cambi:
+      - "Ora il vaso riposa, delicatamente, su un cuscino di velluto."
+      - "Il vaso Ming cade con un delicato fracasso."
+      - "Prendi il vaso e lo scagli delicatamente a terra."
+  EMERALD:
+    inventario: Smeraldo grosso come un uovo
+    descrizioni: ["Qui c'è uno smeraldo grosso come un uovo di piviere!", "In una piccola cavità della roccia c'è uno smeraldo!"]
+  PYRAMID:
+    inventario: Piramide di platino
+    descrizioni: ["Qui c'è una piramide di platino, di venti centimetri per lato!"]
+  PEARL:
+    inventario: Perla lucente
+    descrizioni: ["Da una parte c'è una perla lucente!"]
+  RUG:
+    inventario: Tappeto persiano
+    descrizioni:
+      - "Sul pavimento è steso un tappeto persiano!"
+      - "Il drago è stravaccato su un tappeto persiano!!"
+      - "Qui c'è un tappeto persiano, sospeso a mezz'aria!"
+  OBJ_63:
+    inventario: Spezie rare
+    descrizioni: ["Qui ci sono delle spezie rare!"]
+  CHAIN:
+    inventario: Catena d'oro
+    descrizioni:
+      - "Sul pavimento c'è una catena d'oro, tutta ammucchiata!"
+      - "L'orso è legato alla parete con una catena d'oro!"
+      - "Una catena d'oro è fissata alla parete!"
+  RUBY:
+    inventario: Rubino gigante
+    descrizioni: ["Qui c'è un rubino enorme!", "In una piccola cavità della roccia c'è un rubino!"]
+  JADE:
+    inventario: Collana di giada
+    descrizioni: ["Qui per terra c'è una preziosa collana di giada!"]
+  AMBER:
+    inventario: Gemma d'ambra
+    descrizioni: ["Qui c'è una rara gemma d'ambra!", "In una piccola cavità della roccia c'è una gemma d'ambra!"]
+  SAPPH:
+    inventario: Zaffiro stellato
+    descrizioni: ["Qui c'è uno splendente zaffiro stellato, blu!", "In una piccola cavità della roccia c'è uno zaffiro stellato!"]
+  OBJ_69:
+    inventario: Statuetta d'ebano
+    descrizioni: ["Qui c'è una statuetta d'ebano riccamente intagliata!"]
+
+messaggi:
+  CAVE_NEARBY: |-
+    Qui vicino, da qualche parte, c'è la Grotta Colossale. Altri vi hanno trovato fortune in tesori e
+    oro, ma si dice che qualcuno, una volta entrato, non sia più tornato. Pare che nella grotta la magia
+    funzioni.
+
+    Io sarò i tuoi occhi e le tue mani. Dimmi cosa fare con frasi semplici, come «prendi la lanterna» o
+    «vai a nord»; per le direzioni bastano le iniziali. Scrivi «aiuto» per qualche consiglio, e
+    «istruzioni» per sapere come si finisce l'avventura, come si contano i punti e così via.
+
+    Il programma è nato dalle mani di Willie Crowther. Gran parte di quello che contiene oggi l'ha
+    aggiunta Don Woods. Traduzione amatoriale non ufficiale del Progetto Lanterna.
+  DWARF_BLOCK: Un piccolo nano con un grosso coltello ti sbarra la strada.
+  DWARF_RAN: |-
+    Un piccolo nano è sbucato da dietro un angolo, ti ha visto, ti ha tirato una piccola ascia, ti ha
+    mancato, ha imprecato ed è scappato via.
+  DWARF_PACK: Nella stanza con te ci sono %d piccoli nani minacciosi.
+  DWARF_SINGLE: Nella stanza con te c'è un piccolo nano minaccioso!
+  KNIFE_THROWN: Ti lanciano un coltellaccio affilato!
+  GETS_YOU: Ti prende!
+  MISSES_YOU: Ti manca!
+  UNSURE_FACING: Non so da che parte stai guardando. Usa i punti cardinali o le cose che hai vicino.
+  NO_INOUT_HERE: |-
+    Da qui non distinguo il dentro dal fuori. Usa i punti cardinali, oppure dimmi il nome di qualcosa che
+    sta più o meno dove vuoi andare.
+  CANT_APPLY: Non so come usare questa parola qui.
+  AM_GAME: Io ci sto. Ti dispiace spiegarmi come?
+  NO_MORE_DETAIL: |-
+    Mi dispiace, ma non mi è permesso dare altri particolari. Ti ripeto la descrizione completa del luogo.
+  PITCH_DARK: Ora è buio pesto. Se vai avanti è facile che tu finisca in un pozzo.
+  W_IS_WEST: Se preferisci, puoi scrivere «o» invece di «ovest».
+  REALLY_QUIT: Vuoi davvero smettere adesso?
+  PIT_FALL: Cadi in un pozzo e ti rompi tutte le ossa!
+  ALREADY_CARRYING: Ce l'hai già!
+  YOU_JOKING: Non dirai sul serio!
+  BIRD_EVADES: |-
+    All'inizio l'uccellino non sembrava spaventato, ma appena ti avvicini si agita e non riesci a
+    prenderlo.
+  CANNOT_CARRY: Prendere l'uccellino puoi, ma non hai dove metterlo.
+  NOTHING_LOCKED: Qui non c'è niente con una serratura!
+  ARENT_CARRYING: Non ce l'hai con te!
+  BIRD_ATTACKS: |-
+    L'uccellino attacca il serpente verde e, in un turbinio che lascia a bocca aperta, lo mette in fuga.
+  NO_KEYS: Non hai le chiavi!
+  NO_LOCK: Non ha una serratura.
+  NOT_LOCKABLE: Non so come si apra o si chiuda una cosa del genere.
+  ALREADY_LOCKED: Era già chiusa a chiave.
+  ALREADY_UNLOCKED: Era già aperta.
+  NOTHING_HAPPENS: Non succede niente.
+  WHERE_QUERY: Dove?
+  NO_TARGET: Qui non c'è niente da attaccare.
+  BIRD_DEAD: Ora l'uccellino è morto. Il corpo scompare.
+  SNAKE_WARNING: Attaccare il serpente non serve a niente, ed è molto pericoloso.
+  KILLED_DWARF: Hai ucciso un piccolo nano.
+  DWARF_DODGES: Attacchi un piccolo nano, ma lui si scansa.
+  BARE_HANDS_QUERY: Con che cosa? A mani nude?
+  BAD_DIRECTION: Di lì non si passa.
+  TWO_WORDS: Limitati a comandi di una o due parole, per favore.
+  OK_MAN: OK
+  CANNOT_UNLOCK: Le chiavi non si possono aprire.
+  FOLLOW_STREAM: |-
+    Non so dove sia la grotta, ma da queste parti nessun ruscello scorre a lungo in superficie. Io
+    proverei a seguire il ruscello.
+  NEED_DETAIL: Per farlo mi servono istruzioni più precise.
+  NEARBY: |-
+    Posso dirti solo quello che vedi mentre ti muovi e maneggi le cose. Non so dirti dove sono quelle
+    lontane.
+  HUH_MAN: Eh?
+  WELCOME_YOU: "Benvenuti nella Grotta Colossale!! Vuoi le istruzioni?"
+  REQUIRES_DYNAMITE: Per far saltare qualcosa ci vuole la dinamite.
+  FEET_WET: Ora hai i piedi bagnati.
+  LOST_APPETITE: Credo che mi sia appena passato l'appetito.
+  THANKS_DELICIOUS: "Grazie, era squisito!"
+  PECULIAR_NOTHING: Strano. Non succede niente di inaspettato.
+  GROUND_WET: La bottiglia è vuota e il terreno è bagnato.
+  CANT_POUR: Non è una cosa che si versa.
+  WHICH_WAY: Da che parte?
+  FORGOT_PATH: Mi dispiace, ma non ricordo più la strada che ci ha portati qui.
+  CARRY_LIMIT: Non puoi portare altro. Prima devi lasciare qualcosa.
+  GRATE_NOWAY: Non puoi passare attraverso una grata d'acciaio chiusa a chiave!
+  YOU_HAVEIT: Credo che quello che cerchi sia proprio qui con te.
+  DONT_FIT: In una fessura di cinque centimetri non ci passi!
+  CROSS_BRIDGE: Con tutto il rispetto, invece di saltare ti suggerisco di usare il ponte.
+  NO_CROSS: Non c'è modo di attraversare il crepaccio.
+  NO_CARRY: Non hai niente con te.
+  NOW_HOLDING: "Al momento porti con te:"
+  BIRD_PINING: |-
+    Non ha fame (è solo che gli mancano i fiordi). E poi non hai becchime.
+  BIRD_DEVOURED: Il serpente si è divorato il tuo uccellino.
+  NOTHING_EDIBLE: Qui non c'è niente che voglia mangiare (a parte te, forse).
+  REALLY_MAD: "Che sciocchezza, i nani mangiano solo carbone! Adesso l'hai fatto arrabbiare *DAVVERO*!!"
+  NO_CONTAINER: Non hai niente per portare via un liquido.
+  BOTTLE_FULL: La bottiglia è già piena.
+  NO_LIQUID: Qui non c'è niente con cui riempire la bottiglia.
+  RIDICULOUS_ATTEMPT: Non diciamo sciocchezze!
+  KNIVES_VANISH: I coltelli dei nani svaniscono quando colpiscono le pareti della grotta.
+  NEEDED_NEARBY: Direi che quello che cerchi è qui da qualche parte.
+  NOT_CONNECTED: Da qui non ci si arriva.
+  UNHAPPY_BIRD: "Ma lascia in pace quel povero uccellino infelice."
+  FILL_INVALID: Qui non c'è niente da versarci dentro.
+  BEYOND_POWER: È una cosa al di là delle tue forze.
+  NOT_KNOWHOW: Non so come si fa.
+  DWARF_SMOKE: Hai ucciso un piccolo nano. Il corpo svanisce in una nuvola di fumo nero e grasso.
+  WELL_POINTLESS: Be', non è servito proprio a niente!
+  BRIEF_CONFIRM: |-
+    Va bene, d'ora in poi descriverò un luogo per intero solo la prima volta che ci arrivi. Per la
+    descrizione completa scrivi «guarda».
+  WANT_HINT: Vuoi il suggerimento?
+  LAMP_DIM: |-
+    La lanterna si sta affievolendo. Ti conviene avviarti a finire, a meno che tu non trovi delle
+    batterie nuove. Mi pare di ricordare che nel labirinto ci sia un distributore automatico. Portati
+    qualche moneta.
+  LAMP_OUT: La lanterna ha esaurito la carica.
+  PLEASE_ANSWER: "Rispondi alla domanda, per favore: sì o no?"
+  GET_BATTERIES: La lanterna si sta affievolendo. Ti conviene tornare a prendere quelle batterie.
+  REPLACE_BATTERIES: La lanterna si sta affievolendo. Mi permetto di cambiare le batterie.
+  MISSING_BATTERIES: |-
+    La lanterna si sta affievolendo e non hai batterie di riserva. Ti conviene avviarti a finire.
+  DONT_UNDERSTAND: Temo di non capire.
+  THIS_ACCEPTABLE: Ti va bene?
+  FREE_FLY: L'uccellino svolazza agitato per un momento.
+  CAGE_FLY: L'uccellino svolazza agitato nella gabbia.
+  WATER_URN: |-
+    Vuoti la bottiglia nell'urna, che risputa subito l'acqua con una mira impressionante: uno spruzzo in
+    mezzo agli occhi.
+  OIL_URN: Ora la bottiglia è vuota e l'urna è piena d'olio.
+  FULL_URN: L'urna è già piena d'olio.
+  URN_NOPOUR: Non c'è modo di togliere l'olio dall'urna.
+  URN_NOBUDGE: L'urna è incastonata troppo bene perché le tue misere forze la smuovano.
+  ALL_SILENT: Tutto tace.
+  STREAM_GURGLES: Il ruscello gorgoglia placido.
+  WIND_WHISTLES: Il vento ti fischia freddo nelle orecchie.
+  BIRD_CRAP: |-
+    L'uccellino ti guarda con sospetto e svolazza via. Un attimo dopo senti qualcosa di umido caderti in
+    testa, ma quando alzi gli occhi del colpevole non c'è traccia.
+  FEW_DROPS: Sono solo poche gocce, non abbastanza da portarle via.
+  NOT_BRIGHT: "(Ehm, sai, non è stata una mossa molto furba.)"
+  TOOK_LONG: Peccato che tu ci abbia messo tanto.
+  UPSTREAM_DOWNSTREAM: A monte o a valle?
+  THROWN_KNIVES: "%d di loro ti lanciano un coltello!"
+  MULTIPLE_HITS: "%d di loro ti colpiscono!"
+  ONE_HIT: Uno di loro ti colpisce!
+  NONE_HIT: Nessuno ti colpisce!
+  DONT_KNOW: Mi dispiace, non conosco la parola «%s».
+  WHAT_DO: "Che cosa vuoi farne? (%s)"
+  NO_SEE: "Qui non c'è traccia di «%s»."
+  DO_WHAT: "%s cosa?"
+  OKEY_DOKEY: Va bene, «%s».
+  GARNERED_POINTS: "Finora hai %d %{punto/punti} su %d possibili, in %d %{mossa/mosse}."
+  SUSPEND_WARNING: Posso sospendere l'avventura, così la riprendi più tardi, ma ti costerà 5 punti.
+  HINT_COST: Sono disposto a darti un suggerimento, ma ti costerà %d %{punto/punti}.
+  TOTAL_SCORE: "Hai ottenuto %d %{punto/punti} su %d possibili, in %d %{mossa/mosse}."
+  NEXT_HIGHER: "Punti che ti mancano per il grado successivo: %d."
+  NO_HIGHER: Per arrivare al grado successivo ci vorrebbe un bel trucco! Complimenti!!
+  OFF_SCALE: Hai sfondato la mia scala!!
+  TWIST_TURN: |-
+    Mi dispiace, ma il sentiero faceva tante di quelle curve che non so più da che parte si torni
+    indietro.
+  GO_UNNEEDED: |-
+    Non serve scrivere «vai» ogni volta: basta la direzione oppure, se è vicino, il nome del posto dove
+    vuoi andare.
+  NUMERIC_REQUIRED: Con questo comando ci vuole un numero.
+  SAYS_PLUGH: Una voce cavernosa dice «PLUGH».
+  BEAR_BLOCKS: |-
+    Per aprire la catena bisognerebbe passare oltre l'orso, e non c'è modo di farlo. Forse è meglio così.
+  FUTILE_CRAWL: Hai strisciato in giro per certi cunicoli e ti ritrovi nel passaggio principale.
+  OGRE_SNARL: L'orco ringhia e ti ricaccia indietro.
+  RUSTY_DOOR: La porta è tutta arrugginita e non vuole saperne di aprirsi.
+  SHAKING_LEAVES: "Indignata, la pianta si scrolla l'olio dalle foglie e chiede: «Acqua?»"
+  DEEP_ROOTS: La pianta ha radici profondissime e non si riesce a sradicarla.
+  MUST_DROP: |-
+    Qualcosa che porti con te non passa dal cunicolo. Ti conviene fare l'inventario e lasciare qualcosa.
+  CLAM_BLOCKER: Una vongola di un metro e mezzo, da quel piccolo passaggio, non ci passa!
+  OYSTER_BLOCKER: Un'ostrica di un metro e mezzo, da quel piccolo passaggio, non ci passa!
+  DROP_CLAM: "Ti consiglio di posare la vongola, prima di aprirla.  >SFORZO!<"
+  DROP_OYSTER: "Ti consiglio di posare l'ostrica, prima di aprirla.  >STRAPPO!<"
+  CLAM_OPENER: Non hai niente di abbastanza robusto per aprire la vongola.
+  OYSTER_OPENER: Non hai niente di abbastanza robusto per aprire l'ostrica.
+  PEARL_FALLS: |-
+    Dalla vongola cade una perla lucente, che rotola via. Santo cielo, allora dev'essere un'ostrica. (Non
+    sono mai stato un granché a riconoscere i bivalvi.) Qualunque cosa sia, ora si è richiusa di scatto.
+  OYSTER_OPENS: |-
+    L'ostrica si apre scricchiolando, e dentro non c'è altro che ostrica. Subito si richiude di scatto.
+  WAY_BLOCKED: |-
+    Hai strisciato in giro per certi cunicoli e hai trovato la strada bloccata da una frana recente. Ora
+    sei di nuovo nel passaggio principale.
+  PIRATE_RUSTLES: Dal buio alle tue spalle arriva un debole fruscio.
+  PIRATE_POUNCES: |-
+    Dall'ombra alle tue spalle balza fuori un pirata barbuto! «Har, har!» sghignazza. «Mi prendo tutto il
+    bottino e lo nascondo col mio forziere in fondo al labirinto!» Ti strappa il tesoro e svanisce nelle
+    tenebre.
+  CAVE_CLOSING: |-
+    Una voce sepolcrale rimbomba per la grotta: «La grotta sta per chiudere. Tutti gli avventurieri sono
+    pregati di uscire subito dall'ufficio principale.»
+  EXIT_CLOSED: |-
+    Una misteriosa voce registrata si anima con un gemito e annuncia: «Questa uscita è chiusa. Si prega di
+    uscire dall'ufficio principale.»
+  DEATH_CLOSING: |-
+    A quanto pare ci hai lasciato la pelle. Be', visto che manca così poco alla chiusura, direi che per
+    oggi può bastare.
+  CAVE_CLOSED: |-
+    La voce sepolcrale intona: «La grotta ora è chiusa.» Mentre l'eco si spegne, ci sono un lampo di luce
+    accecante (e un piccolo sbuffo di fumo arancione). . . . Quando gli occhi tornano a mettere a fuoco,
+    ti guardi intorno e trovi...
+  VICTORY_MESSAGE: |-
+    C'è una forte esplosione, e nella parete in fondo si apre un buco di sei metri che seppellisce i nani
+    sotto le macerie. Marci attraverso il buco e ti ritrovi nell'ufficio principale, dove una banda di
+    elfi amici ed esultanti accompagna l'eroe dell'avventura verso il tramonto.
+  DEFEAT_MESSAGE: |-
+    C'è una forte esplosione, e nella parete in fondo si apre un buco di sei metri che seppellisce i
+    serpenti sotto le macerie. Dal buco si riversa un fiume di lava fusa che distrugge tutto quello che
+    trova, e anche te!
+  SPLATTER_MESSAGE: C'è una forte esplosione, e di colpo le pareti della stanza sono tutte schizzate di te.
+  DWARVES_AWAKEN: |-
+    Tutto quel baccano ha svegliato i nani. Ora nella stanza con te ci sono parecchi piccoli nani
+    minacciosi! Quasi tutti ti lanciano un coltello! E ti prendono tutti!
+  TAME_BEAR: Ti segue un orso grandissimo e mansueto.
+  WITHOUT_SUSPENDS: E adesso prova a farlo senza sospendere l'avventura a metà.
+  SHATTER_VASE: Lo sbalzo di temperatura ha delicatamente mandato in frantumi il vaso.
+  TOO_FAR: È troppo in alto, non ci arrivi.
+  SHELL_IMPERVIOUS: Il guscio è molto robusto e resiste a ogni attacco.
+  START_OVER: Che c'è, non sai leggere? Adesso ti conviene ricominciare da capo.
+  DRAGON_SCALES: L'ascia rimbalza innocua sulle spesse squame del drago.
+  NASTY_DRAGON: Il drago ha l'aria piuttosto cattiva. Meglio non provare a passare.
+  BIRD_BURNT: |-
+    L'uccellino attacca il drago verde e, in un turbinio che lascia a bocca aperta, finisce in cenere. Il
+    vento se la porta via.
+  ROCKY_TROLL: |-
+    I troll sono parenti stretti delle rocce e hanno la pelle dura come quella di un rinoceronte. Il troll
+    para i tuoi colpi senza fatica.
+  TROLL_RETURNS: |-
+    Il troll afferra l'ascia al volo, la esamina con cura e te la rilancia: «Bella fattura», dichiara, «ma
+    non vale abbastanza».
+  TROLL_SATISFIED: Il troll afferra al volo il tuo tesoro e corre a nascondersi.
+  TROLL_BLOCKS: Il troll non vuole lasciarti passare.
+  BRIDGE_GONE: Non c'è più modo di attraversare il baratro.
+  BEAR_HANDS: Con che cosa? A mani nude? Contro le zampe *SUE*??
+  BEAR_CONFUSED: L'orso è confuso. Vuole solo esserti amico.
+  ALREADY_DEAD: Ma santo cielo, quella povera bestia è già morta!
+  BEAR_CHAINED: L'orso è ancora incatenato alla parete.
+  STILL_LOCKED: La catena è ancora chiusa.
+  CHAIN_UNLOCKED: Ora la catena è aperta.
+  CHAIN_LOCKED: Ora la catena è chiusa.
+  NO_LOCKSITE: Qui non c'è niente a cui fissare la catena.
+  TROLL_VICES: La gola non è fra i vizi del troll. L'avarizia invece sì.
+  PIRATE_SPOTTED: |-
+    Dal buio alle tue spalle arriva un debole fruscio. Ti volti da quella parte, e la luce della lanterna
+    cade su un pirata barbuto, con un grosso forziere fra le braccia. «Corpo di mille balene!» esclama. «Mi
+    hanno visto! Meglio che fili nel labirinto a nascondere il forziere!» E svanisce nelle tenebre.
+  REMOVE_MESSAGE: |-
+    Passi le dita nella polvere, ma l'unico risultato è che cancelli il messaggio misterioso.
+  CLUE_QUERY: |-
+    Uhm, sembra un indizio, quindi leggerlo ti costerà 10 punti. Vuoi che lo legga lo stesso?
+  WAYOUT_CLUE: |-
+    Dice: «C'è un modo per uscire da questo posto. Ti serve qualche altra informazione per scappare? Mi
+    dispiace, ma questo primo suggerimento è tutto quello che avrai.»
+  HAND_PASSTHROUGH: La mano ci passa attraverso, come se non ci fosse niente.
+  PROD_DWARF: |-
+    Dai un colpetto al nano più vicino, che si sveglia di malumore, ti lancia un'occhiata, impreca e
+    afferra l'ascia.
+  OGRE_FULL: L'orco non sembra aver fame.
+  OGRE_DODGE: |-
+    L'orco, che nonostante la mole è piuttosto agile, schiva facilmente il tuo attacco. Sembra quasi
+    divertito dal tuo misero tentativo.
+  OGRE_PANIC1: |-
+    L'orco, distratto dalla tua carica, viene colpito dal coltello. Con un urlo che gela il sangue si volta
+    e si lancia dietro ai nani, che fuggono in preda al panico. Nella stanza resti solo tu.
+  OGRE_PANIC2: |-
+    L'orco, distratto dalla tua carica, viene colpito dal coltello. Con un urlo che gela il sangue si volta
+    e si lancia dietro al nano, che fugge in preda al panico. Nella stanza resti solo tu.
+  NECKLACE_FLY: |-
+    L'uccellino svolazza agitato per un momento, poi scompare nella crepa. Poco dopo riappare con una
+    collana di giada nel becco, e la lascia cadere ai tuoi piedi.
+  URN_GENIES: |-
+    Strofini l'urna, e in un lampo di luce appare un genio. Con aspetto severo ammonisce: «Chi vuol far
+    traffico di pietre preziose impari prima a riconoscerne i segnali». Strappa l'urna dalla roccia, dove
+    resta una piccola cavità. Poi si volta di nuovo verso di te, ti fissa con occhio d'acciaio e intona:
+    «Attenzione!» Genio e urna svaniscono in una nuvola di fumo color ambra. Il fumo si condensa e forma
+    una rara gemma d'ambra, posata nella cavità della roccia.
+  DOUGHNUT_HOLES: Immagino che tu faccia collezione anche di buchi delle ciambelle.
+  GEM_FITS: La gemma entra senza fatica nella cavità.
+  RUG_RISES: Il tappeto persiano si irrigidisce e si solleva da terra di una trentina di centimetri.
+  RUG_WIGGLES: Il tappeto persiano che hai in spalla sembra dimenarsi per un momento, ma poi si calma.
+  RUG_SETTLES: Il tappeto persiano si posa dolcemente a terra.
+  RUG_HOVERS: Il tappeto resta ostinatamente sospeso dov'è.
+  RUG_NOTHING1: Il tappeto non sembra disposto a collaborare.
+  RUG_NOTHING2: Se pensi di usare il tappeto persiano, non sembra disposto a collaborare.
+  FLAP_ARMS: Agiti furiosamente le braccia, ma non serve a niente.
+  RUG_GOES: |-
+    Sali sul tappeto persiano, che in un attimo ti porta dall'altra parte del baratro. Fai in tempo a
+    intravedere uno strapiombo di seicento metri su un fiume possente, e sei già sull'altro lato.
+  RUG_RETURNS: Il tappeto ti riporta dall'altra parte del baratro.
+  STREAM_SPLASHES: Il ruscello cade rumoroso nell'acqua.
+  NO_MEANING: Quello sciabordio non ti dice niente.
+  MURMURING_SNORING: Si sentono il mormorio delle piante di fagiolo e il russare dei nani.
+  SNAKES_HISSING: Dalla fossa dei serpenti arriva un forte sibilo.
+  DULL_RUMBLING: L'aria è piena di un brontolio sordo.
+  LOUD_ROAR: Qui il rombo è piuttosto forte.
+  TOTAL_ROAR: Il rombo è così forte che copre ogni altro suono.
+  WATERS_CRASHING: Le acque si infrangono fragorose contro la riva.
+
+azioni:
+  CARRY: Ce l'hai già!
+  DROP: Non ce l'hai con te!
+  UNLOCK: Non so come si apra o si chiuda una cosa del genere.
+  LOCK: Non so come si apra o si chiuda una cosa del genere.
+  LIGHT: Temo di non capire.
+  EXTINGUISH: Temo di non capire.
+  WAVE: Non succede niente.
+  TAME: Io ci sto. Ti dispiace spiegarmi come?
+  GO: Dove?
+  ATTACK: Non diciamo sciocchezze!
+  POUR: Non ce l'hai con te!
+  EAT: Non diciamo sciocchezze!
+  DRINK: |-
+    Bevi un sorso dal ruscello. L'acqua sa molto di minerali, ma non è sgradevole. È freddissima.
+  RUB: |-
+    Strofinare la lanterna elettrica non dà grandi soddisfazioni. E comunque non succede niente di
+    emozionante.
+  THROW: Non ce l'hai con te!
+  QUIT: Eh?
+  FIND: |-
+    Posso dirti solo quello che vedi mentre ti muovi e maneggi le cose. Non so dirti dove sono quelle
+    lontane.
+  INVENTORY: |-
+    Posso dirti solo quello che vedi mentre ti muovi e maneggi le cose. Non so dirti dove sono quelle
+    lontane.
+  FEED: Qui non c'è niente da mangiare.
+  FILL: Non è una cosa che si riempie.
+  BLAST: Per far saltare qualcosa ci vuole la dinamite.
+  SCORE: Eh?
+  FEE: Non so come si fa.
+  FIE: Non so come si fa.
+  FOE: Non so come si fa.
+  FOO: Non so come si fa.
+  FUM: Non so come si fa.
+  BRIEF: Su che cosa?
+  READ: Temo di non capire.
+  BREAK: È una cosa al di là delle tue forze.
+  WAKE: Non diciamo sciocchezze!
+  SAVE: Eh?
+  RESUME: Eh?
+  FLY: Io ci sto. Ti dispiace spiegarmi come?
+  LISTEN: Temo di non capire.
+  PART: Non succede niente.
+  ACT_UNKNOWN: Eh?
+  THANKYOU: Non c'è di che.
+  INVALIDMAGIC: Bella prova, ma quella parola magica è vecchia e consumata.
+  "False": OK
+  TREE: |-
+    Gli alberi della foresta sono grandi querce e aceri, con qualche macchia di pini o di abeti. Il
+    sottobosco è fitto, soprattutto betulle e frassini giovani, più cespugli qualsiasi di vario genere.
+    In questa stagione le foglie lasciano vedere poco, ma si cammina senza fatica, se si gira intorno
+    agli abeti e ai rovi.
+  DIG: Scavare senza una pala è poco pratico. E anche con una pala non faresti molta strada.
+  LOST: Ne so quanto te.
+  MIST: |-
+    La nebbia è un vapore bianco, di solito acqua, che ogni tanto si vede nelle caverne. Può trovarsi
+    dappertutto, ma spesso è segno di un pozzo profondo che scende fino all'acqua.
+  FBOMB: Modera i termini!
+  STOP: Non so fermarmi. Se vuoi smettere, scrivi «fine».
+  INFO: |-
+    Se vuoi finire prima l'avventura, scrivi «fine». Per sospenderla e continuare più tardi, «salva»; per
+    riprenderla, «carica». Per sapere come stai andando, «punteggio».
+
+    Un tesoro vale tutti i suoi punti solo se lo lasci al sicuro nella casetta, ma qualcosa ti spetta
+    anche solo per averlo trovato. Perdi punti se ti fai ammazzare o se abbandoni, e la prima cosa costa
+    di più. Ci sono punti anche per la parte di grotta che riesci a esplorare: in particolare un bel
+    premio solo per esserci entrati (per distinguere i principianti dal resto del gruppo), e altri modi
+    di capire se hai visto i posti più spaventosi.
+
+    Se pensi di aver trovato tutti i tesori, continua a esplorare ancora un po'. Se non succede niente di
+    interessante, vuol dire che non li hai ancora trovati tutti. Se qualcosa di interessante *SUCCEDE* (e
+    tra parentesi, *CI SONO* modi per far prima), hai diritto a un premio e all'occasione di fare molti
+    altri punti nella sezione dei Maestri.
+
+    Ogni tanto, se mi sembri in difficoltà, potrei offrirti un suggerimento. In quel caso ti dirò prima
+    quanti punti ti costa. Infine, per risparmiare tempo, puoi scrivere «breve»: non ripeterò più la
+    descrizione completa di un luogo, a meno che non me lo chieda tu.
+  SWIM: Non so come si fa.
+  WIZARD: I maghi non vanno disturbati da gente come te.
+  "YES": Ritenta.
+  SEED: Seme impostato a %d
+  WASTE: Ora il limite della partita è %d
+  HELP: |-
+    Conosco luoghi, azioni e cose. Per muoverti usa le direzioni (nord, sud, est, ovest, su, giù) o il nome
+    di un posto, come foresta, casetta, valle o ingresso. Conosco anche qualche oggetto particolare, come
+    una verga nera nascosta nella grotta, e gli oggetti si maneggiano con i verbi. Di solito servono tutt'e
+    due, il verbo e l'oggetto, ma a volte l'oggetto lo capisco da solo. Certi oggetti hanno effetti
+    inaspettati, e non sempre sono piacevoli!
+
+    Chi ha difficoltà a muoversi, di solito, deve solo provare qualche altra parola. Chi non riesce a fare
+    qualcosa con un oggetto, di solito, sta tentando una cosa al di là delle sue (o delle mie!) capacità, e
+    dovrebbe cambiare strada del tutto.
+
+    Una cosa confonde spesso chi comincia: quando ci sono più vie nella stessa direzione (per esempio
+    diversi buchi in una parete), scegliere quella direzione vuol dire prenderne una a caso; spesso però,
+    se dici il nome del posto che vuoi raggiungere, vai a colpo sicuro. A volte una sola parola basta anche
+    per andare lontano: «casetta», per esempio, di solito ti riporta alla casetta da qualsiasi punto
+    all'aperto, a meno che tu non stia vagando nella foresta.
+
+    I passaggi della grotta e i sentieri della foresta fanno molte curve: se esci da un posto verso nord,
+    non è detto che entri nel successivo da sud. Però, se non hai usato una parola che porta lontano, c'è
+    sempre modo di tornare da dove vieni, a meno che io non ti avverta del contrario. La direzione può
+    anche non essere quella opposta.
+
+    Buona fortuna, e buon divertimento!
+  NEWS: |-
+    La Grotta Colossale viene da Open Adventure, la versione a codice aperto dell'avventura di Crowther e
+    Woods, pubblicata col consenso degli autori. È la versione 2.5, da 430 punti. Di nuovo ci sono i testi
+    e i comandi in italiano, e salvare la partita non costa più punti.
+  ACT_VERSION: |-
+    C'è uno sbuffo di fumo arancione; dentro, delle rune di fuoco compongono la scritta:
+
+    La Grotta Colossale, da Open Adventure - http://www.catb.org/esr/open-adventure/
+
+suggerimenti:
+  CAVE:
+    domanda: Stai cercando di entrare nella grotta?
+    aiuto: |-
+      La grata è molto solida e ha una serratura d'acciaio temprato. Senza una chiave non si entra, e qui
+      intorno di chiavi non ce ne sono. Ti consiglio di cercarle altrove.
+  BIRD:
+    domanda: Stai cercando di prendere l'uccellino?
+    aiuto: C'è qualcosa in te che sembra spaventare l'uccellino. Magari riesci a capire che cosa.
+  SNAKE:
+    domanda: Stai cercando un modo di cavartela col serpente?
+    aiuto: |-
+      Il serpente non lo puoi uccidere, né scacciare, né evitare, né niente del genere. Un modo per
+      passare c'è, ma adesso non hai quello che serve.
+  CLIFF:
+    domanda: Ti stai chiedendo che cosa fare qui?
+    aiuto: Questa parte è piuttosto difficile. Prima trova la grotta.
+  WOODS:
+    domanda: Vuoi che ti mostri come uscire dalla foresta?
+    aiuto: |-
+      Vai a est dieci volte. Se non basta, vai a sud, poi due volte a ovest, poi a sud.
+  MAZE:
+    domanda: Ti serve aiuto per uscire dal labirinto?
+    aiuto: Se lasci degli oggetti in giro, i passaggi si somigliano di meno.
+  DARK:
+    domanda: Stai cercando di esplorare oltre la Stanza del Piviere?
+    aiuto: |-
+      Un modo per esplorare quella zona senza il pensiero di cadere in un pozzo c'è. Nessuno degli oggetti
+      disponibili serve direttamente a scoprire il segreto.
+  WITT:
+    domanda: Ti serve aiuto per uscire di qui?
+    aiuto: Non andare a ovest.
+  OGRE:
+    domanda: Ti serve aiuto con l'orco?
+    aiuto: |-
+      Non esiste niente la cui presenza ti impedisca di sconfiggerlo, quindi non può far male portare qui
+      tutto quello che riesci.
+  JADE:
+    domanda: Ti manca un solo tesoro. Ti serve aiuto per trovarlo?
+    aiuto: |-
+      Una volta trovati tutti gli altri tesori, non è più possibile trovare quello che ti manca adesso.
+
+# nell'ordine dell'originale: domanda, risposta al sì
+morti:
+  - - |-
+      Oh, povero me, a quanto pare ci hai lasciato la pelle. Forse potrei aiutarti, ma in verità non l'ho mai
+      fatto prima. Vuoi che provi a reincarnarti?
+    - |-
+      E va bene. Ma non prendertela con me se qualcosa va stor......
+
+      --- PUFF!! ---
+
+      Ti avvolge una nuvola di fumo arancione. Tossendo e boccheggiando, esci dal fumo e trovi....
+  - - |-
+      Ma che goffaggine, l'hai fatto di nuovo! Non so per quanto ancora potrò andare avanti così. Vuoi
+      che provi a reincarnarti un'altra volta?
+    - |-
+      Va bene, dunque, dove ho messo il fumo arancione?.... >PUFF!<
+
+      Tutto scompare in una densa nuvola di fumo arancione.
+  - - |-
+      Stavolta l'hai fatta grossa! Ho finito il fumo arancione! Non ti aspetterai mica una reincarnazione
+      decente senza fumo arancione, vero?
+    - Va bene, se sei così in gamba fattela da te! Io me ne vado!
+
+# gradi finali, dal più basso
+classi:
+  45: Si vede lontano un miglio che sei alle prime armi. Andrà meglio la prossima volta.
+  120: Il tuo punteggio ti vale il grado di Avventuriero Novizio.
+  170: "Hai raggiunto il grado di «Avventuriero Esperto»."
+  250: "Ora puoi considerarti un «Avventuriero Navigato»."
+  320: "Hai raggiunto il rango di «Giovane Maestro»."
+  375: Il tuo punteggio ti fa Maestro Avventuriero di classe C.
+  410: Il tuo punteggio ti fa Maestro Avventuriero di classe B.
+  426: Il tuo punteggio ti fa Maestro Avventuriero di classe A.
+  429: Tutto il mondo dell'Avventura ti rende omaggio, Gran Maestro Avventuriero!
+  9999: |-
+    Il mondo dell'Avventura si inchina: ora fai parte dei CAMPIONI DEL MONDO DI AVVENTURA! Forse ti
+    interessa sapere che il Signore del Sotterraneo in persona, che io sappia, non ha mai raggiunto questa
+    soglia in meno di 330 mosse.
+
+# penalità per chi ci mette troppo, dopo tante mosse
+soglie:
+  350: Ts-ts! Un mago non ci metterebbe 350 mosse. Ti costerà un paio di punti.
+  500: 500 mosse? Ecco che perdi qualche altro punto.
+  1000: Sei ancora qui? Cinque punti in meno per aver superato le 1000 mosse!
+  2500: |-
+    Santo cielo, ma non ti arrendi *MAI*? Ti rendi conto che ci hai messo più di 2500 mosse? Altri dieci
+    punti in meno: in tutto ne hai persi venti per averci messo tanto.

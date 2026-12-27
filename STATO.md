@@ -2,6 +2,59 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 27/12/2026: annuncio della trilogia, anteprima della home, prossimo gioco
+
+- **Post Facebook sulla trilogia completa** scritto da Cristian. Immagini in `grafica/social/post/zork3-1…5`: titolo,
+  `zork-iv`, `nirvana`, `aq-view`, `flathead-ocean` (1280×720).
+- **Anteprima social della home** coi tre titoli: `web/grafica/icone/home-anteprima.png`. Online. Le altre pagine
+  tengono la lanterna, i giochi la loro.
+- `grafica/social/post_zork2.py` ora fa i post di Zork II e III, le anteprime dei giochi e quella della home
+  (`fondo()` e `piede()` in comune). Da Zork III tolta una stella mezza coperta dal titolo.
+- **Licenze dei prossimi giochi ricontrollate alla fonte**: tabella in `docs/CANDIDATI.md`. Il più sicuro resta
+  Colossal Cave (BSD).
+- **Prova di Colossal Cave riuscita** (`giochi/colossal/`, solo locale, in inglese): 184 luoghi e 69 oggetti generati
+  da `adventure.yaml` con `genera.py`, 877 regole di movimento, libreria comune usata senza modifiche. Story v5 di 82 KB.
+  Confronto con l'originale in C (`test/colossal/confronta.sh`): ogni moto da ogni luogo, stati degli oggetti e
+  «torna indietro», 122.836 righe identiche.
+- **La Grotta Colossale** è il titolo italiano (deciso da Cristian). **Logica completa** in ZIL, ancora in inglese e con
+  i comandi a due parole: liquidi, tesori, uccellino, drago, troll e ponte, orso, tappeto, nani, pirata, morte,
+  suggerimenti, lanterna e batterie, chiusura della caverna, finale, punteggio. Story v5 di 103 KB.
+  - Prove: 93 partite registrate dell'originale su 93 (`test/colossal/partite.py`; altre 14 saltate perché provano i
+    file di salvataggio o le opzioni del programma in C). Partite a caso (`casuali.py`) uguali all'originale, tranne
+    un errore di memoria del C che non abbiamo copiato.
+  - Differenze volute, elencate in `giochi/colossal/README.md`: tra queste, salvare non costa 5 punti.
+- **La Grotta Colossale, comandi in italiano** (`comandi.zil`, parole in `italiano.yaml`): frasi intere col parser
+  comune, che resta senza modifiche; valgono ancora i comandi inglesi di una o due parole. Story v5 di 118 KB.
+  - Prove: 93 partite su 93 coi comandi originali, 92 su 92 con gli stessi comandi in italiano, 900 a caso su 900,
+    movimenti ancora identici, 136 coppie di frasi (`parser-it.txt`), 60.000 comandi italiani a caso senza blocchi
+    (`frasi.py`, che ha trovato un crash su frasi come «vimini argento», corretto).
+  - `test/parser.py` usa `test/<gioco>/parser-it.txt` se c'è. Zork I ancora 148 su 148.
+  - Difetto minore: dopo «prendi tutto», «accendila» vale per l'ultimo oggetto preso, non per la lanterna.
+- **La Grotta Colossale, testi tutti in italiano** (`testi.yaml`): luoghi, oggetti, messaggi, suggerimenti, morti, gradi,
+  finale. Tono approvato da Cristian sul primo tratto. Termini in `docs/GLOSSARIO.md`. Story v5 di 120 KB.
+  - `test/colossal/compila.sh` compila la versione italiana e quella coi testi originali (`build/colossal-en`), su cui si
+    fanno i confronti. `genera.py` avvisa se un testo che serve è rimasto in inglese.
+  - `lingue.py`: 107 partite giocate nelle due lingue, stessi punti e mosse, niente inglese; visti in gioco 666 testi su 695.
+  - `soluzione-it.txt`: soluzione completa coi comandi in italiano, 430 punti su 430.
+  - Prossimo passo: rilettura di Cristian giocando; poi mappa, suggerimenti, stile «Terminale», illustrazioni o disegni di
+    caratteri, pagina nel sito.
+
+- **La Grotta Colossale, pagina del sito** (online dal 28/12/2026): gioco in `/colossal/`, presentazione in
+  `web/colossal.html`, scheda e riga Novità in home, crediti (Il progetto, `NOTICE.md`), licenza in `colossal/licenza.txt`.
+  - Stile «Terminale» (`TERMINALE` in `lanterna.js`, `.terminale` in `stile.css`): VT100 (di partenza), Fosforo verde, Ambra e ZX81, con preferenze
+    separate da quelle degli Zork; testo lento (240 caratteri al secondo, mai più di 3,5 secondi), si salta con un tasto e si spegne dal menu Tema.
+  - Mappa (`web/mappe/colossal.txt`, 162 luoghi) e 34 suggerimenti (`web/aiuti/colossal.txt`), chiusi all'inizio.
+  - Al buio il gioco mette in HERE l'oggetto BUIO (`DOVE-SEI`): la mappa resta all'ultimo luogo visto.
+  - Suono: bip sintetizzati (`bip()` in `lanterna.js`), solo col testo lento e dopo il primo tasto (regola dei browser).
+    Carattere VT323 ridotto in `web/vendor/vt323` (OFL). «Tutto maiuscolo» facoltativo; lo ZX81 lo è sempre e ha un
+    carattere suo a quadretti 8x8, 32 per riga, disegnato in `web/grafica/carattere_zx81.py`. In home lo schermo è il VT100
+    (`colossal-home.webp`).
+  - Grafica: titolo `#` in `genera.py`, titolo dorato in `copertine.py`, icone in `icone.py`, anteprima social in
+    `grafica/social/post_zork2.py`; le due
+    schermate `web/grafica/colossal-*.webp` sono fatte a mano dal gioco.
+  - Corretto `test/colossal/lingue.py`: le partite in parallelo si scambiavano il salvataggio.
+  - Versione pubblicata in `web/versioni/colossal/`: se cambia un testo, prima di pubblicare rifare `python web/versioni.py archivia`.
+
 ## 26/12/2026: illustrazioni di Zork III iniziate, feed e licenza delle immagini
 
 - **Illustrazioni di Zork III: 60 su 60** più le varianti (`varianti.txt`), tutte le zone complete (Scala Infinita, Incrocio, Cunicolo
@@ -31,8 +84,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   - *Corretto `web/sw.js`*: nell'elenco di ogni gioco la sua pagina c'era due volte e `cache.addAll`
     falliva, quindi i service worker di `/zork1/` e `/zork2/` non si sono mai installati (difetto già
     online) e ogni versione lasciava una cache vuota. Ora si attivano e le vecchie si cancellano. **Online dal 26/12.**
-  - *Da fare*: rilettura di Cristian giocando; prova sull'iPhone (mappa, cursori, tastiera); risposta alla issue #1;
-    post con `zork-iv` e `nirvana`.
+  - *Da fare*: rilettura di Cristian giocando; prova sull'iPhone (mappa, cursori, tastiera); risposta alla issue #1.
 - **Sito, usciti con Zork III**:
   - *Home*: un'illustrazione in cima a ogni scheda (`.veduta` in `sito.css`), testi accorciati a un
     paragrafo, tolto «Disponibile» (la storia intera è nelle pagine dei giochi).

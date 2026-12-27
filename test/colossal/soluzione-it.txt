@@ -1,0 +1,354 @@
+# La Grotta Colossale: soluzione completa in italiano, 430 punti su 430 in 349 mosse.
+# Dalla partita win430 di Open Adventure (BSD a 2 clausole). Il comando seed fissa i numeri casuali.
+no
+seed 1318612053
+est
+plugh
+piviere
+prendi lo smeraldo
+o
+lascia lo smeraldo
+est
+ne
+prendi la piramide
+sud
+piviere
+plugh
+lascia la piramide
+prendi la lanterna
+prendi l'acqua
+plugh
+accendi
+sud
+giu
+trapunta
+o
+est
+prendi il cuscino
+o
+orientale
+prendi il vaso
+nord
+o
+prendi lo smeraldo
+no
+sud
+se
+o
+o
+giu
+versa l'acqua sulla pianta
+su
+est
+giu
+riempi la bottiglia
+su
+est
+ne
+est
+su
+est
+su
+nord
+plugh
+lascia il cuscino
+lascia il vaso
+lascia la bottiglia
+lascia lo smeraldo
+xyzzy
+prendi la verga
+est
+prendi la gabbia
+fossa
+lascia la verga
+est
+prendi l'uccellino
+o
+lascia l'uccellino
+prendi la verga
+agita la verga
+prendi la collana
+lascia la verga
+prendi l'uccellino
+giu
+sud
+prendi la pepita
+nord
+nord
+lascia l'uccellino
+prendi l'uccellino
+so
+o
+attacca il drago
+si
+bevi il sangue
+prendi il tappeto
+est
+est
+nord
+prendi i lingotti
+nord
+plugh
+lascia la gabbia
+lascia la collana
+lascia la pepita
+lascia i lingotti
+lascia il tappeto
+xyzzy
+fossa
+prendi la verga
+giu
+o
+agita la verga
+o
+prendi i diamanti
+o
+o
+o
+sud
+sud
+est
+sud
+attacca il distributore
+sud
+sud
+attacca l'orco
+nord
+prendi il rubino
+sud
+o
+nord
+nord
+so
+o
+giu
+nord
+est
+prendi le monete
+est
+sud
+prendi i gioielli
+nord
+est
+o
+o
+o
+sud
+est
+sud
+sud
+sud
+nord
+est
+est
+no
+lascia la verga
+prendi i gioielli
+prendi il forziere
+prendi il rubino
+prendi i diamanti
+prendi le monete
+se
+o
+sud
+giu
+detriti
+xyzzy
+spegni
+lascia le monete
+lascia i diamanti
+lascia i gioielli
+lascia il forziere
+lascia la lanterna
+prendi il tappeto
+prendi lo smeraldo
+prendi la gabbia
+prendi la bottiglia
+o
+sud
+o
+lascia l'uccellino
+ascolta
+lascia la gabbia
+nord
+prendi l'appendice
+nord
+est
+nord
+nord
+riempi l'urna
+accendi l'urna
+strofina l'urna
+lascia il tappeto
+prendi l'ambra
+lascia lo smeraldo
+vola
+prendi lo zaffiro
+vola
+prendi lo smeraldo
+lascia il rubino
+prendi il tappeto
+prendi il rubino
+est
+sud
+est
+est
+est
+lascia lo smeraldo
+lascia il rubino
+lascia l'ambra
+lascia il tappeto
+lascia lo zaffiro
+riempi la bottiglia
+prendi la lanterna
+plugh
+accendi
+sud
+sud
+so
+o
+nord
+bacino
+n'beh
+nord
+nord
+su
+su
+su
+su
+su
+ne
+prendi la statuetta
+so
+giu
+giu
+giu
+giu
+giu
+sud
+sud
+sud
+sud
+giu
+sud
+giu
+versa l'acqua sulla pianta
+su
+est
+giu
+riempi la bottiglia
+su
+o
+giu
+arrampicati
+o
+prendi le uova
+nord
+versa l'olio sulla porta
+lascia la bottiglia
+nord
+prendi il tridente
+o
+giu
+trapunta
+est
+nord
+apri la vongola
+giu
+giu
+prendi la perla
+conchiglia
+sud
+su
+est
+su
+nord
+plugh
+lascia il tridente
+lascia la perla
+lascia la statuetta
+lascia l'appendice
+prendi le chiavi
+prendi il cibo
+plugh
+sud
+giu
+trapunta
+o
+orientale
+o
+so
+su
+lancia le uova
+ne
+landa
+est
+lancia il cibo
+apri la catena
+prendi la catena
+prendi l'orso
+bivio
+ne
+fee
+fie
+foe
+foo
+est
+prendi le spezie
+bivio
+o
+o
+so
+lascia l'orso
+so
+so
+giu
+se
+se
+o
+o
+giu
+arrampicati
+o
+prendi le uova
+nord
+nord
+o
+giu
+trapunta
+est
+su
+est
+su
+nord
+plugh
+lascia le uova
+lascia la catena
+lascia le spezie
+plugh
+sud
+guarda
+guarda
+nord
+plugh
+sud
+giu
+o
+giu
+est
+prendi la rivista
+est
+lascia la rivista
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+guarda
+so
+prendi la verga
+ne
+lascia la verga
+so
+esplodi

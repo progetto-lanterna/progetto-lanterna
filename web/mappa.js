@@ -34,7 +34,8 @@ for (const [sigla, dx, dy, parole] of [
 }
 
 // Comandi che cambiano luogo senza un vero passaggio: niente collegamento.
-const META = /^(carica|caricare|restore|ricomincia|ricominciare|restart|annulla|undo)\b/;
+// E le risposte: dopo un «sì» ci si può risvegliare altrove (la Grotta Colossale).
+const META = /^(carica|caricare|restore|ricomincia|ricominciare|restart|annulla|undo|si|yes)\b/;
 // Comandi di movimento che non sono direzioni: si possono ripetere per rifare
 // la strada («entra nel lago»). Gli altri che spostano (tocca il tavolo,
 // aspetta, prega...) no: non sono passaggi.
@@ -293,6 +294,13 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
     disegna();
   }
   const oggettiIn = (a) => dati.stanze[a]?.oggetti || [];
+
+  // Buio, in un gioco che al buio non dice dove si è: si resta all'ultimo luogo visto.
+  function spegni() {
+    if (buio) return;
+    buio = true;
+    disegna();
+  }
 
   // ---- zone ----
 
@@ -581,5 +589,5 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
   // I luoghi visti finora (numeri di oggetto), per i suggerimenti.
   const visitati = () => new Set(Object.keys(dati.stanze).map(Number));
   const azzera = () => { dati = vuota(); comandoPrec = ""; rotta = []; disegna(); };
-  return { mossa, azzera, disegna, ricentra, visitati, esporta, importa, strada, pericolo, segnaChiuso, novita, evidenzia, oggetti, oggettiIn };
+  return { mossa, azzera, disegna, ricentra, visitati, esporta, importa, strada, pericolo, segnaChiuso, novita, evidenzia, oggetti, oggettiIn, spegni };
 }

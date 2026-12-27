@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Test del parser italiano.
 
-Legge test/parser-<lingua>.txt, compila il gioco in v5 e controlla che ogni
+Legge test/parser-it.txt (o test/<gioco>/parser-it.txt, se c'è), compila il gioco in v5 e controlla che ogni
 frase venga capita come quella di riferimento.
 
 Formato del file:
@@ -63,7 +63,9 @@ def leggi_casi(percorso):
 
 def main():
     gioco = sys.argv[1] if len(sys.argv) > 1 else "zork1"
-    casi = os.path.join(RADICE, "test", "parser-it.txt")
+    casi = os.path.join(RADICE, "test", gioco, "parser-it.txt")
+    if not os.path.exists(casi):
+        casi = os.path.join(RADICE, "test", "parser-it.txt")
     passi = leggi_casi(casi)
     cartella, storia = compila(gioco)
 

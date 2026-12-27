@@ -42,6 +42,7 @@ FONT = {
     'S': ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
     'T': ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
     'U': ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
+    'V': ["10001", "10001", "10001", "10001", "10001", "01010", "00100"],
     'W': ["10001", "10001", "10001", "10101", "10101", "10101", "01010"],
     'Z': ["11111", "00001", "00010", "00100", "01000", "10000", "11111"],
     '.': ["0", "0", "0", "0", "0", "0", "1"],
@@ -132,11 +133,12 @@ def piede(d, W, ly):
     testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, ly + 80, 3, STELLA_BLU)
 
 
-def genera(gioco, sotto, W, H, uscita):
+def genera(gioco, sotto, W, H, uscita, k=9):
     dy = (720 - H) * 2 // 5     # le altezze sono pensate per 720: quanto alzare tutto se è più bassa
 
     # Titolo scolpito, alto 16 e ingrandito 9 volte, centrato.
-    k = 9
+    # La Grotta Colossale sta su due righe: k più piccolo.
+    yt = (120 if k == 9 else 124) - dy
     titolo = rettangoli(f"copertina-{gioco}.svg")
     xt = (W - max(x + w for x, y, w, h, f in titolo) * k) // 2
 
@@ -149,8 +151,8 @@ def genera(gioco, sotto, W, H, uscita):
         return 90 < y + dy < 300 and xt - 20 < x < W - xt + 20
 
     img, d = fondo(W, H, occupato, coperto)
-    disegno(d, titolo, xt + k, 120 - dy + k, k, "#05080f")   # ombra
-    disegno(d, titolo, xt, 120 - dy, k)
+    disegno(d, titolo, xt + k, yt + k, k, "#05080f")   # ombra
+    disegno(d, titolo, xt, yt, k)
 
     # Sottotitolo e riga «in italiano».
     k2 = 5
@@ -191,4 +193,5 @@ for gioco, sottotitolo in GIOCHI.items():
     genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
 for gioco in ("zork2", "zork3"):
     genera(gioco, GIOCHI[gioco], 1280, 720, POST / f"{gioco}-1-titolo.png")
+genera("colossal", "COLOSSAL CAVE ADVENTURE", 1200, 630, GRAFICA / "icone" / "colossal-anteprima.png", k=5)
 genera_home(1200, 630, GRAFICA / "icone" / "home-anteprima.png")

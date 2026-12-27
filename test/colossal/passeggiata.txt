@@ -1,0 +1,23 @@
+building
+take lamp
+take keys
+out
+go gully
+downstream
+downstream
+unlock grate with keys
+down
+west
+turn on lamp
+west
+xyzzy
+xyzzy
+west
+west
+west
+down
+west
+back
+north
+look
+inventory

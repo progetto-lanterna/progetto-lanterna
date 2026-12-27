@@ -1,0 +1,25 @@
+"MANCANTI: quello che la libreria comune (nata per gli Zork) nomina e che qui non c'è."
+
+<ROUTINE JIGS-UP (S) <TELL .S CR>>
+<ROUTINE V-SCORE ("OPTIONAL" (A? T)) <PUNTI <> T>>
+<ROUTINE V-DIAGNOSE () <V-SCORE>>
+<ROUTINE FIND-WEAPON (O) <RFALSE>>
+<ROUTINE V-VERSION () <TELL "La Grotta Colossale (Colossal Cave Adventure)" CR>>
+
+<OBJECT ADVENTURER
+	(SYNONYM ADVENTURER)
+	(DESC "adventurer")
+	(FLAGS NDESCBIT INVISIBLE SACREDBIT ACTORBIT)>
+;"Nome nella riga di stato quando non si vede dove si è."
+<OBJECT BUIO (DESC "Al buio")>
+<OBJECT GLOBAL-WATER (DESC "water") (TEXT "") (FLAGS MASSABIT NONLANDBIT)>
+<OBJECT WATER (DESC "water")>
+<OBJECT ON-LAKE (DESC "-")>
+<OBJECT IN-LAKE (DESC "-")>
+<OBJECT WALL (IN GLOBAL-OBJECTS) (SYNONYM WALL) (DESC "wall")>
+
+<ROUTINE GO ()
+	<SETG HERE ,L-START>
+	<SETG WINNER ,ADVENTURER>
+	<SETG PLAYER ,ADVENTURER>
+	<GIOCO>>

@@ -1,0 +1,151 @@
+# Frasi di prova per i comandi in italiano (python test/parser.py colossal).
+#   > comando          viene eseguito davvero
+#   frase = riferimento    devono essere capite allo stesso modo
+> no
+
+# --- Davanti all'edificio: movimenti
+nord = n
+vai a nord = go n
+vai verso nord = go n
+o = w
+vai a ovest = go w
+no = nw
+se = se
+so = sw
+giù = d
+vai giù = go d
+entra = enter
+esci = out
+edificio = building
+vai all'edificio = go building
+vai verso l'edificio = go building
+entra nell'edificio = building
+entra dentro l'edificio = building
+torna = back
+torna indietro = back
+torna all'edificio = building
+la valle = valley
+vai nella valle = go valley
+scendi nella valle = d
+segui il ruscello = go stream
+sali sulla collina = u
+strada = road
+guarda = look
+guardo = look
+salta = jump
+attraversa = cross
+xyzzy = xyzzy
+di' xyzzy = say xyzzy
+dì xyzzy = say xyzzy
+
+# --- Dentro l'edificio
+> edificio
+prendi la lanterna = take lamp
+prendere la lanterna = take lamp
+prendo la lanterna = take lamp
+PRENDI LA LANTERNA = take lamp
+prendi lanterna = take lamp
+prendi la lanterna di ottone = take lamp
+prendi la lanterna d'ottone = take lamp
+prendi lamp = take lamp
+raccogli la lampada = take lamp
+lanterna = lamp
+la lanterna = lamp
+la lanterna di ottone = lamp
+prendi le chiavi = take keys
+prendi il mazzo di chiavi = take keys
+prendi l'acqua = take water
+porta il cibo = take food
+prendi la porta = take door
+bevi l'acqua = drink water
+bevi dalla bottiglia = drink water
+mangia il cibo = eat food
+accendi la lanterna = light lamp
+accendi la luce = light lamp
+spegni la lanterna = extinguish lamp
+metti giù la lanterna = drop lamp
+lascia cadere la lanterna = drop lamp
+posa la lanterna = drop lamp
+posa la lanterna per terra = drop lamp
+leggi la rivista = read magazine
+inventario = i
+cosa ho = i
+cosa porto = i
+dov'è la lanterna = find lamp
+dove sono le chiavi = find keys
+cerca le chiavi = find keys
+esamina la lanterna = x lamp
+guarda la lanterna = x lamp
+cos'è la lanterna = x lamp
+aspetta = z
+punteggio = score
+salva = save
+carica = resume
+ripristina = resume
+fine = quit
+
+# --- Pronomi
+> prendi la lanterna
+posala = drop lamp
+accendila = light lamp
+accenderla = light lamp
+> prendi le chiavi
+lasciale = drop keys
+
+# --- Oggetti che non sono qui: capiti lo stesso, risponde il gioco
+apri la grata = open grate
+apri la grata con le chiavi = open grate
+chiudi la grata con le chiavi = lock grate
+sblocca la grata = open grate
+prendi l'uccellino = take bird
+metti l'uccellino nella gabbia = take bird
+libera l'uccellino = drop bird
+prendi la verga = take rod
+prendi la verga nera = take rod
+prendi la verga con la stella = take rod
+prendi la verga nera con la stella = take rod
+prendi la bacchetta con la stella = take rod
+agita la verga = wave rod
+agita la verga con la stella = wave rod
+agita la verga verso il crepaccio = wave rod
+uccidi il nano = kill dwarf
+uccidi il nano con l'ascia = throw axe
+attacca il drago = kill dragon
+attacca il drago verde = kill dragon
+lancia l'ascia = throw axe
+lancia l'ascia al nano = throw axe
+lancia l'ascia contro il nano = throw axe
+tira l'ascia al nano = throw axe
+dai il cibo all'orso = feed bear
+nutri l'orso = feed bear
+nutri l'orso con il cibo = feed bear
+libera l'orso = open chain
+togli la catena all'orso = take chain
+dai le monete al troll = throw coins
+lancia le uova d'oro al troll = throw eggs
+prendi le uova d'oro = take eggs
+prendi l'oro = take gold
+prendi la pepita d'oro = take gold
+prendi i lingotti d'argento = take silver
+prendi la catena d'oro = take chain
+metti le monete nel distributore = drop coins
+riempi la bottiglia = fill bottle
+riempi la bottiglia d'acqua = fill bottle
+riempi la bottiglia con l'olio = fill bottle
+metti l'acqua nella bottiglia = fill bottle
+versa l'acqua = pour water
+versa l'acqua sulla pianta = pour water
+annaffia la pianta = pour water
+innaffia la pianta con l'acqua = pour water
+versa l'olio sulla porta = pour oil
+olia la porta = pour oil
+olia la porta arrugginita = pour oil
+metti l'olio nell'urna = pour oil
+apri la vongola con il tridente = open clam
+strofina la lanterna = rub lamp
+rompi lo specchio = break mirror
+sveglia il nano = wake dwarf
+vola sul tappeto = fly rug
+vola con il tappeto = fly rug
+metti il vaso sul cuscino = drop vase
+calma l'orso = tame bear

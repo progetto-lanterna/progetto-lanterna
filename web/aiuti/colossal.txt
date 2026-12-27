@@ -1,0 +1,202 @@
+# Progetto Lanterna: suggerimenti per La Grotta Colossale.
+#
+# @ LUOGO LUOGO...  i luoghi (nomi ZIL) che fanno comparire le domande che
+#                   seguono: basta averne visitato uno. «@ *» = sempre.
+# ? domanda
+# - indizio         dal più vago alla soluzione; si scoprono uno alla volta.
+#
+# Testi originali del progetto. I comandi suggeriti sono quelli della
+# soluzione in test/colossal/soluzione-it.txt. Questi indizi non costano punti; quelli
+# che il gioco offre da solo, quando ti vede in difficoltà, sì.
+
+@ *
+? Come si gioca? Cosa posso scrivere?
+- Scrivi cosa vuoi fare con frasi semplici, in italiano: PRENDI LA LANTERNA, APRI LA GRATA, VAI A SUD.
+- Per muoverti bastano le direzioni (NORD o N, SUD, EST, OVEST, SU, GIÙ...). Spesso funziona anche il nome di un posto vicino: CASETTA, GRADINI, FOSSA.
+- SALVA e CARICA salvano la partita nel browser. Salva spesso: qui il caso conta, e non sempre è dalla tua parte.
+
+? Cosa devo fare, in generale?
+- Nella grotta ci sono dei tesori. Il gioco te li indica col punto esclamativo.
+- Trovarli dà qualche punto, metterli al sicuro ne dà molti di più.
+- Portali nella casetta e lasciali lì.
+
+? Dov'è la grotta?
+- Segui l'acqua.
+- Dalla casetta il ruscello scende verso sud. Continua a sud finché trovi una grata.
+
+? Mi sono perso nella foresta.
+- La foresta è fatta apposta: tornare indietro non sempre riporta dov'eri.
+- Continua ad andare a est. Se non basta, prova sud, poi due volte ovest, poi sud.
+
+? È buio! Cosa faccio?
+- Al buio quasi ogni passo può farti cadere in un pozzo. Fermati.
+- La lanterna sta nella casetta. Prendila e scrivi ACCENDI LA LANTERNA.
+- Le batterie non durano per sempre: spegnila quando sei all'aperto.
+
+? Ci sono dei nani che mi tirano coltelli!
+- Il primo che incontri ti tira un'ascia, e scappa. L'ascia resta a te.
+- Quando ne vedi uno scrivi LANCIA L'ASCIA AL NANO, poi raccoglila. Oppure vattene.
+
+? Mi hanno rubato i tesori!
+- È stato il pirata. Non è una perdita definitiva: tiene tutto nel suo forziere.
+- Il forziere è in fondo a un vicolo cieco, nel labirinto dove i passaggi sono tutti uguali.
+- Dall'Orlo del pozzo, dentro quel labirinto, vai a est e poi a nord-ovest.
+
+@ L-GRATE L-BELOWGRATE
+? La grata è chiusa.
+- Serve una chiave, e non è nella foresta.
+- Guarda nella casetta, a nord.
+- Prendi le chiavi, torna qui e scrivi APRI LA GRATA. Poi GIÙ.
+
+@ L-DEBRIS L-Y2
+? A cosa servono le parole scritte sui muri?
+- Provale: scrivile come comando, dove le hai trovate.
+- XYZZY porta dalla Stanza dei detriti alla casetta e viceversa. PLUGH fa lo stesso con la stanza Y2.
+- Sono scorciatoie comode per portare fuori i tesori.
+
+@ L-BIRDCHAMBER
+? L'uccellino scappa quando provo a prenderlo.
+- Qualcosa che porti con te gli fa paura. E ti serve un posto in cui metterlo.
+- È la verga nera. La gabbietta di vimini è nel Passaggio dei ciottoli.
+- Lascia la verga, tieni la gabbia e scrivi PRENDI L'UCCELLINO.
+
+@ L-PITTOP
+? Non riesco a scendere i gradini, o a risalirli.
+- C'è un tesoro troppo pesante per queste scale.
+- Con la pepita d'oro in mano non si risale di qui, e a scendere ci si rompe il collo. Portala fuori da un'altra parte.
+- Dalla stanza Y2 la parola PLUGH porta dritto alla casetta.
+
+? C'è una crepa troppo stretta per me.
+- Per te sì. Per qualcuno più piccolo no.
+- Libera l'uccellino qui, e fallo agitare un po'.
+- LASCIA L'UCCELLINO, poi, con la verga in mano, AGITA LA VERGA: torna con una collana di giada.
+
+@ L-EASTBANK
+? Come attraverso il crepaccio?
+- Saltare è un'idea pessima.
+- Ti serve la verga con la stella arrugginita.
+- Scrivi AGITA LA VERGA: compare un ponte di cristallo.
+
+@ L-KINGHALL
+? Un serpente mi sbarra la strada.
+- Con la forza non si passa, e nemmeno col cibo.
+- Un animale molto più piccolo se la cava meglio di te.
+- Porta qui l'uccellino in gabbia e scrivi LASCIA L'UCCELLINO.
+
+@ L-ALIKE1 L-ALIKE2 L-ALIKE4 L-ALIKE11 L-DIFFERENT1
+? Come mi oriento nel labirinto?
+- Le stanze sembrano uguali, ma puoi renderle diverse tu.
+- Lascia un oggetto diverso in ogni stanza. La mappa ti aiuta a ricordare i passaggi.
+- In un labirinto le descrizioni sono proprio identiche; nell'altro cambia appena l'ordine delle parole.
+
+@ L-DEADEND13
+? A cosa serve il distributore?
+- Leggi le istruzioni: vuole delle monete e dà batterie nuove per la lanterna.
+- Le monete però sono un tesoro: se vuoi tutti i punti, risparmia la lanterna e fanne a meno.
+- Il distributore nasconde anche qualcos'altro: ATTACCA IL DISTRIBUTORE.
+
+@ L-LARGE
+? Come passo l'orco?
+- Da solo non ce la fai: è troppo agile.
+- Ti serve un aiuto involontario. Chi altro, qui sotto, tira cose affilate?
+- Quando nella stanza c'è anche un nano, scrivi ATTACCA L'ORCO.
+
+@ L-WESTPIT L-WESTEND
+? C'è una piantina che chiede acqua.
+- Accontentala.
+- Riempi la bottiglia e scrivi VERSA L'ACQUA SULLA PIANTA. Una volta non basta.
+- Dopo la seconda volta la pianta arriva al buco. Dal fondo del pozzo ovest scrivi ARRAMPICATI.
+
+@ L-IMMENSE
+? La porta di ferro non si apre.
+- È arrugginita.
+- Nel Pozzo est c'è una pozza d'olio. Ti serve la bottiglia vuota.
+- Riempi la bottiglia d'olio, torna qui e scrivi VERSA L'OLIO SULLA PORTA.
+
+@ L-GIANTROOM
+? A cosa serve la scritta «FEE FIE FOE FOO»?
+- È una formula, e va detta tutta.
+- Una parola per volta, una dopo l'altra, senza altri comandi in mezzo: FEE, FIE, FOE, FOO.
+- Le uova d'oro tornano nel loro nido, ovunque siano. Anche se le hai date a qualcuno.
+
+@ L-SHELLROOM
+? Come apro la vongola?
+- Con le mani no. Serve qualcosa di robusto e appuntito.
+- Il tridente è nella Caverna della cascata, oltre la porta di ferro.
+- Con il tridente in mano scrivi APRI LA VONGOLA. Quello che ne esce rotola giù, fino al Fondo cieco.
+
+@ L-ALCOVE L-PLOVER
+? Il cunicolo per la Stanza del Piviere è troppo stretto.
+- Si passa solo a mani vuote. Neanche la lanterna può venire con te.
+- C'è un altro modo di arrivarci, partendo da Y2.
+- Scrivi PIVIERE (o PLOVER) nella stanza Y2: ti porta nella Stanza del Piviere con tutto quello che hai. La stessa parola ti riporta a Y2.
+- Lo smeraldo è l'unica cosa che non passa con la parola magica: portalo a mano per il cunicolo.
+
+@ L-SOFTROOM L-ORIENTAL
+? Il vaso si rompe quando lo lascio.
+- È porcellana. Gli serve un atterraggio morbido.
+- Nella Stanza Morbida c'è un cuscino.
+- Lascia prima il cuscino e poi, nello stesso posto, il vaso.
+
+@ L-SECRET4 L-SECRET6
+? C'è un drago sul tappeto!
+- Non ti serve nessuna arma. Pensa alla cosa più assurda.
+- Scrivi ATTACCA IL DRAGO. Il gioco ti fa una domanda.
+- Rispondi SÌ.
+
+? A cosa serve il sangue del drago?
+- Le vecchie leggende dicono che chi lo beve capisce una certa lingua.
+- BEVI IL SANGUE, poi porta l'uccellino a casa sua, nella foresta.
+- LASCIA L'UCCELLINO e scrivi ASCOLTA. Ti dice una parola magica, diversa in ogni partita.
+
+@ L-RESERVOIR
+? Come attraverso il bacino?
+- Qualcuno che vive nella foresta sa la parola giusta.
+- Prima devi capire quello che dice: c'entra il drago.
+- Bevi il sangue del drago, libera l'uccellino nella foresta e ASCOLTA. Poi torna qui e scrivi la parola che ti ha detto.
+
+@ L-CLIFFBASE L-CLIFFACE
+? Scalando la parete scivolo.
+- Ti serve un po' di fortuna.
+- Nella foresta c'è un portafortuna classico, anche se il coniglio non sarebbe d'accordo.
+- Tieni con te l'appendice leporina e sali.
+
+@ L-CLIFF
+? A cosa servono l'urna e la cavità?
+- L'urna è una specie di lampada. Cosa ci si mette, e cosa si fa di solito con le lampade?
+- RIEMPI L'URNA con l'olio della bottiglia, ACCENDI L'URNA, STROFINA L'URNA.
+- Nella cavità che resta sta bene una pietra preziosa. Tieni pronto il tappeto persiano.
+
+? Come arrivo alla sporgenza dall'altra parte?
+- Volando.
+- Lascia qui il tappeto persiano e metti lo smeraldo nella cavità: il tappeto si alza.
+- Scrivi VOLA. Per tornare, di nuovo VOLA.
+
+@ L-SWCHASM
+? Il troll non mi fa passare.
+- Vuole un tesoro. Ma ce n'è uno che puoi riavere.
+- Lanciagli le uova d'oro: LANCIA LE UOVA.
+- Più tardi richiamale con FEE, FIE, FOE, FOO: tornano nella Stanza del Gigante.
+
+? E al ritorno, come passo?
+- Il troll è di nuovo lì. Serve qualcuno più grosso di lui.
+- Se l'orso ti è amico, portalo con te: PRENDI L'ORSO.
+- Davanti al troll scrivi LASCIA L'ORSO. E non attraversare il ponte con l'orso al seguito: non regge.
+
+@ L-BARRENROOM
+? Come faccio con l'orso?
+- Ha fame.
+- Lanciagli il cibo della casetta.
+- Quando si calma scrivi APRI LA CATENA (servono le chiavi). La catena è un tesoro, e l'orso ora ti segue.
+
+@ L-WITTSEND
+? Non riesco più a uscire!
+- Si esce per caso, provando e riprovando.
+- Qualunque direzione può andare bene, tranne una.
+- Non andare a ovest. Continua con EST finché non funziona.
+
+@ L-NE L-SW
+? Sono in un deposito. E adesso?
+- È il gran finale: la grotta ha chiuso e resta un'ultima prova. Guarda bene cosa c'è.
+- Fra gli oggetti ci sono delle verghe un po' diverse dalla tua: il segno in punta non è una stella.
+- Sono dinamite. Prendine una dal lato sud-ovest, LASCIA LA VERGA nel lato nord-est, torna a sud-ovest e scrivi ESPLODI.

@@ -20,7 +20,13 @@ const GIOCO = (document.documentElement.dataset.gioco || params.get("gioco") || 
 const CHIAVE_SALVA = `lanterna:${GIOCO}:salvataggio`;
 const CHIAVE_ULTIMO = "lanterna:ultimo";   // l'ultimo gioco salvato, per «Continua» in home
 const CHIAVE_STORIA = `lanterna:${GIOCO}:storia`;
-const CHIAVE_TEMA = "lanterna:tema";
+// Lo stile «Terminale»: gli schermi su cui si giocava alla Grotta Colossale (fosfori verdi,
+// ambra, il bianco del VT100, lo ZX81), col testo che arriva come da una linea lenta e
+// col suo ticchettio. Ha preferenze sue, per non toccare quelle degli Zork.
+const TERMINALE = GIOCO === "colossal";
+document.documentElement.classList.toggle("terminale", TERMINALE);
+const CHIAVE_TEMA = TERMINALE ? `lanterna:${GIOCO}:tema` : "lanterna:tema";
+const TEMA_BASE = TERMINALE ? "tema-vt100" : "tema-msdos";
 
 const $ = (id) => document.getElementById(id);
 const testo = $("testo"), comando = $("comando"), schermo = $("schermo"), barra = $("stato");
@@ -35,10 +41,21 @@ let posStoria = storia.length;
 let mappa = null, globaleQui = -1, ultimoComando = null, partenza = 0;
 const qui = () => (globaleQui >= 0 ? w.lt_global(globaleQui) : 0);
 const nomeOggetto = (o) => leggiTesto(w.lt_object_name(o));
+// Al buio: negli Zork lo dice la variabile LIT; nella Grotta Colossale il luogo
+// diventa un oggetto a parte («Al buio»), e dove si è davvero non si sa.
+let luogoBuio = 0;
+const alBuio = () => (luogoBuio ? qui() === luogoBuio : globaleLuce >= 0 && w.lt_global(globaleLuce) === 0);
 function aggiornaMappa() {
   if (!mappa) return;
   const a = qui();
-  const buio = globaleLuce >= 0 && w.lt_global(globaleLuce) === 0;
+  const buio = alBuio();
+  // La mappa resta all'ultimo luogo visto, con la lanterna spenta.
+  if (luogoBuio && buio) {
+    mappa.spegni();
+    ultimoComando = null;
+    if (!$("pannello-aiuti").hidden) disegnaAiuti();
+    return;
+  }
   // Chi muore si risveglia altrove, ma quello non è un passaggio.
   const morto = /\*{4}\s+Sei morto/.test(uscita);
   mappa.mossa(morto ? null : ultimoComando, partenza, a, nomeOggetto(a), buio);
@@ -87,6 +104,7 @@ function scrivi(bytes) {
 
 function stampa(s, classe) {
   if (!s) return;
+  fretta();
   if (classe) {
     const el = document.createElement("span");
     el.className = classe;
@@ -144,6 +162,142 @@ function sottotitolo(s) {
   return s;
 }
 
+// La Grotta Colossale non ha un titolo suo: ne mettiamo uno di soli #, come quelli
+// che uscivano dalle stampanti di allora (web/grafica/colossal-hash.txt).
+let titoloDaFare = TERMINALE;
+function titoloTerminale() {
+  titoloDaFare = false;
+  const d = document.createElement("div");
+  d.className = "titolo-gioco";
+  d.setAttribute("role", "img");
+  d.setAttribute("aria-label", "LA GROTTA COLOSSALE");
+  const pre = d.appendChild(document.createElement("pre"));
+  pre.className = "t-v-hash";
+  fetch(`grafica/${GIOCO}-hash.txt`).then((r) => (r.ok ? r.text() : "")).then((t) => { pre.textContent = t; scorri(); }).catch(() => {});
+  testo.appendChild(d);
+}
+// La riga con cui lo si lanciava sul PDP-10: il punto era il prompt del sistema.
+function rigaDiAvvio() {
+  const r = testo.appendChild(document.createElement("span"));
+  r.className = "avvio";
+  r.textContent = ".R ADVENT\n";
+}
+
+// ---- la linea lenta ----
+// Il testo nuovo è già tutto nella pagina (e nel gioco): qui lo si toglie e lo si
+// riscrive un po' per volta. Un tasto o un tocco lo mostrano tutto subito. Niente
+// effetto per chi ha chiesto meno movimento, o l'ha spento dal menu Tema.
+const CHIAVE_LENTO = "lanterna:linea-lenta";
+const CARATTERI_AL_SECONDO = 240, ATTESA_MASSIMA = 3.5;   // un modem da 2400 baud, ma mai più di 3,5 secondi
+const fermo = matchMedia("(prefers-reduced-motion: reduce)");
+const lineaLenta = () => TERMINALE && !fermo.matches && localStorage.getItem(CHIAVE_LENTO) !== "0";
+let lento = null;   // { nodi: [{ nodo, testo }], i, usciti, tutti, inizio, penna, resto }
+function rallenta(primo) {
+  const nodi = [];
+  for (let n = primo; n; n = n.nextSibling) {
+    if (n.nodeType === Node.ELEMENT_NODE && n.matches(".titolo-gioco, .cmd")) continue;
+    const nodo = n.nodeType === Node.TEXT_NODE ? n : n.firstChild;
+    if (nodo && nodo.nodeType === Node.TEXT_NODE && nodo.data) nodi.push({ nodo, testo: nodo.data });
+  }
+  const tutti = nodi.reduce((n, { testo: t }) => n + t.length, 0);
+  if (tutti < 3) return;
+  for (const { nodo } of nodi) nodo.data = "";
+  // La penna è il cursore che scrive; il resto della parola è già al suo posto ma
+  // invisibile, così le parole non saltano a capo mentre si formano.
+  const penna = Object.assign(document.createElement("span"), { className: "penna" });
+  const resto = Object.assign(document.createElement("span"), { className: "resto" });
+  schermo.setAttribute("aria-busy", "true");   // chi ascolta la pagina la sente una volta sola, intera
+  lento = { nodi, i: 0, usciti: 0, tutti, inizio: performance.now(), penna, resto };
+  cursore();
+  requestAnimationFrame(scriviLento);
+}
+function scriviLento(ora) {
+  if (!lento) return;
+  const { nodi, tutti, inizio, penna, resto } = lento;
+  const velocita = Math.max(CARATTERI_AL_SECONDO, tutti / ATTESA_MASSIMA);
+  let n = Math.max(0, Math.floor((ora - inizio) / 1000 * velocita)) - lento.usciti;
+  while (lento.i < nodi.length && n >= nodi[lento.i].testo.length) {
+    const { nodo, testo: t } = nodi[lento.i++];
+    nodo.data = t;
+    n -= t.length;
+    lento.usciti += t.length;
+  }
+  if (lento.i === nodi.length) { fretta(); return; }
+  const { nodo, testo: t } = nodi[lento.i];
+  if (n && /\S/.test(t[n - 1])) bip();   // negli spazi e negli a capo si tace: viene il ritmo delle parole
+  nodo.data = t.slice(0, n);
+  resto.textContent = t.slice(n).match(/^\S*/)[0];
+  nodo.after(penna, resto);
+  scorri();
+  requestAnimationFrame(scriviLento);
+}
+// ---- il suono ----
+// Un bip corto e acuto ogni pochi caratteri, di altezza sempre diversa, come i computer
+// dei film di allora. È sintetizzato qui, nessun file. I browser lo permettono solo dopo il primo
+// tasto o tocco: la primissima schermata resta muta.
+const CHIAVE_SUONO = `lanterna:${GIOCO}:suono`;
+const suonoAcceso = () => localStorage.getItem(CHIAVE_SUONO) !== "0";
+const BIP_OGNI = 0.045;   // secondi fra un bip e l'altro
+let audio = null, uscitaAudio = null, prossimoBip = 0;
+function svegliaAudio() {
+  if (!suonoAcceso() || !lineaLenta() || !window.AudioContext) return;
+  if (!audio) {
+    audio = new AudioContext();
+    // Un altoparlante piccolo: niente bassi, acuti smussati, volume basso.
+    const alto = new BiquadFilterNode(audio, { type: "highpass", frequency: 500 });
+    const basso = new BiquadFilterNode(audio, { type: "lowpass", frequency: 3800 });
+    uscitaAudio = new GainNode(audio, { gain: 0.05 });
+    uscitaAudio.connect(alto).connect(basso).connect(audio.destination);
+  }
+  if (audio.state === "suspended") audio.resume().catch(() => {});
+}
+function bip() {
+  if (!audio || audio.state !== "running" || !suonoAcceso()) return;
+  const t = audio.currentTime;
+  if (t < prossimoBip) return;
+  prossimoBip = t + BIP_OGNI;
+  const o = new OscillatorNode(audio, { type: "square", frequency: 1050 + 110 * Math.floor(Math.random() * 9) });
+  const g = new GainNode(audio, { gain: 0 });
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(1, t + 0.002);
+  g.gain.setValueAtTime(1, t + 0.016);
+  g.gain.linearRampToValueAtTime(0, t + 0.026);
+  o.connect(g).connect(uscitaAudio);
+  o.start(t);
+  o.stop(t + 0.03);
+}
+
+// Tutto il testo subito.
+function fretta() {
+  if (!lento) return;
+  const { nodi, penna, resto } = lento;
+  lento = null;
+  penna.remove();
+  resto.remove();
+  for (const { nodo, testo: t } of nodi) nodo.data = t;
+  schermo.removeAttribute("aria-busy");
+  scorri();
+  cursorePoi();
+}
+if (TERMINALE) {
+  // Nella pagina fra il testo e la riga di comando ci sono degli a capo, che sullo schermo
+  // diventano uno spazio: qui il cursore deve stare attaccato al «>».
+  for (const e of [$("riga"), comando]) if (e.previousSibling?.nodeType === Node.TEXT_NODE) e.previousSibling.remove();
+  for (const e of ["keydown", "pointerup"]) document.addEventListener(e, svegliaAudio, true);
+  // Il tasto che salta l'effetto, se è una lettera, finisce già nella riga di comando;
+  // Invio a riga vuota e la risposta a «premi un tasto» invece si fermano qui.
+  document.addEventListener("keydown", (e) => {
+    if (!lento || ["Shift", "Control", "Alt", "AltGraph", "Meta"].includes(e.key)) return;
+    fretta();
+    if (attesa === "tasto" || (e.key === "Enter" && !comando.value && e.target === comando)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  schermo.addEventListener("click", (e) => { if (lento) { fretta(); if (attesa === "tasto") e.stopImmediatePropagation(); } }, true);
+  comando.addEventListener("input", fretta);
+}
+
 // Il testo uscito dopo l'ultimo comando (serve al «clicca e vai»).
 let uscita = "";
 
@@ -178,6 +332,7 @@ function rigaStato(luogo, destra) {
 // Zork III) si resta sulla sua prima riga, e il resto si scorre leggendo.
 let inizioNuovo = null;
 function segnaInizio() {
+  fretta();
   inizioNuovo = testo.appendChild(document.createElement("span"));
 }
 function scorri() {
@@ -193,7 +348,12 @@ const vistaSopra = () => document.documentElement.classList.contains("vista-sopr
 const inFondo = () => { schermo.scrollTop = schermo.scrollHeight; };
 
 function aggiornaSchermo() {
+  fretta();
   if (w.lt_cleared()) testo.textContent = "";
+  const daTitolare = titoloDaFare;
+  if (daTitolare) titoloTerminale();
+  const prima = testo.lastChild;
+  if (daTitolare) rigaDiAvvio();
   stampaConStili(leggiBuf(w.lt_output_styled()));
   const su = leggiTesto(w.lt_upper());
   if (w.lt_version() <= 3) {
@@ -208,6 +368,7 @@ function aggiornaSchermo() {
     if (m) rigaStato(m[1], m[2].replace(/\s{2,}/g, "  "));
     else barra.textContent = righe.join("\n").trim() ? righe.join("\n") : "";
   }
+  if (lineaLenta()) rallenta(prima ? prima.nextSibling : testo.firstChild);
   scorri();
 }
 
@@ -313,8 +474,9 @@ async function cambiaVersione(id, dati) {
   if (dati) {
     // L'inizio della partita si fa scorrere di nascosto, fino al primo comando.
     for (let st, n = 0; (st = w.lt_run(5_000_000)) !== STATO.NEED_LINE && n < 50; n++) if (st === STATO.NEED_CHAR) w.lt_provide_char(10);
-    w.lt_output_styled();
+    uscita = leggiTesto(w.lt_output());
     w.lt_cleared();
+    saltaIstruzioni();
     w.lt_provide_line(...scrivi(utf8in.encode("carica")));
   }
   riprendendo = ripresa;
@@ -342,6 +504,7 @@ function riprendi() {
 // Il gioco risponde solo «Ok.»: al posto dell'inizio della partita si scrive dove
 // si è. Un GUARDA automatico lo direbbe meglio, ma costerebbe una mossa.
 function segnalaRipresa() {
+  fretta();
   testo.textContent = "";
   stampa(`[Partita ripresa. Luogo: ${nomeOggetto(qui())}. Scrivi GUARDA per rileggere la descrizione.]\n\n`, "cmd");
 }
@@ -372,6 +535,7 @@ function gira() {
     const daCapo = w.lt_restarted();
     // Una partita nuova si comincia sempre con il gioco aggiornato.
     if (daCapo && versione !== corrente) { cambiaVersione(corrente, null); return; }
+    if (daCapo) titoloDaFare = TERMINALE;
     if (daCapo && mappa) {
       giaViste.clear();
       mappa.azzera();
@@ -457,10 +621,21 @@ $("riga").addEventListener("submit", (e) => {
   manda(riga);
 });
 
+// La Grotta Colossale comincia con una domanda («Vuoi le istruzioni?»): a chi scrive
+// subito CARICA, o arriva da «Continua», si risponde no di nascosto.
+const CARICA = /^\s*(carica|caricare|ripristina|restore|resume)[.!]?\s*$/i;
+function saltaIstruzioni() {
+  if (!TERMINALE || !/istruzioni\?\s*>\s*$/.test(uscita)) return;
+  w.lt_provide_line(...scrivi(utf8in.encode("no")));
+  w.lt_run(5_000_000);
+  w.lt_output_styled();
+}
+
 // Un comando al gioco, scritto o deciso dalla mappa.
 function manda(riga) {
   ultimoComando = riga;
   partenza = qui();
+  if (CARICA.test(riga)) saltaIstruzioni();
   uscita = "";
   w.lt_provide_line(...scrivi(utf8in.encode(riga)));
   gira();
@@ -471,13 +646,13 @@ function manda(riga) {
 let maiuscole = false;
 function cursore() {
   const c = $("cursore"), i = comando.selectionStart, v = comando.value;
-  c.hidden = comando.disabled || document.activeElement !== comando || i !== comando.selectionEnd;
+  c.hidden = lento || comando.disabled || document.activeElement !== comando || i !== comando.selectionEnd;
   if (c.hidden) return;
   c.style.fontSize = getComputedStyle(comando).fontSize;
   c.style.top = `${comando.offsetTop + (comando.offsetHeight - c.offsetHeight) / 2}px`;
   c.style.left = `${comando.offsetLeft + i * c.getBoundingClientRect().width - comando.scrollLeft}px`;
   // In mezzo alla riga si vede la lettera che sta sotto, in negativo.
-  c.textContent = v[i] || (document.body.className === "tema-spectrum" ? (maiuscole ? "C" : "L") : " ");
+  c.textContent = v[i] || (document.body.className === "tema-spectrum" ? (maiuscole ? "C" : "L") : document.body.className === "tema-zx81" ? "L" : " ");
   for (const a of c.getAnimations()) a.currentTime = 0;   // mentre si scrive resta acceso
 }
 const cursorePoi = () => requestAnimationFrame(cursore);
@@ -542,7 +717,7 @@ $("file-carica").addEventListener("change", (e) => {
   e.target.value = "";
 });
 
-const CHIAVE_MAPPA_APERTA = "lanterna:mappa-aperta";
+const CHIAVE_MAPPA_APERTA = TERMINALE ? `lanterna:${GIOCO}:mappa-aperta` : "lanterna:mappa-aperta";
 function mostraMappa(si, fuoco = true) {
   if (si) mostraAiuti(false, false);
   $("pannello-mappa").hidden = !si;
@@ -563,7 +738,7 @@ $("b-ricentra").addEventListener("click", () => { if (mappa) mappa.ricentra(); c
 // indietro nella direzione opposta, dicendolo. Contano come mosse normali. Ci si
 // ferma se il passaggio è chiuso, se si finisce altrove, al buio, se il gioco
 // scrive qualcosa di mai visto in quel luogo, o se si preme un tasto.
-const CAMMINO = ["zork1", "zork2", "zork3"].includes(GIOCO);
+const CAMMINO = ["zork1", "zork2", "zork3", "colossal"].includes(GIOCO);
 const PASSO_MS = 400;
 let cammino = null;      // { passi, fatti } mentre si cammina
 let scelto = 0;          // sul touch: il luogo toccato, in attesa di «Vai»
@@ -571,7 +746,8 @@ let scelto = 0;          // sul touch: il luogo toccato, in attesa di «Vai»
 const mosse = (n) => n === 1 ? "1 mossa" : `${n} mosse`;
 // Solo dal prompt normale, a inizio riga: a «Vuoi ricominciare? (S per sì): >»
 // un «s» per sud varrebbe come sì.
-const alPrompt = () => attesa === "riga" && /(^|\n)>\s*$/.test(uscita);
+// Nella Grotta Colossale il > va a capo anche dopo una domanda: lì conta il punto interrogativo.
+const alPrompt = () => attesa === "riga" && /(^|\n)>\s*$/.test(uscita) && !(TERMINALE && /\?\s*>\s*$/.test(uscita));
 
 function piedeMappa(info, vai = false) {
   $("m-info").textContent = info || (touch ? "Tocca" : "Clicca") + " un luogo per andarci.";
@@ -603,7 +779,7 @@ function vaiA(a) {
   scelto = 0;
   if (!passi) return;
   // Al buio pesto ogni passo può essere l'ultimo: quello lo decide il giocatore.
-  if (globaleLuce >= 0 && w.lt_global(globaleLuce) === 0) {
+  if (alBuio()) {
     piedeMappa("Al buio non ci vado: prima fai luce.");
     return;
   }
@@ -627,7 +803,9 @@ function passo() {
 // Dopo ogni risposta del gioco: si continua a camminare, o ci si ferma.
 function dopoIlPasso() {
   if (!CAMMINO || !mappa) return;
-  const nuovo = mappa.novita(uscita);
+  // Nella Grotta Colossale la descrizione di un luogo («Sei nella valle.») cambia fra la
+  // prima visita e le altre: non è una novità.
+  const nuovo = mappa.novita(TERMINALE ? uscita.replace(/^Sei .*$/gm, "") : uscita);
   scelto = 0;
   if (!cammino) { mostraStrada(0); return; }
   const p = cammino.passi[cammino.fatti++];
@@ -637,7 +815,7 @@ function dopoIlPasso() {
   if (qui() !== p.a && (p.ritorno || qui() === p.da)) mappa.segnaChiuso(p);
   if (qui() === p.da) perche = p.ritorno ? "di qui non si torna indietro" : "di qui non si passa più";
   else if (qui() !== p.a) perche = p.ritorno ? "tornando indietro si finisce altrove" : "non è il posto che mi aspettavo";
-  else if (!arrivato && globaleLuce >= 0 && w.lt_global(globaleLuce) === 0) perche = "è buio";
+  else if (!arrivato && alBuio()) perche = "è buio";
   else if (!arrivato && nuovo) perche = "qui c'è qualcosa di nuovo";
   if (perche || arrivato) { ferma(perche); return; }
   const questo = cammino;
@@ -649,6 +827,7 @@ function ferma(perche) {
   cammino = null;
   mostraStrada(0);
   if (!perche) return;
+  fretta();
   // Il «>» già stampato si sposta sotto l'avviso.
   const ultimo = testo.lastChild;
   ultimo.textContent = ultimo.textContent.replace(/>\s*$/, "");
@@ -953,17 +1132,57 @@ creaMenu($("b-partita"), $("menu-partita"), (v) => {
   if (v.id === "b-salva") esporta(); else $("file-carica").click();
 });
 
+// Nello stile «Terminale» i temi sono gli schermi di allora, più le voci per il testo
+// lento, il suono e il tutto maiuscolo (come usciva dai primi terminali).
+const CHIAVE_MAIUSCOLO = `lanterna:${GIOCO}:maiuscolo`;
+const OPZIONI = {};   // id del pulsante → { chiave, acceso() }
+function applicaOpzioni() {
+  for (const [id, o] of Object.entries(OPZIONI)) $(id).setAttribute("aria-checked", o.acceso());
+  document.documentElement.classList.toggle("maiuscolo", TERMINALE && localStorage.getItem(CHIAVE_MAIUSCOLO) === "1");
+}
+if (TERMINALE) {
+  const elenco = $("menu-tema");
+  const voce = (nome, ruolo, dati) => {
+    const v = Object.assign(document.createElement("button"), { type: "button", textContent: nome });
+    v.setAttribute("role", ruolo);
+    Object.assign(v, dati);
+    elenco.append(v);
+    return v;
+  };
+  elenco.textContent = "";
+  for (const [tema, nome] of [["vt100", "VT100"], ["fosforo", "Fosforo verde"], ["ambra", "Ambra"], ["zx81", "ZX81"]])
+    voce(nome, "menuitemradio").dataset.tema = `tema-${tema}`;
+  elenco.append(document.createElement("hr"));
+  if (!fermo.matches) {
+    voce("Testo lento", "menuitemcheckbox", { id: "b-lento" });
+    voce("Suono", "menuitemcheckbox", { id: "b-suono" });
+    OPZIONI["b-lento"] = { chiave: CHIAVE_LENTO, acceso: lineaLenta };
+    OPZIONI["b-suono"] = { chiave: CHIAVE_SUONO, acceso: () => suonoAcceso() && lineaLenta() };
+  }
+  voce("Tutto maiuscolo", "menuitemcheckbox", { id: "b-maiuscolo" });
+  OPZIONI["b-maiuscolo"] = { chiave: CHIAVE_MAIUSCOLO, acceso: () => localStorage.getItem(CHIAVE_MAIUSCOLO) === "1" };
+  applicaOpzioni();
+}
 const vociTema = [...document.querySelectorAll("#menu-tema [data-tema]")];
 function applicaTema(t) {
   // Un tema salvato che non esiste più (es. il vecchio VIC-20) torna al predefinito.
-  if (!vociTema.some((v) => v.dataset.tema === t)) t = "tema-msdos";
+  if (!vociTema.some((v) => v.dataset.tema === t)) t = TEMA_BASE;
   document.body.className = t;
   for (const v of vociTema) v.setAttribute("aria-checked", v.dataset.tema === t);
   localStorage.setItem(CHIAVE_TEMA, t);
   cursorePoi();
   aggiornaIllustrazione();
 }
-creaMenu($("b-tema"), $("menu-tema"), (v) => applicaTema(v.dataset.tema));
+creaMenu($("b-tema"), $("menu-tema"), (v) => {
+  if (v.dataset.tema) { applicaTema(v.dataset.tema); return; }
+  const o = OPZIONI[v.id], si = !o.acceso();
+  localStorage.setItem(o.chiave, si ? "1" : "0");
+  // Il suono accompagna il testo lento: chi lo accende vuole anche quello.
+  if (v.id === "b-suono" && si) localStorage.setItem(CHIAVE_LENTO, "1");
+  applicaOpzioni();
+  svegliaAudio();
+  fretta();
+});
 creaMenu($("b-grafica"), $("menu-grafica"), (v) => applicaVista(v.dataset.vista, true));
 const vistaScelta = () => applicaVista(grafica() ? localStorage.getItem(CHIAVE_VISTA) : "no");
 vistaScelta();
@@ -981,7 +1200,7 @@ addEventListener("keydown", (e) => {
     e.preventDefault(); $("file-carica").click();
   }
 });
-applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || "tema-msdos");
+applicaTema(params.get("tema") ? `tema-${params.get("tema")}` : localStorage.getItem(CHIAVE_TEMA) || TEMA_BASE);
 
 // ---- avvio --------------------------------------------------------------------
 
@@ -1002,6 +1221,7 @@ function accendi({ story, info }) {
   if (Number.isInteger(info.here)) {
     globaleQui = info.here;
     if (Number.isInteger(info.lit)) globaleLuce = info.lit;
+    luogoBuio = info.buio || 0;
     mappa = creaMappa($("mappa"), info.stanze, "pietra", info.zone, info.evita);
     if (info.attr) { io = info.io; attr = info.attr; }
     aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];
@@ -1011,6 +1231,7 @@ function accendi({ story, info }) {
     }
   }
   giaViste.clear();
+  titoloDaFare = TERMINALE;
   partenza = 0;
   ultimoComando = null;
   versione = idStoria(story);
@@ -1042,7 +1263,7 @@ async function avvia() {
       // Su desktop la mappa parte aperta, finché non la si chiude; sul
       // telefono copre lo schermo, quindi solo se l'ultima volta era aperta.
       const aperta = localStorage.getItem(CHIAVE_MAPPA_APERTA);
-      if (aperta === "1" || (aperta === null && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
+      if (aperta === "1" || (aperta === null && !TERMINALE && matchMedia("(min-width: 801px)").matches)) mostraMappa(true);
     }
     // Se la partita salvata è di una versione vecchia la si scarica già ora: così
     // il service worker la tiene, e si riprende anche senza rete.

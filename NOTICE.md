@@ -24,6 +24,13 @@ titolo del gioco da cui derivano (es. "Zork I: Il Grande Impero Sotterraneo")
 per identificarlo, con l'avviso che si tratta di una traduzione amatoriale non
 ufficiale. "Zork" è un marchio dei rispettivi proprietari.
 
+La cartella `giochi/colossal` deriva da Open Adventure
+(https://gitlab.com/esr/open-adventure), la versione di Colossal Cave Adventure curata da
+Eric S. Raymond: Copyright (c) 1977, 2005 Will Crowther e Don Woods, Copyright (c) Eric S.
+Raymond, licenza BSD a 2 clausole. I dati originali e il testo della licenza sono in
+`giochi/colossal/originale` e vanno conservati; il sito li pubblica insieme al gioco, in
+`colossal/licenza.txt`. La versione ZIL e la traduzione sono del progetto, licenza MIT.
+
 ## Codice del Progetto Lanterna
 
 Interprete, frontend, strumenti e traduzioni: licenza MIT (vedi `LICENSE` nella
@@ -38,5 +45,7 @@ rielaborate.
 
 ## Componenti di terzi
 
+- Carattere VT323 (`web/vendor/vt323`), Copyright 2011 The VT323 Project Authors, SIL Open
+  Font License 1.1 (`OFL.txt`): nel sito c'è una versione ridotta alle lettere usate.
 - Compilatore ZILF (https://github.com/taradinoc/zilf): usato solo come strumento
   di build, non è incluso nel repository.
