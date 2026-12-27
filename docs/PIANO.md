@@ -93,6 +93,17 @@ accompagna il testo (si spegne dal menu Tema), riga `.R ADVENT` all'avvio.
 Titolo italiano deciso il 27/12/2026: **La Grotta Colossale**. I comandi originali di una o due
 parole, in inglese, restano validi accanto alle frasi italiane.
 
+## Enciclopedia del sito (idea di Cristian, 27/12/2026, da discutere)
+
+Una piccola wikipedia interna, con una voce nel menu: giochi, autori, case editrici, collegati fra loro. Serve ai
+lettori e porta visite dai motori di ricerca. Proposta di partenza:
+- nome «Enciclopedia» (la «Bibliografia» è l'elenco delle fonti, in fondo a ogni voce);
+- una pagina per voce, `/enciclopedia/<voce>.html`, generata da file di testo con un modello comune, più l'indice;
+- prime voci: i giochi già online, Crowther, Woods, gli autori di Zork, Infocom, Level 9, la Z-machine, il PDP-10, il VT100;
+- testi scritti da noi e con le fonti, niente copie da Wikipedia; niente copertine o foto senza licenza;
+- poche voci fatte bene: le pagine scarne o tutte uguali non aiutano nelle ricerche.
+Da decidere: nome, prime voci, chi rilegge.
+
 ## Decisioni prese
 
 - Per ora si lavora solo in locale. Poi: org GitHub dedicata (da configurare,

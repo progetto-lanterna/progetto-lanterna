@@ -14,6 +14,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   2. Aggiungere a `web/grafica/pixelizza.py` lo stile Spectrum (15 colori; provare i due colori per quadretto 8x8) e
      mostrargli il confronto. Lo stile si fissa lì.
   3. Solo dopo: pulsante delle due epoche in `lanterna.js`, tema a colori, immagine che si disegna un pezzo alla volta, e il resto delle immagini.
+- Da discutere: l'**Enciclopedia** del sito (giochi, autori, case editrici), vedi `docs/PIANO.md`.
 - Da rileggere giocando: i testi del gioco (non ancora fatto da Cristian).
 
 ## 27/12/2026: annuncio della trilogia, anteprima della home, prossimo gioco
