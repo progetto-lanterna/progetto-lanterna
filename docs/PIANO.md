@@ -47,8 +47,10 @@
    - Colossal Cave Adventure (BSD, Open Adventure): secondo titolo, vedi sotto;
    - Avventura nel Castello: solo se gli autori danno il permesso (vedi `docs/CANDIDATI.md`);
    - Mystery House (Sierra, pubblico dominio): prima avventura grafica, da reimplementare;
-   - Beyond the Titanic e Supernova (Apogee, GPL);
-   - Dungeon, lo Zork mainframe del 1977 (pubblico dominio / MIT).
+   - **Supernova** (Apogee, GPL): il prossimo, deciso il 29/12/2026. Prima fantascienza del sito, e si presta alle immagini;
+   - Beyond the Titanic (Apogee, GPL);
+   - Dungeon, lo Zork mainframe del 1977 (pubblico dominio / MIT): più avanti, quinto o sesto, come «bonus» accanto alla
+     trilogia, perché ne ripete gran parte.
 9. 2027: un'avventura originale del Progetto Lanterna, ad ambientazione spaziale.
 
 ## Prossimo gioco: La Grotta Colossale (Colossal Cave Adventure, dopo l'uscita di Zork III)

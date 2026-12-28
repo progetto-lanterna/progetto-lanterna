@@ -11,7 +11,8 @@ diritto d'autore. Si traduce solo ciò che ha una licenza libera o un permesso s
 | Zork I tedesco (Infocom, release 15) | da chiarire: il repository `historicalsource/zork-german` non ha licenza | modello per il parser italiano: Infocom aveva già adattato il parser a una lingua flessiva |
 | Colossal Cave Adventure (Crowther e Woods) | BSD a 2 clausole, copyright Crowther e Woods; permesso degli autori dichiarato nel README | **online dal 28/12/2026**, sorgente in C e testi in YAML |
 | Mystery House (Sierra, 1980) | detto di pubblico dominio dal 1987, ma l'atto originale non l'abbiamo trovato | avventura grafica (disegni al tratto), solo binario Apple II, nessun sorgente: da reimplementare |
-| Beyond the Titanic, Supernova (Apogee) | GPL 3 o successiva, scritto nei sorgenti (rilascio Apogee del 2009) | Turbo Pascal, circa 4100 e 6400 righe. La nostra versione dovrà essere GPL, separata dal codice MIT. Partire dai file Apogee: le modifiche di Jason Self (2014) sono AGPL |
+| **Supernova** (Apogee, 1987) | GPL 2 o successiva, scritto nei sorgenti (rilascio Apogee del 2009) | **prossimo gioco**. Turbo Pascal, circa 5800 righe; 110 luoghi, circa 18.000 parole. La nostra versione dovrà essere GPL; il codice MIT comune ci può entrare. Partire dai file Apogee: le modifiche di Jason Self (2014) sono AGPL |
+| Beyond the Titanic (Apogee, 1986) | GPL (rilascio Apogee del 2009): versione da rileggere nei file originali | Turbo Pascal, circa 4100 righe. Vale quanto detto per Supernova |
 | Dungeon (Zork mainframe, 1977) | MIT-0 sui sorgenti MDL del 1977 (`MITDDC/zork`), ma solo «nella misura in cui il MIT ha i diritti»; il port in C si dichiara di pubblico dominio | la versione originale "lunga"; ripete gran parte dei tre Zork |
 
 ## Gratis da giocare, ma non da modificare
