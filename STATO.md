@@ -2,6 +2,19 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 28/12/2026: la Grotta Colossale resta solo testo
+
+- **Decisione di Cristian: niente immagini nel gioco.** La grotta la immagina chi gioca; il VT100, il testo lento e i bip le
+  danno già la sua identità. La trilogia è illustrata, la Grotta no: è una scelta. Superate le «due epoche» del 27/12.
+- Prove fatte, tutte in locale: stile Spectrum a 15 colori (resa troppo povera dopo Zork III) e illustrazioni ricche in
+  bianco e nero, colorate dallo schermo (belle su VT100, Fosforo e Ambra; sullo ZX81 le immagini non funzionano).
+- **Illustrazioni in pausa, non buttate**: `l-start-ricca.png` e `l-misthall-ricca.png` in `grafica/sorgenti/colossal/`
+  (ancora da committare nel repository privato). Idea: usarle fuori dal gioco, nella pagina di presentazione o nei post.
+- `grafica/social/post/`: aggiunte `trilogia-titolo.png` e `colossal-1-titolo.png`, copie delle anteprime del sito.
+- **Prossimo passo**: Cristian rilegge i testi della Grotta giocando.
+- Da controllare: su uno schermo stretto (500 px) il titolo a # sembrava tagliato a destra, visto solo nella copia di prova.
+- Da discutere: l'**Enciclopedia** del sito, vedi `docs/PIANO.md`.
+
 ## 27/12/2026 (notte): La Grotta Colossale online, si passa alle illustrazioni
 
 - **La Grotta Colossale è online**, voce del diario con data 28/12. Testi del diario: d'ora in poi li legge prima Cristian.

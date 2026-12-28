@@ -75,7 +75,8 @@ validi parser italiano, mappa, suggerimenti, salvataggi, illustrazioni e temi. C
 6. Traduzione, glossario, soluzione completa in italiano. **Fatto il 27/12/2026** (`giochi/colossal/testi.yaml`);
    resta la rilettura di Cristian giocando.
 7. Mappa, suggerimenti, pagina nel sito. **Online dal 28/12/2026.**
-8. Illustrazioni, con le **due epoche** (deciso da Cristian il 27/12/2026): il gioco parte nel **1977** (VT100, solo testo) e un
+8. **Niente illustrazioni nel gioco** (deciso da Cristian il 28/12/2026: resta solo testo, vedi `STATO.md`). Piano precedente,
+   superato: **due epoche** (deciso da Cristian il 27/12/2026): il gioco parte nel **1977** (VT100, solo testo) e un
    pulsante porta agli **Anni '80**, illustrati nello spirito dello Spectrum. 83 immagini più una quindicina di varianti:
    stile, elenco e prompt in `grafica/BRIEF-COLOSSAL.md`. Si comincia dalla prova.
 

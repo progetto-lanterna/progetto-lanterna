@@ -1,5 +1,10 @@
 # Brief per il generatore di immagini: La Grotta Colossale (Gemini / Nano Banana)
 
+> **In pausa dal 28/12/2026.** Cristian ha deciso che la Grotta Colossale resta solo testo: la grotta la immagina chi gioca.
+> Se un giorno si riprende, lo stile Spectrum descritto qui sotto è scartato: si riparte dalle illustrazioni ricche in bianco e
+> nero, colorate dallo schermo (`l-start-ricca.png` e `l-misthall-ricca.png` negli originali), e i prompt vanno riscritti.
+> Restano validi l'elenco dei luoghi e la regola del ruscello.
+
 Stesso metodo degli Zork (`grafica/BRIEF-ZORK2.md`: come si usa la chat, regole, correzioni utili).
 
 ## Le due epoche (deciso da Cristian il 27/12/2026)
