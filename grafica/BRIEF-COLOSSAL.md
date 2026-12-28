@@ -19,6 +19,22 @@ Cosa cambia rispetto agli Zork:
 Regole che non cambiano: niente oggetti che si possono prendere, niente personaggi, niente scritte leggibili (salvo
 «Y2», che è scritto sulla roccia). Le creature compaiono solo nelle varianti. Nei prompt mai il titolo del gioco.
 
+### Il ruscello, filo da seguire (deciso da Cristian il 28/12/2026)
+
+All'aperto il ruscello porta dalla casetta alla grata: chi guarda le immagini deve poterlo seguire. Scorre sempre
+**dall'alto a sinistra al basso a destra** (a valle = in basso a destra), ciano, col contorno nero e della stessa larghezza.
+
+| Luogo | Cosa si vede |
+|---|---|
+| `l-start` | esce dalla casetta e scende a destra, nel canalone |
+| `l-valley` | scorre a balzi su un letto di sassi e attraversa tutta l'immagine |
+| `l-slit` | tutta l'acqua si butta in una fessura stretta della roccia; oltre, a valle, il letto è roccia nuda e asciutta |
+| `l-grate` | solo il letto asciutto, grigio chiaro, che arriva da in alto a sinistra e finisce alla grata; niente acqua |
+
+Negli altri luoghi all'aperto (`l-forest1`, `l-forest2`, `l-hill`, `l-roadend`, `l-cliff`, `l-ledge`) il ruscello **non si vede**:
+se manca, si è fuori strada. Per i tre luoghi dopo `l-start` conviene allegare l'immagine precedente già approvata e
+aggiungere al prompt: «Il ruscello è lo stesso dell'immagine allegata: stesso colore, stessa larghezza, stessa direzione».
+
 ## Messaggio iniziale
 
 ```
