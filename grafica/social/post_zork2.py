@@ -115,7 +115,7 @@ def fondo(W, H, occupato, coperto=lambda x, y: False):
     return img, d
 
 
-def piede(d, W, ly):
+def piede(d, W, ly, sotto="GIOCA GRATIS NEL BROWSER"):
     """Lanterna con l'alone, sito e «gioca gratis», centrati; ly è la cima della lanterna."""
     k4 = 6
     blocco = 12 * k4 + 40 + larghezza("> PROGETTOLANTERNA.COM") * 3
@@ -130,7 +130,7 @@ def piede(d, W, ly):
     disegno(d, [(x, y, w, h, "#120c06" if f == "#3a2a14" else f)
                 for x, y, w, h, f in rettangoli("lanterna.svg")], lx, ly, k4)
     testo(d, "> PROGETTOLANTERNA.COM", lx + 12 * k4 + 40, ly + 42, 3, CREMA)
-    testo(d, "GIOCA GRATIS NEL BROWSER", lx + 12 * k4 + 40, ly + 80, 3, STELLA_BLU)
+    testo(d, sotto, lx + 12 * k4 + 40, ly + 80, 3, STELLA_BLU)
 
 
 def genera(gioco, sotto, W, H, uscita, k=9):
@@ -189,9 +189,10 @@ def genera_home(W, H, uscita):
 
 GIOCHI = {"zork1": "IL GRANDE IMPERO SOTTERRANEO", "zork2": "LO STREGONE DI FROBOZZ",
           "zork3": "IL SIGNORE DEL SOTTERRANEO"}
-for gioco, sottotitolo in GIOCHI.items():
-    genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
-for gioco in ("zork2", "zork3"):
-    genera(gioco, GIOCHI[gioco], 1280, 720, POST / f"{gioco}-1-titolo.png")
-genera("colossal", "COLOSSAL CAVE ADVENTURE", 1200, 630, GRAFICA / "icone" / "colossal-anteprima.png", k=5)
-genera_home(1200, 630, GRAFICA / "icone" / "home-anteprima.png")
+if __name__ == "__main__":
+    for gioco, sottotitolo in GIOCHI.items():
+        genera(gioco, sottotitolo, 1200, 630, GRAFICA / "icone" / f"{gioco}-anteprima.png")
+    for gioco in ("zork2", "zork3"):
+        genera(gioco, GIOCHI[gioco], 1280, 720, POST / f"{gioco}-1-titolo.png")
+    genera("colossal", "COLOSSAL CAVE ADVENTURE", 1200, 630, GRAFICA / "icone" / "colossal-anteprima.png", k=5)
+    genera_home(1200, 630, GRAFICA / "icone" / "home-anteprima.png")

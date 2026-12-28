@@ -1,0 +1,27 @@
+/* Enciclopedia: si carica dopo sito.css. */
+.scheda { float: right; width: 15.5em; margin: .3em 0 1.2em 1.8em; padding: .9em 1.1em; border: 1px solid currentColor; font-size: .88em; line-height: 1.45; }
+.scheda dt { opacity: .7; } .scheda dd { margin: 0 0 .6em; } .scheda dl { margin: 0; }
+.voce figure { margin: 1.6em 0; } .voce figure img { width: 100%; height: auto; display: block; }
+.voce figcaption, .voce .fonti { font-size: .88em; opacity: .85; }
+.voce blockquote { margin: 1.3em 0; padding-left: 1.1em; border-left: 3px solid #d9a441; font-style: italic; }
+@media (max-width: 640px) { .scheda { float: none; width: auto; margin: 0 0 1.4em; } }
+.voce .scheda figure { margin: 0 0 1em; max-width: 315px; }
+.voce figcaption { margin-top: .7em; line-height: 1.4; }
+.voce .pixel { image-rendering: pixelated; }
+.elenco { list-style: none; padding: 0; } .elenco li { margin: 0 0 1.3em; } .elenco a { font-weight: bold; font-size: 1.08em; } .elenco span { display: block; opacity: .85; }
+.voce pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .9em 1.1em; border: 1px solid #5a4a2c; font: inherit; font-size: .85em; line-height: 1.5; }
+.voce .dida { font-size: .88em; opacity: .85; margin-top: -.4em; }
+.voce h1, .voce h2 { overflow-wrap: anywhere; }
+.indice { font-size: .92em; line-height: 1.35; padding: 0 1.2rem; }
+.indice summary { cursor: pointer; color: var(--oro); font-weight: bold; padding: .7em 0; }
+.indice b { display: block; margin: .9em 0 .2em; color: var(--oro); }
+.indice ul { list-style: none; margin: 0; padding: 0; }
+.indice a { display: block; padding: .2em .6em; border-left: 2px solid #4a3d24; color: inherit; text-decoration: none; }
+.indice a:hover { text-decoration: underline; }
+.indice a[aria-current] { border-color: var(--oro); color: var(--oro); font-weight: bold; }
+@media (min-width: 1100px) {
+  .enc { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 1rem; max-width: 74rem; margin: 0 auto; align-items: start; }
+  .enc main { margin-left: 0; margin-right: 0; }
+  .indice { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; box-sizing: border-box; padding: 1.4rem 0 1.4rem 1.2rem; scrollbar-width: thin; scrollbar-color: #4a3d24 transparent; }
+  .indice summary { display: none; }
+}

@@ -94,16 +94,16 @@ accompagna il testo (si spegne dal menu Tema), riga `.R ADVENT` all'avvio.
 Titolo italiano deciso il 27/12/2026: **La Grotta Colossale**. I comandi originali di una o due
 parole, in inglese, restano validi accanto alle frasi italiane.
 
-## Enciclopedia del sito (idea di Cristian, 27/12/2026, da discutere)
+## Enciclopedia del sito
 
-Una piccola wikipedia interna, con una voce nel menu: giochi, autori, case editrici, collegati fra loro. Serve ai
-lettori e porta visite dai motori di ricerca. Proposta di partenza:
-- nome «Enciclopedia» (la «Bibliografia» è l'elenco delle fonti, in fondo a ogni voce);
-- una pagina per voce, `/enciclopedia/<voce>.html`, generata da file di testo con un modello comune, più l'indice;
-- prime voci: i giochi già online, Crowther, Woods, gli autori di Zork, Infocom, Level 9, la Z-machine, il PDP-10, il VT100;
-- testi scritti da noi e con le fonti, niente copie da Wikipedia; niente copertine o foto senza licenza;
+Una piccola wikipedia interna, con una voce nel menu: giochi, persone, aziende, macchine, linguaggi, parole. Dal
+29/12/2026 è in `web/enciclopedia/`: 38 voci, l'indice e la bibliografia, costruite da `genera.py` (vedi le note in testa).
+- testi scritti da noi e con le fonti, niente copie; foto solo con licenza libera, autore e licenza in didascalia e in `NOTICE.md`;
+- persone viventi: fatti con fonte, tono neutro, niente vita privata;
 - poche voci fatte bene: le pagine scarne o tutte uguali non aiutano nelle ricerche.
-Da decidere: nome, prime voci, chi rilegge.
+
+Voci possibili: fumetti in edicola, Artematica, Explorer e Viking, The Hobbit, Mystery House, Planetfall, Trinity, Curses,
+The Quill, TADS.
 
 ## Decisioni prese
 

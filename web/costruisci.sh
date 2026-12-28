@@ -20,6 +20,7 @@ PY=$(for p in python python3 py; do command -v "$p" >/dev/null && "$p" -c "" 2>/
 mkdir -p dist && rm -rf dist/* && mkdir -p dist/giochi
 cp web/*.html web/*.css web/*.js web/robots.txt web/sitemap.xml dist/
 "$PY" web/feed.py web/diario.html dist/feed.xml dist/sitemap.xml   # il feed del diario
+"$PY" web/enciclopedia/genera.py dist   # pagine, foto e righe della sitemap
 rm dist/sw.js   # si genera qui sotto, con l'elenco dei file
 # gioca.html è il modello delle pagine dei giochi (/zork1/, sotto): al suo posto
 # resta un rimando, per i vecchi link gioca.html?gioco=zork1.
@@ -123,9 +124,10 @@ done
 # una versione che cambia quando cambia qualunque file. Le illustrazioni no:
 # sono tante, il service worker le tiene man mano che si visitano i luoghi. E nemmeno
 # le versioni vecchie dei giochi: servono solo a chi ha un salvataggio di quelle.
+# L'Enciclopedia si legge in rete: non si fa scaricare a chi installa un gioco.
 # Un service worker per il sito (/sw.js) e uno per ogni gioco (/zork1/sw.js),
 # con lo stesso elenco (percorsi assoluti) e cache separate.
-FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v -e '^illustrazioni/' -e '^giochi/versioni/' | sort)
+FILE=$(cd dist && find . -type f | sed 's#^\./##' | grep -v -e '^illustrazioni/' -e '^enciclopedia/' -e '^giochi/versioni/' | sort)
 VERSIONE=$(cd dist && echo "$FILE" | xargs sha256sum | sha256sum | cut -c1-12)
 ELENCO=$( { echo "$FILE"; for G in $GIOCHI; do echo "$G/"; done; } | sed 's#.*#"/&"#' | paste -sd, -)
 for A in sito $GIOCHI; do

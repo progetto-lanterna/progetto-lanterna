@@ -2,6 +2,17 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 29/12/2026: l'Enciclopedia online
+
+- **38 voci in `web/enciclopedia/`**, più indice e bibliografia. `genera.py` le scrive in `dist/` durante la build e le aggiunge
+  alla sitemap. Per una voce nuova: testo in `voci*.py`, `CAT`, `TITOLI`, anteprima con `py grafica/social/enciclopedia.py`.
+- SEO: titoli e descrizioni propri, anteprima social per ogni voce, dati strutturati (Article, briciole). Accorciate le
+  descrizioni di home, Grotta, Zork II e III; tag social anche alla pagina privacy.
+- Menu: nuova voce «Enciclopedia»; «Domande» diventa «FAQ» (l'indirizzo resta `domande.html`).
+- L'Enciclopedia non entra nella cache offline dei giochi (`sw.js`): si legge in rete.
+- Voci rilette da Cristian, pubblicata il 29/12. Quando si corregge una voce, aggiungere la data in `AGGIORNATE` (`genera.py`).
+- **Prossimi passi**: guardare il menu da un telefono vero e che cosa dice il seo-monitor di sabato 2/1.
+
 ## 28/12/2026: la Grotta Colossale resta solo testo
 
 - **Decisione di Cristian: niente immagini nel gioco.** La grotta la immagina chi gioca; il VT100, il testo lento e i bip le
@@ -13,7 +24,6 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - `grafica/social/post/`: aggiunte `trilogia-titolo.png` e `colossal-1-titolo.png`, copie delle anteprime del sito.
 - **Prossimo passo**: Cristian rilegge i testi della Grotta giocando.
 - Da controllare: su uno schermo stretto (500 px) il titolo a # sembrava tagliato a destra, visto solo nella copia di prova.
-- Da discutere: l'**Enciclopedia** del sito, vedi `docs/PIANO.md`.
 
 ## 27/12/2026 (notte): La Grotta Colossale online, si passa alle illustrazioni
 

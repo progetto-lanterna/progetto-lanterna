@@ -19,6 +19,12 @@ In breve, si possono condividere:
 - la grafica per i social: `grafica/social/`;
 - il logo, le icone e le anteprime: `web/grafica/`.
 
+- le anteprime dell'Enciclopedia: `web/enciclopedia/anteprime/`.
+
+Le foto dell'Enciclopedia (`web/enciclopedia/foto/`) sono di altri autori, ciascuna con la sua
+licenza libera: l'elenco è in [NOTICE.md](NOTICE.md). Sono del progetto solo `casetta.webp` e
+`sala-delle-nebbie.webp`.
+
 I programmi in quelle cartelle (`.py`) e i loro file di dati (`.txt`) restano con licenza MIT.
 I marchi di terzi, come «Zork», non sono concessi da nessuna delle due licenze.
 
