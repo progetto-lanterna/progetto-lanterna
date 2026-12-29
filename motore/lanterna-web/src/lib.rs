@@ -193,6 +193,16 @@ pub extern "C" fn lt_global(n: u32) -> u32 {
     S.with(|s| s.borrow().m.as_ref().map_or(0, |m| u32::from(m.global(n as usize))))
 }
 
+/// La parola `i` della tabella nella variabile globale `n` (es. lo stato degli
+/// oggetti nella Grotta Colossale, che non usa gli attributi).
+#[no_mangle]
+pub extern "C" fn lt_table(n: u32, i: u32) -> u32 {
+    S.with(|s| match s.borrow().m.as_ref() {
+        Some(m) if n < 240 && i <= 0xFFFF => u32::from(m.table_word(n as usize, i as usize)),
+        _ => 0,
+    })
+}
+
 /// 1 se l'oggetto `o` ha l'attributo `a` (es. una porta aperta), per le illustrazioni.
 #[no_mangle]
 pub extern "C" fn lt_object_attr(o: u32, a: u32) -> u32 {

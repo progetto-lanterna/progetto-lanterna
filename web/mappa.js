@@ -88,7 +88,7 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
   let comandoPrec = "";
   // I passi della strada messa in evidenza (vedi evidenzia).
   let rotta = [];
-  let buio = false;   // «sei qui» è una lanterna: spenta, se è buio
+  let acceso = true;   // «sei qui» è una lanterna, accesa o spenta (vedi lumeAcceso in lanterna.js)
   // Quanto il disegno sporge a sinistra e in alto dalla griglia (vedi moncone).
   let margine = [0, 0];
   // Una casella è occupata anche se è il posto fisso di un luogo non ancora visto.
@@ -114,9 +114,9 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
   }
 
   // Da chiamare dopo ogni comando (cmd = null all'inizio della partita).
-  function mossa(cmd, da, a, nome, alBuio = false) {
+  function mossa(cmd, da, a, nome, lume = true) {
     if (!a) return;
-    buio = alBuio;
+    acceso = lume;
     let c = cmd ? normalizza(cmd) : "";
     if (ANCORA.test(c)) c = comandoPrec;
     if (c) comandoPrec = c;
@@ -297,8 +297,8 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
 
   // Buio, in un gioco che al buio non dice dove si è: si resta all'ultimo luogo visto.
   function spegni() {
-    if (buio) return;
-    buio = true;
+    if (!acceso) return;
+    acceso = false;
     disegna();
   }
 
@@ -527,7 +527,7 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
         el("path", { d: `M${x} ${y0 - 6}l6 6l-6 6l-6 -6Z`, class: "m-oggetto", "data-oggetti": (i < 4 ? s.oggetti.slice(i, i + 1) : s.oggetti.slice(4)).join(" ") }, g);
       }
       if (pietra && Number(id) === dati.qui)
-        el("image", { href: `grafica/lanterna${buio ? "-spenta" : ""}.svg`, x: x1 - 27, y: y0 - 19, width: 21, height: 28, class: "m-lume" }, g);
+        el("image", { href: `grafica/lanterna${acceso ? "" : "-spenta"}.svg`, x: x1 - 27, y: y0 - 19, width: 21, height: 28, class: acceso ? "m-lume accesa" : "m-lume" }, g);
     }
     // Lo spazio occupato dalle etichette dei passaggi e dai nomi già messi.
     const pieni = etichette.map(([x, y, s, lato, punta]) => {

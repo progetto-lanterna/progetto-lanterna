@@ -45,6 +45,15 @@ const nomeOggetto = (o) => leggiTesto(w.lt_object_name(o));
 // diventa un oggetto a parte («Al buio»), e dove si è davvero non si sa.
 let luogoBuio = 0;
 const alBuio = () => (luogoBuio ? qui() === luogoBuio : globaleLuce >= 0 && w.lt_global(globaleLuce) === 0);
+// La lanterna di «sei qui». Nella Grotta Colossale è proprio quella del gioco: accesa
+// se è accesa e la si ha con sé (65535 = in mano) o lì per terra. Negli Zork è accesa
+// dove ci si vede.
+let lume = null;
+function lumeAcceso(buio) {
+  if (!lume || !w.lt_table) return !buio;
+  const dove = w.lt_table(lume.dove, lume.n);
+  return w.lt_table(lume.stato, lume.n) === lume.accesa && (dove === 65535 || dove === w.lt_global(lume.qui));
+}
 function aggiornaMappa() {
   if (!mappa) return;
   const a = qui();
@@ -58,7 +67,7 @@ function aggiornaMappa() {
   }
   // Chi muore si risveglia altrove, ma quello non è un passaggio.
   const morto = /\*{4}\s+Sei morto/.test(uscita);
-  mappa.mossa(morto ? null : ultimoComando, partenza, a, nomeOggetto(a), buio);
+  mappa.mossa(morto ? null : ultimoComando, partenza, a, nomeOggetto(a), lumeAcceso(buio));
   if (OGGETTI && attr) {
     const addosso = contenuto(io, true);
     // Al buio non si vede niente: resta quello che si ricordava.
@@ -1222,6 +1231,7 @@ function accendi({ story, info }) {
     globaleQui = info.here;
     if (Number.isInteger(info.lit)) globaleLuce = info.lit;
     luogoBuio = info.buio || 0;
+    lume = info.lume || null;
     mappa = creaMappa($("mappa"), info.stanze, "pietra", info.zone, info.evita);
     if (info.attr) { io = info.io; attr = info.attr; }
     aiuti = Array.isArray(info.aiuti) ? info.aiuti : [];

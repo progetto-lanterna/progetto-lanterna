@@ -735,6 +735,13 @@ impl Machine {
         if g + 1 < self.mem.len() { self.word(g) } else { 0 }
     }
 
+    /// La parola `i` della tabella indicata dalla variabile globale `n`. 0 se è
+    /// fuori dalla memoria: serve ai frontend, non al gioco.
+    pub fn table_word(&self, n: usize, i: usize) -> u16 {
+        let a = self.global(n) as usize + 2 * i;
+        if a + 1 < self.mem.len() { self.word(a) } else { 0 }
+    }
+
     /// Vero se l'oggetto `o` ha l'attributo `a` (es. una porta aperta). Falso
     /// anche per numeri fuori dai limiti: serve ai frontend, non al gioco.
     pub fn object_attr(&self, o: u16, a: u16) -> bool {

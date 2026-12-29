@@ -32,6 +32,12 @@ for riga in Path(zap).read_text(encoding="utf-8", errors="replace").splitlines()
 dati = {"here": here}
 if "BUIO" in numeri:   # la Grotta Colossale: al buio il luogo è questo oggetto
     dati["buio"] = numeri["BUIO"]
+    # La lanterna sulla mappa si accende con quella del gioco: il suo stato e il luogo
+    # sono nelle tabelle STATO e DOVE, alla posizione N-LAMP. Anche per le versioni vecchie.
+    cdati = (Path(__file__).parents[2] / "giochi/colossal/cdati.zil").read_text(encoding="utf-8")
+    costante = lambda n: int(re.search(rf"<CONSTANT {n} (\d+)>", cdati).group(1))
+    dati["lume"] = {"n": costante("N-LAMP"), "accesa": costante("S-LAMP-BRIGHT"),
+                    **{t.lower(): globali.index(t) for t in ("STATO", "DOVE", "QUI")}}
 elif "LIT" in globali:
     dati["lit"] = globali.index("LIT")
 # Per gli oggetti sulla mappa: il giocatore e gli attributi che servono.
