@@ -143,8 +143,10 @@ body {
 .tema-vt100 { --sfondo: #0b0f12; --testo: #b9dcff; --tenue: #6f8fae; --barra: #b9dcff; --barra-testo: #0b0f12; --cmd: #ffffff;
   text-shadow: 0 0 2px rgba(120, 180, 255, .5), 0 0 10px rgba(90, 160, 255, .35); }
 .tema-vt100 :is(.m-lanterna, .m-lume) { filter: grayscale(1) brightness(1.1); }
-/* Senza il giallo della fiamma, la lanterna accesa si riconosce dall'alone. */
+/* Senza il giallo della fiamma, la lanterna accesa si riconosce dall'alone e da un punto giallo. */
 .tema-vt100 .m-lume.accesa { filter: grayscale(1) brightness(1.1) drop-shadow(0 0 3px #b9dcff) drop-shadow(0 0 7px #5aa0ff); }
+.m-fiamma { display: none; }
+.tema-vt100 .m-fiamma { display: inline; fill: #ffd23c; filter: drop-shadow(0 0 2px #ffb000); }
 /* ZX81 (1981): nero su chiaro, tutto maiuscolo, su un televisore. Lettere in quadretti 8x8, 32 per
    riga (grafica/carattere_zx81.py), titolo a quadretti pieni, scritte di servizio e cursore «L» in negativo. */
 @font-face { font-family: "Quadretti"; src: url("grafica/quadretti.woff2") format("woff2"); font-display: swap; }

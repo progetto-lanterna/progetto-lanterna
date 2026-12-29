@@ -526,8 +526,11 @@ function creaMappa(svg, fisse = {}, stile = "", zone = [], evita = []) {
         const x = x0 + 12 + i * 13;
         el("path", { d: `M${x} ${y0 - 6}l6 6l-6 6l-6 -6Z`, class: "m-oggetto", "data-oggetti": (i < 4 ? s.oggetti.slice(i, i + 1) : s.oggetti.slice(4)).join(" ") }, g);
       }
-      if (pietra && Number(id) === dati.qui)
+      if (pietra && Number(id) === dati.qui) {
         el("image", { href: `grafica/lanterna${acceso ? "" : "-spenta"}.svg`, x: x1 - 27, y: y0 - 19, width: 21, height: 28, class: acceso ? "m-lume accesa" : "m-lume" }, g);
+        // La fiamma, sui pixel del disegno (12x16): si vede solo nel tema che toglie il giallo alla lanterna.
+        if (acceso) el("path", { d: "M5 8h2v2h-2z", transform: `translate(${x1 - 27} ${y0 - 19}) scale(1.75)`, class: "m-fiamma" }, g);
+      }
     }
     // Lo spazio occupato dalle etichette dei passaggi e dai nomi già messi.
     const pieni = etichette.map(([x, y, s, lato, punta]) => {
