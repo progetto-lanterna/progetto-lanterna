@@ -81,3 +81,42 @@ scheda([('Che cos\'è','una parola magica'),('Viene da',a('colossal-cave-adventu
  'Anche centinaia di avventure hanno una risposta pronta. Zork, per esempio: una voce cavernosa dice «Sciocco».'))
 +sez('Provala',p('Scrivila nella <a href="colossal.html"><b>Grotta Colossale</b></a>, e poi in <a href="zork1.html"><b>Zork I</b></a>.'))
 +fonti([wiki('Xyzzy (computing)','Xyzzy_(computing)'),JARG('xyzzy','X/xyzzy.html'),JERZ]))
+
+# Supernova e chi l'ha fatto
+SHAR=maher('The Shareware Scene, Part 2: The Question of Games','2020/05/the-shareware-scene-part-2-the-question-of-games/',2020)
+SHID=maher('The Shareware Scene, Part 3: The id Boys','2020/05/the-shareware-scene-part-3-the-id-boys/',2020)
+MINORI=wiki('List of minor Apogee Software video games','List_of_minor_Apogee_Software_video_games')
+VOCI['supernova']=('Supernova','Un minatore al verde, una vecchia astronave e una stella che ha i giorni contati.','Supernova (1987), l\'avventura testuale di fantascienza di Scott Miller e Terry Nagy per MS-DOS: la storia, lo shareware e il codice pubblicato da Apogee.',
+scheda([('Uscita','1987'),('Autori',a('scott-miller','Scott Miller')+' e Terry Nagy'),('Editore',a('apogee','Apogee')),('Computer','PC con MS-DOS'),('Scritto in','Turbo Pascal'),('Genere','Fantascienza')])
++sez('Quattordici ore al giorno',p('Su Barre-An si scava. Quattordici ore al giorno, in una miniera piena di polvere, per un metallo che comincia a finire. Il gioco parte alla taverna, con la gola secca e pochi soldi in tasca, e per un po\' il problema più grosso è rimediare da bere.',
+ 'Poi salta fuori una voce ascoltata al tavolo giusto, e un\'astronave parcheggiata tra le erbacce. Da lì si arriva molto lontano. Il titolo dice già che cosa c\'è in fondo: una stella sta per esplodere, e vicino a quella stella vive qualcuno.'))
++sez('Il corpo si fa sentire',p('Sotto il punteggio, <i>Supernova</i> tiene una riga che le avventure di quegli anni di solito non hanno: la condizione. Fame, sete, stanchezza, ferite, malattia. Si accendono una alla volta, e a ignorarle si muore.',
+ 'Gli aiuti ci sono, ma costano venticinque punti l\'uno, e non sempre li valgono. Ad alcuni piace prendere in giro chi li ha pagati.'))
++sez('Si copia, e poi si paga',p('Il gioco era shareware. Si poteva copiare e regalare, girava anche sulle riviste su dischetto, e a chi si divertiva si chiedeva di mandare dei soldi all\'autore. In cambio c\'era l\'aiuto per telefono.',
+ f'Quasi nessuno li mandò. A Miller ne vennero circa mille dollari. Ma fu proprio questa delusione, insieme a quella dell\'avventura precedente, <i>Beyond the Titanic</i>, a fargli cercare un altro modo di vendere. Lo trovò subito dopo, e funzionò: è la storia di {a("apogee","Apogee")}.'))
++sez('Oggi',p('Apogee ha reso il gioco gratuito nel marzo del 1998. Undici anni dopo ha pubblicato anche i sorgenti, con licenza GPL, ripescati dai vecchi dischetti di Miller.',
+ 'È da quei sorgenti che lavoriamo noi. <b>La versione italiana del Progetto Lanterna è in preparazione</b>: la partita segue quella del 1987, e intorno ci sono la mappa, le illustrazioni e tre livelli di difficoltà.'))
++fonti([MINORI,SHAR,'Apogee Software, <a href="https://github.com/wilsonpilon/supernova"><i>Supernova</i></a>, sorgenti e note di pubblicazione, 20 marzo 2009.'],'La parte sul gioco viene dal codice e dalle nostre partite. Alcune fonti indicano il 1986 come anno di scrittura.'))
+
+VOCI['apogee']=('Apogee','Regalava un terzo del gioco. Con gli altri due ci costruì un\'azienda.','La storia di Apogee Software, poi 3D Realms: Scott Miller, Kingdom of Kroz e lo shareware a episodi che portò a Commander Keen e Duke Nukem.',
+scheda([('Fondata','1987, a Garland, Texas'),('Fondatore',a('scott-miller','Scott Miller')),('Poi','3D Realms, dal 1996'),('Nota per','Kroz, Commander Keen, Duke Nukem')])
++sez('In casa dei genitori',p(f'All\'inizio Apogee è una persona sola, {a("scott-miller","Scott Miller")}, che lavora in casa dei genitori a Garland, vicino a Dallas. I primi giochi sono due avventure testuali, <i>Beyond the Titanic</i> e {a("supernova","<i>Supernova</i>")}. Si copiano liberamente, e chi vuole paga. Vuole pagare quasi nessuno.',
+ 'La lezione è semplice: la gente non paga volentieri per qualcosa che ha già in mano.'))
++sez('Il primo è gratis',p('Nel novembre del 1987 esce <i>Kingdom of Kroz</i>, un gioco di labirinti disegnato con i caratteri della tastiera. Miller ha preparato troppi livelli per regalarli tutti, così li divide in tre parti. La prima circola gratis. Le altre due si ordinano per posta.',
+ 'Cominciano ad arrivare assegni tutti i giorni. In tutto, <i>Kroz</i> gli porta fra gli ottantamila e i centomila dollari. Il metodo prende il nome di «modello Apogee», e lo copieranno in tanti.'))
++sez('Keen, Wolfenstein, Duke',p('Il 14 dicembre 1990 esce <i>Commander Keen</i>, fatto dal gruppo che poco dopo si chiamerà id Software. Apogee, con tutti i suoi giochi, incassava intorno ai settemila dollari al mese. <i>Keen</i> da solo ne fa ventimila nel primo. Seguono <i>Duke Nukem</i> nel 1991 e <i>Wolfenstein 3D</i> nel 1992, sempre con il primo episodio in regalo.',
+ 'I giochi in tre dimensioni hanno presto un marchio loro, 3D Realms, che nel 1996 diventa il nome di tutta l\'azienda. È l\'anno di <i>Duke Nukem 3D</i>.'))
++sez('Il seguito che non arrivava',p('Il gioco successivo, <i>Duke Nukem Forever</i>, viene annunciato nel 1997 ed esce nel 2011, finito da altri. In mezzo ci sono quattordici anni di rinvii e i licenziamenti del 2009.',
+ 'Il nome Apogee, intanto, ha avuto una seconda vita. Nel 2008 passa in licenza a Terry Nagy, l\'amico con cui Miller aveva scritto <i>Supernova</i>. Nel 2021 i due se lo riprendono insieme e ripartono come Apogee Entertainment.'))
++fonti([wiki('3D Realms','3D_Realms'),SHAR,SHID,MINORI],'Le cifre sono quelle riportate dalle fonti, arrotondate.'))
+
+VOCI['scott-miller']=('Scott Miller','Scriveva lettere da ammiratore con nomi inventati. Così trovò gli autori di Doom.','Chi è Scott Miller, autore di Supernova e Beyond the Titanic, fondatore di Apogee e inventore dello shareware a episodi.',
+scheda([('Nome','Scott Miller'),('Nato nel','1961, in Florida'),('Noto per',a('apogee','Apogee')+', Kroz, lo shareware a episodi'),('Avventure testuali','Beyond the Titanic, '+a('supernova','Supernova'))])
++sez('Sala giochi e giornale',p('Il padre è un ingegnere della NASA e lavora ai programmi Gemini e Apollo. Al figlio piacciono i videogiochi. All\'inizio degli anni \'80 lavora in una sala giochi del Texas con un amico, George Broussard, che ritroverà più avanti come socio.',
+ 'Di giochi comincia anche a scrivere: un libro su come vincere in sala giochi, <i>Shootout: Zap the Video Games</i>, e dal 1982 al 1985 una rubrica sul <i>Dallas Morning News</i>.'))
++sez('Le due avventure',p(f'Nel frattempo programma in Pascal. La prima avventura testuale, <i>Beyond the Titanic</i>, comincia sul transatlantico che affonda e va a finire in tutt\'altro posto. La seconda è {a("supernova","<i>Supernova</i>")}, del 1987, scritta con l\'amico Terry Nagy.',
+ f'Le distribuisce come shareware e ci guadagna poco. Con <i>Kingdom of Kroz</i> cambia metodo, regala solo il primo episodio, e la {a("apogee","Apogee")} diventa un\'azienda.'))
++sez('Le lettere di Byron Muller',p('Nel 1990 gli piacciono molto i giochi di un certo John Romero, che lavora per una casa editrice di dischetti. Non può certo scrivere in ufficio che vuole portarglielo via. Allora manda lettere da ammiratore, una dopo l\'altra, firmate con nomi diversi ma non troppo: Byron Muller, Scott Mulliere.',
+ 'L\'indirizzo però è sempre lo stesso, vicino a Dallas, e in tutte si chiede di telefonare allo stesso numero. Romero risponde e lascia il suo. Miller chiama subito, taglia corto sulle lettere e viene al punto: vendendo quei giochi come shareware si possono fare un sacco di soldi. Si accordano per duemila dollari di anticipo e un gioco nuovo in tre parti. È <i>Commander Keen</i>. Romero e i suoi amici fonderanno id Software e faranno <i>Doom</i>.'))
++sez('Dopo',p('Con Broussard guida la 3D Realms negli anni di <i>Duke Nukem</i>. Nel 2021 riprende il vecchio marchio Apogee insieme a Terry Nagy: gli stessi due nomi che stavano sulla schermata di <i>Supernova</i>.'))
++fonti([wiki('Scott Miller','Scott_Miller_(entrepreneur)'),wiki('3D Realms','3D_Realms'),SHAR,SHID,MINORI]))

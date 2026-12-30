@@ -22,6 +22,9 @@ SITO = 'https://progettolanterna.com/'
 PUBBLICATA = '2026-12-29'
 # Le voci corrette dopo la pubblicazione, con la data: 'zork': '2027-01-15'
 AGGIORNATE = {}
+# Le voci arrivate dopo le prime, con la data di uscita
+NUOVE = dict.fromkeys(('apogee', 'scott-miller', 'supernova'), '2026-12-30')
+uscita = lambda f: NUOVE.get(f, PUBBLICATA)
 
 
 def misure(nome):
@@ -88,9 +91,9 @@ def sposta(h):
 for f in VOCI: VOCI[f]=VOCI[f][:3]+(sposta(VOCI[f][3]),)
 for f in VOCI: VOCI[f]=VOCI[f][:3]+(parole(VOCI[f][3],f),)
 
-CAT=[('Giochi',['avventura-nel-castello','colossal-cave-adventure','zork']),
-     ('Persone',['douglas-adams','scott-adams','tim-anderson','marc-blank','francesco-carla','enrico-colombini','will-crowther','bruce-daniels','bonaventura-di-bello','mike-dornbrook','dave-lebling','steve-meretzky','brian-moriarty','graham-nelson','ivan-venturi','roberta-williams','don-woods']),
-     ('Aziende',['infocom','level-9','magnetic-scrolls','sierra','simulmondo']),
+CAT=[('Giochi',['avventura-nel-castello','colossal-cave-adventure','supernova','zork']),
+     ('Persone',['douglas-adams','scott-adams','tim-anderson','marc-blank','francesco-carla','enrico-colombini','will-crowther','bruce-daniels','bonaventura-di-bello','mike-dornbrook','dave-lebling','steve-meretzky','scott-miller','brian-moriarty','graham-nelson','ivan-venturi','roberta-williams','don-woods']),
+     ('Aziende',['apogee','infocom','level-9','magnetic-scrolls','sierra','simulmondo']),
      ('Macchine',['pdp-10','z-machine']),
      ('Linguaggi e strumenti',['fortran','inform','mdl','modulo-base','zil']),
      ('Parole',['feelies','grue','invisiclues','parser','xyzzy']),
@@ -108,6 +111,7 @@ assert [cogn(x) for x in PERS]==sorted(cogn(x) for x in PERS)
 
 # Titolo nei risultati di ricerca e nelle anteprime social. Con « · Progetto Lanterna» resta sotto i 62 caratteri.
 TITOLI={
+ 'apogee':'Apogee, la storia: da Kroz a Duke Nukem',
  'avventura-nel-castello':'Avventura nel castello, storia del gioco',
  'avventure-in-italia':'Storia delle avventure testuali in Italia',
  'bonaventura-di-bello':'Bonaventura Di Bello e le sue avventure',
@@ -137,9 +141,11 @@ TITOLI={
  'pdp-10':'PDP-10, il computer dove nacque Zork',
  'roberta-williams':"Roberta Williams e King's Quest",
  'scott-adams':'Scott Adams, autore di Adventureland',
+ 'scott-miller':'Scott Miller, il fondatore di Apogee',
  'sierra':'Sierra On-Line, la storia',
  'simulmondo':'Simulmondo, la storia: Dylan Dog e Tex',
  'steve-meretzky':'Steve Meretzky, autore di Planetfall',
+ 'supernova':'Supernova, l\'avventura del 1987',
  'tim-anderson':'Tim Anderson, uno degli autori di Zork',
  'will-crowther':'Will Crowther, il papà di Colossal Cave',
  'xyzzy':'XYZZY, che cosa significa',
@@ -167,7 +173,7 @@ def pagina(f,h1,titolo,s,desc,corpo):
     briciole=[('Progetto Lanterna',SITO),('Enciclopedia',SITO+'enciclopedia/')]+([] if f=='index' else [(h1,indirizzo)])
     scheda={'@type':'Article' if f in VOCI else 'CollectionPage','headline' if f in VOCI else 'name':titolo,'description':desc,'url':indirizzo,'image':immagine,'inLanguage':'it'}
     if f in VOCI:
-        scheda|={'datePublished':PUBBLICATA,'dateModified':AGGIORNATE.get(f,PUBBLICATA),'mainEntityOfPage':indirizzo,'author':AUTORE,'publisher':{'@type':'Organization','name':'Progetto Lanterna','url':SITO},
+        scheda|={'datePublished':uscita(f),'dateModified':AGGIORNATE.get(f,uscita(f)),'mainEntityOfPage':indirizzo,'author':AUTORE,'publisher':{'@type':'Organization','name':'Progetto Lanterna','url':SITO},
                  'about':{'@type':next((TIPI[c] for c,l in CAT if f in l and c in TIPI),'Thing'),'name':h1}}
     dati={'@context':'https://schema.org','@graph':[scheda,{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':u} for i,(n,u) in enumerate(briciole,1)]}]}
     corpo=f'<div class="enc">\n{indice(f)}\n<main class="pagina-testo voce">\n<h1>{h1}</h1>\n<p class="sommario">{s}</p>\n\n{corpo}</main>\n</div>\n{SCRIPT}'
@@ -206,7 +212,7 @@ if USCITA:
         for x in (QUI/d).iterdir(): shutil.copy(x,dove/d)
     # Le pagine nella sitemap, prima della chiusura
     mappa=USCITA/'sitemap.xml'; x=mappa.read_text(encoding='utf-8'); assert '/enciclopedia/' not in x and x.count('</urlset>')==1
-    ultima=max([PUBBLICATA,*AGGIORNATE.values()])
-    righe=''.join(f"  <url><loc>{SITO}enciclopedia/{'' if f=='index' else f+'.html'}</loc><lastmod>{AGGIORNATE.get(f,PUBBLICATA) if f in VOCI else ultima}</lastmod></url>\n" for f in ['index',*sorted(VOCI),'bibliografia'])
+    ultima=max([PUBBLICATA,*NUOVE.values(),*AGGIORNATE.values()])
+    righe=''.join(f"  <url><loc>{SITO}enciclopedia/{'' if f=='index' else f+'.html'}</loc><lastmod>{AGGIORNATE.get(f,uscita(f)) if f in VOCI else ultima}</lastmod></url>\n" for f in ['index',*sorted(VOCI),'bibliografia'])
     mappa.write_text(x.replace('</urlset>',righe+'</urlset>'),encoding='utf-8',newline='\n')
     print(f'enciclopedia: {len(VOCI)} voci, {len(bib)} fonti')
