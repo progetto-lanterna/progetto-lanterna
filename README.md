@@ -14,17 +14,17 @@ app e i salvataggi sono compresi.
 Traduzione italiana di *Zork I*, *Zork II* e *Zork III* (Infocom, 1980-1982),
 basata sui sorgenti originali pubblicati da Microsoft con licenza MIT nel 2025.
 
-| Originale | Titolo italiano | Stato |
-|-----------|-----------------|-------|
-| Zork I: The Great Underground Empire | Zork I: Il Grande Impero Sotterraneo | tradotto e illustrato |
-| Zork II: The Wizard of Frobozz | Zork II: Lo Stregone di Frobozz | tradotto e illustrato |
-| Zork III: The Dungeon Master | Zork III: Il Signore del Sotterraneo | tradotto e illustrato |
+| Originale | Titolo italiano | Stato | Gioca online |
+|-----------|-----------------|-------|--------------|
+| Zork I: The Great Underground Empire | [Zork I: Il Grande Impero Sotterraneo](https://progettolanterna.com/zork1.html) | tradotto e illustrato | [Gioca a Zork I in italiano](https://progettolanterna.com/zork1/) |
+| Zork II: The Wizard of Frobozz | [Zork II: Lo Stregone di Frobozz](https://progettolanterna.com/zork2.html) | tradotto e illustrato | [Gioca a Zork II in italiano](https://progettolanterna.com/zork2/) |
+| Zork III: The Dungeon Master | [Zork III: Il Signore del Sotterraneo](https://progettolanterna.com/zork3.html) | tradotto e illustrato | [Gioca a Zork III in italiano](https://progettolanterna.com/zork3/) |
 
 ## La Grotta Colossale
 
 *Colossal Cave Adventure* di Will Crowther e Don Woods (1977), dalla versione
 [Open Adventure](https://gitlab.com/esr/open-adventure) con licenza BSD: riscritta in ZIL per lo stesso
-motore e tradotta in italiano. Com'è fatta: [giochi/colossal/README.md](giochi/colossal/README.md).
+motore e tradotta in italiano. [Gioca alla Grotta Colossale](https://progettolanterna.com/colossal/). Com'è fatta: [giochi/colossal/README.md](giochi/colossal/README.md).
 
 ## Com'è fatto
 
