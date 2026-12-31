@@ -1,0 +1,10 @@
+# Zork II: qui EST è anche un aggettivo («parete est»), e la «e» fra due cose deve restare una congiunzione.
+prendi la lanterna e la spada = take lamp and sword
+prendi la spada e la lanterna = take sword and lamp
+prendi lanterna e spada = take lamp and sword
+esamina la lanterna e la spada = examine lamp and sword
+> prendi la lanterna e la spada
+posa la spada e la lanterna = drop sword and lamp
+posa la spada e vai a sud = drop sword and go south
+esamina la parete est = examine east wall
+esamina la parete orientale = examine east wall

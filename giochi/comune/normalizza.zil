@@ -350,8 +350,10 @@
 				     <NOT <EQUAL? .W ,W?WALL ,W?PARETE ,W?MURO>>
 				     <NOT <EQUAL? .W ,W?DOOR ,W?PORTA>>>))
 			     (T #SPLICE ())>
+		      ;"E è anche EST, che in Zork II è un aggettivo: in 'la lanterna e la spada' è la congiunzione"
 		      (<AND <TIPO? .W ,PS?OBJECT>
 			    <TIPO? .NW ,PS?ADJECTIVE>
+			    <NOT <EQUAL? .NW ,W?E>>
 			    <OR <NOT <TIPO? .NW ,PS?OBJECT>>
 				<NOT <TIPO? .W ,PS?ADJECTIVE>>>>
 		       <SCAMBIA-VOCI .LEX .K <+ .K 1>>)

@@ -10,6 +10,7 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
 - «torna indietro» risponde ancora «ho poca memoria»: il gioco non ricorda da dove sei venuto.
 - `butta X` senza dire dove o a chi vuol dire `lascia X` (deciso da Cristian); `lancia X` e `getta X` restano come nell'originale: lo tiri addosso a te stesso e muori.
 - Soluzioni di tutti e cinque i giochi identiche a prima. Numero di serie 261231 per Zork I, II, III e la Grotta, versioni archiviate in `web/versioni/`.
+- «Prendi la lanterna e la spada» non funzionava in Zork II: «e» è anche EST, che lì è un aggettivo (parete est), e il parser scambiava le parole. Corretto in `normalizza.zil`; prova in `test/zork2/parser-it.txt`.
 - Idea nata dalla segnalazione di un giocatore su Facebook.
 
 ## Zork I: parole mancanti nel canyon (31/12/2026)
