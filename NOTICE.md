@@ -34,7 +34,7 @@ Raymond, licenza BSD a 2 clausole. I dati originali e il testo della licenza son
 ## Codice del Progetto Lanterna
 
 Interprete, frontend, strumenti e traduzioni: licenza MIT (vedi `LICENSE` nella
-radice), Copyright (c) 2026 Cristian Castellari.
+radice), Copyright (c) 2026 Cristian Castellari. Il codice è scritto con l'aiuto dell'AI.
 
 ## Immagini
 

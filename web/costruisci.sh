@@ -52,7 +52,7 @@ for G in $GIOCHI; do
   # vecchi vengono comunque rifiutati, per il checksum). Sta nell'intestazione, ai
   # byte 18-23, che nel checksum non contano.
   case $G in
-    zork1) SERIE=261225 ;;
+    zork1) SERIE=261231 ;;
     zork2) SERIE=261225 ;;
     zork3) SERIE=261225 ;;
     colossal) SERIE=261227 ;;

@@ -502,7 +502,10 @@ stampa (DESC) si decide con la traduzione dei testi, passo 6.
 | prayer | preghiera, iscrizione | antica, vecchia |
 | wooden railing | ringhiera, parapetto | legno |
 | rainbow | arcobaleno |  |
-| river | fiume | gelido |
+| river | fiume | gelido, frigido |
+| canyon | canyon, gola | grande |
+| Aragain Falls | cascate, cascata | aragain |
+| cavern (vista sul canyon) | caverna, grotta | grande, buia |
 | red buoy | boa | rossa |
 | rope | corda, fune, rotolo | grande, canapa |
 | rusty knife | coltello, coltelli | arrugginito |

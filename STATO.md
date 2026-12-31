@@ -2,6 +2,12 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## Zork I: parole mancanti nel canyon (31/12/2026)
+
+- In «Vista sul canyon» il gioco ora conosce caverna, cascate, canyon, Fiume «Frigido», foresta e montagne, che descriveva
+  soltanto. Oggetti nuovi solo in v5 (la v3 resta l'originale); numero di serie 261231, versione archiviata in `web/versioni/zork1/`.
+- Sito, README e NOTICE dicono che anche il codice è scritto con l'aiuto dell'AI.
+
 ## 29/12/2026: l'Enciclopedia online
 
 - **38 voci in `web/enciclopedia/`**, più indice e bibliografia. `genera.py` le scrive in `dist/` durante la build e le aggiunge

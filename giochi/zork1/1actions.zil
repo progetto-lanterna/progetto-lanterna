@@ -3198,6 +3198,27 @@ per qualche istante." "The canary chirps blithely, if somewhat tinnily, for a sh
 			    <EQUAL? ,PRSO ,TREE>>
 		       <DO-WALK ,P?UP>)>)>>
 
+;"Lo scenario del canyon (solo v5, vedi CANYON in 1dungeon.zil)."
+<VERSION?
+ (ZIP)
+ (T
+  <ROUTINE CANYON-F ()
+	 <COND (<VERB? THROUGH>
+		<COND (<EQUAL? ,HERE ,CANYON-BOTTOM>
+		       <TELL "Ci sei già." CR>)
+		      (T <DO-WALK ,P?DOWN>)>
+		<RTRUE>)
+	       (<VERB? LEAP>
+		<TELL "Sarebbe molto imprudente. Forse addirittura fatale." CR>)>>
+  <ROUTINE FALLS-F ()
+	 <COND (<VERB? THROUGH LEAP CROSS>
+		<TELL "Sarebbe molto imprudente. Forse addirittura fatale." CR>)>>
+  <ROUTINE RIVER-CAVERN-F ()
+	 <COND (<VERB? THROUGH WALK-TO>
+		<TELL "La caverna è lontana, e da qui non c'è modo di raggiungerla." CR>)
+	       (<VERB? EXAMINE LOOK-INSIDE>
+		<TELL "Da qui si vede solo un'apertura buia, da cui sgorga il fiume." CR>)>>)>
+
 <ROUTINE WCLIF-OBJECT ()
 	 <COND (<VERB? CLIMB-UP CLIMB-DOWN CLIMB-FOO>
 		<TELL %<TRAD "La scogliera è troppo ripida per arrampicarsi." "The cliff is too steep for climbing."> CR>)>>
