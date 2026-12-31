@@ -53,9 +53,9 @@ for G in $GIOCHI; do
   # byte 18-23, che nel checksum non contano.
   case $G in
     zork1) SERIE=261231 ;;
-    zork2) SERIE=261225 ;;
-    zork3) SERIE=261225 ;;
-    colossal) SERIE=261227 ;;
+    zork2) SERIE=261231 ;;
+    zork3) SERIE=261231 ;;
+    colossal) SERIE=261231 ;;
     *) echo "costruisci.sh: manca il numero di serie di $G"; exit 1 ;;
   esac
   "$PY" -c "import sys; d = bytearray(open(sys.argv[1], 'rb').read()); d[18:24] = sys.argv[3].encode('ascii'); assert len(sys.argv[3]) == 6; open(sys.argv[2], 'wb').write(d)" \

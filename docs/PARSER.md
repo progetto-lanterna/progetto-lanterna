@@ -31,6 +31,15 @@ Le domande (`cos'è`, `cosa è`, `che cos'è`, `chi è`, `cosa sono` all'inizio
 della frase) diventano ESAMINA in `normalizza.zil`; `?` e `!` si ignorano.
 "Cose" senza apostrofo non vale: è anche il plurale di "cosa".
 
+Il parlato si riduce a comandi in `normalizza.zil`, prima dei pronomi:
+- `PAROLE-IN-PIU` (tutta la riga): toglie `vorrei`, `voglio`, `posso`, `devo`,
+  `potrei` all'inizio di un comando, `per favore` e `per piacere`; `ed` e `ad`
+  valgono `e` e `a`; `butta X` e `butta via X` sono LASCIA, se non si
+  dice dove o a chi (THROW da solo il parser lo completa con «a te stesso», e
+  ci si rompe il collo; `lancia X` è rimasto così, come nell'originale).
+- `FRASI-FATTE` (inizio della riga): `dove sono`, `dov'è X`, `cosa c'è (in X)`,
+  `cosa posso fare`, `dai un'occhiata (a X)`, `torna a nord`, `gira intorno a X`.
+
 Regole generali:
 - **Forme del verbo:** imperativo (`prendi`), infinito (`prendere`) e
   prima persona (`prendo`).

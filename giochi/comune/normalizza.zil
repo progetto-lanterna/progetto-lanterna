@@ -7,6 +7,8 @@
  1. Sul testo: lettere accentate -> lettera semplice; dopo un apostrofo si
     aggiunge uno spazio (l'ascia -> l' ascia); i trattini spariscono
     (nord-est -> nordest). Poi si rifà la divisione in parole.
+ 1b. Le parole di troppo e le frasi fatte del parlato (vorrei aprire, per
+    favore, cosa c'è nella cassetta?) diventano comandi.
  2. Sulle parole sconosciute: un pronome attaccato al verbo diventa una
     parola a parte (prendilo -> prendi it, accenderla -> accendere it).
  3. Sulle parole note: lo/la/li/le in fondo alla frase, o prima di una
@@ -66,8 +68,151 @@
 		       <SET I <+ .I 1>>>
 	       <PUTB .BUF 1 .J>
 	       <LEX .BUF .LEX>)>
+	<PAROLE-IN-PIU .LEX>
+	<FRASI-FATTE .LEX>
 	<ENCLITICHE .BUF .LEX>
 	<PRONOMI .LEX>>
+
+"Come si parla davvero. PAROLE-IN-PIU, su tutta la riga:
+   vorrei voglio posso devo potrei   via, all'inizio di un comando
+   per favore, per piacere           via, con la virgola che li separa
+   ed, ad                            come 'e' e 'a'
+   butta X, butta via X              lascia X, se non si dice dove o a chi
+                                     (THROW da solo il parser lo tira
+                                     addosso a te stesso)
+   intorno alla casa                 intorno casa
+ FRASI-FATTE, solo all'inizio della riga:
+   dove sono, dove mi trovo          guarda
+   dov'è X, dove sono X              trova X
+   cosa c'è (nella cassetta)         guarda (nella cassetta)
+   cosa posso (devo) fare            aiuto
+   dai un'occhiata (alla casa)       guarda (casa)
+   torna indietro, torna a nord      indietro, vai a nord
+   gira intorno a X                  vai intorno a X"
+
+<ROUTINE PAROLE-IN-PIU (LEX "AUX" (K 0) N W NW PW)
+	<REPEAT ()
+		<SET N <GETB .LEX 1>>
+		<COND (<NOT <L? .K .N>> <RETURN>)>
+		<SET W <VOCE-LEX .LEX .K>>
+		<SET NW <VOCE-LEX .LEX <+ .K 1>>>
+		<SET PW <VOCE-LEX .LEX <- .K 1>>>
+		<COND (<AND <EQUAL? .W ,W?PER>
+			    <EQUAL? .NW ,W?FAVORE ,W?PIACERE>>
+		       <TOGLI-VOCE .LEX .K>
+		       <TOGLI-VOCE .LEX .K>
+		       <SET NW <VOCE-LEX .LEX .K>>
+		       <COND (<AND <EQUAL? .PW ,W?COMMA>
+				   <OR <NOT <L? .K <GETB .LEX 1>>>
+				       <EQUAL? .NW ,W?COMMA ,W?PERIOD>>>
+			      <SET K <- .K 1>>
+			      <TOGLI-VOCE .LEX .K>)
+			     (<AND <ZERO? .K> <EQUAL? .NW ,W?COMMA>>
+			      <TOGLI-VOCE .LEX 0>)>)
+		      (<AND <L? <+ .K 1> .N>
+			    <OR <EQUAL? .W ,W?VORREI ,W?VOGLIO ,W?POSSO>
+				<EQUAL? .W ,W?DEVO ,W?POTREI>>
+			    <OR <ZERO? .K>
+				<EQUAL? .PW ,W?COMMA ,W?PERIOD ,W?THEN>
+				<EQUAL? .PW ,W?POI ,W?E ,W?AND>>>
+		       <TOGLI-VOCE .LEX .K>)
+		      (<AND <EQUAL? .W ,W?VIA>
+			    <G? .K 0>
+			    <EQUAL? <AZIONE-PRIMA .LEX .K> ,ACT?THROW>>
+		       <TOGLI-VOCE .LEX .K>
+		       <REPEAT ()
+			       <SET K <- .K 1>>
+			       <COND (<TIPO? <VOCE-LEX .LEX .K> ,PS?VERB>
+				      <PUT .LEX <+ 1 <* .K 2>> ,W?LASCIA>
+				      <RETURN>)>>)
+		      (T
+		       <COND (<AND <EQUAL? .W ,W?BUTTA ,W?BUTTARE ,W?BUTTO>
+				   <L? <+ .K 1> .N>
+				   <NOT <CON-META? .LEX .K>>>
+			      <PUT .LEX <+ 1 <* .K 2>> ,W?LASCIA>)
+			     (<EQUAL? .W ,W?ED>
+			      <PUT .LEX <+ 1 <* .K 2>> ,W?AND>)
+			     (<EQUAL? .W ,W?AD>
+			      <PUT .LEX <+ 1 <* .K 2>> ,W?A>)
+			     (<AND <EQUAL? .W ,W?INTORNO ,W?ATTORNO>
+				   <AL? .NW>>
+			      <TOGLI-VOCE .LEX <+ .K 1>>)>
+		       <SET K <+ .K 1>>)>>>
+
+;"Dopo il verbo K, prima del comando successivo, c'è una preposizione?
+  (butta la spada e l'ascia al troll)"
+<ROUTINE CON-META? (LEX K "AUX" W (PW 0))
+	<REPEAT ()
+		<SET K <+ .K 1>>
+		<COND (<NOT <L? .K <GETB .LEX 1>>> <RFALSE>)>
+		<SET W <VOCE-LEX .LEX .K>>
+		<COND (<OR <EQUAL? .W ,W?PERIOD ,W?THEN ,W?POI>
+			   <AND <EQUAL? .PW ,W?E ,W?ED ,W?COMMA>
+				<TIPO? .W ,PS?VERB>>>
+		       <RFALSE>)
+		      (<OR <TIPO? .W ,PS?PREPOSITION> <AL? .W>> <RTRUE>)>
+		<SET PW .W>>>
+
+<ROUTINE FRASI-FATTE (LEX "AUX" (N <GETB .LEX 1>) W A B)
+	<COND (<L? .N 1> <RTRUE>)>
+	<COND (<AND <EQUAL? <VOCE-LEX .LEX 0> ,W?CHE>
+		    <EQUAL? <VOCE-LEX .LEX 1> ,W?COS\' ,W?COSA>>
+	       <TOGLI-VOCE .LEX 0>			;"che cosa c'è -> cosa c'è"
+	       <SET N <- .N 1>>)>
+	<SET W <VOCE-LEX .LEX 0>>
+	<SET A <VOCE-LEX .LEX 1>>
+	<SET B <VOCE-LEX .LEX 2>>
+	<COND (<EQUAL? .W ,W?COSA ,W?CHE>
+	       <COND (<AND <EQUAL? .A ,W?C\'> <EQUAL? .B ,W?E ,W?E\'>>
+		      <FRASE-FATTA .LEX ,W?GUARDA 2>)
+		     (<AND <EQUAL? .N 3>
+			   <EQUAL? .A ,W?POSSO ,W?DEVO>
+			   <EQUAL? .B ,W?FARE>>
+		      <FRASE-FATTA .LEX ,W?AIUTO 2>)>)
+	      (<EQUAL? .W ,W?DOVE ,W?DOV\'>
+	       <COND (<AND <EQUAL? .N 2> <EQUAL? .A ,W?SONO>>
+		      <FRASE-FATTA .LEX ,W?GUARDA 1>)
+		     (<AND <EQUAL? .N 3>
+			   <EQUAL? .A ,W?MI>
+			   <EQUAL? .B ,W?TROVO>>
+		      <FRASE-FATTA .LEX ,W?GUARDA 2>)
+		     (<AND <G? .N 2> <EQUAL? .A ,W?E ,W?E\' ,W?SONO>>
+		      <FRASE-FATTA .LEX ,W?TROVA 1>)>)
+	      (<AND <EQUAL? .W ,W?DAI ,W?DARE ,W?DO>
+		    <EQUAL? .A ,W?UN\'>
+		    <EQUAL? .B ,W?OCCHIATA>>
+	       <FRASE-FATTA .LEX ,W?GUARDA 2>
+	       <COND (<AL? <VOCE-LEX .LEX 1>> <TOGLI-VOCE .LEX 1>)>)
+	      (<AND <EQUAL? .W ,W?VAI ,W?ANDARE ,W?VADO>
+		    <EQUAL? .A ,W?INDIETRO>>
+	       <TOGLI-VOCE .LEX 0>)
+	      (<EQUAL? .W ,W?TORNA ,W?TORNARE ,W?TORNO>
+	       <COND (<EQUAL? .A ,W?INDIETRO> <TOGLI-VOCE .LEX 0>)
+		     (<EQUAL? .N 1> <PUT .LEX 1 ,W?INDIETRO>)
+		     ;"la Grotta Colossale ha già il suo TORNA (TORNA-SUO)"
+		     %<COND (<GASSIGNED? TORNA-SUO> '(T T))
+			    (T '(T <PUT .LEX 1 ,W?VAI>))>>)
+	      (<AND <EQUAL? .W ,W?GIRA ,W?GIRARE ,W?GIRO>
+		    <EQUAL? .A ,W?INTORNO ,W?ATTORNO>>
+	       <PUT .LEX 1 ,W?VAI>)>>
+
+;"La prima parola diventa W e si tolgono le Q successive."
+<ROUTINE FRASE-FATTA (LEX W Q)
+	<PUT .LEX 1 .W>
+	<REPEAT ()
+		<TOGLI-VOCE .LEX 1>
+		<COND (<DLESS? Q 1> <RTRUE>)>>>
+
+;"La parola K della lexv, da 0; 0 se è sconosciuta o se non c'è."
+<ROUTINE VOCE-LEX (LEX K)
+	<COND (<OR <L? .K 0> <NOT <L? .K <GETB .LEX 1>>>> <RFALSE>)>
+	<GET .LEX <+ 1 <* .K 2>>>>
+
+<ROUTINE AL? (W)
+	<COND (<ZERO? .W> <RFALSE>)>
+	<OR <EQUAL? .W ,W?A ,W?AD ,W?AL>
+	    <EQUAL? .W ,W?ALLO ,W?ALLA ,W?ALL\'>
+	    <EQUAL? .W ,W?AI ,W?AGLI ,W?ALLE>>>
 
 "Pronomi attaccati: per ogni parola sconosciuta che finisce in -lo -la -li
  -le -ne, se il resto è un verbo (o un infinito senza la 'e' finale) si

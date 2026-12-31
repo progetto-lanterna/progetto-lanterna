@@ -5,6 +5,7 @@
 
 <VERSION XZIP>
 <SETG ZORK-NUMBER 0>
+<SETG TORNA-SUO T>		;"TORNA lo capisce il gioco (normalizza.zil)"
 <CONSTANT RELEASEID 0>
 <SET REDEFINE T>
 <OR <GASSIGNED? ZILCH>

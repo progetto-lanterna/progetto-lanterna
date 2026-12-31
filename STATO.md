@@ -2,6 +2,16 @@
 
 Aggiornare questo file alla fine di ogni sessione di lavoro.
 
+## 31/12/2026: il parser comune capisce il parlato
+
+- `giochi/comune/normalizza.zil`, per tutti i giochi: «vorrei/voglio/posso/devo aprire...», «per favore», «ed», «ad»,
+  «dove sono?», «dov'è X», «cosa c'è (nella cassetta)?», «cosa posso fare?», «dai un'occhiata alla casa», «butta (via) X»,
+  «torna a nord», «gira intorno alla casa». Elenco in `docs/PARSER.md`, 34 coppie nuove in `test/parser-it.txt`.
+- «torna indietro» risponde ancora «ho poca memoria»: il gioco non ricorda da dove sei venuto.
+- `butta X` senza dire dove o a chi vuol dire `lascia X` (deciso da Cristian); `lancia X` e `getta X` restano come nell'originale: lo tiri addosso a te stesso e muori.
+- Soluzioni di tutti e cinque i giochi identiche a prima. Numero di serie 261231 per Zork I, II, III e la Grotta, versioni archiviate in `web/versioni/`.
+- Idea nata dalla segnalazione di un giocatore su Facebook.
+
 ## Zork I: parole mancanti nel canyon (31/12/2026)
 
 - In «Vista sul canyon» il gioco ora conosce caverna, cascate, canyon, Fiume «Frigido», foresta e montagne, che descriveva

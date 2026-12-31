@@ -28,6 +28,15 @@
   ESAMINA prima che le veda il parser."
 <BUZZ CHE COS\' COSA CHI SONO E\'>
 
+"Parole del parlato: normalizza.zil le toglie o le cambia (PAROLE-IN-PIU e
+ FRASI-FATTE). In Zork III VIA è già un aggettivo, e un aggettivo non può
+ stare fra le parole da ignorare."
+<BUZZ VORREI VOGLIO POSSO DEVO POTREI FAVORE PIACERE ED AD>
+<BUZZ C\' QUI MI OCCHIATA TORNA TORNARE TORNO>
+%<COND (<==? ,ZORK-NUMBER 3> '<COND (T T)>)
+       (T '<BUZZ VIA>)>
+<SYNONYM FIND DOVE DOV\'>
+
 "Preposizioni"
 
 <SYNONYM WITH CON COL COI USANDO>
