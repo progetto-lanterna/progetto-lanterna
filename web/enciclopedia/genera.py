@@ -21,9 +21,9 @@ QUI = Path(__file__).resolve().parent
 SITO = 'https://progettolanterna.com/'
 PUBBLICATA = '2026-12-29'
 # Le voci corrette dopo la pubblicazione, con la data: 'zork': '2027-01-15'
-AGGIORNATE = {}
+AGGIORNATE = dict.fromkeys(('apogee', 'scott-miller', 'supernova'), '2026-12-31')
 # Le voci arrivate dopo le prime, con la data di uscita
-NUOVE = dict.fromkeys(('apogee', 'scott-miller', 'supernova'), '2026-12-30')
+NUOVE = dict.fromkeys(('apogee', 'scott-miller', 'supernova'), '2026-12-30') | dict.fromkeys(('grafica-pc', 'pc', 'terry-nagy'), '2026-12-31')
 uscita = lambda f: NUOVE.get(f, PUBBLICATA)
 
 
@@ -92,9 +92,9 @@ for f in VOCI: VOCI[f]=VOCI[f][:3]+(sposta(VOCI[f][3]),)
 for f in VOCI: VOCI[f]=VOCI[f][:3]+(parole(VOCI[f][3],f),)
 
 CAT=[('Giochi',['avventura-nel-castello','colossal-cave-adventure','supernova','zork']),
-     ('Persone',['douglas-adams','scott-adams','tim-anderson','marc-blank','francesco-carla','enrico-colombini','will-crowther','bruce-daniels','bonaventura-di-bello','mike-dornbrook','dave-lebling','steve-meretzky','scott-miller','brian-moriarty','graham-nelson','ivan-venturi','roberta-williams','don-woods']),
+     ('Persone',['douglas-adams','scott-adams','tim-anderson','marc-blank','francesco-carla','enrico-colombini','will-crowther','bruce-daniels','bonaventura-di-bello','mike-dornbrook','dave-lebling','steve-meretzky','scott-miller','brian-moriarty','terry-nagy','graham-nelson','ivan-venturi','roberta-williams','don-woods']),
      ('Aziende',['apogee','infocom','level-9','magnetic-scrolls','sierra','simulmondo']),
-     ('Macchine',['pdp-10','z-machine']),
+     ('Macchine',['grafica-pc','pc','pdp-10','z-machine']),
      ('Linguaggi e strumenti',['fortran','inform','mdl','modulo-base','zil']),
      ('Parole',['feelies','grue','invisiclues','parser','xyzzy']),
      ('Storia',['avventure-in-italia'])]
@@ -128,6 +128,7 @@ TITOLI={
  'graham-nelson':'Graham Nelson, il creatore di Inform',
  'grue':"Che cos'è un grue, il mostro di Zork",
  'infocom':'Infocom, la storia della casa di Zork',
+ 'grafica-pc':'CGA, EGA, VGA, SVGA: i colori dei PC',
  'inform':'Inform, il linguaggio delle avventure',
  'invisiclues':'InvisiClues, gli aiuti invisibili Infocom',
  'ivan-venturi':'Ivan Venturi, da Simulmondo a Eymerich',
@@ -138,6 +139,7 @@ TITOLI={
  'mike-dornbrook':'Mike Dornbrook e gli InvisiClues',
  'modulo-base':'Modulo Base, le avventure in BASIC',
  'parser':"Che cos'è il parser di un'avventura",
+ 'pc':'PC IBM e MS-DOS, la storia',
  'pdp-10':'PDP-10, il computer dove nacque Zork',
  'roberta-williams':"Roberta Williams e King's Quest",
  'scott-adams':'Scott Adams, autore di Adventureland',
@@ -146,6 +148,7 @@ TITOLI={
  'simulmondo':'Simulmondo, la storia: Dylan Dog e Tex',
  'steve-meretzky':'Steve Meretzky, autore di Planetfall',
  'supernova':'Supernova, l\'avventura del 1987',
+ 'terry-nagy':'Terry Nagy, da Supernova ad Apogee',
  'tim-anderson':'Tim Anderson, uno degli autori di Zork',
  'will-crowther':'Will Crowther, il papà di Colossal Cave',
  'xyzzy':'XYZZY, che cosa significa',

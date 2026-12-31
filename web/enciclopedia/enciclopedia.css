@@ -3,6 +3,10 @@
 .scheda dt { opacity: .7; } .scheda dd { margin: 0 0 .6em; } .scheda dl { margin: 0; }
 .voce figure { margin: 1.6em 0; } .voce figure img { width: 100%; height: auto; display: block; }
 .voce figcaption, .voce .fonti { font-size: .88em; opacity: .85; }
+.voce .confronto { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4em 1.2em; margin: 1.4em 0; }
+@media (max-width: 640px) { .voce .confronto { grid-template-columns: 1fr; } }
+.voce .confronto figure { margin: 0; }
+.voce .nota-foto { font-size: .88em; opacity: .85; }
 .voce blockquote { margin: 1.3em 0; padding-left: 1.1em; border-left: 3px solid #d9a441; font-style: italic; }
 @media (max-width: 640px) { .scheda { float: none; width: auto; margin: 0 0 1.4em; } }
 .voce .scheda figure { margin: 0 0 1em; max-width: 315px; }

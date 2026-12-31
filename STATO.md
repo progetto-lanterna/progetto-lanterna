@@ -8,6 +8,12 @@ Aggiornare questo file alla fine di ogni sessione di lavoro.
   soltanto. Oggetti nuovi solo in v5 (la v3 resta l'originale); numero di serie 261231, versione archiviata in `web/versioni/zork1/`.
 - Sito, README e NOTICE dicono che anche il codice è scritto con l'aiuto dell'AI.
 
+## Home ed Enciclopedia (31/12/2026)
+
+- Home: «In più rispetto all'originale» aggiornato a quattro avventure complete e una in lavorazione.
+- Enciclopedia: 44 voci, nuove Terry Nagy, PC IBM e «CGA, EGA, VGA e SVGA». Il confronto fra le schede grafiche si rifà con
+  `py web/enciclopedia/modalita.py` (parte da un'illustrazione di Supernova, originale nel repo privato).
+
 ## 29/12/2026: l'Enciclopedia online
 
 - **38 voci in `web/enciclopedia/`**, più indice e bibliografia. `genera.py` le scrive in `dist/` durante la build e le aggiunge

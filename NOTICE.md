@@ -47,7 +47,8 @@ rielaborate.
 
 Le foto in `web/enciclopedia/foto` vengono da Wikimedia Commons e da Flickr e restano dei loro autori, con
 la licenza indicata qui e nella didascalia di ogni pagina. Sono state ridimensionate e convertite
-in WebP; alcune sono ritagliate. Sono del progetto solo `casetta.webp` e `sala-delle-nebbie.webp`.
+in WebP; alcune sono ritagliate. Sono del progetto solo `casetta.webp`, `sala-delle-nebbie.webp`
+e le quattro `modalita-*.webp`, ricavate da un'illustrazione di Supernova.
 
 - `brian-moriarty.webp`: B. Moriarty, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Brian_Moriarty,_Infocom_(1984).jpg
 - `bruce-daniels.webp`: B in the Hood, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Bruce_Daniels.jpg
